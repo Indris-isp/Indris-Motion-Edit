@@ -1,0 +1,418 @@
+{
+ "title": "First Step Roadmap",
+ "version": "v1",
+ "fps": 50,
+ "frames": 1507,
+ "duration": 30140,
+ "captions": [
+  {
+   "id": "H1",
+   "in": 0,
+   "out": 1320,
+   "text": "I wasn't at / zero,",
+   "beat": "H1",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H2",
+   "in": 1320,
+   "out": 2218,
+   "text": "I was at / minus.",
+   "beat": "H2",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H3",
+   "in": 2218,
+   "out": 3000,
+   "text": "and I / started",
+   "beat": "H3",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H4",
+   "in": 3000,
+   "out": 4260,
+   "text": "just to / become zero,",
+   "beat": "H4",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H5",
+   "in": 4260,
+   "out": 4860,
+   "text": "just to / reach",
+   "beat": "H5",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H6",
+   "in": 4860,
+   "out": 5680,
+   "text": "the / ground level",
+   "beat": "H6",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H7",
+   "in": 5680,
+   "out": 6700,
+   "text": "so that I could / finally",
+   "beat": "H7",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H8",
+   "in": 6700,
+   "out": 7154,
+   "text": "begin.",
+   "beat": "H8",
+   "beatName": "",
+   "tiers": [
+    "big"
+   ]
+  },
+  {
+   "id": "H9",
+   "in": 7154,
+   "out": 7920,
+   "text": "and what / took me",
+   "beat": "H9",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H10",
+   "in": 7920,
+   "out": 9340,
+   "text": "from / zero to minus",
+   "beat": "H10",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H11",
+   "in": 9340,
+   "out": 10060,
+   "text": "was the / time",
+   "beat": "H11",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H12",
+   "in": 10060,
+   "out": 10960,
+   "text": "I was / waiting / for",
+   "beat": "H12",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big",
+    "small"
+   ]
+  },
+  {
+   "id": "H13",
+   "in": 10960,
+   "out": 11880,
+   "text": "the / perfect moment",
+   "beat": "H13",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H14",
+   "in": 11880,
+   "out": 12383,
+   "text": "to / come.",
+   "beat": "H14",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H15",
+   "in": 12383,
+   "out": 13675,
+   "text": "trust me, it / doesn't exist.",
+   "beat": "H15",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H16",
+   "in": 13675,
+   "out": 14820,
+   "text": "NEVER, / EVER, / EVER",
+   "beat": "H16",
+   "beatName": "",
+   "tiers": [
+    "hero",
+    "hero",
+    "hero"
+   ]
+  },
+  {
+   "id": "H17",
+   "in": 14820,
+   "out": 15660,
+   "text": "make this / mistake",
+   "beat": "H17",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H18",
+   "in": 15660,
+   "out": 16480,
+   "text": "of / waiting / for",
+   "beat": "H18",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big",
+    "small"
+   ]
+  },
+  {
+   "id": "H19",
+   "in": 16480,
+   "out": 17340,
+   "text": "a / perfect moment",
+   "beat": "H19",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H20",
+   "in": 17340,
+   "out": 17812,
+   "text": "to / come.",
+   "beat": "H20",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H21",
+   "in": 17812,
+   "out": 18520,
+   "text": "if I had / waited",
+   "beat": "H21",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H22",
+   "in": 18520,
+   "out": 19260,
+   "text": "for / clarity,",
+   "beat": "H22",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H23",
+   "in": 19260,
+   "out": 20496,
+   "text": "I would still / be waiting.",
+   "beat": "H23",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H24",
+   "in": 20496,
+   "out": 21100,
+   "text": "if I had / said",
+   "beat": "H24",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H25",
+   "in": 21100,
+   "out": 22205,
+   "text": "that I will only / take",
+   "beat": "H25",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H26",
+   "in": 22205,
+   "out": 22900,
+   "text": "my / first step",
+   "beat": "H26",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H27",
+   "in": 22900,
+   "out": 24080,
+   "text": "when my next / hundred steps",
+   "beat": "H27",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H28",
+   "in": 24080,
+   "out": 24580,
+   "text": "are / clear,",
+   "beat": "H28",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H29",
+   "in": 24580,
+   "out": 25400,
+   "text": "I would / still have",
+   "beat": "H29",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H30",
+   "in": 25400,
+   "out": 26187,
+   "text": "never moved.",
+   "beat": "H30",
+   "beatName": "",
+   "tiers": [
+    "big"
+   ]
+  },
+  {
+   "id": "H31",
+   "in": 26187,
+   "out": 27480,
+   "text": "the first step / doesn't require",
+   "beat": "H31",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H32",
+   "in": 27480,
+   "out": 28094,
+   "text": "a / roadmap,",
+   "beat": "H32",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H33",
+   "in": 28094,
+   "out": 29048,
+   "text": "because the first / step",
+   "beat": "H33",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "H34",
+   "in": 29048,
+   "out": 30140,
+   "text": "IS ITSELF / THE ROADMAP.",
+   "beat": "H34",
+   "beatName": "",
+   "tiers": [
+    "hero",
+    "hero"
+   ]
+  }
+ ]
+}

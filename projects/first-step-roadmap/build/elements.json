@@ -1,0 +1,1576 @@
+{
+ "elements": [
+  {
+   "words": [
+    [
+     0,
+     14
+    ],
+    [
+     340,
+     186
+    ],
+    [
+     620,
+     100000
+    ]
+   ],
+   "key": "H1_0_t",
+   "x": 318,
+   "y": 1020,
+   "t_in": 0,
+   "t_out": 1320,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 244,
+   "h": 43,
+   "group": "H1",
+   "text": "I wasn't at"
+  },
+  {
+   "words": [
+    [
+     860,
+     100000
+    ]
+   ],
+   "key": "H1_1_t",
+   "x": 318,
+   "y": 1118,
+   "t_in": 860,
+   "t_out": 1320,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 337,
+   "h": 107,
+   "group": "H1",
+   "text": "zero,"
+  },
+  {
+   "words": [
+    [
+     1320,
+     14
+    ],
+    [
+     1480,
+     125
+    ],
+    [
+     1640,
+     100000
+    ]
+   ],
+   "key": "H2_0_t",
+   "x": 219,
+   "y": 1028,
+   "t_in": 1320,
+   "t_out": 2218,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 184,
+   "h": 43,
+   "group": "H2",
+   "text": "I was at"
+  },
+  {
+   "words": [
+    [
+     1840,
+     100000
+    ]
+   ],
+   "key": "H2_1_t",
+   "x": 219,
+   "y": 1076,
+   "t_in": 1840,
+   "t_out": 2218,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 458,
+   "h": 129,
+   "group": "H2",
+   "text": "minus."
+  },
+  {
+   "words": [
+    [
+     2218,
+     97
+    ],
+    [
+     2340,
+     100000
+    ]
+   ],
+   "key": "H3_0_t",
+   "x": 192,
+   "y": 1038,
+   "t_in": 2218,
+   "t_out": 3000,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 119,
+   "h": 44,
+   "group": "H3",
+   "text": "and I"
+  },
+  {
+   "words": [
+    [
+     2480,
+     100000
+    ]
+   ],
+   "key": "H3_1_t",
+   "x": 192,
+   "y": 1080,
+   "t_in": 2480,
+   "t_out": 3000,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 475,
+   "h": 123,
+   "group": "H3",
+   "text": "started"
+  },
+  {
+   "words": [
+    [
+     3000,
+     68
+    ],
+    [
+     3340,
+     100000
+    ]
+   ],
+   "key": "H4_0_t",
+   "x": 256,
+   "y": 894,
+   "t_in": 3000,
+   "t_out": 4260,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 111,
+   "h": 41,
+   "group": "H4",
+   "text": "just to"
+  },
+  {
+   "words": [
+    [
+     3540,
+     350
+    ],
+    [
+     3820,
+     100000
+    ]
+   ],
+   "key": "H4_1_t",
+   "x": 256,
+   "y": 939,
+   "t_in": 3540,
+   "t_out": 4260,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 568,
+   "h": 87,
+   "group": "H4",
+   "text": "become zero,"
+  },
+  {
+   "words": [
+    [
+     4260,
+     93
+    ],
+    [
+     4534,
+     100000
+    ]
+   ],
+   "key": "H5_0_t",
+   "x": 334,
+   "y": 882,
+   "t_in": 4260,
+   "t_out": 4860,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 153,
+   "h": 57,
+   "group": "H5",
+   "text": "just to"
+  },
+  {
+   "words": [
+    [
+     4680,
+     100000
+    ]
+   ],
+   "key": "H5_1_t",
+   "x": 334,
+   "y": 924,
+   "t_in": 4680,
+   "t_out": 4860,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 348,
+   "h": 114,
+   "group": "H5",
+   "text": "reach"
+  },
+  {
+   "words": [
+    [
+     4860,
+     100000
+    ]
+   ],
+   "key": "H6_0_t",
+   "x": 281,
+   "y": 890,
+   "t_in": 4860,
+   "t_out": 5680,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 63,
+   "h": 35,
+   "group": "H6",
+   "text": "the"
+  },
+  {
+   "words": [
+    [
+     5080,
+     344
+    ],
+    [
+     5360,
+     100000
+    ]
+   ],
+   "key": "H6_1_t",
+   "x": 281,
+   "y": 921,
+   "t_in": 5080,
+   "t_out": 5680,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 568,
+   "h": 109,
+   "group": "H6",
+   "text": "ground level"
+  },
+  {
+   "words": [
+    [
+     5680,
+     60
+    ],
+    [
+     5860,
+     171
+    ],
+    [
+     6020,
+     200
+    ],
+    [
+     6140,
+     100000
+    ]
+   ],
+   "key": "H7_0_t",
+   "x": 352,
+   "y": 862,
+   "t_in": 5680,
+   "t_out": 6700,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 348,
+   "h": 44,
+   "group": "H7",
+   "text": "so that I could"
+  },
+  {
+   "words": [
+    [
+     6337,
+     100000
+    ]
+   ],
+   "key": "H7_1_t",
+   "x": 352,
+   "y": 910,
+   "t_in": 6337,
+   "t_out": 6700,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 370,
+   "h": 148,
+   "group": "H7",
+   "text": "finally"
+  },
+  {
+   "words": [
+    [
+     6700,
+     100000
+    ]
+   ],
+   "key": "H8_0_t",
+   "x": 394,
+   "y": 886,
+   "t_in": 6700,
+   "t_out": 7154,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 386,
+   "h": 149,
+   "group": "H8",
+   "text": "begin."
+  },
+  {
+   "words": [
+    [
+     7154,
+     97
+    ],
+    [
+     7260,
+     100000
+    ]
+   ],
+   "key": "H9_0_t",
+   "x": 236,
+   "y": 879,
+   "t_in": 7154,
+   "t_out": 7920,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 231,
+   "h": 44,
+   "group": "H9",
+   "text": "and what"
+  },
+  {
+   "words": [
+    [
+     7565,
+     290
+    ],
+    [
+     7731,
+     100000
+    ]
+   ],
+   "key": "H9_1_t",
+   "x": 236,
+   "y": 927,
+   "t_in": 7565,
+   "t_out": 7920,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 519,
+   "h": 114,
+   "group": "H9",
+   "text": "took me"
+  },
+  {
+   "words": [
+    [
+     7920,
+     100000
+    ]
+   ],
+   "key": "H10_0_t",
+   "x": 294,
+   "y": 906,
+   "t_in": 7920,
+   "t_out": 9340,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 86,
+   "h": 33,
+   "group": "H10",
+   "text": "from"
+  },
+  {
+   "words": [
+    [
+     8220,
+     188
+    ],
+    [
+     8600,
+     296
+    ],
+    [
+     8920,
+     100000
+    ]
+   ],
+   "key": "H10_1_t",
+   "x": 294,
+   "y": 936,
+   "t_in": 8220,
+   "t_out": 9340,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 574,
+   "h": 78,
+   "group": "H10",
+   "text": "zero to minus"
+  },
+  {
+   "words": [
+    [
+     9340,
+     100
+    ],
+    [
+     9640,
+     100000
+    ]
+   ],
+   "key": "H11_0_t",
+   "x": 391,
+   "y": 879,
+   "t_in": 9340,
+   "t_out": 10060,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 191,
+   "h": 44,
+   "group": "H11",
+   "text": "was the"
+  },
+  {
+   "words": [
+    [
+     9800,
+     100000
+    ]
+   ],
+   "key": "H11_1_t",
+   "x": 391,
+   "y": 928,
+   "t_in": 9800,
+   "t_out": 10060,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 278,
+   "h": 113,
+   "group": "H11",
+   "text": "time"
+  },
+  {
+   "words": [
+    [
+     10060,
+     14
+    ],
+    [
+     10220,
+     100000
+    ]
+   ],
+   "key": "H12_0_t",
+   "x": 316,
+   "y": 844,
+   "t_in": 10060,
+   "t_out": 10960,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 121,
+   "h": 43,
+   "group": "H12",
+   "text": "I was"
+  },
+  {
+   "words": [
+    [
+     10401,
+     100000
+    ]
+   ],
+   "key": "H12_1_t",
+   "x": 316,
+   "y": 882,
+   "t_in": 10401,
+   "t_out": 10960,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 454,
+   "h": 148,
+   "group": "H12",
+   "text": "waiting"
+  },
+  {
+   "words": [
+    [
+     10680,
+     100000
+    ]
+   ],
+   "key": "H12_2_t",
+   "x": 702,
+   "y": 1032,
+   "t_in": 10680,
+   "t_out": 10960,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 69,
+   "h": 44,
+   "group": "H12",
+   "text": "for"
+  },
+  {
+   "words": [
+    [
+     10960,
+     100000
+    ]
+   ],
+   "key": "H13_0_t",
+   "x": 141,
+   "y": 904,
+   "t_in": 10960,
+   "t_out": 11880,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 55,
+   "h": 31,
+   "group": "H13",
+   "text": "the"
+  },
+  {
+   "words": [
+    [
+     11119,
+     258
+    ],
+    [
+     11540,
+     100000
+    ]
+   ],
+   "key": "H13_1_t",
+   "x": 141,
+   "y": 933,
+   "t_in": 11119,
+   "t_out": 11880,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 578,
+   "h": 83,
+   "group": "H13",
+   "text": "perfect moment"
+  },
+  {
+   "words": [
+    [
+     11880,
+     100000
+    ]
+   ],
+   "key": "H14_0_t",
+   "x": 282,
+   "y": 885,
+   "t_in": 11880,
+   "t_out": 12383,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 49,
+   "h": 39,
+   "group": "H14",
+   "text": "to"
+  },
+  {
+   "words": [
+    [
+     12159,
+     100000
+    ]
+   ],
+   "key": "H14_1_t",
+   "x": 282,
+   "y": 956,
+   "t_in": 12159,
+   "t_out": 12383,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 386,
+   "h": 79,
+   "group": "H14",
+   "text": "come."
+  },
+  {
+   "words": [
+    [
+     12383,
+     79
+    ],
+    [
+     12560,
+     152
+    ],
+    [
+     12853,
+     100000
+    ]
+   ],
+   "key": "H15_0_t",
+   "x": 184,
+   "y": 1082,
+   "t_in": 12383,
+   "t_out": 13675,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 181,
+   "h": 34,
+   "group": "H15",
+   "text": "trust me, it"
+  },
+  {
+   "words": [
+    [
+     13036,
+     287
+    ],
+    [
+     13400,
+     100000
+    ]
+   ],
+   "key": "H15_1_t",
+   "x": 184,
+   "y": 1116,
+   "t_in": 13036,
+   "t_out": 13675,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 493,
+   "h": 71,
+   "group": "H15",
+   "text": "doesn't exist."
+  },
+  {
+   "words": [
+    [
+     13675,
+     100000
+    ]
+   ],
+   "key": "H16_0_t",
+   "x": 232,
+   "y": 995,
+   "t_in": 13675,
+   "t_out": 14820,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 397,
+   "h": 102,
+   "group": "H16",
+   "text": "NEVER,"
+  },
+  {
+   "words": [
+    [
+     14110,
+     100000
+    ]
+   ],
+   "key": "H16_1_t",
+   "x": 276,
+   "y": 1091,
+   "t_in": 14110,
+   "t_out": 14820,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 309,
+   "h": 102,
+   "group": "H16",
+   "text": "EVER,"
+  },
+  {
+   "words": [
+    [
+     14520,
+     100000
+    ]
+   ],
+   "key": "H16_2_t",
+   "x": 289,
+   "y": 1183,
+   "t_in": 14520,
+   "t_out": 14820,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 282,
+   "h": 88,
+   "group": "H16",
+   "text": "EVER"
+  },
+  {
+   "words": [
+    [
+     14820,
+     137
+    ],
+    [
+     15040,
+     100000
+    ]
+   ],
+   "key": "H17_0_t",
+   "x": 192,
+   "y": 1054,
+   "t_in": 14820,
+   "t_out": 15660,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 234,
+   "h": 44,
+   "group": "H17",
+   "text": "make this"
+  },
+  {
+   "words": [
+    [
+     15271,
+     100000
+    ]
+   ],
+   "key": "H17_1_t",
+   "x": 192,
+   "y": 1096,
+   "t_in": 15271,
+   "t_out": 15660,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 477,
+   "h": 114,
+   "group": "H17",
+   "text": "mistake"
+  },
+  {
+   "words": [
+    [
+     15660,
+     100000
+    ]
+   ],
+   "key": "H18_0_t",
+   "x": 191,
+   "y": 1012,
+   "t_in": 15660,
+   "t_out": 16480,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 48,
+   "h": 44,
+   "group": "H18",
+   "text": "of"
+  },
+  {
+   "words": [
+    [
+     15860,
+     100000
+    ]
+   ],
+   "key": "H18_1_t",
+   "x": 191,
+   "y": 1049,
+   "t_in": 15860,
+   "t_out": 16480,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 478,
+   "h": 157,
+   "group": "H18",
+   "text": "waiting"
+  },
+  {
+   "words": [
+    [
+     16240,
+     100000
+    ]
+   ],
+   "key": "H18_2_t",
+   "x": 600,
+   "y": 1208,
+   "t_in": 16240,
+   "t_out": 16480,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 69,
+   "h": 44,
+   "group": "H18",
+   "text": "for"
+  },
+  {
+   "words": [
+    [
+     16480,
+     100000
+    ]
+   ],
+   "key": "H19_0_t",
+   "x": 180,
+   "y": 1087,
+   "t_in": 16480,
+   "t_out": 17340,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 18,
+   "h": 21,
+   "group": "H19",
+   "text": "a"
+  },
+  {
+   "words": [
+    [
+     16640,
+     223
+    ],
+    [
+     17040,
+     100000
+    ]
+   ],
+   "key": "H19_1_t",
+   "x": 180,
+   "y": 1105,
+   "t_in": 16640,
+   "t_out": 17340,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 501,
+   "h": 72,
+   "group": "H19",
+   "text": "perfect moment"
+  },
+  {
+   "words": [
+    [
+     17340,
+     100000
+    ]
+   ],
+   "key": "H20_0_t",
+   "x": 211,
+   "y": 1050,
+   "t_in": 17340,
+   "t_out": 17812,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 49,
+   "h": 39,
+   "group": "H20",
+   "text": "to"
+  },
+  {
+   "words": [
+    [
+     17641,
+     100000
+    ]
+   ],
+   "key": "H20_1_t",
+   "x": 211,
+   "y": 1125,
+   "t_in": 17641,
+   "t_out": 17812,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 438,
+   "h": 90,
+   "group": "H20",
+   "text": "come."
+  },
+  {
+   "words": [
+    [
+     17812,
+     30
+    ],
+    [
+     17922,
+     59
+    ],
+    [
+     18080,
+     100000
+    ]
+   ],
+   "key": "H21_0_t",
+   "x": 221,
+   "y": 882,
+   "t_in": 17812,
+   "t_out": 18520,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 163,
+   "h": 44,
+   "group": "H21",
+   "text": "if I had"
+  },
+  {
+   "words": [
+    [
+     18260,
+     100000
+    ]
+   ],
+   "key": "H21_1_t",
+   "x": 221,
+   "y": 924,
+   "t_in": 18260,
+   "t_out": 18520,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 418,
+   "h": 114,
+   "group": "H21",
+   "text": "waited"
+  },
+  {
+   "words": [
+    [
+     18520,
+     100000
+    ]
+   ],
+   "key": "H22_0_t",
+   "x": 302,
+   "y": 867,
+   "t_in": 18520,
+   "t_out": 19260,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 69,
+   "h": 44,
+   "group": "H22",
+   "text": "for"
+  },
+  {
+   "words": [
+    [
+     18740,
+     100000
+    ]
+   ],
+   "key": "H22_1_t",
+   "x": 302,
+   "y": 905,
+   "t_in": 18740,
+   "t_out": 19260,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 397,
+   "h": 148,
+   "group": "H22",
+   "text": "clarity,"
+  },
+  {
+   "words": [
+    [
+     19260,
+     12
+    ],
+    [
+     19500,
+     161
+    ],
+    [
+     19680,
+     100000
+    ]
+   ],
+   "key": "H23_0_t",
+   "x": 316,
+   "y": 877,
+   "t_in": 19260,
+   "t_out": 20496,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 240,
+   "h": 40,
+   "group": "H23",
+   "text": "I would still"
+  },
+  {
+   "words": [
+    [
+     19900,
+     135
+    ],
+    [
+     20100,
+     100000
+    ]
+   ],
+   "key": "H23_1_t",
+   "x": 316,
+   "y": 920,
+   "t_in": 19900,
+   "t_out": 20496,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 561,
+   "h": 123,
+   "group": "H23",
+   "text": "be waiting."
+  },
+  {
+   "words": [
+    [
+     20496,
+     30
+    ],
+    [
+     20620,
+     59
+    ],
+    [
+     20760,
+     100000
+    ]
+   ],
+   "key": "H24_0_t",
+   "x": 328,
+   "y": 879,
+   "t_in": 20496,
+   "t_out": 21100,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 163,
+   "h": 44,
+   "group": "H24",
+   "text": "if I had"
+  },
+  {
+   "words": [
+    [
+     20920,
+     100000
+    ]
+   ],
+   "key": "H24_1_t",
+   "x": 328,
+   "y": 927,
+   "t_in": 20920,
+   "t_out": 21100,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 249,
+   "h": 114,
+   "group": "H24",
+   "text": "said"
+  },
+  {
+   "words": [
+    [
+     21100,
+     75
+    ],
+    [
+     21280,
+     97
+    ],
+    [
+     21500,
+     169
+    ],
+    [
+     21640,
+     100000
+    ]
+   ],
+   "key": "H25_0_t",
+   "x": 298,
+   "y": 884,
+   "t_in": 21100,
+   "t_out": 22205,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 257,
+   "h": 43,
+   "group": "H25",
+   "text": "that I will only"
+  },
+  {
+   "words": [
+    [
+     21940,
+     100000
+    ]
+   ],
+   "key": "H25_1_t",
+   "x": 298,
+   "y": 922,
+   "t_in": 21940,
+   "t_out": 22205,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 267,
+   "h": 114,
+   "group": "H25",
+   "text": "take"
+  },
+  {
+   "words": [
+    [
+     22205,
+     100000
+    ]
+   ],
+   "key": "H26_0_t",
+   "x": 316,
+   "y": 863,
+   "t_in": 22205,
+   "t_out": 22900,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 74,
+   "h": 44,
+   "group": "H26",
+   "text": "my"
+  },
+  {
+   "words": [
+    [
+     22436,
+     241
+    ],
+    [
+     22680,
+     100000
+    ]
+   ],
+   "key": "H26_1_t",
+   "x": 316,
+   "y": 910,
+   "t_in": 22436,
+   "t_out": 22900,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 537,
+   "h": 147,
+   "group": "H26",
+   "text": "first step"
+  },
+  {
+   "words": [
+    [
+     22900,
+     97
+    ],
+    [
+     23060,
+     160
+    ],
+    [
+     23260,
+     100000
+    ]
+   ],
+   "key": "H27_0_t",
+   "x": 364,
+   "y": 896,
+   "t_in": 22900,
+   "t_out": 24080,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 242,
+   "h": 40,
+   "group": "H27",
+   "text": "when my next"
+  },
+  {
+   "words": [
+    [
+     23440,
+     345
+    ],
+    [
+     23780,
+     100000
+    ]
+   ],
+   "key": "H27_1_t",
+   "x": 364,
+   "y": 930,
+   "t_in": 23440,
+   "t_out": 24080,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 573,
+   "h": 93,
+   "group": "H27",
+   "text": "hundred steps"
+  },
+  {
+   "words": [
+    [
+     24080,
+     100000
+    ]
+   ],
+   "key": "H28_0_t",
+   "x": 466,
+   "y": 873,
+   "t_in": 24080,
+   "t_out": 24580,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 77,
+   "h": 31,
+   "group": "H28",
+   "text": "are"
+  },
+  {
+   "words": [
+    [
+     24280,
+     100000
+    ]
+   ],
+   "key": "H28_1_t",
+   "x": 466,
+   "y": 917,
+   "t_in": 24280,
+   "t_out": 24580,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 327,
+   "h": 130,
+   "group": "H28",
+   "text": "clear,"
+  },
+  {
+   "words": [
+    [
+     24580,
+     14
+    ],
+    [
+     24740,
+     100000
+    ]
+   ],
+   "key": "H29_0_t",
+   "x": 210,
+   "y": 878,
+   "t_in": 24580,
+   "t_out": 25400,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 174,
+   "h": 44,
+   "group": "H29",
+   "text": "I would"
+  },
+  {
+   "words": [
+    [
+     24931,
+     205
+    ],
+    [
+     25160,
+     100000
+    ]
+   ],
+   "key": "H29_1_t",
+   "x": 210,
+   "y": 928,
+   "t_in": 24931,
+   "t_out": 25400,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 533,
+   "h": 114,
+   "group": "H29",
+   "text": "still have"
+  },
+  {
+   "words": [
+    [
+     25400,
+     236
+    ],
+    [
+     25720,
+     100000
+    ]
+   ],
+   "key": "H30_0_t",
+   "x": 195,
+   "y": 922,
+   "t_in": 25400,
+   "t_out": 26187,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 568,
+   "h": 77,
+   "group": "H30",
+   "text": "never moved."
+  },
+  {
+   "words": [
+    [
+     26187,
+     57
+    ],
+    [
+     26328,
+     131
+    ],
+    [
+     26560,
+     100000
+    ]
+   ],
+   "key": "H31_0_t",
+   "x": 239,
+   "y": 1074,
+   "t_in": 26187,
+   "t_out": 27480,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 211,
+   "h": 39,
+   "group": "H31",
+   "text": "the first step"
+  },
+  {
+   "words": [
+    [
+     26780,
+     248
+    ],
+    [
+     27120,
+     100000
+    ]
+   ],
+   "key": "H31_1_t",
+   "x": 239,
+   "y": 1108,
+   "t_in": 26780,
+   "t_out": 27480,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 500,
+   "h": 78,
+   "group": "H31",
+   "text": "doesn't require"
+  },
+  {
+   "words": [
+    [
+     27480,
+     100000
+    ]
+   ],
+   "key": "H32_0_t",
+   "x": 269,
+   "y": 1060,
+   "t_in": 27480,
+   "t_out": 28094,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 22,
+   "h": 27,
+   "group": "H32",
+   "text": "a"
+  },
+  {
+   "words": [
+    [
+     27680,
+     100000
+    ]
+   ],
+   "key": "H32_1_t",
+   "x": 269,
+   "y": 1082,
+   "t_in": 27680,
+   "t_out": 28094,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 482,
+   "h": 118,
+   "group": "H32",
+   "text": "roadmap,"
+  },
+  {
+   "words": [
+    [
+     28094,
+     150
+    ],
+    [
+     28300,
+     218
+    ],
+    [
+     28521,
+     100000
+    ]
+   ],
+   "key": "H33_0_t",
+   "x": 346,
+   "y": 1034,
+   "t_in": 28094,
+   "t_out": 29048,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 291,
+   "h": 32,
+   "group": "H33",
+   "text": "because the first"
+  },
+  {
+   "words": [
+    [
+     28760,
+     100000
+    ]
+   ],
+   "key": "H33_1_t",
+   "x": 346,
+   "y": 1077,
+   "t_in": 28760,
+   "t_out": 29048,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 304,
+   "h": 150,
+   "group": "H33",
+   "text": "step"
+  },
+  {
+   "words": [
+    [
+     29048,
+     75
+    ],
+    [
+     29200,
+     100000
+    ]
+   ],
+   "key": "H34_0_t",
+   "x": 258,
+   "y": 1058,
+   "t_in": 29048,
+   "t_out": 30140,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 371,
+   "h": 72,
+   "group": "H34",
+   "text": "IS ITSELF"
+  },
+  {
+   "words": [
+    [
+     29560,
+     176
+    ],
+    [
+     29760,
+     100000
+    ]
+   ],
+   "key": "H34_1_t",
+   "x": 117,
+   "y": 1133,
+   "t_in": 29560,
+   "t_out": 30140,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 654,
+   "h": 71,
+   "group": "H34",
+   "text": "THE ROADMAP."
+  }
+ ]
+}
