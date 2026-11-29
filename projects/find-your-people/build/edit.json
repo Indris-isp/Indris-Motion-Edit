@@ -1,0 +1,393 @@
+{
+ "title": "Find Your People",
+ "version": "v1",
+ "fps": 50,
+ "frames": 1571,
+ "duration": 31420,
+ "captions": [
+  {
+   "id": "G1",
+   "in": 0,
+   "out": 1644,
+   "text": "my family was not / supportive,",
+   "beat": "G1",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G2",
+   "in": 1644,
+   "out": 2375,
+   "text": "my / friends,",
+   "beat": "G2",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G3",
+   "in": 2375,
+   "out": 2821,
+   "text": "oh, well,",
+   "beat": "G3",
+   "beatName": "",
+   "tiers": [
+    "small"
+   ]
+  },
+  {
+   "id": "G4",
+   "in": 2821,
+   "out": 3635,
+   "text": "I didn't have / any.",
+   "beat": "G4",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G5",
+   "in": 3635,
+   "out": 4680,
+   "text": "but when I stopped / chasing",
+   "beat": "G5",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G6",
+   "in": 4680,
+   "out": 5440,
+   "text": "those / connections",
+   "beat": "G6",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G7",
+   "in": 5440,
+   "out": 6440,
+   "text": "and started / following",
+   "beat": "G7",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G8",
+   "in": 6440,
+   "out": 7567,
+   "text": "only my / passion,",
+   "beat": "G8",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G9",
+   "in": 7567,
+   "out": 8320,
+   "text": "and when / I did",
+   "beat": "G9",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G10",
+   "in": 8320,
+   "out": 9143,
+   "text": "what I / loved,",
+   "beat": "G10",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G11",
+   "in": 9143,
+   "out": 10660,
+   "text": "my passion gave me / people",
+   "beat": "G11",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G12",
+   "in": 10660,
+   "out": 11790,
+   "text": "who are / really,",
+   "beat": "G12",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G13",
+   "in": 11790,
+   "out": 12660,
+   "text": "really good / people.",
+   "beat": "G13",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G14",
+   "in": 12660,
+   "out": 13380,
+   "text": "they are the / kind",
+   "beat": "G14",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G15",
+   "in": 13380,
+   "out": 13860,
+   "text": "of / people",
+   "beat": "G15",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G16",
+   "in": 13860,
+   "out": 14717,
+   "text": "who / value me,",
+   "beat": "G16",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G17",
+   "in": 14717,
+   "out": 15531,
+   "text": "who / understand me,",
+   "beat": "G17",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G18",
+   "in": 15531,
+   "out": 16219,
+   "text": "who / love me.",
+   "beat": "G18",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G19",
+   "in": 16219,
+   "out": 17280,
+   "text": "and these / people,",
+   "beat": "G19",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G20",
+   "in": 17280,
+   "out": 18480,
+   "text": "they would / stand with me",
+   "beat": "G20",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G21",
+   "in": 18480,
+   "out": 19480,
+   "text": "against the / whole world.",
+   "beat": "G21",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G22",
+   "in": 19480,
+   "out": 20300,
+   "text": "I am / damn sure",
+   "beat": "G22",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G23",
+   "in": 20300,
+   "out": 21520,
+   "text": "you only / get to find",
+   "beat": "G23",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G24",
+   "in": 21520,
+   "out": 22360,
+   "text": "people / like that",
+   "beat": "G24",
+   "beatName": "",
+   "tiers": [
+    "big",
+    "small"
+   ]
+  },
+  {
+   "id": "G25",
+   "in": 22360,
+   "out": 22980,
+   "text": "in the / journey",
+   "beat": "G25",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G26",
+   "in": 22980,
+   "out": 24148,
+   "text": "of finding your / passion.",
+   "beat": "G26",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G27",
+   "in": 24148,
+   "out": 25380,
+   "text": "you don't find your / people",
+   "beat": "G27",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G28",
+   "in": 25380,
+   "out": 26557,
+   "text": "by / searching / for them.",
+   "beat": "G28",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big",
+    "small"
+   ]
+  },
+  {
+   "id": "G29",
+   "in": 26557,
+   "out": 27460,
+   "text": "you find your / people",
+   "beat": "G29",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G30",
+   "in": 27460,
+   "out": 28768,
+   "text": "by finding / yourself,",
+   "beat": "G30",
+   "beatName": "",
+   "tiers": [
+    "small",
+    "big"
+   ]
+  },
+  {
+   "id": "G31",
+   "in": 28768,
+   "out": 29812,
+   "text": "and they are just the",
+   "beat": "G31",
+   "beatName": "",
+   "tiers": [
+    "small"
+   ]
+  },
+  {
+   "id": "G32",
+   "in": 29812,
+   "out": 31420,
+   "text": "BYPRODUCT / OF YOUR / BECOMING.",
+   "beat": "G32",
+   "beatName": "",
+   "tiers": [
+    "hero",
+    "hero",
+    "hero"
+   ]
+  }
+ ]
+}
