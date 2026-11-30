@@ -19,3 +19,15 @@ Hans Zimmer, "Flight" (Man of Steel), one continuous pass from 1:25.8, so its ow
 
 Voice ducking: 3 dB while she speaks. Music EQ: −4 dB at 2.5 kHz, +3 dB low shelf. Master: −14.6 LUFS, peak −1.0 dBFS.
 Rebuild with `elevate.py` (the parameters are in this file's history in the session notes).
+
+## v3: music louder (your request)
+The music is raised under the whole story and EQ'd for phone speakers (+3 dB at 250 Hz, −3 dB at 2.5 kHz, +3 dB high shelf at 6 kHz; no extra sub-bass).
+
+| Section | v2 | v3 |
+|---|---|---|
+| Music alone, story 0–12 s | −37.8 dBFS | −27.5 dBFS |
+| Music alone, build 12–25 s | −33.8 | −26.8 |
+| Music alone, payoff 26–30 s | −23.9 | −20.9 |
+| Voice | −17.1 | −17.1 (unchanged) |
+
+The curve relative to speech is −7, −6.5, −5.5, −4.5 dB through the story and build, a silence drop at 25.55–26.19 s, then 0 dB on the payoff, with 2.5 dB of ducking under words. Master: −14.5 LUFS, peak −1.0 dBFS.
