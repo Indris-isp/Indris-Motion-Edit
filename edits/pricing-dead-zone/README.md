@@ -1,5 +1,18 @@
 # "The pricing dead zone": 1-minute raw cut
 
+## v2 (current): 16:9, `out/pricing_dead_zone_rawcut_v2_1920x1080.mp4`, 62.5 s
+Client feedback on v1: "the cuts are like unfinished, suddenly it goes somewhere". v2 changes:
+- **Complete sentences only, in the talk's own order.** v1 split the price list apart, dropped connectors and moved the closing line out of order; v2 has 7 sentence-level segments. Natural pauses inside each segment are kept, and every join sits in a measured silence (≤ −40 dB). The output audio was re-transcribed to confirm no word is clipped.
+- **Hard cuts only where the speech is continuous.** Where the talk jumps to a new section (6 joins), there's a 6-frame (0.25 s) centred dissolve.
+- **No mid-sentence punch-ins.** Framing is wide with a slow 3–4% push, anchored so that the source's own whiteboard, dashboard and number graphics stay whole (they sit on the side opposite the speaker). The final line pushes in from 1.10 to 1.18.
+- Run `python3 edit.py` for 16:9 (default), or `python3 edit.py --vertical` for a 9:16 version of the same cut.
+
+Script (output time): 0:00 hook "$24 million… every price point… $27, $57, $197, $1,000, $75,000 and literally anything in between that" → 0:15 "the most important thing… the pricing dead zone" → 0:20 "the reasons why your very good products… aren't selling…" → 0:28 "no matter how much marketing / pitching / promotion… will not sell" → 0:36 "anywhere from $297… right under $1,000" → 0:45 "$197 and below is the sweet spot… impulse purchase" → 0:53 close "$25 million later… you should start by pricing for volume."
+
+---
+
+## v1 (superseded): 9:16, `out/pricing_dead_zone_rawcut_1080x1920.mp4`
+
 **Source:** "How to Price Your Digital Product So It Actually Sells (I've Made $25M)". Drive file `1v6zArIZtV-MeQ4TPbmY4ePPOp3ei5oX4`, 1920×960, 24 fps, 19:33. It is solo talking-head footage with two angles (wide desk and close-up), and the source edit already has whiteboard and screenshot overlays baked in.
 
 **Output:** `out/pricing_dead_zone_rawcut_1080x1920.mp4`, 1080×1920, 24 fps, 60.2 s, about −15 LUFS. It has 33 shots and 21 audio segments. The longest hold is 3.1 s.
