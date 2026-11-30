@@ -1,6 +1,38 @@
-# "The pricing dead zone": 1-minute raw cut
+# "The pricing dead zone": 1-minute clip
 
-## v2 (current): 16:9, `out/pricing_dead_zone_rawcut_v2_1920x1080.mp4`, 62.5 s
+## Premium pass (current deliverable): `out/pricing_dead_zone_premium_1920x1080.mp4`, 16:9, 62.5 s
+This is the v2 raw cut below, finished in the style of the client's caption reference **R1** ("your content is failing"). The full analysis of that reference is in `docs/references/caption-animation-refs/README.md`.
+
+To build it, run `python3 premium.py` (after `python3 edit.py`). Run `python3 premium.py --still 1.6,47.5` for check frames. It needs ffmpeg, numpy, Pillow and `rembg` (the person mask for one keyword; the masks are cached in `analysis/mask_close.npz`).
+
+| Output time | Words | Treatment (and which reference it comes from) |
+|---|---|---|
+| 0:00–3.4 | "Now I've sold over **$24 MILLION** worth of digital products." | R1 two-tier caption. The lime keyword counts 0→24 as she says it. The source's own dashboard stays on the right as proof. |
+| 3.6–6.3 | "I've tried literally every **PRICE POINT** known to man." | Caption |
+| 6.4–15.1 | "$27, $57, $197, $1,000, $75,000 and literally anything **IN BETWEEN** that." | The footage blurs and darkens (R1 blur transition). Dark glass **price cards pop in, one per spoken number**, 3 frames early (R3 role cards). A lime rail draws under them on "anything in between". This also hides the source's busy green number overlay. |
+| 15.12 | (section change) | **Blinds/slit glitch** + white wash (R1 4.3 s) |
+| 15.2–20.4 | "…you need to **UNDERSTAND**… what I mean by the pricing **DEAD ZONE**" | Captions, placed right, under the source's whiteboard card |
+| 20.46 | (join) | Blur-pop (R1 focus pull) |
+| 20.5–25.4 | "the reasons why your very good **PRODUCTS**… aren't **SELLING**" | A **red strike-through** draws across SELLING (R1 "Content is failing") |
+| 25.4–28.7 | "…chosen a **PRICE POINT**… in the pricing **DEAD ZONE**" | Captions |
+| 28.7–33.3 | "no matter how much marketing / pitching / promotion you do" | **Red error pills stack**, one per sentence, typed word by word; the verb is in bold (R1 "what to say?" pills) |
+| 33.4–36.4 | "your product will **NOT SELL** if it's in the dead zone" | The source's own serif text is softened and ours sits in its place |
+| 36.46 | (join) | Blur-pop |
+| 36.5–48.7 | "…anywhere from **$297**… right under **$1,000**. $197 and below is the pricing **SWEET SPOT**…" | A **price ruler** across a bottom scrim. A red DEAD ZONE band grows from $297 and completes on "$1,000". A lime SWEET SPOT band fills $1→$197. It bridges the 44.83 jump cut (blur-pop under it). |
+| 48.8–53.2 | "the **REASON WHY**… leveraging an **IMPULSE** purchase" | A lime **BUY NOW · $27** button slides in, is tapped (ripple) on "impulse", and flips to ✓ PURCHASED on "purchase" (R3 tap CTA) |
+| 53.29 | (section change) | Blinds glitch |
+| 53.4–62.5 | "**$25 MILLION** later… a **BEGINNER**… **MILLIONS**… the **LOWER END**… **PRICING FOR VOLUME**" | Clean frame, no UI (R1 "off your plate" relief). "$25 MILLION" sits **behind her head** (rembg mask), echoing the hook. The video ends on the lime thesis. |
+
+**Look:**
+- Grade: saturation 0.84, contrast 1.07 and a vignette, for R1's moodier feel.
+- Keywords: lime **#DCFB56** in Inter Display Black with a glow.
+- Carrier words: white Inter Bold.
+- Red **#E40025** only for negatives: the strike-through, the pills and the dead-zone band.
+- No music, SFX or CTA, following the client's earlier notes.
+
+---
+
+## v2 raw cut: 16:9, `out/pricing_dead_zone_rawcut_v2_1920x1080.mp4`, 62.5 s
 Client feedback on v1: "the cuts are like unfinished, suddenly it goes somewhere". v2 changes:
 - **Complete sentences only, in the talk's own order.** v1 split the price list apart, dropped connectors and moved the closing line out of order; v2 has 7 sentence-level segments. Natural pauses inside each segment are kept, and every join sits in a measured silence (≤ −40 dB). The output audio was re-transcribed to confirm no word is clipped.
 - **Hard cuts only where the speech is continuous.** Where the talk jumps to a new section (6 joins), there's a 6-frame (0.25 s) centred dissolve.
