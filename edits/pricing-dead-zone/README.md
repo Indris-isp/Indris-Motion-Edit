@@ -1,6 +1,25 @@
 # "The pricing dead zone": 1-minute clip
 
-## Premium pass (current deliverable): `out/pricing_dead_zone_premium_1920x1080.mp4`, 16:9, 62.5 s
+## Premium v2 (current deliverable, client-approved): `out/pricing_dead_zone_premium_v2_1920x1080.mp4`, 16:9, 62.5 s
+To build it, run `python3 premium.py` (after `python3 edit.py`). Run `python3 premium.py --frames` to regenerate the approval stills in `out/approval/`.
+
+Client feedback on v1, and what changed:
+- **Brand colour.** Keywords use her bright green **#6CFC0B** (sampled from her own on-screen prices) with a gradient fill, glow and shadow. Each keyword lands as a per-letter spring cascade.
+- **Premium captions.** One fixed lower-centre position over a soft dark gradient. Only one phrase shows at a time; v1 let phrases overlap.
+- **Her own edits are covered.** Each source overlay is covered by a dark-green gradient panel (or a full-frame gradient), and our animation plays inside it:
+  - Dashboard: revenue counter and bars.
+  - Green prices: price cards thrown in one per number.
+  - Right whiteboard: dead-zone bar, then a product card with SELLING struck through.
+  - "Your Product will NOT sell": WILL + red NOT + SELL.
+  - Left whiteboard: price ruler, sweet spot, then the impulse checkout.
+- **Panel timing.** Panels are solid before the source graphic appears and leave only after it's gone. At 36.2–36.7 the right panel sweeps across the full frame over the base dissolve and settles on the left.
+- **No captions over her face** while a panel is on screen.
+- **She stays visible in the full-screen price design.** A framed, face-tracked plain crop of her shows beside the cards, with a live speech meter. Her own green letters are removed from inside the window (overlay cleanup).
+- **No roto anywhere,** as the client asked.
+
+---
+
+## Premium pass v1 (superseded): `out/pricing_dead_zone_premium_1920x1080.mp4`, 16:9, 62.5 s
 This is the v2 raw cut below, finished in the style of the client's caption reference **R1** ("your content is failing"). The full analysis of that reference is in `docs/references/caption-animation-refs/README.md`.
 
 To build it, run `python3 premium.py` (after `python3 edit.py`). Run `python3 premium.py --still 1.6,47.5` for check frames. It needs ffmpeg, numpy, Pillow and `rembg` (the person mask for one keyword; the masks are cached in `analysis/mask_close.npz`).

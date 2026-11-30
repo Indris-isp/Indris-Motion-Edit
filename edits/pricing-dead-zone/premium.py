@@ -303,28 +303,57 @@ def panel_bg(w, h, glow_xy=(0.85, 0.1), r=38, full=False):
 
 
 # panels: (t_in, t_out, x, y, w, h, side) -- side = direction it slides from
+MORPH = (36.22, 36.70)      # right panel sweeps to full frame over the base dissolve (36.33-36.58), then settles left
 PANELS = [
-    dict(t_in=0.80, t_out=4.76, rect=(740, 36, 1146, 1008), side='r', glow=(0.9, 0.08)),     # over the dashboard
-    dict(t_in=17.90, t_out=25.28, rect=(990, 36, 896, 1008), side='r', glow=(0.9, 0.1)),     # over the right whiteboard
-    dict(t_in=33.30, t_out=36.48, rect=(1040, 36, 920, 1008), side='r', glow=(0.85, 0.12)),  # over "Your Product will NOT sell"
-    dict(t_in=36.44, t_out=53.27, rect=(34, 16, 930, 1048), side='l', glow=(0.12, 0.1)),     # over the left whiteboard
+    # t_in: starts sliding in (5 frames, solid before the source graphic appears)
+    # t_out: the source graphic is gone; only then does the panel slide out (5 frames)
+    dict(t_in=0.76, t_out=4.76, rect=(740, 36, 1146, 1008), side='r', glow=(0.9, 0.08), nin=3),     # over the dashboard
+    dict(t_in=17.84, t_out=25.26, rect=(990, 36, 896, 1008), side='r', glow=(0.9, 0.1)),     # over the right whiteboard
+    dict(t_in=33.32, t_out=MORPH[0], rect=(1040, 36, 920, 1008), side='r', glow=(0.85, 0.12), no_in=True, no_out=True),  # "NOT sell"
+    dict(t_in=MORPH[1], t_out=53.27, rect=(34, 16, 930, 1048), side='l', glow=(0.12, 0.1), no_in=True),     # left whiteboard
 ]
 FULL = (6.34, 15.12)        # full-frame gradient for the price list (covers the green number overlay)
 
 
 def panel_state(p, t):
-    """slide + blur in/out over 7 frames; returns (alpha, dx, blur) or None."""
-    if not (p['t_in'] - 0.01 <= t < p['t_out']): return None
-    u_in = clamp((t - p['t_in']) * FPS / 7.0)
-    u_out = clamp((p['t_out'] - t) * FPS / 6.0)
-    e = ease_out(min(u_in, 1.0)) * ease_out(u_out)
+    """in: 5-frame slide/fade from its side, finishing before the source graphic shows;
+    out: starts only once the source graphic is gone, 5-frame slide/fade outwards. Returns (alpha, dx, blur) or None."""
+    nin = 0 if p.get('no_in') else p.get('nin', 5)
+    nout = 0 if p.get('no_out') else 5
+    if t < p['t_in'] or t >= p['t_out'] + nout / FPS: return None
+    u_in = 1.0 if nin == 0 else clamp((t - p['t_in']) * FPS / nin)
+    u_out = 1.0 if t < p['t_out'] else (0.0 if nout == 0 else 1 - clamp((t - p['t_out']) * FPS / nout))
+    e = ease_out(u_in) * ease_io(u_out)
     sgn = 1 if p['side'] == 'r' else -1
-    dx = sgn * (1 - ease_out(u_in)) * 140 + sgn * (1 - ease_out(u_out)) * 90
-    return e, dx, (1 - e) * 10
+    dx = sgn * (1 - ease_out(u_in)) * 140 + sgn * (1 - ease_io(u_out)) * 220
+    return e, dx, (1 - e) * 8
+
+
+_fullbg = None
+def draw_morph(layer, t):
+    """36.22-36.70: the right panel's left edge sweeps to x=0 (whole frame solid while the base dissolves),
+    then its right edge sweeps back to the left panel's edge -> the panel 'travels' across the cut."""
+    global _fullbg
+    if not (MORPH[0] <= t < MORPH[1]): return False
+    if _fullbg is None: _fullbg = panel_bg(W, H, (0.5, 0.12), full=True)
+    r0 = PANELS[2]['rect']; r1 = PANELS[3]['rect']
+    e1 = ease_io((t - MORPH[0]) / 0.11)            # expand  36.22 -> 36.33
+    e2 = ease_io((t - 36.58) / 0.12)               # contract 36.58 -> 36.70
+    xl = r0[0] + (0 - r0[0]) * e1; xl = xl + (r1[0] - 0) * e2
+    xr = (r0[0] + r0[2]) + (W - (r0[0] + r0[2])) * e1; xr = xr + ((r1[0] + r1[2]) - W) * e2
+    yt = r0[1] + (0 - r0[1]) * e1 + (r1[1] - 0) * e2
+    yb = (r0[1] + r0[3]) + (H - (r0[1] + r0[3])) * e1 + ((r1[1] + r1[3]) - H) * e2
+    rad = 38 * (1 - min(e1, 1 - e2) * 1.0) if e2 > 0 else 38 * (1 - e1)
+    m = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(m).rounded_rectangle((xl, yt, xr, yb), max(0, int(rad)), fill=255)
+    bg = _fullbg.copy(); bg.putalpha(m)
+    layer.alpha_composite(bg)
+    return True
 
 
 def draw_panels(layer, t):
     """returns the content layer + offset for the active panel, so content moves with it"""
+    if draw_morph(layer, t): return None, 0, 0
     for p in PANELS:
         st = panel_state(p, t)
         if st:
@@ -625,6 +654,7 @@ def content_deadzone(L, t, ox, oy, a):
 
 def content_notsell(L, t, ox, oy, a):
     """33.30-36.48 (panel right): 'your product will NOT SELL if it's in the dead zone.'"""
+    a = a * clamp((MORPH[0] - t) * FPS / 4.0)       # clear the words just before the panel sweeps across
     x0 = ox + 70
     put(L, label('YOUR PRODUCT', 30), x0, oy + 330, a * clamp((t - 33.44) * FPS / 5))
     put(L, text_img('WILL', F_KEY, 110, WHITE + (255,), -3), x0, oy + 380, a * clamp((t - 34.08) * FPS / 3),
