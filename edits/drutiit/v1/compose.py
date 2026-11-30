@@ -61,7 +61,7 @@ def whip(dx, dy):
         e = ease_in(u)
         sx, sy = -dx * e * 0.35, -dy * e * 0.35
         if side == 'in': sx, sy = dx * e * 0.35, dy * e * 0.35
-        return motion_blur(shift(im, sx, sy), dx * e, dy * e, 14)
+        return motion_blur(shift(im, sx, sy), dx * e, dy * e, max(14, int(max(abs(dx), abs(dy)) * e / 4)))
     return f
 
 
