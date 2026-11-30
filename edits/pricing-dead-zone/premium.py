@@ -165,11 +165,13 @@ def rrect(w, h, r, fill, outline=None, width=2):
 
 
 # ------------------------------------------------------------------ keyword (per-letter spring cascade)
-CAP_STYLE = os.environ.get('PDZ_CAP_STYLE', 'mask')      # client pick: mask reveal (alternatives: cascade | punch | track | sweep)
+CAP_STYLE = os.environ.get('PDZ_CAP_STYLE', 'rise')      # client pick: rise (alternatives: mask | cascade | punch | track | sweep)
+# house "rise" values (edits/gambling, edits/dad-interest): 6-frame ease-out, blur 12 -> 0, rise 30 px (carrier) / 40 px (key)
+RISE_N, RISE_BLUR, RISE_CAR, RISE_KEY = 6, 12, 30, 40
 
 
 def draw_keyword(layer, text, size, cx, top, t, tk, alpha=1.0, exit_u=0.0, align='c', left=0):
-    fn = {'mask': _kw_mask, 'punch': _kw_punch, 'track': _kw_track, 'sweep': _kw_sweep}.get(CAP_STYLE, _kw_cascade)
+    fn = {'rise': _kw_rise, 'mask': _kw_mask, 'punch': _kw_punch, 'track': _kw_track, 'sweep': _kw_sweep}.get(CAP_STYLE, _kw_cascade)
     return fn(layer, text, size, cx, top, t, tk, alpha, exit_u, align, left)
 
 
@@ -178,6 +180,19 @@ def _kw_base(layer, full, x0, top, land, alpha, exit_u):
     put(layer, g, x0 - pad, top - pad, 0.85 * land * alpha * (1 - exit_u))
     sh, spad, dy = shadow_of(full, 12, 0.5, 8)
     put(layer, sh, x0 - spad, top - spad + dy, land * alpha * (1 - exit_u))
+
+
+def _kw_rise(layer, text, size, cx, top, t, tk, alpha, exit_u, align, left):
+    """Rise: the whole keyword starts 40 px low and blurred, then slides up, fades in and sharpens over 6 frames."""
+    full = grad_text(text, F_KEY, size, track=-3)
+    x0 = cx - full.width / 2 if align == 'c' else left
+    f = (t - (tk - LEAD)) * FPS
+    if f < 0: return None
+    u = clamp(f / RISE_N); e = ease_out(u)
+    a = min(1.0, u * 1.6) * alpha * (1 - exit_u)
+    _kw_base(layer, full, x0, top + RISE_KEY * (1 - e), e, alpha, exit_u)
+    put(layer, full, x0, top + RISE_KEY * (1 - e) - exit_u * 20, a, RISE_BLUR * (1 - e) + exit_u * 8)
+    return (x0, top, full.width, full.height)
 
 
 def _kw_mask(layer, text, size, cx, top, t, tk, alpha, exit_u, align, left):
@@ -334,6 +349,17 @@ CAPTIONS = [
 ]
 
 
+def rise_word(layer, im, x, y, f, alpha, exit_u, rise=None):
+    """carrier word rise: starts 30 px low and blurred, slides up, fades in and sharpens over 6 frames"""
+    if f < 0 or alpha <= 0: return
+    u = clamp(f / RISE_N); e = ease_out(u)
+    r = RISE_CAR if rise is None else rise
+    a = min(1.0, u * 1.6) * alpha * (1 - exit_u)
+    sh, spad, dy = shadow_of(im, 8, 0.6, 4)
+    put(layer, sh, x - spad, y - spad + dy + r * (1 - e) - exit_u * 18, a)
+    put(layer, im, x, y + r * (1 - e) - exit_u * 18, a, RISE_BLUR * (1 - e) + exit_u * 6)
+
+
 def mask_word(layer, im, x, y, f, alpha, exit_u):
     """carrier word mask reveal: slides up from below its own baseline, clipped to its line box"""
     if f < 0 or alpha <= 0: return
@@ -371,7 +397,9 @@ def draw_caption(layer, c, t, behind_layer=None):
     x = CXc - total / 2
     for w, tw, im in words:
         f = (t - (max(tw, c['t_in']) - LEAD)) * FPS
-        if CAP_STYLE == 'mask':
+        if CAP_STYLE == 'rise':
+            rise_word(layer, im, x, y0, f, 1.0, exit_u)
+        elif CAP_STYLE == 'mask':
             mask_word(layer, im, x, y0, f, 1.0, exit_u)
         elif f >= 0:
             e = ease_out(f / 5)
@@ -403,7 +431,9 @@ def draw_caption(layer, c, t, behind_layer=None):
         x = kx + kw - tot
         for w, tw, im in pw:
             f = (t - (tw - LEAD)) * FPS
-            if CAP_STYLE == 'mask':
+            if CAP_STYLE == 'rise':
+                rise_word(layer, im, x, ky + kh + 4, f, 1.0, exit_u, rise=20)
+            elif CAP_STYLE == 'mask':
                 mask_word(layer, im, x, ky + kh + 4, f, 1.0, exit_u)
             elif f >= 0:
                 e = ease_out(f / 5)
