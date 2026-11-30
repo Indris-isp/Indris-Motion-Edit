@@ -209,7 +209,7 @@ def main():
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
                             '-r', str(FPS), '-i', '-', '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264',
                             '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'copy',
-                            '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
+                            '-movflags', '+faststart', '-t', '62.5', OUT], stdin=subprocess.PIPE)
     for f, cur in read_frames(IN):
         enc.stdin.write(apply(f / FPS, f, cur, getf).tobytes())
     enc.stdin.close(); enc.wait()

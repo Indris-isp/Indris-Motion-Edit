@@ -14,6 +14,8 @@ v3 changes (client notes on v2):
 - **Close (0:53).** **$25 MILLION** counts up from $0 as she says it, with ticks and a ka-ching.
 - **Red only where it helps.** NOT, the dead-zone band, the "0 SOLD" stamp and the tag are clean white with no glow. The red stays on the SELLING strike-through and on the error pills at 0:29–0:33; the client asked for red there ("use red here").
 - **Price cards count up** from $0 to each spoken price as the card lands (0.55 s), with soft digital ticks.
+- **Caption animation: mask reveal** (the client chose option A of four). Every keyword's letters slide up out of an invisible line, 0.6 frames apart, with a soft overshoot and no blur. Carrier words slide up out of their own line the same way. The other styles are kept in `premium.py`, selectable with `PDZ_CAP_STYLE=cascade|punch|track|sweep`.
+- Both passes now encode exactly 1,500 frames (62.5 s). `-shortest` had been dropping the last 3 frames.
 - **0:36.5–0:53.3 is her own whiteboard explanation, untouched.** There's no panel, ruler or checkout over it.
 - **Bottom shadow.** The caption shadow stays on through the whole A-roll instead of switching on and off with each caption.
 - **Transitions from the client's pack** replace the blinds and dissolves at the section changes. Each one's full-cover or half-way frame lands exactly on the cut:

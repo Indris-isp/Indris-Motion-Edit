@@ -165,7 +165,116 @@ def rrect(w, h, r, fill, outline=None, width=2):
 
 
 # ------------------------------------------------------------------ keyword (per-letter spring cascade)
+CAP_STYLE = os.environ.get('PDZ_CAP_STYLE', 'mask')      # client pick: mask reveal (alternatives: cascade | punch | track | sweep)
+
+
 def draw_keyword(layer, text, size, cx, top, t, tk, alpha=1.0, exit_u=0.0, align='c', left=0):
+    fn = {'mask': _kw_mask, 'punch': _kw_punch, 'track': _kw_track, 'sweep': _kw_sweep}.get(CAP_STYLE, _kw_cascade)
+    return fn(layer, text, size, cx, top, t, tk, alpha, exit_u, align, left)
+
+
+def _kw_base(layer, full, x0, top, land, alpha, exit_u):
+    g, pad = glow_of(full, radius=16, strength=0.42)
+    put(layer, g, x0 - pad, top - pad, 0.85 * land * alpha * (1 - exit_u))
+    sh, spad, dy = shadow_of(full, 12, 0.5, 8)
+    put(layer, sh, x0 - spad, top - spad + dy, land * alpha * (1 - exit_u))
+
+
+def _kw_mask(layer, text, size, cx, top, t, tk, alpha, exit_u, align, left):
+    """Mask reveal: each letter slides up out of an invisible line (clipped to the word's box), 0.6 frame apart,
+    with a soft overshoot. Clean and editorial; no blur."""
+    full = grad_text(text, F_KEY, size, track=-3)
+    x0 = cx - full.width / 2 if align == 'c' else left
+    f = (t - (tk - LEAD)) * FPS
+    if f < 0: return None
+    _kw_base(layer, full, x0, top, clamp((f - 3) / 5), alpha, exit_u)
+    pad = 12
+    tmp = Image.new('RGBA', (full.width + 2 * pad, full.height + 2 * pad), (0, 0, 0, 0))
+    fnt = font(F_KEY, size); x = pad
+    for i, ch in enumerate(text):
+        cw = fnt.getlength(ch) - 3
+        if ch != ' ':
+            li = f - i * 0.6
+            if li > 0:
+                e = back_out(clamp(li / 7), 1.4)
+                lim = grad_text(ch, F_KEY, size)
+                yy = pad + (1 - e) * (full.height + 10) - exit_u * 20
+                tmp.alpha_composite(lim, (int(x), int(yy))) if yy < tmp.height else None
+        x += cw
+    put(layer, tmp, x0 - pad, top - pad, alpha * (1 - exit_u), exit_u * 6)
+    return (x0, top, full.width, full.height)
+
+
+def _kw_punch(layer, text, size, cx, top, t, tk, alpha, exit_u, align, left):
+    """Scale punch: the whole word slams in from 145% with motion blur in 4 frames, a white flash on impact
+    that cools into the green gradient, and a 1-frame micro shake."""
+    full = grad_text(text, F_KEY, size, track=-3)
+    x0 = cx - full.width / 2 if align == 'c' else left
+    f = (t - (tk - LEAD)) * FPS
+    if f < 0: return None
+    u = clamp(f / 4)
+    sc = 1.45 - 0.45 * ease_out(u)
+    blur = (1 - u) * 9 + exit_u * 8
+    a = clamp(f / 1.5) * alpha * (1 - exit_u)
+    _kw_base(layer, full, x0, top, clamp((f - 3) / 3), alpha, exit_u)
+    sh = (math.sin(f * 3.1) * 6) if 4 <= f < 7 else 0
+    im = full
+    if f < 7:
+        wf = text_img(text, F_KEY, size, (240, 255, 230, 255), -3)
+        k = clamp((f - 3) / 4)
+        im = Image.blend(wf, full, k) if wf.size == full.size else full
+    put(layer, im, x0 + full.width * (1 - sc) / 2 + sh, top + full.height * (1 - sc) / 2 - exit_u * 20, a, blur, sc)
+    return (x0, top, full.width, full.height)
+
+
+def _kw_track(layer, text, size, cx, top, t, tk, alpha, exit_u, align, left):
+    """Tracking-in: letters start spread wide, soft and transparent, and glide together into the word over
+    8 frames (cinematic title feel)."""
+    full = grad_text(text, F_KEY, size, track=-3)
+    x0 = cx - full.width / 2 if align == 'c' else left
+    f = (t - (tk - LEAD)) * FPS
+    if f < 0: return None
+    u = ease_out(clamp(f / 8))
+    _kw_base(layer, full, x0, top, clamp((f - 4) / 4), alpha, exit_u)
+    fnt = font(F_KEY, size)
+    n = len(text); xs = []; x = x0
+    for ch in text: xs.append(x); x += fnt.getlength(ch) - 3
+    mid = x0 + full.width / 2
+    for i, ch in enumerate(text):
+        if ch == ' ': continue
+        lim = grad_text(ch, F_KEY, size)
+        xi = xs[i] + (xs[i] + lim.width / 2 - mid) * 0.55 * (1 - u)
+        put(layer, lim, xi, top - exit_u * 20, u * alpha * (1 - exit_u), (1 - u) * 10 + exit_u * 8)
+    return (x0, top, full.width, full.height)
+
+
+def _kw_sweep(layer, text, size, cx, top, t, tk, alpha, exit_u, align, left):
+    """Highlight sweep: the word lands in white (2-frame fade-up), then a green gradient fill sweeps across it
+    left to right with a bright leading edge, like a marker filling the word."""
+    full = grad_text(text, F_KEY, size, track=-3)
+    white = text_img(text, F_KEY, size, (255, 255, 255, 255), -3)
+    x0 = cx - full.width / 2 if align == 'c' else left
+    f = (t - (tk - LEAD)) * FPS
+    if f < 0: return None
+    a = clamp(f / 2) * alpha * (1 - exit_u)
+    yo = (1 - ease_out(clamp(f / 3))) * 18 - exit_u * 20
+    u = ease_io(clamp((f - 2) / 7))
+    _kw_base(layer, full, x0, top, u, alpha, exit_u)
+    if white.size != full.size: white = white.resize(full.size)
+    comp = white.copy()
+    xe = int(full.width * u)
+    if xe > 0:
+        comp.paste(full.crop((0, 0, xe, full.height)), (0, 0))
+        if u < 1:
+            edge = Image.new('RGBA', (10, full.height), (230, 255, 200, 0))
+            m = np.array(full.crop((max(0, xe - 10), 0, xe, full.height)))[..., 3]
+            e = np.zeros((full.height, m.shape[1], 4), np.uint8); e[..., :3] = (235, 255, 210); e[..., 3] = m
+            comp.alpha_composite(Image.fromarray(e), (max(0, xe - 10), 0))
+    put(layer, comp, x0, top + yo, a, exit_u * 8)
+    return (x0, top, full.width, full.height)
+
+
+def _kw_cascade(layer, text, size, cx, top, t, tk, alpha=1.0, exit_u=0.0, align='c', left=0):
     """Letters cascade up from below with a spring, 1 frame apart; a white flash settles into the gradient fill."""
     full = grad_text(text, F_KEY, size, track=-3)
     if align == 'c': x0 = cx - full.width / 2
@@ -225,6 +334,19 @@ CAPTIONS = [
 ]
 
 
+def mask_word(layer, im, x, y, f, alpha, exit_u):
+    """carrier word mask reveal: slides up from below its own baseline, clipped to its line box"""
+    if f < 0 or alpha <= 0: return
+    e = back_out(clamp(f / 6), 1.3)
+    pad = 4
+    tmp = Image.new('RGBA', (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
+    sh, spad, dy = shadow_of(im, 6, 0.55, 3)
+    yy = pad + (1 - e) * (im.height + 6) - exit_u * (im.height + 6)
+    tmp.alpha_composite(im, (pad, int(round(yy)))) if -im.height < yy < tmp.height else None
+    put(layer, sh, x - spad, y - spad + dy, alpha * clamp(f / 4) * (1 - exit_u))
+    put(layer, tmp, x - pad, y - pad, alpha * (1 - exit_u * 0.6))
+
+
 _plate = None
 def draw_caption(layer, c, t, behind_layer=None):
     if not (c['t_in'] <= t < c['t_out']): return
@@ -249,7 +371,9 @@ def draw_caption(layer, c, t, behind_layer=None):
     x = CXc - total / 2
     for w, tw, im in words:
         f = (t - (max(tw, c['t_in']) - LEAD)) * FPS
-        if f >= 0:
+        if CAP_STYLE == 'mask':
+            mask_word(layer, im, x, y0, f, 1.0, exit_u)
+        elif f >= 0:
             e = ease_out(f / 5)
             sh, spad, dy = shadow_of(im, 8, 0.6, 4)
             a = e * (1 - exit_u)
@@ -279,7 +403,9 @@ def draw_caption(layer, c, t, behind_layer=None):
         x = kx + kw - tot
         for w, tw, im in pw:
             f = (t - (tw - LEAD)) * FPS
-            if f >= 0:
+            if CAP_STYLE == 'mask':
+                mask_word(layer, im, x, ky + kh + 4, f, 1.0, exit_u)
+            elif f >= 0:
                 e = ease_out(f / 5)
                 put(layer, im, x, ky + kh + 4 + (1 - e) * 16 - exit_u * 18, e * (1 - exit_u), (1 - e) * 4 + exit_u * 6)
             x += im.width + 11
@@ -1056,7 +1182,7 @@ def main():
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
                             '-r', str(FPS), '-i', '-', '-i', BASE, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264',
                             '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'copy',
-                            '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
+                            '-movflags', '+faststart', '-t', f'{NF / FPS:.4f}', OUT], stdin=subprocess.PIPE)
     for f, arr in frames():
         enc.stdin.write(compose(arr, f).tobytes())
         if f % 120 == 0: print(f'{f / FPS:5.1f}s', flush=True)
