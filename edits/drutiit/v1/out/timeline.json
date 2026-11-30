@@ -1,0 +1,101 @@
+{
+ "fps": 30,
+ "scenes": [
+  {
+   "name": "hook_pen",
+   "start": 0,
+   "dur": 1.5,
+   "frames": 45
+  },
+  {
+   "name": "pharm",
+   "start": 1.5,
+   "dur": 1.5,
+   "frames": 45
+  },
+  {
+   "name": "desk",
+   "start": 3,
+   "dur": 5.4,
+   "frames": 162
+  },
+  {
+   "name": "stroke",
+   "start": 8.4,
+   "dur": 0.6,
+   "frames": 18
+  },
+  {
+   "name": "morph",
+   "start": 9,
+   "dur": 2,
+   "frames": 60
+  },
+  {
+   "name": "reveal",
+   "start": 11,
+   "dur": 1.8,
+   "frames": 54
+  },
+  {
+   "name": "promise",
+   "start": 12.8,
+   "dur": 2.2,
+   "frames": 66
+  },
+  {
+   "name": "s1_patient",
+   "start": 15,
+   "dur": 5,
+   "frames": 150
+  },
+  {
+   "name": "s2_diag",
+   "start": 20,
+   "dur": 5,
+   "frames": 150
+  },
+  {
+   "name": "s3_dose",
+   "start": 25,
+   "dur": 7,
+   "frames": 210
+  },
+  {
+   "name": "s4_advice",
+   "start": 32,
+   "dur": 5,
+   "frames": 150
+  },
+  {
+   "name": "s5_sign",
+   "start": 37,
+   "dur": 5,
+   "frames": 150
+  },
+  {
+   "name": "s6_send",
+   "start": 42,
+   "dur": 5,
+   "frames": 150
+  },
+  {
+   "name": "proof",
+   "start": 47,
+   "dur": 3,
+   "frames": 90
+  },
+  {
+   "name": "tele",
+   "start": 50,
+   "dur": 2.5,
+   "frames": 75
+  },
+  {
+   "name": "lockup",
+   "start": 52.5,
+   "dur": 7.5,
+   "frames": 225
+  }
+ ]
+}

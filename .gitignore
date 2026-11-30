@@ -34,3 +34,9 @@ edits/*/analysis/*/frames/
 edits/*/brand/shot_desktop_full.png
 edits/*/brand/page_services.png
 edits/drutiit/v1/out/stills/
+edits/drutiit/v1/out/frames/
+edits/drutiit/v1/out/vo/
+edits/drutiit/v1/out/*.wav
+edits/drutiit/v1/out/*.mp4
+edits/drutiit/v1/out/render.log
+edits/drutiit/v1/audio/src/
