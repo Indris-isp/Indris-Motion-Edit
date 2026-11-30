@@ -230,7 +230,8 @@ def draw_caption(layer, c, t, behind_layer=None):
     words = [(w, tw, text_img(w, F_CAR, CAR_SIZE, WHITE + (255,))) for w, tw in c['pre']]
     gap = 13
     total = sum(im.width for _, _, im in words) + gap * max(0, len(words) - 1)
-    x = W / 2 - total / 2
+    CXc = c['o'].get('cx', W / 2)
+    x = CXc - total / 2
     for w, tw, im in words:
         f = (t - (max(tw, c['t_in']) - LEAD)) * FPS
         if f >= 0:
@@ -244,7 +245,7 @@ def draw_caption(layer, c, t, behind_layer=None):
     ktext, tk = c['key']
     ktop = y0 + (CAR_SIZE + 6 if words else 0)
     tgt = behind_layer if (c['o'].get('behind') and behind_layer is not None) else layer
-    box = draw_keyword(tgt, ktext, size, W / 2, ktop, t, tk, 1.0, exit_u)
+    box = draw_keyword(tgt, ktext, size, CXc, ktop, t, tk, 1.0, exit_u)
     # post words: small, right-aligned under the keyword (R1)
     if box and c['post']:
         kx, ky, kw, kh = box
@@ -389,13 +390,120 @@ def content_revenue(L, t, ox, oy, a):
 
 PRICES = [('$27', 6.48), ('$57', 7.66), ('$197', 8.95), ('$1,000', 10.30), ('$75,000', 11.66)]
 
+PRICE_CX = 750                       # centre of the design area when she is framed on the right
+PIP = dict(x=1440, y=180, w=420, h=650, r=36)
+PIP_MASKS = os.path.join(HERE, 'analysis/mask_pip.npz')
+_pipm = None
+_ptrack = None
+_audio = None
+
+
+def pip_masks():
+    """person matte for every frame of the price scene (rembg u2net_human_seg, cached)"""
+    global _pipm
+    if _pipm is not None: return _pipm
+    if os.path.exists(PIP_MASKS):
+        _pipm = dict(np.load(PIP_MASKS)); return _pipm
+    from rembg import new_session, remove
+    sess = new_session('u2net_human_seg')
+    f0, f1 = int(FULL[0] * FPS) - 1, int(FULL[1] * FPS) + 1
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{f0 / FPS:.4f}', '-i', BASE, '-frames:v', str(f1 - f0),
+                          '-s', '960x540', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    out = {}
+    for f in range(f0, f1):
+        b = p.stdout.read(960 * 540 * 3)
+        if len(b) < 960 * 540 * 3: break
+        out[str(f)] = np.array(remove(Image.fromarray(np.frombuffer(b, np.uint8).reshape(540, 960, 3)),
+                                      session=sess, only_mask=True))
+    p.wait()
+    np.savez_compressed(PIP_MASKS, **out)
+    _pipm = out
+    return out
+
+
+def pip_track(t):
+    """face centre/size from analysis/face_price_scene.json, smoothed inside runs (no smoothing across camera cuts)"""
+    global _ptrack
+    if _ptrack is None:
+        raw = json.load(open(os.path.join(HERE, 'analysis/face_price_scene.json')))
+        ts = np.array([r[0] for r in raw]); arr = np.array([[np.nan if v is None else v for v in r[1:]] for r in raw], float)
+        for c in range(3):
+            ok = ~np.isnan(arr[:, c]); arr[~ok, c] = np.interp(ts[~ok], ts[ok], arr[ok, c])
+        brk = [0] + [i for i in range(1, len(ts)) if abs(arr[i, 2] - arr[i - 1, 2]) > 45 or abs(arr[i, 1] - arr[i - 1, 1]) > 70] + [len(ts)]
+        sm = arr.copy()
+        for a_, b_ in zip(brk, brk[1:]):
+            for i in range(a_, b_):
+                lo, hi = max(a_, i - 3), min(b_, i + 4)
+                sm[i] = np.median(arr[lo:hi], axis=0)
+        _ptrack = (ts, sm)
+    ts, sm = _ptrack
+    i = int(np.clip(np.searchsorted(ts, t), 0, len(ts) - 1))
+    return sm[i]
+
+
+def speech_level(t):
+    global _audio
+    if _audio is None:
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', BASE, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'],
+                             capture_output=True).stdout
+        _audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    i = int(t * 8000)
+    seg = _audio[max(0, i - 400): i + 400]
+    return float(np.sqrt((seg ** 2).mean())) if len(seg) else 0.0
+
+
+def draw_pip(L, base_arr, f, t):
+    """She stays on screen during the full-frame design: cut out (person matte) and framed on the brand gradient."""
+    if not (FULL[0] + 0.04 <= t < FULL[1]): return
+    u_in = (t - (FULL[0] + 0.04)) * 2.6
+    sp = spring(u_in)
+    u_out = clamp((FULL[1] - t) * FPS / 5)
+    a = clamp((t - FULL[0] - 0.04) * FPS / 4) * u_out
+    X, Y, Wp, Hp, r = PIP['x'], PIP['y'], PIP['w'], PIP['h'], PIP['r']
+    cx, cy, fw = pip_track(t)
+    ch_ = fw * 2.75; cw_ = ch_ * Wp / Hp
+    x0 = float(np.clip(cx - cw_ / 2, 0, W - cw_)); y0 = float(np.clip(cy - 0.40 * ch_, 0, H - ch_))
+    box = (x0, y0, x0 + cw_, y0 + ch_)
+    person = Image.fromarray(base_arr).resize((Wp, Hp), Image.LANCZOS, box=box)
+    m = pip_masks().get(str(f))
+    if m is not None:
+        mm = Image.fromarray(m).resize((W, H), Image.BILINEAR).resize((Wp, Hp), Image.BILINEAR, box=box)
+        mm = mm.filter(ImageFilter.GaussianBlur(1.2))
+    else:
+        mm = Image.new('L', (Wp, Hp), 255)
+    # card: brand gradient, rim light from the matte, then her
+    card = panel_bg(Wp, Hp, (0.5, 0.18), r).copy()
+    rim = Image.new('RGBA', (Wp, Hp), GREEN + (0,))
+    rim.putalpha(mm.filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.55)))
+    card.alpha_composite(rim)
+    pr = person.convert('RGBA'); pr.putalpha(mm)
+    card.alpha_composite(pr)
+    # live speech meter (real audio level)
+    d = ImageDraw.Draw(card)
+    lvl = speech_level(t)
+    for k in range(9):
+        hh = 6 + min(40, lvl * 260 * (0.55 + 0.45 * math.sin(t * 17 + k * 1.3) ** 2))
+        bx = 28 + k * 11
+        d.rounded_rectangle((bx, Hp - 34 - hh, bx + 6, Hp - 34), 3, fill=GREEN + (235,))
+    # clip to rounded rect + border
+    m2 = Image.new('L', (Wp, Hp), 0); ImageDraw.Draw(m2).rounded_rectangle((0, 0, Wp - 1, Hp - 1), r, fill=255)
+    ca = np.array(card); ca[..., 3] = np.minimum(ca[..., 3], np.array(m2)); card = Image.fromarray(ca)
+    ImageDraw.Draw(card).rounded_rectangle((0, 0, Wp - 1, Hp - 1), r, outline=GREEN + (200,), width=3)
+    glow = rrect(Wp + 40, Hp + 40, r + 20, GREEN + (90,)).filter(ImageFilter.GaussianBlur(22))
+    sc = 0.86 + 0.14 * sp
+    dx = (1 - sp) * 160
+    put(L, glow, X - 20 + Wp * (1 - sc) / 2 + dx, Y - 20 + Hp * (1 - sc) / 2, a * 0.7, 0, sc)
+    put(L, card, X + Wp * (1 - sc) / 2 + dx, Y + Hp * (1 - sc) / 2, a, 0, sc)
+
+
 def content_prices(L, t):
     """6.34-15.12 full frame: price cards thrown in one per spoken number, then a rail 'anything in between'."""
     a_scene = clamp((t - FULL[0]) * FPS / 6) * clamp((FULL[1] - t) * FPS / 4)
-    put(L, label("I'VE TRIED EVERY PRICE POINT", 30), W / 2, 300, a_scene * clamp((t - 6.4) * FPS / 6), anchor='ct')
-    cw, ch, gap = 332, 252, 26
+    CX = PRICE_CX
+    put(L, label("I'VE TRIED EVERY PRICE POINT", 30), CX, 300, a_scene * clamp((t - 6.4) * FPS / 6), anchor='ct')
+    cw, ch, gap = 238, 206, 18
     n = len(PRICES)
-    x0 = (W - (n * cw + (n - 1) * gap)) / 2
+    x0 = CX - (n * cw + (n - 1) * gap) / 2
     cy = 520
     for i, (p, tp) in enumerate(PRICES):
         f = (t - (tp - 3 * LEAD)) * FPS
@@ -405,12 +513,12 @@ def content_prices(L, t):
         card = rrect(cw, ch, 30, (14, 30, 16, 236), outline=(130, 255, 60, 90), width=2)
         d = ImageDraw.Draw(card)
         d.rounded_rectangle((2, 2, cw - 3, ch // 2), 28, fill=(255, 255, 255, 9))
-        card.alpha_composite(text_img(f'0{i + 1}', F_BOLD, 22, (120, 200, 90, 255), 3), (26, 26))
-        size = 88 if len(p) < 6 else (76 if len(p) < 7 else 66)
+        card.alpha_composite(text_img(f'0{i + 1}', F_BOLD, 20, (120, 200, 90, 255), 3), (22, 22))
+        size = 70 if len(p) < 6 else (58 if len(p) < 7 else 50)
         pim = grad_text(p, F_KEY, size, track=-2)
         g, pad = glow_of(pim, 12, 0.4)
-        card.alpha_composite(g, (26 - pad, ch - 34 - pim.height - pad))
-        card.alpha_composite(pim, (26, ch - 34 - pim.height))
+        card.alpha_composite(g, (22 - pad, ch - 30 - pim.height - pad))
+        card.alpha_composite(pim, (22, ch - 30 - pim.height))
         cx = x0 + i * (cw + gap) + cw / 2
         yoff = (1 - sp) * 260
         sc = 0.75 + 0.25 * sp
@@ -437,7 +545,7 @@ def content_prices(L, t):
         g = rrect(40, 40, 20, GREEN + (255,)).filter(ImageFilter.GaussianBlur(10))
         if u < 1: put(L, g, head[0] - 20, head[1] - 20, a_scene)
     cap = dict(t_in=13.54, t_out=15.10, pre=ws("and literally anything", 13.54, 13.62, 13.98), key=('IN BETWEEN', 14.28),
-               post=ws("that.", 14.72), o=dict(size=104, y=800))
+               post=ws("that.", 14.72), o=dict(size=96, y=800, cx=PRICE_CX))
     draw_caption(L, cap, t)
 
 
@@ -808,6 +916,7 @@ def compose(base_arr, f):
             img.alpha_composite(part, (xcut, 0))
         else:
             img.alpha_composite(bg)
+        draw_pip(L, base_arr, f, t)
         content_prices(L, t)
     # side panels with content
     p, a, dx = draw_panels(L, t)
@@ -849,7 +958,7 @@ def frames(f0=0, n=NF):
 
 
 APPROVAL = [  # (name, time)  style frames for client sign-off
-    ('01_caption_aroll', 5.70), ('02_split_revenue', 2.90), ('03_price_cards', 12.40), ('04_in_between', 14.62),
+    ('01_caption_aroll', 5.70), ('02_split_revenue', 2.90), ('03_price_cards', 12.40), ('04_in_between', 14.62), ('03b_pip_enter', 6.72),
     ('05_panel_deadzone', 20.30), ('06_panel_not_selling', 25.05), ('07_caption_dead_zone', 28.70),
     ('08_error_pills', 33.10), ('09_panel_not_sell', 36.20), ('10_ruler_dead_zone', 44.70),
     ('11_ruler_sweet_spot', 48.40), ('12_impulse_checkout', 52.98), ('13_behind_head', 54.20),
