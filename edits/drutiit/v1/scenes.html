@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=block">
+<style>
+/* Druti IT tokens: base #F8FAFC, ink #0F172A, muted #475569, line #E2E8F0, accent #007BFF -> #00BFFF */
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#F8FAFC}
+#stage{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;font-family:Inter,sans-serif;color:#0F172A}
+.kwp{display:inline-block;background:#fff;color:#007BFF;border:2px solid #E2E8F0;border-radius:9999px;padding:2px 30px 8px;box-shadow:0 14px 36px rgba(15,23,42,.14)}
+.kwg{background:linear-gradient(90deg,#007BFF,#00BFFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.label{font:600 22px Inter;letter-spacing:.08em;text-transform:uppercase;color:#475569}
+.card{position:absolute;background:#fff;border:2px solid #E2E8F0;border-radius:24px;box-shadow:0 24px 60px rgba(15,23,42,.10),0 2px 6px rgba(15,23,42,.04)}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:9999px;padding:12px 26px;font:600 30px Inter;background:#EFF6FF;color:#007BFF;border:2px solid #BFDBFE;white-space:nowrap}
+.chip.ink{background:#fff;color:#0F172A;border-color:#E2E8F0}
+.field{border:2px solid #E2E8F0;border-radius:18px;padding:20px 26px;font:500 34px Inter;background:#fff;color:#0F172A}
+.field.on{border:3px solid #007BFF;box-shadow:0 0 0 10px rgba(0,123,255,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:18px;background:linear-gradient(90deg,#007BFF,#1E90FF);color:#fff;font:700 32px Inter;padding:20px 40px;box-shadow:0 16px 40px rgba(0,123,255,.30)}
+.pillw{position:absolute;background:#fff;border:2px solid #E2E8F0;border-radius:9999px;padding:16px 34px;font:700 32px Inter;color:#0F172A;box-shadow:0 16px 40px rgba(15,23,42,.14);white-space:nowrap}
+</style></head>
+<body><div id="stage"></div>
+<div style="position:absolute;left:-9999px;top:0"><span style="font:500 10px Inter">a</span><span style="font:600 10px Inter">a</span><span style="font:700 10px Inter">a</span><span style="font:800 10px Inter">a</span><span style="font:italic 600 10px 'Playfair Display'">a</span></div>
+<script src="vendor/three.min.js"></script>
+<script src="kit.js"></script>
+<script>const SCENES = {};</script>
+<script src="paper.js"></script>
+<script src="grid.js"></script>
+<script src="app.js"></script>
+<script>
+let update = null;
+window.addEventListener('load', () => document.fonts.ready.then(() => {
+  update = SCENES[NAME]();
+  window.renderAt = t => update(t);
+  update(0);
+  window.READY = true;
+}));
+</script>
+</body></html>
