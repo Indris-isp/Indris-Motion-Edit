@@ -1,0 +1,1022 @@
+[
+ {
+  "w": "Introducing",
+  "start": 0.0,
+  "end": 0.84,
+  "prob": 0.832
+ },
+ {
+  "w": "Hellmar.",
+  "start": 0.84,
+  "end": 1.36,
+  "prob": 0.574
+ },
+ {
+  "w": "Building",
+  "start": 2.44,
+  "end": 2.7,
+  "prob": 0.833
+ },
+ {
+  "w": "a",
+  "start": 2.7,
+  "end": 2.92,
+  "prob": 0.993
+ },
+ {
+  "w": "great",
+  "start": 2.92,
+  "end": 3.12,
+  "prob": 0.993
+ },
+ {
+  "w": "product",
+  "start": 3.12,
+  "end": 3.52,
+  "prob": 0.994
+ },
+ {
+  "w": "is",
+  "start": 3.52,
+  "end": 3.78,
+  "prob": 0.984
+ },
+ {
+  "w": "hard.",
+  "start": 3.78,
+  "end": 4.16,
+  "prob": 0.992
+ },
+ {
+  "w": "It",
+  "start": 4.38,
+  "end": 4.46,
+  "prob": 0.993
+ },
+ {
+  "w": "takes",
+  "start": 4.46,
+  "end": 4.7,
+  "prob": 0.996
+ },
+ {
+  "w": "real",
+  "start": 4.7,
+  "end": 4.92,
+  "prob": 0.995
+ },
+ {
+  "w": "time,",
+  "start": 4.92,
+  "end": 5.38,
+  "prob": 0.839
+ },
+ {
+  "w": "focus,",
+  "start": 5.72,
+  "end": 6.08,
+  "prob": 0.998
+ },
+ {
+  "w": "and",
+  "start": 6.48,
+  "end": 6.58,
+  "prob": 0.998
+ },
+ {
+  "w": "dedication.",
+  "start": 6.58,
+  "end": 7.0,
+  "prob": 0.999
+ },
+ {
+  "w": "But",
+  "start": 7.44,
+  "end": 7.54,
+  "prob": 0.984
+ },
+ {
+  "w": "in",
+  "start": 7.54,
+  "end": 7.68,
+  "prob": 0.979
+ },
+ {
+  "w": "2026,",
+  "start": 7.68,
+  "end": 8.38,
+  "prob": 0.929
+ },
+ {
+  "w": "the",
+  "start": 8.52,
+  "end": 8.72,
+  "prob": 0.997
+ },
+ {
+  "w": "hardest",
+  "start": 8.72,
+  "end": 9.0,
+  "prob": 0.998
+ },
+ {
+  "w": "part",
+  "start": 9.0,
+  "end": 9.4,
+  "prob": 0.997
+ },
+ {
+  "w": "is",
+  "start": 9.4,
+  "end": 9.7,
+  "prob": 0.994
+ },
+ {
+  "w": "distribution.",
+  "start": 9.7,
+  "end": 10.16,
+  "prob": 0.998
+ },
+ {
+  "w": "The",
+  "start": 10.58,
+  "end": 10.68,
+  "prob": 0.993
+ },
+ {
+  "w": "moment",
+  "start": 10.68,
+  "end": 10.9,
+  "prob": 0.972
+ },
+ {
+  "w": "you",
+  "start": 10.9,
+  "end": 11.1,
+  "prob": 0.994
+ },
+ {
+  "w": "can",
+  "start": 11.1,
+  "end": 11.3,
+  "prob": 0.995
+ },
+ {
+  "w": "build",
+  "start": 11.3,
+  "end": 11.54,
+  "prob": 0.906
+ },
+ {
+  "w": "hype",
+  "start": 11.54,
+  "end": 11.74,
+  "prob": 0.997
+ },
+ {
+  "w": "around",
+  "start": 11.74,
+  "end": 12.06,
+  "prob": 0.997
+ },
+ {
+  "w": "your",
+  "start": 12.06,
+  "end": 12.3,
+  "prob": 0.997
+ },
+ {
+  "w": "product",
+  "start": 12.3,
+  "end": 12.78,
+  "prob": 0.99
+ },
+ {
+  "w": "or",
+  "start": 12.78,
+  "end": 13.12,
+  "prob": 0.658
+ },
+ {
+  "w": "make",
+  "start": 13.12,
+  "end": 13.36,
+  "prob": 0.997
+ },
+ {
+  "w": "people",
+  "start": 13.36,
+  "end": 13.74,
+  "prob": 0.999
+ },
+ {
+  "w": "understand",
+  "start": 13.74,
+  "end": 14.3,
+  "prob": 0.993
+ },
+ {
+  "w": "it,",
+  "start": 14.3,
+  "end": 14.64,
+  "prob": 0.991
+ },
+ {
+  "w": "you",
+  "start": 14.68,
+  "end": 14.9,
+  "prob": 0.986
+ },
+ {
+  "w": "are",
+  "start": 14.9,
+  "end": 15.08,
+  "prob": 0.925
+ },
+ {
+  "w": "losing",
+  "start": 15.08,
+  "end": 15.38,
+  "prob": 0.992
+ },
+ {
+  "w": "your",
+  "start": 15.38,
+  "end": 15.76,
+  "prob": 0.997
+ },
+ {
+  "w": "customers.",
+  "start": 15.76,
+  "end": 16.38,
+  "prob": 0.972
+ },
+ {
+  "w": "Lower",
+  "start": 16.76,
+  "end": 16.88,
+  "prob": 0.966
+ },
+ {
+  "w": "impressions,",
+  "start": 16.88,
+  "end": 17.58,
+  "prob": 0.972
+ },
+ {
+  "w": "higher",
+  "start": 17.94,
+  "end": 18.14,
+  "prob": 0.965
+ },
+ {
+  "w": "cake,",
+  "start": 18.14,
+  "end": 18.56,
+  "prob": 0.789
+ },
+ {
+  "w": "and",
+  "start": 18.86,
+  "end": 18.94,
+  "prob": 0.997
+ },
+ {
+  "w": "rising",
+  "start": 18.94,
+  "end": 19.38,
+  "prob": 0.99
+ },
+ {
+  "w": "churn",
+  "start": 19.38,
+  "end": 19.72,
+  "prob": 0.876
+ },
+ {
+  "w": "rate.",
+  "start": 19.72,
+  "end": 20.04,
+  "prob": 0.968
+ },
+ {
+  "w": "And",
+  "start": 20.44,
+  "end": 20.66,
+  "prob": 0.982
+ },
+ {
+  "w": "the",
+  "start": 20.66,
+  "end": 20.78,
+  "prob": 0.937
+ },
+ {
+  "w": "thing",
+  "start": 20.78,
+  "end": 20.94,
+  "prob": 0.987
+ },
+ {
+  "w": "meant",
+  "start": 20.94,
+  "end": 21.12,
+  "prob": 0.944
+ },
+ {
+  "w": "to",
+  "start": 21.12,
+  "end": 21.32,
+  "prob": 0.999
+ },
+ {
+  "w": "fix",
+  "start": 21.32,
+  "end": 21.56,
+  "prob": 0.999
+ },
+ {
+  "w": "that?",
+  "start": 21.56,
+  "end": 21.94,
+  "prob": 0.998
+ },
+ {
+  "w": "Your",
+  "start": 22.42,
+  "end": 22.52,
+  "prob": 0.951
+ },
+ {
+  "w": "video",
+  "start": 22.52,
+  "end": 22.98,
+  "prob": 0.994
+ },
+ {
+  "w": "is",
+  "start": 22.98,
+  "end": 23.24,
+  "prob": 0.616
+ },
+ {
+  "w": "usually",
+  "start": 23.24,
+  "end": 23.64,
+  "prob": 0.998
+ },
+ {
+  "w": "the",
+  "start": 23.64,
+  "end": 23.86,
+  "prob": 0.999
+ },
+ {
+  "w": "weakest",
+  "start": 23.86,
+  "end": 24.26,
+  "prob": 0.999
+ },
+ {
+  "w": "link",
+  "start": 24.26,
+  "end": 24.66,
+  "prob": 0.999
+ },
+ {
+  "w": "in",
+  "start": 24.66,
+  "end": 25.0,
+  "prob": 0.163
+ },
+ {
+  "w": "your",
+  "start": 25.0,
+  "end": 25.22,
+  "prob": 0.915
+ },
+ {
+  "w": "marketing",
+  "start": 25.22,
+  "end": 25.66,
+  "prob": 0.993
+ },
+ {
+  "w": "funnel.",
+  "start": 25.66,
+  "end": 26.06,
+  "prob": 0.905
+ },
+ {
+  "w": "It",
+  "start": 26.54,
+  "end": 26.6,
+  "prob": 0.932
+ },
+ {
+  "w": "runs",
+  "start": 26.6,
+  "end": 26.84,
+  "prob": 0.781
+ },
+ {
+  "w": "long,",
+  "start": 26.84,
+  "end": 27.3,
+  "prob": 0.992
+ },
+ {
+  "w": "it",
+  "start": 27.68,
+  "end": 27.78,
+  "prob": 0.939
+ },
+ {
+  "w": "explains",
+  "start": 27.78,
+  "end": 28.2,
+  "prob": 0.998
+ },
+ {
+  "w": "nothing,",
+  "start": 28.2,
+  "end": 28.68,
+  "prob": 0.999
+ },
+ {
+  "w": "and",
+  "start": 29.0,
+  "end": 29.22,
+  "prob": 0.99
+ },
+ {
+  "w": "attention",
+  "start": 29.22,
+  "end": 29.68,
+  "prob": 0.993
+ },
+ {
+  "w": "is",
+  "start": 29.68,
+  "end": 30.02,
+  "prob": 0.925
+ },
+ {
+  "w": "gone.",
+  "start": 30.02,
+  "end": 30.32,
+  "prob": 0.999
+ },
+ {
+  "w": "After",
+  "start": 30.7,
+  "end": 30.98,
+  "prob": 0.989
+ },
+ {
+  "w": "seeing",
+  "start": 30.98,
+  "end": 31.3,
+  "prob": 0.997
+ },
+ {
+  "w": "this",
+  "start": 31.3,
+  "end": 31.5,
+  "prob": 0.998
+ },
+ {
+  "w": "across",
+  "start": 31.5,
+  "end": 31.86,
+  "prob": 0.995
+ },
+ {
+  "w": "a",
+  "start": 31.86,
+  "end": 32.08,
+  "prob": 0.995
+ },
+ {
+  "w": "lot",
+  "start": 32.08,
+  "end": 32.22,
+  "prob": 0.999
+ },
+ {
+  "w": "of",
+  "start": 32.22,
+  "end": 32.38,
+  "prob": 0.997
+ },
+ {
+  "w": "tools,",
+  "start": 32.38,
+  "end": 32.74,
+  "prob": 0.981
+ },
+ {
+  "w": "we've",
+  "start": 33.16,
+  "end": 33.3,
+  "prob": 0.963
+ },
+ {
+  "w": "engineered",
+  "start": 33.3,
+  "end": 33.64,
+  "prob": 0.993
+ },
+ {
+  "w": "one",
+  "start": 33.64,
+  "end": 33.94,
+  "prob": 0.997
+ },
+ {
+  "w": "of",
+  "start": 33.94,
+  "end": 34.1,
+  "prob": 0.998
+ },
+ {
+  "w": "the",
+  "start": 34.1,
+  "end": 34.26,
+  "prob": 0.997
+ },
+ {
+  "w": "sharpest",
+  "start": 34.26,
+  "end": 34.86,
+  "prob": 0.997
+ },
+ {
+  "w": "ways",
+  "start": 34.86,
+  "end": 35.16,
+  "prob": 0.996
+ },
+ {
+  "w": "to",
+  "start": 35.16,
+  "end": 35.44,
+  "prob": 0.999
+ },
+ {
+  "w": "close",
+  "start": 35.44,
+  "end": 35.76,
+  "prob": 0.998
+ },
+ {
+  "w": "that",
+  "start": 35.76,
+  "end": 36.08,
+  "prob": 0.993
+ },
+ {
+  "w": "gap.",
+  "start": 36.08,
+  "end": 36.44,
+  "prob": 1.0
+ },
+ {
+  "w": "Script",
+  "start": 36.84,
+  "end": 36.86,
+  "prob": 0.652
+ },
+ {
+  "w": "first",
+  "start": 36.86,
+  "end": 37.3,
+  "prob": 0.805
+ },
+ {
+  "w": "explainer",
+  "start": 37.3,
+  "end": 37.98,
+  "prob": 0.723
+ },
+ {
+  "w": "videos",
+  "start": 37.98,
+  "end": 38.26,
+  "prob": 0.984
+ },
+ {
+  "w": "for",
+  "start": 38.26,
+  "end": 38.56,
+  "prob": 0.997
+ },
+ {
+  "w": "SaaS,",
+  "start": 38.56,
+  "end": 39.14,
+  "prob": 0.909
+ },
+ {
+  "w": "AI,",
+  "start": 39.38,
+  "end": 39.74,
+  "prob": 0.975
+ },
+ {
+  "w": "and",
+  "start": 40.26,
+  "end": 40.34,
+  "prob": 0.998
+ },
+ {
+  "w": "tech",
+  "start": 40.34,
+  "end": 40.56,
+  "prob": 0.931
+ },
+ {
+  "w": "teams.",
+  "start": 40.56,
+  "end": 41.04,
+  "prob": 0.996
+ },
+ {
+  "w": "Script",
+  "start": 41.42,
+  "end": 41.44,
+  "prob": 0.959
+ },
+ {
+  "w": "first",
+  "start": 41.44,
+  "end": 41.8,
+  "prob": 0.989
+ },
+ {
+  "w": "because",
+  "start": 41.8,
+  "end": 42.16,
+  "prob": 0.705
+ },
+ {
+  "w": "the",
+  "start": 42.16,
+  "end": 42.42,
+  "prob": 0.996
+ },
+ {
+  "w": "words",
+  "start": 42.42,
+  "end": 42.72,
+  "prob": 0.984
+ },
+ {
+  "w": "decide",
+  "start": 42.72,
+  "end": 43.2,
+  "prob": 0.997
+ },
+ {
+  "w": "whether",
+  "start": 43.2,
+  "end": 43.54,
+  "prob": 0.975
+ },
+ {
+  "w": "your",
+  "start": 43.54,
+  "end": 43.82,
+  "prob": 0.969
+ },
+ {
+  "w": "message",
+  "start": 43.82,
+  "end": 44.2,
+  "prob": 0.972
+ },
+ {
+  "w": "is",
+  "start": 44.2,
+  "end": 44.42,
+  "prob": 0.99
+ },
+ {
+  "w": "properly",
+  "start": 44.42,
+  "end": 44.96,
+  "prob": 0.998
+ },
+ {
+  "w": "dialed",
+  "start": 44.96,
+  "end": 45.42,
+  "prob": 0.994
+ },
+ {
+  "w": "in,",
+  "start": 45.42,
+  "end": 45.56,
+  "prob": 0.961
+ },
+ {
+  "w": "and",
+  "start": 45.82,
+  "end": 46.08,
+  "prob": 0.995
+ },
+ {
+  "w": "then",
+  "start": 46.08,
+  "end": 46.24,
+  "prob": 0.998
+ },
+ {
+  "w": "the",
+  "start": 46.24,
+  "end": 46.44,
+  "prob": 0.969
+ },
+ {
+  "w": "design,",
+  "start": 46.44,
+  "end": 46.94,
+  "prob": 0.995
+ },
+ {
+  "w": "animation,",
+  "start": 47.12,
+  "end": 47.6,
+  "prob": 0.945
+ },
+ {
+  "w": "and",
+  "start": 47.94,
+  "end": 48.18,
+  "prob": 0.999
+ },
+ {
+  "w": "sound",
+  "start": 48.18,
+  "end": 48.54,
+  "prob": 0.996
+ },
+ {
+  "w": "to",
+  "start": 48.54,
+  "end": 48.92,
+  "prob": 0.676
+ },
+ {
+  "w": "make",
+  "start": 48.92,
+  "end": 49.12,
+  "prob": 0.966
+ },
+ {
+  "w": "you",
+  "start": 49.12,
+  "end": 49.32,
+  "prob": 0.996
+ },
+ {
+  "w": "feel",
+  "start": 49.32,
+  "end": 49.6,
+  "prob": 0.979
+ },
+ {
+  "w": "every",
+  "start": 49.6,
+  "end": 50.14,
+  "prob": 0.992
+ },
+ {
+  "w": "second",
+  "start": 50.14,
+  "end": 50.54,
+  "prob": 0.995
+ },
+ {
+  "w": "of",
+  "start": 50.54,
+  "end": 50.84,
+  "prob": 0.997
+ },
+ {
+  "w": "the",
+  "start": 50.84,
+  "end": 51.02,
+  "prob": 0.984
+ },
+ {
+  "w": "video.",
+  "start": 51.02,
+  "end": 51.4,
+  "prob": 0.977
+ },
+ {
+  "w": "Explainers,",
+  "start": 52.0,
+  "end": 52.32,
+  "prob": 0.573
+ },
+ {
+  "w": "launch",
+  "start": 52.74,
+  "end": 52.86,
+  "prob": 0.756
+ },
+ {
+  "w": "videos,",
+  "start": 52.86,
+  "end": 53.32,
+  "prob": 0.988
+ },
+ {
+  "w": "product",
+  "start": 53.62,
+  "end": 53.84,
+  "prob": 0.98
+ },
+ {
+  "w": "demos.",
+  "start": 53.84,
+  "end": 54.22,
+  "prob": 0.994
+ },
+ {
+  "w": "Everything",
+  "start": 54.72,
+  "end": 55.18,
+  "prob": 0.992
+ },
+ {
+  "w": "that's",
+  "start": 55.18,
+  "end": 55.6,
+  "prob": 0.926
+ },
+ {
+  "w": "part",
+  "start": 55.6,
+  "end": 55.84,
+  "prob": 0.978
+ },
+ {
+  "w": "of",
+  "start": 55.84,
+  "end": 56.04,
+  "prob": 0.999
+ },
+ {
+  "w": "your",
+  "start": 56.04,
+  "end": 56.26,
+  "prob": 0.996
+ },
+ {
+  "w": "GTM",
+  "start": 56.26,
+  "end": 56.76,
+  "prob": 0.886
+ },
+ {
+  "w": "funnel.",
+  "start": 56.76,
+  "end": 57.0,
+  "prob": 0.78
+ },
+ {
+  "w": "If",
+  "start": 57.36,
+  "end": 57.52,
+  "prob": 0.985
+ },
+ {
+  "w": "you",
+  "start": 57.52,
+  "end": 57.64,
+  "prob": 0.997
+ },
+ {
+  "w": "build",
+  "start": 57.64,
+  "end": 57.92,
+  "prob": 0.583
+ },
+ {
+  "w": "the",
+  "start": 57.92,
+  "end": 58.12,
+  "prob": 0.978
+ },
+ {
+  "w": "next",
+  "start": 58.12,
+  "end": 58.48,
+  "prob": 0.992
+ },
+ {
+  "w": "great",
+  "start": 58.48,
+  "end": 58.8,
+  "prob": 0.991
+ },
+ {
+  "w": "product",
+  "start": 58.8,
+  "end": 59.28,
+  "prob": 0.997
+ },
+ {
+  "w": "and",
+  "start": 59.28,
+  "end": 59.56,
+  "prob": 0.82
+ },
+ {
+  "w": "want",
+  "start": 59.56,
+  "end": 59.86,
+  "prob": 0.963
+ },
+ {
+  "w": "the",
+  "start": 59.86,
+  "end": 60.06,
+  "prob": 0.992
+ },
+ {
+  "w": "hype",
+  "start": 60.06,
+  "end": 60.38,
+  "prob": 0.994
+ },
+ {
+  "w": "and",
+  "start": 60.38,
+  "end": 60.76,
+  "prob": 0.989
+ },
+ {
+  "w": "clarity",
+  "start": 60.76,
+  "end": 61.2,
+  "prob": 0.984
+ },
+ {
+  "w": "around",
+  "start": 61.2,
+  "end": 61.64,
+  "prob": 0.998
+ },
+ {
+  "w": "it,",
+  "start": 61.64,
+  "end": 61.98,
+  "prob": 0.999
+ },
+ {
+  "w": "we",
+  "start": 62.28,
+  "end": 62.34,
+  "prob": 0.974
+ },
+ {
+  "w": "at",
+  "start": 62.34,
+  "end": 62.54,
+  "prob": 0.955
+ },
+ {
+  "w": "Hellmar",
+  "start": 62.54,
+  "end": 63.04,
+  "prob": 0.523
+ },
+ {
+  "w": "would",
+  "start": 63.04,
+  "end": 63.58,
+  "prob": 0.975
+ },
+ {
+  "w": "love",
+  "start": 63.58,
+  "end": 63.92,
+  "prob": 0.999
+ },
+ {
+  "w": "to",
+  "start": 63.92,
+  "end": 64.16,
+  "prob": 0.999
+ },
+ {
+  "w": "help.",
+  "start": 64.16,
+  "end": 64.44,
+  "prob": 0.999
+ }
+]

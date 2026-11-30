@@ -1,0 +1,494 @@
+<title>MediCare Prescription Walkthrough</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a production board — header with brand kit, a 15 s retention timeline, then beat cards (2 columns desktop, 1 mobile) whose frame mocks are drawn with Druti IT's own tokens, then script + transition map. */
+:root{
+  /* page chrome */
+  --bg:#F8FAFC; --surface:#FFFFFF; --fg:#0F172A; --muted:#475569; --line:#E2E8F0; --accent:#007BFF; --accent-2:#00BFFF; --chip:#EFF6FF; --warn:#B45309;
+  --ff:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* frame (video) tokens: fixed brand values, the video has one look */
+  --f-bg:#F8FAFC; --f-card:#FFFFFF; --f-ink:#0F172A; --f-muted:#475569; --f-line:#E2E8F0; --f-blue:#007BFF; --f-cyan:#00BFFF; --f-glow:rgba(0,123,255,.22); --f-paper:#F3F0EA; --f-desk:#D9D2C7; --f-night:#020617;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B1120;--surface:#111A2E;--fg:#E2E8F0;--muted:#94A3B8;--line:#1E293B;--accent:#3B9BFF;--accent-2:#38D2FF;--chip:#0F2547;--warn:#F59E0B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1120;--surface:#111A2E;--fg:#E2E8F0;--muted:#94A3B8;--line:#1E293B;--accent:#3B9BFF;--accent-2:#38D2FF;--chip:#0F2547;--warn:#F59E0B;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--ff);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(30px,5vw,52px);font-weight:800;line-height:1.05}
+h2{font-size:24px;font-weight:800}
+h3{font-size:16px;font-weight:700}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:9999px;padding:4px 12px;font-size:13px;font-weight:600}
+.muted{color:var(--muted)}
+section{margin-top:56px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:20px}
+
+/* header */
+header{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
+.lede{font-size:18px;color:var(--muted);max-width:62ch;margin:16px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.kit{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:16px}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sw div{border-radius:10px;height:56px;border:1px solid var(--line);position:relative}
+.sw span{display:block;font-size:11px;font-family:var(--mono);color:var(--muted);margin-top:4px}
+.specimen{font-weight:800;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.ratio{display:flex;height:10px;border-radius:9999px;overflow:hidden;border:1px solid var(--line)}
+
+/* concept strip */
+.concept{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.concept > div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.concept p{margin:8px 0 0;color:var(--muted)}
+
+/* retention timeline */
+.tl{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 12px;overflow-x:auto}
+.tl-inner{min-width:1000px;position:relative}
+.tl-acts{display:grid;grid-template-columns:1.5fr 1.5fr 4fr 1.4fr .6fr 2fr 1.8fr 2.2fr;gap:3px;margin-bottom:10px}
+.tl-acts div{font-size:11px;font-weight:600;padding:6px 8px;border-radius:6px;background:var(--chip);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-acts .ink{background:var(--fg);color:var(--bg)}
+.tl-acts .sil{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.tl-acts .blue{background:var(--accent);color:#fff}
+.tl-track{position:relative;height:84px;border-top:1px solid var(--line)}
+.tick{position:absolute;top:0;width:1px;height:8px;background:var(--line)}
+.tick b{position:absolute;top:10px;left:-10px;font-size:10px;font-family:var(--mono);color:var(--muted);font-weight:500}
+.ev{position:absolute;top:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:90px}
+.ev i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.ev.k i{background:var(--fg)}
+.ev span{font-size:10.5px;line-height:1.25;text-align:center;color:var(--muted)}
+.ev.low{top:54px}.ev.low i{display:none}
+
+/* beat cards */
+.acts-title{display:flex;align-items:center;gap:12px;margin:40px 0 16px}
+.acts-title .bar{flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.card.wide .frame{height:100%;aspect-ratio:auto;min-height:0}
+@media (max-width:860px){.card.wide{grid-template-columns:minmax(0,1fr)}.card.wide .frame{aspect-ratio:16/9;height:auto}}
+.card.hero{outline:2px solid var(--accent);outline-offset:-2px}
+.c-body{padding:16px 18px 18px;display:grid;gap:10px;min-width:0}
+.c-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.time{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.role{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.vo{font-size:16px;font-weight:600;margin:0}
+.vo.none{color:var(--muted);font-weight:500;font-style:italic}
+dl{margin:0;display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 12px;font-size:13.5px}
+dt{font-weight:600;color:var(--muted);font-size:12px;padding-top:1px}
+dd{margin:0;min-width:0}
+.tx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px;font-size:12.5px}
+.tx .t{font-family:var(--mono);font-weight:500;background:var(--chip);color:var(--accent);border-radius:6px;padding:2px 7px}
+.ref{font-size:12px;color:var(--muted)}
+.confirm{color:var(--warn);font-weight:600}
+
+/* ============ FRAME MOCKS (16:9, scale with frame width via cqw) ============ */
+.frame{position:relative;aspect-ratio:16/9;max-width:100%;container-type:inline-size;overflow:hidden;background:var(--f-bg);color:var(--f-ink);font-family:var(--ff);isolation:isolate}
+.frame *{box-sizing:border-box}
+.grid-bg{background-color:var(--f-bg);background-image:linear-gradient(rgba(0,123,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(0,123,255,.09) 1px,transparent 1px);background-size:6.25cqw 6.25cqw}
+.grid-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 45%,rgba(0,191,255,.10),transparent 70%);z-index:-1}
+.paper{background:radial-gradient(120% 90% at 40% 30%,#FBF9F5,var(--f-paper))}
+.abs{position:absolute}
+.cap{position:absolute;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--f-ink);font-size:4.6cqw}
+.kw{display:inline-block;background:var(--f-card);color:var(--f-blue);border:.15cqw solid var(--f-line);border-radius:9999px;padding:.2cqw 1.4cqw;box-shadow:0 .6cqw 1.8cqw rgba(15,23,42,.10)}
+.kwg{background:linear-gradient(90deg,var(--f-blue),var(--f-cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fpill{position:absolute;background:var(--f-card);border:.15cqw solid var(--f-line);border-radius:9999px;padding:.9cqw 2cqw;font-size:1.9cqw;font-weight:700;color:var(--f-ink);box-shadow:0 .8cqw 2cqw rgba(15,23,42,.12);white-space:nowrap}
+.label{font-size:1.25cqw;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted)}
+.fcard{position:absolute;background:var(--f-card);border:.15cqw solid var(--f-line);border-radius:1.2cqw;box-shadow:0 1cqw 3cqw rgba(15,23,42,.08)}
+.note{position:absolute;right:1.6cqw;bottom:1.4cqw;font:500 1.15cqw var(--mono);color:var(--f-muted);background:rgba(255,255,255,.75);padding:.3cqw .8cqw;border-radius:.6cqw}
+.note.d{color:#94A3B8;background:rgba(2,6,23,.6)}
+.cursor{position:absolute;width:2.4cqw;height:2.4cqw;z-index:5}
+.cursor svg{width:100%;height:100%;display:block;filter:drop-shadow(0 .3cqw .5cqw rgba(0,123,255,.35))}
+.blur{filter:blur(.35cqw)}
+.scrawl{stroke:var(--f-ink);fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* HUD for walkthrough */
+.hud-step{position:absolute;left:2.4cqw;top:3.2cqw;z-index:4}
+.hud-step b{color:var(--f-blue)}
+.hud-bar{position:absolute;left:2.4cqw;right:2.4cqw;top:1.2cqw;display:grid;grid-template-columns:repeat(6,1fr);gap:.5cqw;z-index:4}
+.hud-bar i{height:.45cqw;border-radius:9999px;background:var(--f-line)}
+.hud-bar i.on{background:linear-gradient(90deg,var(--f-blue),var(--f-cyan))}
+.watch{position:absolute;right:2.4cqw;top:3.2cqw;display:flex;align-items:center;gap:.8cqw;font-variant-numeric:tabular-nums;font-size:1.9cqw;font-weight:800;padding:.7cqw 1.6cqw .7cqw .9cqw;z-index:4}
+.watch .ring{width:2.4cqw;height:2.4cqw;border-radius:50%;border:.35cqw solid var(--f-line);border-top-color:var(--f-blue);border-right-color:var(--f-blue)}
+.field{border:.15cqw solid var(--f-line);border-radius:1cqw;padding:1cqw 1.4cqw;font-size:1.8cqw;background:var(--f-card);color:var(--f-ink)}
+.field.on{border:.25cqw solid var(--f-blue);box-shadow:0 0 0 .6cqw var(--f-glow)}
+.chip{display:inline-flex;align-items:center;gap:.6cqw;border-radius:9999px;padding:.6cqw 1.4cqw;font-size:1.6cqw;font-weight:600;background:#EFF6FF;color:var(--f-blue);border:.15cqw solid #BFDBFE}
+.chip.ink{background:var(--f-card);color:var(--f-ink);border-color:var(--f-line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:1.2cqw;background:linear-gradient(90deg,var(--f-blue),#1E90FF);color:#fff;font-weight:700;font-size:1.7cqw;padding:1cqw 2.2cqw;box-shadow:0 .8cqw 2cqw var(--f-glow)}
+.dim{opacity:.38}
+.slip{position:absolute;background:#FFFEFB;border-radius:.5cqw;box-shadow:0 .5cqw 1.4cqw rgba(15,23,42,.18);overflow:hidden}
+.slip svg{width:100%;height:100%;display:block}
+
+/* script table */
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+td.t{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td b{color:var(--accent)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;font-size:13px}
+.chain .n{font-family:var(--mono);font-weight:500;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:2px 7px}
+.chain .a{color:var(--muted);font-size:12px}
+.chain .a b{color:var(--accent);font-family:var(--mono);font-weight:500}
+.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.open div{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:14px}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media (max-width:860px){header,.concept,.grid,.open{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.watch .ring{animation:spin 2.4s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-blue" x1="0" x2="1"><stop offset="0" stop-color="#007BFF"/><stop offset="1" stop-color="#00BFFF"/></linearGradient>
+    <symbol id="scrawl" viewBox="0 0 400 260">
+      <g class="scrawl" stroke-width="3.2">
+        <path d="M18 34c10-24 22-22 18 4s-14 30-6 8 30-16 22 6M60 18c4 40 0 38 18 34M70 44c14-10 30 6 18 16"/>
+        <path d="M24 92c20-14 30 12 44-4s18-12 26 4 20-14 34-2 14 10 28-6 22 6 34-4 16 8 30-2 22 10 36-6"/>
+        <path d="M24 136c16 8 22-18 38-6s10 16 24 2 26 10 34-8 18 12 36 0 10-10 26 4 30-14 40-2 14 8 30-6"/>
+        <path d="M24 178c12-12 26 10 36-2s16-10 30 6 20-18 34-2 24 6 32-8 22 16 40-4"/>
+        <path d="M24 220c18 4 28-16 44-2s22-8 32 4 26-12 38 0"/>
+        <path d="M250 214c14-30 30-34 26-8s-22 24 4 6 34-28 46-2 20-6 34-10" stroke-width="2.4"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Druti IT · MediCare Telehealth &amp; EHR · Storyboard v1</div>
+      <h1 style="margin-top:12px">How to create a prescription, <span class="grad">in under a minute</span></h1>
+      <p class="lede">A 60-second walkthrough. The first 15 seconds change something on screen at least once per second. One idea carries the whole film: the doctor's illegible scribble straightens into the six clean rows of a MediCare prescription, and at the end the only handwriting left is the digital signature.</p>
+      <div class="meta">
+        <span class="pill">16:9 · 1920×1080</span><span class="pill">60.0 s · 30 fps</span><span class="pill">Music 120 BPM</span><span class="pill">115 words of VO</span><span class="pill">4 transition families</span>
+      </div>
+    </div>
+    <div class="kit" aria-label="Brand kit">
+      <div class="eyebrow">Brand kit (from drutiit.com)</div>
+      <div class="sw">
+        <div style="background:#F8FAFC"><span style="position:absolute;top:100%">#F8FAFC base</span></div>
+        <div style="background:#0F172A"><span style="position:absolute;top:100%">#0F172A ink</span></div>
+        <div style="background:#475569"><span style="position:absolute;top:100%">#475569 muted</span></div>
+        <div style="background:linear-gradient(90deg,#007BFF,#00BFFF)"><span style="position:absolute;top:100%">#007BFF accent</span></div>
+      </div>
+      <div style="margin-top:18px" class="ratio" aria-label="60/30/10 ratio"><i style="flex:60;background:#F8FAFC"></i><i style="flex:30;background:#0F172A"></i><i style="flex:10;background:#007BFF"></i></div>
+      <div>
+        <div class="specimen">Engineering <span class="grad">High Velocity</span></div>
+        <div class="muted" style="font-size:13px;margin-top:6px">Inter 800, −2.5% tracking (the site's system stack) · radius 12 / 16 / pill · blueprint grid 1 px blue at 8%</div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="concept">
+      <div><div class="eyebrow">Problem</div><h3 style="margin-top:6px">Nobody can read the slip</h3><p>Misread doses, lost slips, the same notes rewritten while the waiting room fills.</p></div>
+      <div><div class="eyebrow">Promise</div><h3 style="margin-top:6px">Readable. Signed. Synced.</h3><p>A clean prescription, digitally signed, already at the pharmacy and on the patient's phone.</p></div>
+      <div><div class="eyebrow">One continuous world</div><h3 style="margin-top:6px">Paper → the Druti grid</h3><p>Ink on paper for the problem. After the morph, everything happens on the site's own blue blueprint grid, and every step is found inside the previous one.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>First 15 seconds: the retention map</h2><span class="muted">A new event at least every 1.0 s, locked to the 120 BPM beat</span></div>
+    <div class="tl" tabindex="0" aria-label="Timeline of the first 15 seconds">
+      <div class="tl-inner" id="tl"></div>
+    </div>
+  </section>
+
+  <div class="acts-title"><span class="eyebrow">Act 1 · Hook · 0–15 s</span><span class="bar"></span></div>
+  <div class="grid" id="act1"></div>
+  <div class="acts-title"><span class="eyebrow">Act 2 · Walkthrough · 15–47 s</span><span class="bar"></span></div>
+  <div class="grid" id="act2"></div>
+  <div class="acts-title"><span class="eyebrow">Act 3 · Proof and close · 47–60 s</span><span class="bar"></span></div>
+  <div class="grid" id="act3"></div>
+
+  <section>
+    <div class="sec-head"><h2>Transition map</h2><span class="muted">T3 whip · T4 zoom-through · T7 morph · T11 cursor-led cut, plus J/L audio cuts</span></div>
+    <div class="chain" id="chain"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Script</h2><span class="muted">VO with target word timings · on-screen keyword in blue</span></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Time</th><th>VO</th><th>On screen</th></tr></thead>
+      <tbody id="script"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>To confirm with the client</h2></div>
+    <div class="open">
+      <div><b>The real prescription screens.</b> The site describes MediCare ("digital prescription signing, pharmacy dispensary sync") but has no demo. The 6-step flow is a proposal; screenshots or a screen recording are needed to rebuild the UI.</div>
+      <div><b>"Under a minute."</b> The edit shows 31 s of on-screen time. Confirm a typical real time, or change the line to "In seconds."</div>
+      <div><b>Logo files.</b> Only a 100 px PNG is on the site. The lock-up and the light sweep need an SVG or a high-resolution file.</div>
+      <div><b>VO language.</b> English as written; a Bangla version is recommended for doctors in Bangladesh. The timings allow ±15%.</div>
+    </div>
+  </section>
+
+  <footer>Built from two reference videos (an agency promo and a brand-motion reel) and drutiit.com. Only the principles are transferred: no footage, colours, type or layouts from the references are used. SFX are named by role and come from the client's library.</footer>
+</div>
+
+<script>
+const LOGO="data:image/png;base64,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";
+const cursor=(x,y)=>`<div class="cursor" style="left:${x}cqw;top:${y}cqw"><svg viewBox="0 0 24 24"><path d="M3 2l17 9-7.5 2L9 21z" fill="#007BFF" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>`;
+const scrawl=(st)=>`<svg class="abs" style="${st}" viewBox="0 0 400 260"><use href="#scrawl"/></svg>`;
+const slip=(x,y,w,r,o=1)=>`<div class="slip" style="left:${x}cqw;top:${y}cqw;width:${w}cqw;height:${w*0.65}cqw;transform:rotate(${r}deg);opacity:${o}"><svg viewBox="0 0 400 260"><use href="#scrawl"/></svg></div>`;
+const hud=(n,name,t)=>`<div class="hud-bar">${[1,2,3,4,5,6].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>
+  <div class="fpill hud-step" style="font-size:1.5cqw;padding:.6cqw 1.4cqw">STEP <b>${n}</b> / 6 · ${name}</div>
+  <div class="fpill watch"><span class="ring"></span>${t}</div>`;
+const logo=(s)=>`<img src="${LOGO}" alt="" style="width:${s}cqw;height:${s}cqw;border-radius:50%;display:block">`;
+
+const beats=[
+/* ---------------- ACT 1 ---------------- */
+{act:1,n:"01",t:"0.00–1.50",role:"Hook",vo:"“Can you read this?”",
+ frame:`<div class="frame paper">
+   ${scrawl("left:24cqw;top:7cqw;width:56cqw;height:36cqw;transform:rotate(-4deg)")}
+   <div class="abs" style="left:19cqw;top:6cqw;font:italic 700 7cqw Georgia,serif;color:#0F172A;transform:rotate(-6deg)">Rx</div>
+   <svg class="abs" style="left:72cqw;top:26cqw;width:16cqw;height:22cqw" viewBox="0 0 60 90"><path d="M8 4l28 46-10 8z" fill="#0F172A"/><path d="M26 58l10-8 20 34-12 4z" fill="#334155"/></svg>
+   <div class="cap" style="left:5cqw;bottom:7cqw">Can you <span class="kw">read</span> this?</div>
+   <div class="note">pull-back 260→100% · frame 0 already moving</div></div>`,
+ motion:"Frame 0: the nib is already racing right with motion blur. At 0.5 s the camera pulls back 260→100% (ease-out-expo) to reveal the full scrawl. The words rise one per syllable while the scrawl wobbles slightly, so the eye tries and fails to read it.",
+ why:"No still opening frame, and a question that makes the viewer try to read the scrawl. They are taking part within one second.",
+ ref:"Ref 1 · 0–2.3 s: oversized whip type, then pull back",
+ tx:["T3 whip →","the pen's direction · cut on beat 1.50 · 7 f"]},
+{act:1,n:"02",t:"1.50–3.00",role:"Problem",vo:"“Neither can your pharmacist.”",
+ frame:`<div class="frame" style="background:linear-gradient(180deg,#CBD5E1,#E2E8F0)">
+   <div class="abs blur" style="inset:0;background:repeating-linear-gradient(90deg,#94A3B8 0 3cqw,#CBD5E1 3cqw 4cqw,#64748B 4cqw 6cqw,#E2E8F0 6cqw 7cqw);opacity:.55"></div>
+   <div class="abs blur" style="left:6cqw;top:8cqw;width:30cqw;height:52cqw;border-radius:40% 40% 8cqw 8cqw;background:#475569;opacity:.8"></div>
+   ${slip(52,16,36,-6)}
+   <div class="fpill" style="left:73cqw;top:22cqw;font-size:2.6cqw;padding:.4cqw 1.4cqw;color:#007BFF">?</div>
+   <div class="cap" style="left:5cqw;bottom:7cqw;color:#0F172A">Neither can your<br><span class="kw">pharmacist.</span></div>
+   <div class="note">B-roll: pharmacist squinting at the slip</div></div>`,
+ motion:"Lands from the whip with 4 f of blur. A slow push-in 100→106%. On the beat at 2.5 s a “?” pill pops over the dose line (0→104→100%).",
+ why:"The “that's me” moment for doctor and pharmacist alike. A human face lands the pain.",
+ ref:"Ref 1 · 2.3–4.3 s: the pain is named by 2.5 s",
+ tx:["T3 whip ↓","the dropped slip · cut on beat 3.00 · 6 f"]},
+{act:1,n:"03",t:"3.00–7.00",role:"Problem objects",vo:"“Misread doses. Lost slips. Notes rewritten. Again.”",
+ frame:`<div class="frame" style="background:radial-gradient(90% 80% at 50% 50%,#E7E1D7,#CFC6B8)">
+   ${slip(30,30,30,-8)}${slip(36,26,30,5)}${slip(33,22,30,-2)}
+   <div class="fpill" style="left:31cqw;top:12cqw;transform:rotate(-3deg)">Misread doses.</div>
+   <div class="fpill" style="left:49cqw;top:31cqw;transform:rotate(4deg)">Lost slips.</div>
+   <div class="fpill" style="left:22cqw;top:44cqw;transform:rotate(-2deg)">Notes rewritten. Again.</div>
+   <div class="fpill" style="right:3cqw;top:3cqw;display:flex;gap:1cqw;align-items:center"><span class="label">Patients waiting</span><span style="font-size:2.6cqw;font-weight:800;font-variant-numeric:tabular-nums">18</span></div>
+   <div class="note">pills land on 3.0 · 4.0 · 5.0 s</div></div>`,
+ motion:"Overhead desk. On each beat a capsule-shaped pill drops in and lands on the slip pile (squash 100→92→100%, paper flutter). The counter ticks up every 0.25 s.",
+ why:"Pains become objects, one per beat, three at most. The capsules are literal medicine: the problem is told in the product's own world. The rising counter is a loss happening right now.",
+ ref:"Ref 2 · 4.9–8.9 s: pills into the bin · Ref 1 · 14.6 s: the rising counter",
+ tx:["continuous","same overhead shot into 04"]},
+{act:1,n:"04",t:"7.00–8.40",role:"Agitation",vo:"“And the queue keeps growing.”",
+ frame:`<div class="frame" style="background:#CFC6B8">
+   ${slip(-4,8,40,-18)}${slip(60,4,38,14)}${slip(10,46,38,9)}${slip(52,44,40,-12)}${slip(24,14,52,3)}
+   <div class="fpill" style="right:3cqw;top:3cqw;display:flex;gap:1cqw;align-items:center"><span class="label">Patients waiting</span><span style="font-size:2.6cqw;font-weight:800;font-variant-numeric:tabular-nums">27</span></div>
+   <div class="cap" style="left:5cqw;bottom:6cqw;font-size:4cqw;background:rgba(255,255,255,.9);padding:.8cqw 2cqw;border-radius:9999px">the queue keeps <span style="color:#007BFF">growing</span></div>
+   <div class="note">push 104→180% · ease-in-quint</div></div>`,
+ motion:"Slips fly in from every edge every 0.25 s and stack toward the lens. The counter races to 27 and the camera push accelerates, until one slip fills the frame.",
+ why:"Things flying in and stacking read as overload. The acceleration makes the viewer feel the queue before anything else changes.",
+ ref:"Concept library: “flying in and stacking”",
+ tx:["T4 zoom-through","into one ink stroke · cut 8.40 · 12 f"]},
+{act:1,n:"05",t:"8.40–9.00",role:"Breath",vo:"(silence)",voNone:true,
+ frame:`<div class="frame paper">
+   <svg class="abs" style="left:28cqw;top:30cqw;width:44cqw;height:20cqw" viewBox="0 0 220 100"><path class="scrawl" stroke-width="5" d="M10 60c20-50 40-50 36-14s-30 34 6 8 50-40 66-4 30-8 50-14 26 10 44 0"/></svg>
+   <div class="note">music stops · 0.6 s hold</div></div>`,
+ motion:"A deliberate hold on a single ink stroke. Only the paper grain shimmers.",
+ why:"After eight seconds of speed, silence resets attention and the viewer leans in before the answer.",
+ ref:"Ref 1 · 35–36.5 s: the “CLOSE” hold before the reveal",
+ tx:["T7 morph ★","the stroke itself · 9.00–10.80"]},
+{act:1,n:"06",t:"9.00–11.00",role:"Hero transition",hero:true,vo:"“Now imagine it… crystal clear.”",
+ frame:`<div class="frame grid-bg">
+   <svg class="abs" style="left:8cqw;top:10cqw;width:30cqw;height:14cqw" viewBox="0 0 220 100"><path stroke="url(#g-blue)" fill="none" stroke-width="5" stroke-linecap="round" d="M10 60c20-30 40-30 50-14s30 10 60 2 40 0 90-2"/></svg>
+   <div class="fcard" style="left:34cqw;top:14cqw;width:52cqw;height:40cqw;padding:2.4cqw 3cqw;display:grid;gap:1.25cqw;align-content:start">
+     ${["Patient","Diagnosis","Medicines","Dose","Advice","Signature"].map((l,i)=>`<div style="display:grid;grid-template-columns:12cqw 1fr;align-items:center;gap:1.4cqw"><span class="label">${l}</span><i style="display:block;height:.55cqw;border-radius:9999px;background:linear-gradient(90deg,#007BFF,#00BFFF);opacity:${1-i*.08}"></i></div>`).join('')}
+   </div>
+   <div class="abs" style="left:14cqw;top:30cqw;font:600 1.4cqw var(--ff);color:#475569;width:18cqw;line-height:1.35">The ink stroke turns blue, untangles, and snaps into 6 grid rows, one every half-beat</div>
+   <div class="note">paper dissolves into the blueprint grid</div></div>`,
+ motion:"The stroke lifts off the paper, turns from ink to the blue gradient and straightens (a path tween, 18 f, ease-in-out-quint with a slight overshoot). The paper fibres dissolve into the site's blue grid. The line copies into six rows that snap in on half-beats, and a white card forms around them. The camera rotates −4°→0°.",
+ why:"The strongest launch move: the problem object turns into the product. Chaos becomes order with one line and no words. This is the most important cut in the film.",
+ ref:"Ref 2 · 8.9–11.2 s: “Then clarity enters” (the flood)",
+ tx:["continuous","riser → bass hit at 11.0"]},
+{act:1,n:"07",t:"11.00–12.80",role:"Reveal",vo:"“Meet MediCare, by Druti IT.”",
+ frame:`<div class="frame grid-bg">
+   <div class="fpill" style="left:50%;top:6cqw;transform:translateX(-50%);color:#007BFF">MediCare Telehealth &amp; EHR</div>
+   <div class="fcard" style="left:24cqw;top:16cqw;width:52cqw;height:31cqw;border-radius:1.4cqw 1.4cqw .4cqw .4cqw;border:.6cqw solid #0F172A;padding:2cqw;display:grid;gap:1cqw;align-content:start;overflow:hidden">
+     ${["Patient","Diagnosis","Medicines","Dose"].map(l=>`<div style="display:grid;grid-template-columns:10cqw 1fr;gap:1cqw;align-items:center"><span class="label" style="font-size:1cqw">${l}</span><i style="display:block;height:.45cqw;border-radius:9999px;background:linear-gradient(90deg,#007BFF,#00BFFF)"></i></div>`).join('')}
+     <div class="abs" style="inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%)"></div>
+   </div>
+   <div class="abs" style="left:20cqw;top:47cqw;width:60cqw;height:1.6cqw;border-radius:0 0 1.6cqw 1.6cqw;background:#CBD5E1"></div>
+   <div class="abs" style="left:50%;bottom:2.6cqw;transform:translateX(-50%);display:flex;align-items:center;gap:1cqw;font-weight:800;font-size:2.4cqw">${logo(3.4)}<span>by <span class="kwg">Druti IT</span></span></div>
+   <div class="note" style="right:1cqw;bottom:6.5cqw">light sweep on the beat 11.0</div></div>`,
+ motion:"A light sweep crosses the card on the bass hit. The camera pulls back 100→62% to show it as a laptop screen floating on the grid. The product pill drops in with overshoot on 11.5.",
+ why:"The product arrives as the result of the transformation, not as a cold logo.",
+ ref:"Ref 1 · 64.7 s: the logo forms after the action",
+ tx:["continuous","reframe: laptop slides to the left half"]},
+{act:1,n:"08",t:"12.80–15.00",role:"Promise + open loop",vo:"“Under a minute. Watch the clock.”",
+ frame:`<div class="frame grid-bg">
+   <div class="fcard" style="left:6cqw;top:16cqw;width:38cqw;height:23cqw;border:.5cqw solid #0F172A;padding:1.6cqw;display:grid;gap:.9cqw;align-content:start">
+     ${[1,2,3,4].map(()=>`<i style="display:block;height:.45cqw;border-radius:9999px;background:linear-gradient(90deg,#007BFF,#00BFFF)"></i>`).join('')}</div>
+   <div class="abs" style="left:3cqw;top:39cqw;width:44cqw;height:1.4cqw;border-radius:0 0 1.4cqw 1.4cqw;background:#CBD5E1"></div>
+   <div class="cap" style="left:52cqw;top:20cqw;font-size:5cqw">One prescription.<br><span class="kwg">Under a minute.</span></div>
+   <div class="fpill watch" style="top:3cqw"><span class="ring"></span>00:00</div>
+   ${cursor(24,25)}
+   <div class="note">stopwatch stays until 46.5 s</div></div>`,
+ motion:"The laptop moves left and the promise rises word by word on the right. The stopwatch pill drops into the top-right corner, pulses on 14.0, and the camera dives into the screen at 14.5.",
+ why:"An open loop: the viewer now has a reason to stay until the clock stops. It works like a progress bar for attention.",
+ ref:"Ref 2 · 2.9–4.3 s: a sentence that makes you wait for the end",
+ tx:["T4 zoom-through","into the laptop screen · cut 15.00 · 15 f"]},
+/* ---------------- ACT 2 ---------------- */
+{act:2,n:"09",t:"15.00–20.00",role:"Step 1",vo:"“Step one: open your patient. History and allergies, already there.”",
+ frame:`<div class="frame grid-bg">${hud(1,"Open patient","00:04")}
+   <div class="field on abs" style="left:10cqw;top:12cqw;width:42cqw">⌕&nbsp; Rahim<span style="color:#007BFF">|</span></div>
+   <div class="fcard" style="left:10cqw;top:20cqw;width:42cqw;padding:1cqw 0;font-size:1.6cqw">
+     <div style="padding:.8cqw 1.6cqw;background:#EFF6FF;font-weight:700">Rahim Uddin · 42 · M</div>
+     <div style="padding:.8cqw 1.6cqw" class="dim">Rahima Khatun · 35 · F</div><div style="padding:.8cqw 1.6cqw" class="dim">Rahim Ahmed · 61 · M</div></div>
+   <div class="fcard" style="left:56cqw;top:12cqw;width:36cqw;padding:2cqw;display:grid;gap:1.2cqw">
+     <div style="font-weight:800;font-size:2.4cqw">Rahim Uddin</div>
+     <div class="label">42 y · Male · Last visit 12 Oct</div>
+     <div style="display:flex;gap:1cqw;flex-wrap:wrap"><span class="chip ink">BP 128/82</span><span class="chip ink">72 kg</span></div>
+     <span class="chip" style="justify-self:start">⚠ Allergy: Penicillin</span></div>
+   ${cursor(24,22)}
+   <div class="note">UI rebuild · [confirm screens]</div></div>`,
+ motion:"The cursor clicks the search bar and types “Rahim” one letter every 2 f. The results stagger 3 f apart, the patient card slides up 40 px (12 f, ease-out-quint), and the allergy chip pops on the beat at 18.0. A slow push 100→106%.",
+ why:"Start where the doctor starts. “Already there” answers the hook pill “Notes rewritten.”",
+ ref:"Ref 2 · 15.8 s: the cursor as the protagonist",
+ tx:["T11 cursor-led","click “＋ New prescription” · 20.00"]},
+{act:2,n:"10",t:"20.00–25.00",role:"Step 2",vo:"“Two: add symptoms and diagnosis. Just start typing.”",
+ frame:`<div class="frame grid-bg">${hud(2,"Symptoms &amp; diagnosis","00:09")}
+   <div class="fcard" style="left:10cqw;top:11cqw;width:80cqw;height:40cqw;padding:2.4cqw;display:grid;gap:1.6cqw;align-content:start">
+     <span class="label">Complaints</span>
+     <div style="display:flex;gap:1cqw;flex-wrap:wrap;align-items:center"><span class="chip">Fever · 3 days</span><span class="chip">Dry cough</span><span class="field on" style="padding:.6cqw 1.2cqw;font-size:1.6cqw">he|</span></div>
+     <div class="fcard" style="position:relative;width:30cqw;margin-left:24cqw;margin-top:-1cqw;padding:.6cqw 0;font-size:1.5cqw"><div style="padding:.6cqw 1.4cqw;background:#EFF6FF;font-weight:600">Headache</div><div style="padding:.6cqw 1.4cqw" class="dim">Heartburn</div></div>
+     <span class="label">Diagnosis</span>
+     <div><span class="chip">Viral fever</span></div></div>
+   ${cursor(48,26)}
+   <div class="note">chips pop on 21.0 · 22.0 · 23.5</div></div>`,
+ motion:"Type “fev”, pick the suggestion, press Enter and the chip pops (0→104→100%). The same for “cou” and the diagnosis. Each chip lands on a beat.",
+ why:"Autocomplete is shown, never explained. One feature, one visual proof.",
+ ref:"Ref 2 · 11–15 s: one item per beat",
+ tx:["T4 zoom-through","into the blue “＋ Add medicine” button · 25.00 · 14 f"]},
+{act:2,n:"11",t:"25.00–32.00",role:"Step 3 · core",vo:"“Three: pick medicines from the built-in database, and set the dose in three taps.”",
+ frame:`<div class="frame grid-bg">${hud(3,"Medicines &amp; dose","00:14")}
+   <div class="fcard" style="left:6cqw;top:11cqw;width:40cqw;padding:2cqw;display:grid;gap:1.2cqw">
+     <div class="field">⌕&nbsp; para</div>
+     <div style="font-size:1.7cqw;font-weight:700;background:#EFF6FF;border-radius:.8cqw;padding:1cqw 1.2cqw">Paracetamol 500 mg <span class="label" style="font-size:1.1cqw">Tablet</span></div>
+     <div style="font-size:1.7cqw;padding:0 1.2cqw" class="dim">Paracetamol 120 mg/5 ml <span class="label" style="font-size:1.1cqw">Syrup</span></div></div>
+   <div class="fcard" style="left:50cqw;top:11cqw;width:44cqw;padding:2cqw;display:grid;gap:1.4cqw;box-shadow:0 0 0 .6cqw var(--f-glow),0 1cqw 3cqw rgba(15,23,42,.08)">
+     <span class="label">Dose</span>
+     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;text-align:center">
+       ${[["Morning","1",1],["Noon","0",0],["Night","1",1]].map(([l,v,on])=>`<div style="border-radius:1cqw;padding:1cqw 0;border:.2cqw solid ${on?'#007BFF':'#E2E8F0'};background:${on?'#007BFF':'#fff'};color:${on?'#fff':'#0F172A'}"><div style="font-size:3.4cqw;font-weight:800">${v}</div><div style="font-size:1.2cqw;font-weight:600;opacity:.85">${l}</div></div>`).join('')}
+     </div>
+     <div style="font-size:2.6cqw;font-weight:800;text-align:center;font-variant-numeric:tabular-nums">1 + 0 + 1</div>
+     <div style="display:flex;gap:1cqw;justify-content:center"><span class="chip">After meal</span><span class="chip ink">5 days ±</span></div></div>
+   <div class="fpill" style="left:58cqw;bottom:2.4cqw;color:#007BFF">3 taps ✓</div>
+   ${cursor(84,23)}
+   <div class="note" style="right:auto;left:1.6cqw">taps on 28.0 · 28.5 · 29.0</div></div>`,
+ motion:"Search “para” and select the tablet. In the dose builder, three taps land on three beats; each tap gets a 2 f bump and a blue ripple, and “1 + 0 + 1” builds as they land. The row slides into the list, then a second medicine adds itself in 0.5 s.",
+ why:"“1 + 0 + 1” is how doctors in Bangladesh write a dose, so they recognise it instantly. Three taps on three beats let the viewer feel how few taps it takes.",
+ ref:"Ref 1 · 4.3–7.4 s: one event per stressed word",
+ confirm:"Confirm the medicine database (brand or generic names) and how dose input really works.",
+ tx:["T11 cursor-led","click “Next: Advice” · 32.00"]},
+{act:2,n:"12",t:"32.00–37.00",role:"Step 4",vo:"“Four: tests, advice, and a follow-up date.”",
+ frame:`<div class="frame grid-bg">${hud(4,"Tests · advice · follow-up","00:21")}
+   ${[["Tests",`<span class="chip">CBC</span>`],["Advice",`<span class="chip ink">Rest</span><span class="chip ink">Drink plenty of water</span>`],["Follow-up",`<div style="font-size:3.6cqw;font-weight:800">7 Dec</div><span class="label">+7 days</span>`]].map(([h,b],i)=>`<div class="fcard" style="left:${6+i*30}cqw;top:${15+i*1.5}cqw;width:27cqw;height:30cqw;padding:2.2cqw;display:grid;gap:1.2cqw;align-content:start"><span class="label">${h}</span><div style="display:flex;flex-wrap:wrap;gap:.8cqw;align-items:baseline">${b}</div></div>`).join('')}
+   ${cursor(82,36)}
+   <div class="note">cards rise on 32.5 · 33.0 · 33.5</div></div>`,
+ motion:"Three mini cards rise into one row on consecutive beats (12 f each). The date picker flips to 7 Dec.",
+ why:"Three small features inside one beat-group keep the pace up without new scenes.",
+ ref:"Ref 2 · 11–15 s: several items inside one object",
+ tx:["T11 cursor-led","click “Preview” · 37.00"]},
+{act:2,n:"13",t:"37.00–42.00",role:"Step 5 · payoff",vo:"“Five: preview, and sign it digitally.”",
+ frame:`<div class="frame grid-bg">${hud(5,"Preview &amp; sign","00:26")}
+   <div class="fcard" style="left:28cqw;top:9cqw;width:44cqw;height:50cqw;border-radius:.6cqw;padding:2.2cqw 2.6cqw;display:grid;gap:.9cqw;align-content:start;font-size:1.3cqw">
+     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:.15cqw solid #E2E8F0;padding-bottom:.8cqw"><b style="font-size:1.7cqw">City Care Clinic</b><span class="label" style="font-size:1cqw">Dr. A. Rahman · Reg. ——</span></div>
+     <div class="label" style="font-size:1cqw">Rahim Uddin · 42 · M · 30 Nov 2026</div>
+     <div style="font:italic 700 2.6cqw Georgia,serif">Rx</div>
+     <div><b>Paracetamol 500 mg</b> · 1 + 0 + 1 · after meal · 5 days</div>
+     <div><b>Cetirizine 10 mg</b> · 0 + 0 + 1 · 7 days</div>
+     <div class="dim">Tests: CBC · Advice: rest, fluids · Follow-up: 7 Dec</div>
+     <svg style="width:16cqw;height:5cqw;margin-left:auto;margin-top:1.4cqw" viewBox="0 0 220 70"><path stroke="url(#g-blue)" fill="none" stroke-width="5" stroke-linecap="round" d="M8 50c16-40 30-44 26-14s-20 26 6 6 34-30 46-4 20-6 34-10 30 8 80-6"/></svg>
+   </div>
+   <div class="fpill" style="left:58cqw;top:51cqw;color:#007BFF;font-size:1.5cqw">✓ Digitally signed · 10:42</div>
+   <div class="note" style="right:auto;left:1.6cqw">same framing as beat 01 → before / after</div></div>`,
+ motion:"The A4 page slides up from the editor (16 f). The signature draws over 20 f in the blue gradient, the same stroke that untangled in beat 06. The “signed” pill pops on the beat at 40.0, and the camera pushes in to the signature.",
+ why:"This pays off the metaphor. Beat 01 was a scrawl; this is a clean page in the same framing. The only handwriting left is the signature, and it is digital (the site's own feature: “digital prescription signing”).",
+ ref:"Concept library: before → after match cut",
+ confirm:"Clinic header, the doctor's registration-number field and the page layout.",
+ tx:["T11 cursor-led","click the blue “Send” · 42.00"]},
+{act:2,n:"14",t:"42.00–47.00",role:"Step 6 · loop closes",vo:"“Six: send. Straight to the pharmacy, and to your patient's phone.”",
+ frame:`<div class="frame grid-bg">${hud(6,"Send","00:31")}
+   <svg class="abs" style="left:0;top:0;width:100%;height:100%" viewBox="0 0 160 90" preserveAspectRatio="none"><path d="M80 47 C 60 47, 50 40, 34 40" stroke="url(#g-blue)" stroke-width=".7" fill="none"/><path d="M80 47 C 100 47, 108 40, 124 40" stroke="url(#g-blue)" stroke-width=".7" fill="none"/></svg>
+   <div class="fcard" style="left:44cqw;top:40cqw;width:12cqw;height:15cqw;border-radius:.6cqw;display:grid;place-items:center;font:italic 700 3cqw Georgia,serif;color:#007BFF;box-shadow:0 0 0 .6cqw var(--f-glow)">Rx</div>
+   <div class="fcard" style="left:4cqw;top:30cqw;width:24cqw;padding:1.6cqw;display:grid;gap:.6cqw"><span class="label">Pharmacy dispensary</span><b style="font-size:1.8cqw">Received ✓</b><span style="font-size:1.4cqw;color:#475569">Queue #12 · ready to dispense</span></div>
+   <div class="abs" style="left:72cqw;top:22cqw;width:17cqw;height:32cqw;border-radius:2.4cqw;background:#0F172A;padding:1cqw"><div style="background:#fff;border-radius:1.6cqw;height:100%;padding:1.4cqw;display:grid;align-content:start;gap:.8cqw"><span class="label" style="font-size:.9cqw">SMS · now</span><div style="font-size:1.3cqw;background:#EFF6FF;border-radius:1cqw;padding:1cqw">Your prescription from Dr. A. Rahman is ready. <b style="color:#007BFF">View PDF</b></div></div></div>
+   <div class="note">stopwatch freezes 00:31 on 46.5 s · confirm chime</div></div>`,
+ motion:"The page shrinks into a token. Two blue paths draw out to the pharmacy panel and the phone (18 f each), and each panel pops on arrival. At 46.5 the stopwatch freezes at 00:31 and the last progress segment fills.",
+ why:"Makes the site's “pharmacy dispensary sync” visible and closes the open loop from 13 s.",
+ ref:"Concept library: path tracing means “it links everything”",
+ tx:["T4 zoom-through","into “00:31” · 47.00 · 12 f"]},
+/* ---------------- ACT 3 ---------------- */
+{act:3,n:"15",t:"47.00–50.00",role:"Proof",vo:"“Readable. Signed. Synced.”",
+ frame:`<div class="frame grid-bg">
+   <div class="abs" style="left:50%;top:50%;transform:translate(-50%,-50%);display:grid;gap:1.6cqw">
+     ${["Readable.","Signed.","Synced."].map(w=>`<div style="display:flex;align-items:center;gap:2cqw;font-weight:800;letter-spacing:-.03em;font-size:5.6cqw;line-height:1"><span style="width:4.6cqw;height:4.6cqw;border-radius:50%;background:linear-gradient(135deg,#007BFF,#00BFFF);display:grid;place-items:center;color:#fff;font-size:2.4cqw">✓</span><span class="kwg">${w}</span></div>`).join('')}
+   </div>
+   <div class="note">one word per beat · answers the 3 hook pains</div></div>`,
+ motion:"Three words land one per beat and stack, each with a check chip.",
+ why:"Answers the three hook pains in order: misread becomes readable, rewritten becomes signed and saved, lost becomes synced.",
+ ref:"Ref 2 · 33.5–36 s: “More reach / retention / trust”",
+ tx:["T4 zoom-through","into the “Synced” chip · 50.00 · 12 f"]},
+{act:3,n:"16",t:"50.00–52.50",role:"Proof · telehealth",vo:"“Even inside a video consultation.”",
+ frame:`<div class="frame grid-bg">
+   <div class="fcard" style="left:5cqw;top:9cqw;width:60cqw;height:40cqw;padding:1.2cqw;background:#0F172A;border-color:#0F172A;display:grid;grid-template-columns:1fr 1fr;gap:1cqw">
+     <div style="border-radius:1cqw;background:linear-gradient(160deg,#334155,#1E293B);position:relative"><span class="label" style="position:absolute;left:1cqw;bottom:1cqw;color:#E2E8F0;font-size:1cqw">Dr. A. Rahman</span></div>
+     <div style="border-radius:1cqw;background:linear-gradient(160deg,#475569,#334155);position:relative"><span class="label" style="position:absolute;left:1cqw;bottom:1cqw;color:#E2E8F0;font-size:1cqw">Rahim Uddin</span></div></div>
+   <div class="fcard" style="left:67cqw;top:9cqw;width:28cqw;height:40cqw;padding:1.8cqw;display:grid;gap:1cqw;align-content:start"><span class="label">Prescription</span>${[1,2,3,4].map(()=>`<i style="display:block;height:.45cqw;border-radius:9999px;background:linear-gradient(90deg,#007BFF,#00BFFF)"></i>`).join('')}<svg style="width:12cqw;height:4cqw;margin-top:1cqw" viewBox="0 0 220 70"><path stroke="url(#g-blue)" fill="none" stroke-width="6" stroke-linecap="round" d="M8 50c16-40 30-44 26-14s-20 26 6 6 34-30 46-4 20-6 34-10 30 8 80-6"/></svg></div>
+   <div class="fpill" style="left:8cqw;top:51cqw;color:#007BFF">HIPAA-compliant</div>
+   <div class="fpill" style="left:30cqw;top:51cqw">Encrypted video</div>
+   <div class="note">site claims only</div></div>`,
+ motion:"A telehealth call window with the prescription panel docked beside it. The two claim pills pop on consecutive beats.",
+ why:"Extra value straight from the site (“real-time WebRTC encrypted video consultations”, “HIPAA-compliant”): the same flow works in telehealth.",
+ ref:"Ref 1 · 41–57 s: process shown as UI, not stock",
+ tx:["T7 morph","the signature stroke becomes the wordmark underline · 52.50 · 16 f"]},
+{act:3,wide:true,n:"17–18",t:"52.50–60.00",role:"Lock-up + CTA · hold 3 s",vo:"“MediCare, by Druti IT. Book your free consultation at drutiit.com.”",
+ frame:`<div class="frame grid-bg">
+   <div class="fpill" style="left:50%;top:5cqw;transform:translateX(-50%);color:#007BFF;font-size:1.6cqw">MediCare Telehealth &amp; EHR</div>
+   <div class="abs" style="left:50%;top:13cqw;transform:translateX(-50%);display:flex;align-items:center;gap:2cqw">${logo(9)}<div style="font-weight:800;font-size:7.4cqw;letter-spacing:-.04em;line-height:1"><span class="kwg">Druti IT</span><svg style="display:block;width:100%;height:1.6cqw" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 12c60-8 140-10 292-4" stroke="url(#g-blue)" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div></div>
+   <div class="abs" style="left:0;right:0;top:31cqw;text-align:center;font-weight:700;font-size:2.6cqw;letter-spacing:-.02em">Engineering <span class="kwg">High Velocity</span> Digital Solutions</div>
+   <div class="abs" style="left:50%;top:38.5cqw;transform:translateX(-50%);display:grid;justify-items:center;gap:1.2cqw"><span class="btn">Free Consultation</span><span style="font-size:1.7cqw;font-weight:600;color:#475569">drutiit.com</span></div>
+   ${cursor(56,42)}
+   <div class="note">logo hit 53.0 · click 56.0 · hold to 60.0</div></div>`,
+ motion:"The symbol scales 90→100% with a light sweep, and the wordmark rises behind its blue underline (the stroke from beat 16). The button rises on 54.5 and the cursor clicks it on 56.0. Then a 3 s hold with a slow 100→103% push.",
+ why:"Ends on the site's own tagline and CTA (“Free Consultation”), held long enough to read, as both references do.",
+ ref:"Ref 1 · 64.7–68.8 s: “Book a Call” chip, then the logo · Ref 2 · 44–47 s: the CTA chip click",
+ confirm:"A high-resolution or SVG logo is needed.",
+ tx:["end","music resolves 57.5 · ring-out"]}
+];
+
+const card=b=>`<article class="card${b.hero?' hero':''}${b.wide?' wide':''}">
+  ${b.frame}
+  <div class="c-body">
+    <div class="c-top"><span class="pill" style="font-family:var(--mono);font-size:12px">${b.n}</span><span class="time">${b.t} s</span><span class="role">${b.role}${b.hero?' ★':''}</span></div>
+    <p class="vo${b.voNone?' none':''}">${b.vo}</p>
+    <dl><dt>Motion</dt><dd>${b.motion}</dd><dt>Why</dt><dd>${b.why}</dd>${b.confirm?`<dt>Confirm</dt><dd class="confirm">${b.confirm}</dd>`:''}</dl>
+    <div class="ref">From the references: ${b.ref}</div>
+    <div class="tx"><span class="muted">Out →</span><span class="t">${b.tx[0]}</span><span>${b.tx[1]}</span></div>
+  </div></article>`;
+for(const a of [1,2,3]) document.getElementById('act'+a).innerHTML=beats.filter(b=>b.act===a).map(card).join('');
+
+/* chain */
+document.getElementById('chain').innerHTML=beats.map((b,i)=>`<span class="n">${b.n}</span>${i<beats.length-1?`<span class="a">→ <b>${b.tx[0].split(' ')[0]}</b> →</span>`:''}`).join('');
+
+/* script */
+const script=[["0.10–1.10","Can you read this?","Can you <b>READ</b> this?"],["1.55–2.90","Neither can your pharmacist.","Neither can your <b>PHARMACIST</b>."],["3.20–6.30","Misread doses. Lost slips. Notes rewritten. Again.","3 pills land on the beat"],["7.00–8.40","And the queue keeps growing.","PATIENTS WAITING 12 → <b>27</b>"],["8.40–9.00","(silence)","one ink stroke"],["9.00–10.80","Now imagine it… crystal clear.","the scribble becomes 6 rows"],["11.00–12.40","Meet MediCare, by Druti IT.","MediCare Telehealth &amp; EHR · by <b>Druti IT</b>"],["12.80–15.00","Under a minute. Watch the clock.","One prescription. <b>UNDER A MINUTE.</b> · 00:00"],["15.20–19.40","Step one: open your patient. History and allergies, already there.","STEP 1/6 · Open <b>PATIENT</b>"],["20.00–24.00","Two: add symptoms and diagnosis. Just start typing.","STEP 2/6 · Symptoms &amp; <b>DIAGNOSIS</b>"],["25.00–31.00","Three: pick medicines from the built-in database, and set the dose in three taps.","STEP 3/6 · <b>MEDICINES</b> &amp; dose · 3 taps"],["32.00–35.50","Four: tests, advice, and a follow-up date.","STEP 4/6 · <b>FOLLOW-UP</b>"],["37.00–40.50","Five: preview, and sign it digitally.","STEP 5/6 · Preview &amp; <b>SIGN</b>"],["42.00–46.50","Six: send. Straight to the pharmacy, and to your patient's phone.","STEP 6/6 · <b>SEND</b> · 00:31"],["47.20–49.40","Readable. Signed. Synced.","<b>READABLE. SIGNED. SYNCED.</b>"],["50.00–52.00","Even inside a video consultation.","HIPAA-compliant · <b>VIDEO CONSULTATION</b>"],["53.00–57.50","MediCare, by Druti IT. Book your free consultation at drutiit.com.","Engineering <b>HIGH VELOCITY</b> Digital Solutions · Free Consultation"]];
+document.getElementById('script').innerHTML=script.map(r=>`<tr><td class="t">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+/* 15 s timeline */
+const evs=[[0,"pen moving · beat 1",0],[.5,"pull-back",1],[1.5,"whip → pharmacist",0],[2.5,"“?” pops",1],[3,"pill 1",0],[4,"pill 2",1],[5,"pill 3",0],[6,"counter ticks",1],[7,"slips fly in",0],[8.4,"SILENCE",1],[9.5,"stroke untangles",0],[10.5,"rows snap",1],[11,"bass hit · reveal",0],[12.2,"product pill",1],[13.5,"stopwatch",0],[14.5,"dive in",1]];
+const pct=t=>(t/15*100).toFixed(2)+'%';
+document.getElementById('tl').innerHTML=`<div class="tl-acts"><div class="ink">Hook</div><div class="ink">Pharmacist</div><div class="ink">3 pains + counter</div><div class="ink">Queue grows</div><div class="sil">·</div><div class="blue">★ Morph</div><div class="blue">Reveal</div><div class="blue">Open loop</div></div>
+ <div class="tl-track">${Array.from({length:16},(_, i)=>`<span class="tick" style="left:${pct(i)}"><b>${i}s</b></span>`).join('')}
+ ${evs.map(([t,l,low])=>`<div class="ev${low?' low':''}${t<8.5?' k':''}" style="left:${pct(Math.min(Math.max(t,.45),14.6))}"><i></i><span>${l}</span></div>`).join('')}</div>`;
+</script>

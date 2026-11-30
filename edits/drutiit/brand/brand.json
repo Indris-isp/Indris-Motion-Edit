@@ -1,0 +1,508 @@
+{
+ "url": "https://drutiit.com/",
+ "title": "DrutiIT - Leading IT Services & Software Solutions in Bangladesh",
+ "meta": {
+  "description": "Transform your business with DrutiIT's cutting-edge IT services and software solutions in Bangladesh. Expert web development, mobile apps, cloud solutions, and enterprise software.",
+  "og_title": "DrutiIT - Leading IT Services & Software Solutions in Bangladesh",
+  "og_description": "Transform your business with DrutiIT's cutting-edge IT services and software solutions in Bangladesh. Expert web development, mobile apps, cloud solutions, and enterprise software.",
+  "og_image": "/assets/images/squre logo - 100 - Druti IT.png",
+  "theme_color": null
+ },
+ "favicon": "https://drutiit.com/assets/images/squre%20logo%20-%20100%20-%20Druti%20IT.png",
+ "colours": {
+  "background": [
+   {
+    "hex": "#f8fafc",
+    "share": 0.476,
+    "saturation": 0.02
+   },
+   {
+    "hex": "#ffffff",
+    "share": 0.39,
+    "saturation": 0
+   },
+   {
+    "hex": "#020617",
+    "share": 0.043,
+    "saturation": 0.91
+   },
+   {
+    "hex": "#007bff",
+    "share": 0.03,
+    "saturation": 1
+   },
+   {
+    "hex": "#e2e8f0",
+    "share": 0.022,
+    "saturation": 0.06
+   },
+   {
+    "hex": "#00bfff",
+    "share": 0.015,
+    "saturation": 1
+   },
+   {
+    "hex": "#60a5fa",
+    "share": 0.007,
+    "saturation": 0.62
+   },
+   {
+    "hex": "#818cf8",
+    "share": 0.007,
+    "saturation": 0.48
+   }
+  ],
+  "link": [
+   {
+    "hex": "#94a3b8",
+    "share": 0.431,
+    "saturation": 0.2
+   },
+   {
+    "hex": "#007bff",
+    "share": 0.155,
+    "saturation": 1
+   },
+   {
+    "hex": "#334155",
+    "share": 0.138,
+    "saturation": 0.4
+   },
+   {
+    "hex": "#ffffff",
+    "share": 0.138,
+    "saturation": 0
+   },
+   {
+    "hex": "#1e293b",
+    "share": 0.086,
+    "saturation": 0.49
+   },
+   {
+    "hex": "#475569",
+    "share": 0.034,
+    "saturation": 0.32
+   },
+   {
+    "hex": "#0f172a",
+    "share": 0.017,
+    "saturation": 0.64
+   }
+  ],
+  "text": [
+   {
+    "hex": "#475569",
+    "share": 0.428,
+    "saturation": 0.32
+   },
+   {
+    "hex": "#0f172a",
+    "share": 0.202,
+    "saturation": 0.64
+   },
+   {
+    "hex": "#334155",
+    "share": 0.11,
+    "saturation": 0.4
+   },
+   {
+    "hex": "#94a3b8",
+    "share": 0.077,
+    "saturation": 0.2
+   },
+   {
+    "hex": "#ffffff",
+    "share": 0.053,
+    "saturation": 0
+   },
+   {
+    "hex": "#007bff",
+    "share": 0.046,
+    "saturation": 1
+   },
+   {
+    "hex": "#64748b",
+    "share": 0.036,
+    "saturation": 0.28
+   },
+   {
+    "hex": "#dbeafe",
+    "share": 0.018,
+    "saturation": 0.14
+   }
+  ],
+  "border": [
+   {
+    "hex": "#e2e8f0",
+    "share": 0.772,
+    "saturation": 0.06
+   },
+   {
+    "hex": "#cbd5e1",
+    "share": 0.09,
+    "saturation": 0.1
+   },
+   {
+    "hex": "#bfdbfe",
+    "share": 0.051,
+    "saturation": 0.25
+   },
+   {
+    "hex": "#e5e7eb",
+    "share": 0.049,
+    "saturation": 0.03
+   },
+   {
+    "hex": "#1e293b",
+    "share": 0.037,
+    "saturation": 0.49
+   }
+  ],
+  "button_bg": [
+   {
+    "hex": "#007bff",
+    "share": 0.839,
+    "saturation": 1
+   },
+   {
+    "hex": "#1e293b",
+    "share": 0.114,
+    "saturation": 0.49
+   },
+   {
+    "hex": "#0f172a",
+    "share": 0.047,
+    "saturation": 0.64
+   }
+  ],
+  "button_text": [
+   {
+    "hex": "#ffffff",
+    "share": 0.953,
+    "saturation": 0
+   },
+   {
+    "hex": "#cbd5e1",
+    "share": 0.047,
+    "saturation": 0.1
+   }
+  ],
+  "icon": [
+   {
+    "hex": "#94a3b8",
+    "share": 0.833,
+    "saturation": 0.2
+   },
+   {
+    "hex": "#ffffff",
+    "share": 0.167,
+    "saturation": 0
+   }
+  ],
+  "accent_candidates": [
+   {
+    "hex": "#007bff",
+    "score": 2.748
+   },
+   {
+    "hex": "#1e293b",
+    "score": 0.48
+   },
+   {
+    "hex": "#0f172a",
+    "score": 0.363
+   },
+   {
+    "hex": "#334155",
+    "score": 0.248
+   },
+   {
+    "hex": "#020617",
+    "score": 0.043
+   }
+  ]
+ },
+ "css_variables": {
+  "--electric-blue": "#007BFF",
+  "--light-bg": "#F8FAFC",
+  "--dark-text": "#0F172A",
+  "--muted-text": "#475569",
+  "--border-light": "#E2E8F0",
+  "--blue-glow": "rgba(0, 123, 255, .2)"
+ },
+ "gradients": [
+  "linear-gradient(to right, rgb(0, 123, 255), rgb(0, 191, 255))",
+  "linear-gradient(to right bottom, rgb(248, 250, 252), rgba(239, 246, 255, 0.4), rgb(241, 245, 249))",
+  "linear-gradient(rgb(0, 123, 255) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgb(0, 123, 255) 1px, rgba(0, 0, 0, 0) 1px)",
+  "linear-gradient(to right bottom, rgb(248, 250, 252), rgba(239, 246, 255, 0.1), rgb(241, 245, 249))",
+  "linear-gradient(to right bottom, rgba(248, 250, 252, 0.5), rgba(239, 246, 255, 0.2), rgba(241, 245, 249, 0.5))",
+  "linear-gradient(to right, rgb(147, 51, 234), rgb(0, 123, 255))",
+  "linear-gradient(to right, rgb(29, 78, 216), rgb(0, 123, 255), rgb(55, 48, 163))",
+  "linear-gradient(to right, rgb(255, 255, 255), rgb(241, 245, 249), rgb(125, 211, 252))"
+ ],
+ "fonts": {
+  "heading": [
+   {
+    "family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+    "weight": "700",
+    "sizes": {
+     "30px": 3,
+     "24px": 12,
+     "20px": 6,
+     "36px": 4,
+     "14px": 3
+    },
+    "letterSpacing": "-0.75px",
+    "textTransform": "none",
+    "lineHeight": "36px",
+    "count": 28,
+    "sample": "500+"
+   },
+   {
+    "family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+    "weight": "900",
+    "sizes": {
+     "24px": 6
+    },
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "lineHeight": "32px",
+    "count": 6,
+    "sample": "Druti IT"
+   },
+   {
+    "family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+    "weight": "800",
+    "sizes": {
+     "36px": 1
+    },
+    "letterSpacing": "-0.9px",
+    "textTransform": "none",
+    "lineHeight": "40px",
+    "count": 1,
+    "sample": "Have an ambitious project in mind? Let's build it."
+   }
+  ],
+  "body": [
+   {
+    "family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+    "weight": "400",
+    "sizes": {
+     "20px": 4,
+     "14px": 32,
+     "18px": 1,
+     "16px": 7
+    },
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "lineHeight": "28px",
+    "count": 44,
+    "sample": "We build blazing-fast web applications, mobile experiences, and enterprise solut"
+   },
+   {
+    "family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+    "weight": "600",
+    "sizes": {
+     "14px": 30,
+     "16px": 7,
+     "18px": 2
+    },
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "lineHeight": "20px",
+    "count": 39,
+    "sample": "Home"
+   },
+   {
+    "family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+    "weight": "700",
+    "sizes": {
+     "14px": 4,
+     "16px": 3
+    },
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "lineHeight": "20px",
+    "count": 7,
+    "sample": "View Shared Hosting Plans"
+   }
+  ],
+  "caption": [
+   {
+    "family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+    "weight": "600",
+    "sizes": {
+     "12px": 13,
+     "10px": 18
+    },
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "lineHeight": "16px",
+    "count": 31,
+    "sample": "Log In"
+   },
+   {
+    "family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+    "weight": "400",
+    "sizes": {
+     "12px": 29,
+     "11px": 1
+    },
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "lineHeight": "16px",
+    "count": 30,
+    "sample": "API-First Microservices Architecture"
+   },
+   {
+    "family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+    "weight": "700",
+    "sizes": {
+     "12px": 22
+    },
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "lineHeight": "16px",
+    "count": 22,
+    "sample": "Free Consultation"
+   }
+  ],
+  "display": [
+   {
+    "family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+    "weight": "700",
+    "sizes": {
+     "72px": 3,
+     "48px": 12
+    },
+    "letterSpacing": "-1.8px",
+    "textTransform": "none",
+    "lineHeight": "72px",
+    "count": 15,
+    "sample": "Engineering"
+   }
+  ]
+ },
+ "font_faces_loaded": [],
+ "font_links": [],
+ "radii": [
+  [
+   "12px",
+   44
+  ],
+  [
+   "9999px",
+   32
+  ],
+  [
+   "16px",
+   23
+  ],
+  [
+   "8px",
+   19
+  ],
+  [
+   "24px",
+   14
+  ]
+ ],
+ "shadows": [
+  [
+   "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+   15
+  ],
+  [
+   "rgba(0, 123, 255, 0.35) 0px 4px 14px 0px",
+   6
+  ],
+  [
+   "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+   3
+  ],
+  [
+   "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px",
+   1
+  ]
+ ],
+ "logos": [
+  {
+   "type": "img",
+   "src": "https://drutiit.com/assets/images/squre%20logo%20-%20100%20-%20Druti%20IT.png",
+   "alt": "Druti IT Logo",
+   "w": 44,
+   "h": 44,
+   "error": "Error: apiRequestContext.get: getaddrinfo ENOTFOUND drutiit.com\nCall log:\n\u001b[2m  - → GET https://drutiit.com/assets/image"
+  }
+ ],
+ "copy": {
+  "h1": [
+   "Engineering High Velocity Digital Solutions"
+  ],
+  "h2": [
+   "High-Performance Tech Solutions",
+   "Interactive Client Prototypes",
+   "High-Performance Web & Cloud Hosting",
+   "Bangladesh's Most Trusted Tech Partner",
+   "What Our Clients Say About Us",
+   "Let's Build Something Amazing",
+   "Have an ambitious project in mind? Let's build it."
+  ],
+  "h3": [
+   "Enterprise Web Applications",
+   "Custom ERP & Business Automation",
+   "High-Speed Cloud Hosting & VPS",
+   "Cross-Platform Mobile Applications",
+   "AI Integrations & Autonomous Agents",
+   "Cloud Infrastructure & DevOps CI/CD",
+   "Apex Logistics BD - Automated Supply Chain & Fleet Management",
+   "Pet Shop Bangladesh",
+   "AmarBazar Omni-Channel Commerce & Multi-Vendor Engine",
+   "Ecommerce Front Page",
+   "MediCare Telehealth & Electronic Health Records (EHR)",
+   "DealFlow CRM Software",
+   "Shared Web Hosting",
+   "Cloud VPS Servers",
+   "Contact Information",
+   "SOLUTIONS & SERVICES",
+   "EXPLORE & PORTALS",
+   "SUPPORT & WORKING HOURS"
+  ],
+  "buttons": [
+   "Send Code",
+   "Send Message / Request Consultation",
+   "Top"
+  ],
+  "nav": [
+   "Druti IT",
+   "Home",
+   "Services",
+   "Portfolio",
+   "Hosting",
+   "About",
+   "Testimonials",
+   "Contact",
+   "Blog",
+   "Free Consultation",
+   "Log In",
+   "Register",
+   "Home",
+   "Services",
+   "Portfolio"
+  ],
+  "paragraphs_hero": [
+   "We build blazing-fast web applications, mobile experiences, and enterprise solutions that propel your business forward.",
+   "End-to-end technology services designed to accelerate your business growth",
+   "High-concurrency, transactional web platforms built with Laravel, React, and cloud-native microservices.",
+   "Bespoke corporate management software unifying billing, biometric attendance, payroll, and real-time inventory.",
+   "Managed NVMe Gen4 SSD cloud servers with BDIX connectivity, DDoS mitigation, and 99.9% uptime SLA.",
+   "Native-feeling iOS & Android mobile applications engineered with Capacitor, React Native, and Flutter.",
+   "Model Context Protocol (MCP) servers, enterprise LLM agents, and smart workflow automation.",
+   "Docker containerization, Kubernetes orchestration, automated GitHub Actions pipelines, and 24/7 telemetry.",
+   "Test and interact with our live frontend products. Check out order systems, CRM sales pipelines, or finance ledger tools directly.",
+   "Nationwide supply chain management platform handling 40,000 daily parcel dispatches with GPS tracking, automated driver manifests, and client billing.",
+   "Premium pet food and accessories online store with interactive shopping cart, dynamic product filtering, and persistent order state.",
+   "High-conversion e-commerce platform processing over 250,000 monthly active shoppers with sub-second checkout, bKash/Nagad instant payments, and inventory sync."
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "file": "/root/.claude/uploads/0626d3e4-6c1e-5a97-8aac-354fcfad103c/17506683-From_Klickpin.com-_49_Fresh_Travel_Outfit_Ideas_for_Everyday-pin-id-933934041499199837.mp4",
+ "width": 736,
+ "height": 414,
+ "aspect": 1.778,
+ "fps": 29.97,
+ "duration": 68.78,
+ "shots": 31,
+ "soft_transitions": 2,
+ "avg_shot": 2.22,
+ "median_shot": 2.34,
+ "shortest": 0.23,
+ "longest": 6.01,
+ "words": 170,
+ "wpm": 148.3,
+ "audio_hits": 115,
+ "cuts_on_audio_hits": 12,
+ "cuts_on_words": 17,
+ "pace_per_5s": [
+  {
+   "from": 0.0,
+   "cuts": 3
+  },
+  {
+   "from": 5.0,
+   "cuts": 2
+  },
+  {
+   "from": 10.0,
+   "cuts": 3
+  },
+  {
+   "from": 15.0,
+   "cuts": 1
+  },
+  {
+   "from": 20.0,
+   "cuts": 1
+  },
+  {
+   "from": 25.0,
+   "cuts": 2
+  },
+  {
+   "from": 30.0,
+   "cuts": 2
+  },
+  {
+   "from": 35.0,
+   "cuts": 6
+  },
+  {
+   "from": 40.0,
+   "cuts": 2
+  },
+  {
+   "from": 45.0,
+   "cuts": 2
+  },
+  {
+   "from": 50.0,
+   "cuts": 2
+  },
+  {
+   "from": 55.0,
+   "cuts": 2
+  },
+  {
+   "from": 60.0,
+   "cuts": 2
+  },
+  {
+   "from": 65.0,
+   "cuts": 1
+  }
+ ]
+}

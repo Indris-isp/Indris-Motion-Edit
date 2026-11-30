@@ -1,0 +1,684 @@
+[
+ {
+  "shot": 1,
+  "enters_by": "hard cut",
+  "in": 0.0,
+  "out": 2.336,
+  "dur": 2.336,
+  "avg_motion": 8.45,
+  "luma": 31.8,
+  "colors": [
+   "#08011d",
+   "#6212a1",
+   "#b79fe6"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "Introducing",
+  "words": "Introducing Hellmar.",
+  "frames": {
+   "in": "frames/shot_001_in.jpg",
+   "mid": "frames/shot_001_mid.jpg",
+   "out": "frames/shot_001_out.jpg"
+  }
+ },
+ {
+  "shot": 2,
+  "enters_by": "hard cut",
+  "in": 2.336,
+  "out": 4.304,
+  "dur": 1.969,
+  "avg_motion": 9.43,
+  "luma": 121.7,
+  "colors": [
+   "#998187",
+   "#38302a",
+   "#e1e4de"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "Building",
+  "words": "Building a great product is hard.",
+  "frames": {
+   "in": "frames/shot_002_in.jpg",
+   "mid": "frames/shot_002_mid.jpg",
+   "out": "frames/shot_002_out.jpg"
+  }
+ },
+ {
+  "shot": 3,
+  "enters_by": "hard cut",
+  "in": 4.304,
+  "out": 7.374,
+  "dur": 3.07,
+  "avg_motion": 9.25,
+  "luma": 92.6,
+  "colors": [
+   "#2a2a1f",
+   "#74676e",
+   "#bbafb1"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": "It",
+  "words": "It takes real time, focus, and dedication.",
+  "frames": {
+   "in": "frames/shot_003_in.jpg",
+   "mid": "frames/shot_003_mid.jpg",
+   "out": "frames/shot_003_out.jpg"
+  }
+ },
+ {
+  "shot": 4,
+  "enters_by": "hard cut",
+  "in": 7.374,
+  "out": 8.342,
+  "dur": 0.968,
+  "avg_motion": 10.1,
+  "luma": 198.5,
+  "colors": [
+   "#f0e7fd",
+   "#d291e1",
+   "#9d5cd5"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": "But",
+  "words": "But in 2026,",
+  "frames": {
+   "in": "frames/shot_004_in.jpg",
+   "mid": "frames/shot_004_mid.jpg",
+   "out": "frames/shot_004_out.jpg"
+  }
+ },
+ {
+  "shot": 5,
+  "enters_by": "soft (dissolve/fade/morph)",
+  "in": 8.342,
+  "out": 10.51,
+  "dur": 2.169,
+  "avg_motion": 9.03,
+  "luma": 201.2,
+  "colors": [
+   "#ebe0fd",
+   "#bc72db",
+   "#9230b2"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": null,
+  "words": "2026, the hardest part is distribution.",
+  "frames": {
+   "in": "frames/shot_005_in.jpg",
+   "mid": "frames/shot_005_mid.jpg",
+   "out": "frames/shot_005_out.jpg"
+  }
+ },
+ {
+  "shot": 6,
+  "enters_by": "hard cut",
+  "in": 10.511,
+  "out": 12.913,
+  "dur": 2.402,
+  "avg_motion": 11.76,
+  "luma": 97.7,
+  "colors": [
+   "#323026",
+   "#8a787d",
+   "#dfd6db"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "The",
+  "words": "The moment you can build hype around your product or",
+  "frames": {
+   "in": "frames/shot_006_in.jpg",
+   "mid": "frames/shot_006_mid.jpg",
+   "out": "frames/shot_006_out.jpg"
+  }
+ },
+ {
+  "shot": 7,
+  "enters_by": "hard cut",
+  "in": 12.913,
+  "out": 14.648,
+  "dur": 1.735,
+  "avg_motion": 13.26,
+  "luma": 209.6,
+  "colors": [
+   "#eae0fb",
+   "#b293e6",
+   "#6322c2"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": null,
+  "words": "or make people understand it,",
+  "frames": {
+   "in": "frames/shot_007_in.jpg",
+   "mid": "frames/shot_007_mid.jpg",
+   "out": "frames/shot_007_out.jpg"
+  }
+ },
+ {
+  "shot": 8,
+  "enters_by": "hard cut",
+  "in": 14.648,
+  "out": 16.617,
+  "dur": 1.969,
+  "avg_motion": 5.42,
+  "luma": 97.3,
+  "colors": [
+   "#292820",
+   "#786277",
+   "#c7babf"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": "you",
+  "words": "you are losing your customers.",
+  "frames": {
+   "in": "frames/shot_008_in.jpg",
+   "mid": "frames/shot_008_mid.jpg",
+   "out": "frames/shot_008_out.jpg"
+  }
+ },
+ {
+  "shot": 9,
+  "enters_by": "hard cut",
+  "in": 16.617,
+  "out": 20.387,
+  "dur": 3.77,
+  "avg_motion": 4.91,
+  "luma": 219.0,
+  "colors": [
+   "#f3edfd",
+   "#af62a6",
+   "#c8aae8"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": null,
+  "words": "Lower impressions, higher cake, and rising churn rate.",
+  "frames": {
+   "in": "frames/shot_009_in.jpg",
+   "mid": "frames/shot_009_mid.jpg",
+   "out": "frames/shot_009_out.jpg"
+  }
+ },
+ {
+  "shot": 10,
+  "enters_by": "hard cut",
+  "in": 20.387,
+  "out": 26.393,
+  "dur": 6.006,
+  "avg_motion": 6.29,
+  "luma": 92.8,
+  "colors": [
+   "#2c2b23",
+   "#8f8084",
+   "#efe8ee"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": "And",
+  "words": "And the thing meant to fix that? Your video is usually the weakest link in your marketing funnel.",
+  "frames": {
+   "in": "frames/shot_010_in.jpg",
+   "mid": "frames/shot_010_mid.jpg",
+   "out": "frames/shot_010_out.jpg"
+  }
+ },
+ {
+  "shot": 11,
+  "enters_by": "hard cut",
+  "in": 26.393,
+  "out": 29.029,
+  "dur": 2.636,
+  "avg_motion": 6.32,
+  "luma": 21.9,
+  "colors": [
+   "#0d020f",
+   "#1a0325",
+   "#5d223c"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": null,
+  "words": "It runs long, it explains nothing, and",
+  "frames": {
+   "in": "frames/shot_011_in.jpg",
+   "mid": "frames/shot_011_mid.jpg",
+   "out": "frames/shot_011_out.jpg"
+  }
+ },
+ {
+  "shot": 12,
+  "enters_by": "hard cut",
+  "in": 29.029,
+  "out": 30.631,
+  "dur": 1.602,
+  "avg_motion": 3.82,
+  "luma": 79.1,
+  "colors": [
+   "#1c1d17",
+   "#9c8b8f",
+   "#554c47"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": "and",
+  "words": "and attention is gone.",
+  "frames": {
+   "in": "frames/shot_012_in.jpg",
+   "mid": "frames/shot_012_mid.jpg",
+   "out": "frames/shot_012_out.jpg"
+  }
+ },
+ {
+  "shot": 13,
+  "enters_by": "hard cut",
+  "in": 30.631,
+  "out": 32.966,
+  "dur": 2.336,
+  "avg_motion": 8.62,
+  "luma": 24.7,
+  "colors": [
+   "#120319",
+   "#521d33",
+   "#caaed0"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": "After",
+  "words": "After seeing this across a lot of tools,",
+  "frames": {
+   "in": "frames/shot_013_in.jpg",
+   "mid": "frames/shot_013_mid.jpg",
+   "out": "frames/shot_013_out.jpg"
+  }
+ },
+ {
+  "shot": 14,
+  "enters_by": "hard cut",
+  "in": 32.966,
+  "out": 35.068,
+  "dur": 2.102,
+  "avg_motion": 7.1,
+  "luma": 85.8,
+  "colors": [
+   "#292721",
+   "#7e7172",
+   "#c4b5b9"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": null,
+  "words": "we've engineered one of the sharpest ways",
+  "frames": {
+   "in": "frames/shot_014_in.jpg",
+   "mid": "frames/shot_014_mid.jpg",
+   "out": "frames/shot_014_out.jpg"
+  }
+ },
+ {
+  "shot": 15,
+  "enters_by": "hard cut",
+  "in": 35.068,
+  "out": 36.536,
+  "dur": 1.468,
+  "avg_motion": 8.04,
+  "luma": 26.6,
+  "colors": [
+   "#0e002e",
+   "#49057d",
+   "#b691ee"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "to",
+  "words": "ways to close that gap.",
+  "frames": {
+   "in": "frames/shot_015_in.jpg",
+   "mid": "frames/shot_015_mid.jpg",
+   "out": "frames/shot_015_out.jpg"
+  }
+ },
+ {
+  "shot": 16,
+  "enters_by": "hard cut",
+  "in": 36.536,
+  "out": 37.07,
+  "dur": 0.534,
+  "avg_motion": 18.83,
+  "luma": 89.8,
+  "colors": [
+   "#13110e",
+   "#d3cdc0",
+   "#827b58"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": null,
+  "words": "Script first",
+  "frames": {
+   "in": "frames/shot_016_in.jpg",
+   "mid": "frames/shot_016_mid.jpg",
+   "out": "frames/shot_016_out.jpg"
+  }
+ },
+ {
+  "shot": 17,
+  "enters_by": "hard cut",
+  "in": 37.07,
+  "out": 37.571,
+  "dur": 0.5,
+  "avg_motion": 9.51,
+  "luma": 170.2,
+  "colors": [
+   "#f5f3f0",
+   "#a6a083",
+   "#3f3f2c"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": null,
+  "words": "first explainer",
+  "frames": {
+   "in": "frames/shot_017_in.jpg",
+   "mid": "frames/shot_017_mid.jpg",
+   "out": "frames/shot_017_out.jpg"
+  }
+ },
+ {
+  "shot": 18,
+  "enters_by": "hard cut",
+  "in": 37.571,
+  "out": 38.071,
+  "dur": 0.5,
+  "avg_motion": 5.41,
+  "luma": 160.0,
+  "colors": [
+   "#efd5d6",
+   "#373529",
+   "#938a6f"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": null,
+  "words": "explainer videos",
+  "frames": {
+   "in": "frames/shot_018_in.jpg",
+   "mid": "frames/shot_018_mid.jpg",
+   "out": "frames/shot_018_out.jpg"
+  }
+ },
+ {
+  "shot": 19,
+  "enters_by": "hard cut",
+  "in": 38.071,
+  "out": 38.572,
+  "dur": 0.5,
+  "avg_motion": 8.74,
+  "luma": 81.1,
+  "colors": [
+   "#121014",
+   "#736d56",
+   "#d4cdbe"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "videos",
+  "words": "videos for SaaS,",
+  "frames": {
+   "in": "frames/shot_019_in.jpg",
+   "mid": "frames/shot_019_mid.jpg",
+   "out": "frames/shot_019_out.jpg"
+  }
+ },
+ {
+  "shot": 20,
+  "enters_by": "hard cut",
+  "in": 38.572,
+  "out": 41.208,
+  "dur": 2.636,
+  "avg_motion": 8.46,
+  "luma": 151.8,
+  "colors": [
+   "#e5e2e0",
+   "#3a392a",
+   "#969076"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": "SaaS,",
+  "words": "SaaS, AI, and tech teams.",
+  "frames": {
+   "in": "frames/shot_020_in.jpg",
+   "mid": "frames/shot_020_mid.jpg",
+   "out": "frames/shot_020_out.jpg"
+  }
+ },
+ {
+  "shot": 21,
+  "enters_by": "hard cut",
+  "in": 41.208,
+  "out": 43.277,
+  "dur": 2.069,
+  "avg_motion": 8.03,
+  "luma": 86.6,
+  "colors": [
+   "#2d2a24",
+   "#8f8083",
+   "#eae3de"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": null,
+  "words": "Script first because the words decide whether",
+  "frames": {
+   "in": "frames/shot_021_in.jpg",
+   "mid": "frames/shot_021_mid.jpg",
+   "out": "frames/shot_021_out.jpg"
+  }
+ },
+ {
+  "shot": 22,
+  "enters_by": "hard cut",
+  "in": 43.277,
+  "out": 45.812,
+  "dur": 2.536,
+  "avg_motion": 4.82,
+  "luma": 59.0,
+  "colors": [
+   "#110219",
+   "#e4d3e8",
+   "#551631"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "whether",
+  "words": "whether your message is properly dialed in,",
+  "frames": {
+   "in": "frames/shot_022_in.jpg",
+   "mid": "frames/shot_022_mid.jpg",
+   "out": "frames/shot_022_out.jpg"
+  }
+ },
+ {
+  "shot": 23,
+  "enters_by": "hard cut",
+  "in": 45.812,
+  "out": 48.782,
+  "dur": 2.97,
+  "avg_motion": 5.11,
+  "luma": 84.0,
+  "colors": [
+   "#21221b",
+   "#5e5b4b",
+   "#aa9a9b"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "and",
+  "words": "and then the design, animation, and sound to",
+  "frames": {
+   "in": "frames/shot_023_in.jpg",
+   "mid": "frames/shot_023_mid.jpg",
+   "out": "frames/shot_023_out.jpg"
+  }
+ },
+ {
+  "shot": 24,
+  "enters_by": "hard cut",
+  "in": 48.782,
+  "out": 51.551,
+  "dur": 2.769,
+  "avg_motion": 16.24,
+  "luma": 172.7,
+  "colors": [
+   "#f9f9f9",
+   "#caccc9",
+   "#8a918a"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": null,
+  "words": "to make you feel every second of the video.",
+  "frames": {
+   "in": "frames/shot_024_in.jpg",
+   "mid": "frames/shot_024_mid.jpg",
+   "out": "frames/shot_024_out.jpg"
+  }
+ },
+ {
+  "shot": 25,
+  "enters_by": "hard cut",
+  "in": 51.551,
+  "out": 54.821,
+  "dur": 3.27,
+  "avg_motion": 6.94,
+  "luma": 84.5,
+  "colors": [
+   "#27271d",
+   "#75666b",
+   "#bbaaaf"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": null,
+  "words": "Explainers, launch videos, product demos. Everything",
+  "frames": {
+   "in": "frames/shot_025_in.jpg",
+   "mid": "frames/shot_025_mid.jpg",
+   "out": "frames/shot_025_out.jpg"
+  }
+ },
+ {
+  "shot": 26,
+  "enters_by": "hard cut",
+  "in": 54.821,
+  "out": 57.291,
+  "dur": 2.469,
+  "avg_motion": 15.0,
+  "luma": 31.2,
+  "colors": [
+   "#110217",
+   "#52223f",
+   "#bca9c5"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "Everything",
+  "words": "Everything that's part of your GTM funnel.",
+  "frames": {
+   "in": "frames/shot_026_in.jpg",
+   "mid": "frames/shot_026_mid.jpg",
+   "out": "frames/shot_026_out.jpg"
+  }
+ },
+ {
+  "shot": 27,
+  "enters_by": "hard cut",
+  "in": 57.291,
+  "out": 59.359,
+  "dur": 2.069,
+  "avg_motion": 9.01,
+  "luma": 84.9,
+  "colors": [
+   "#292622",
+   "#86777c",
+   "#e9e4e3"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": "If",
+  "words": "If you build the next great product and",
+  "frames": {
+   "in": "frames/shot_027_in.jpg",
+   "mid": "frames/shot_027_mid.jpg",
+   "out": "frames/shot_027_out.jpg"
+  }
+ },
+ {
+  "shot": 28,
+  "enters_by": "hard cut",
+  "in": 59.359,
+  "out": 62.029,
+  "dur": 2.669,
+  "avg_motion": 2.94,
+  "luma": 8.4,
+  "colors": [
+   "#02000b",
+   "#11023c",
+   "#eae6f0"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "and",
+  "words": "and want the hype and clarity around it,",
+  "frames": {
+   "in": "frames/shot_028_in.jpg",
+   "mid": "frames/shot_028_mid.jpg",
+   "out": "frames/shot_028_out.jpg"
+  }
+ },
+ {
+  "shot": 29,
+  "enters_by": "hard cut",
+  "in": 62.029,
+  "out": 64.698,
+  "dur": 2.669,
+  "avg_motion": 3.58,
+  "luma": 74.3,
+  "colors": [
+   "#1c1c17",
+   "#564d4b",
+   "#9c8b8f"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": null,
+  "words": "we at Hellmar would love to help.",
+  "frames": {
+   "in": "frames/shot_029_in.jpg",
+   "mid": "frames/shot_029_mid.jpg",
+   "out": "frames/shot_029_out.jpg"
+  }
+ },
+ {
+  "shot": 30,
+  "enters_by": "hard cut",
+  "in": 64.698,
+  "out": 68.535,
+  "dur": 3.837,
+  "avg_motion": 1.74,
+  "luma": 30.8,
+  "colors": [
+   "#120131",
+   "#6c146b",
+   "#cbe5c4"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": null,
+  "words": "",
+  "frames": {
+   "in": "frames/shot_030_in.jpg",
+   "mid": "frames/shot_030_mid.jpg",
+   "out": "frames/shot_030_out.jpg"
+  }
+ },
+ {
+  "shot": 31,
+  "enters_by": "soft (dissolve/fade/morph)",
+  "in": 68.535,
+  "out": 68.769,
+  "dur": 0.234,
+  "avg_motion": 1.17,
+  "luma": 2.6,
+  "colors": [
+   "#010003",
+   "#070105",
+   "#0a0a0b"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": null,
+  "words": "",
+  "frames": {
+   "in": "frames/shot_031_in.jpg",
+   "mid": "frames/shot_031_mid.jpg",
+   "out": "frames/shot_031_out.jpg"
+  }
+ }
+]
