@@ -42,6 +42,9 @@ SFX = [
     (6.10, 'swoosh015', -11, 1.0),
     (6.45, 'multi_pop', -11, 0.4), (7.63, 'multi_pop', -11, 0.4), (8.92, 'multi_pop', -11, 0.4),
     (10.27, 'multi_pop', -11, 0.4), (11.63, 'multi_pop', -10, 0.4),
+    # digital ticks while each price counts up
+    (6.46, 'text_interface', -19, 0.5), (7.64, 'text_interface', -19, 0.5), (8.93, 'text_interface', -19, 0.5),
+    (10.28, 'text_interface', -19, 0.5), (11.64, 'text_interface', -19, 0.5),
     (13.58, 'underline_stroke', -13, 1.0), (14.27, 'ui_click_soft', -15, 0.8),
     (17.84, 'swoosh07', -13, 1.0), (19.74, 'impact6291', -18, 1.4),
     (21.30, 'multi_pop', -15, 0.4), (23.35, 'ui_sound2', -15, 0.8),

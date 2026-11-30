@@ -566,8 +566,11 @@ def content_prices(L, t):
         d.rounded_rectangle((2, 2, cw - 3, ch // 2), 28, fill=(255, 255, 255, 9))
         card.alpha_composite(text_img(f'0{i + 1}', F_BOLD, 20, (120, 200, 90, 255), 3), (22, 22))
         size = 70 if len(p) < 6 else (58 if len(p) < 7 else 50)
-        pim = grad_text(p, F_KEY, size, track=-2)
-        g, pad = glow_of(pim, 12, 0.4)
+        target = int(p.replace('$', '').replace(',', ''))
+        cu = ease_out((t - (tp - 3 * LEAD)) / 0.55)                 # money counter: $0 -> price in 0.55 s
+        shown = p if cu >= 1 else '$' + f'{int(round(target * cu)):,}'
+        pim = grad_text(shown, F_KEY, size, track=-2)
+        g, pad = glow_of(grad_text(p, F_KEY, size, track=-2), 12, 0.4)
         card.alpha_composite(g, (22 - pad, ch - 30 - pim.height - pad))
         card.alpha_composite(pim, (22, ch - 30 - pim.height))
         cx = x0 + i * (cw + gap) + cw / 2
@@ -848,17 +851,17 @@ def pill_bg(w, h=78):
     if w in _pillbg: return _pillbg[w]
     grad = np.zeros((h, w, 4), np.uint8)
     xs = np.linspace(0, 1, w)[None, :]
-    grad[..., 0] = (34 * (1 - xs) + 18 * xs).astype(np.uint8)       # neutral charcoal glass
-    grad[..., 1] = (36 * (1 - xs) + 20 * xs).astype(np.uint8)
-    grad[..., 2] = (36 * (1 - xs) + 20 * xs).astype(np.uint8)
+    grad[..., 0] = (92 * (1 - xs) + 30 * xs).astype(np.uint8)       # dark-red glass (client: "use red here")
+    grad[..., 1] = (12 * (1 - xs) + 8 * xs).astype(np.uint8)
+    grad[..., 2] = (20 * (1 - xs) + 12 * xs).astype(np.uint8)
     grad[..., 3] = 228
     im = Image.fromarray(grad)
     m = Image.new('L', (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), h // 2, fill=255)
     im.putalpha(Image.fromarray(np.minimum(np.array(m), 228).astype(np.uint8)))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, w - 1, h - 1), h // 2, outline=(255, 255, 255, 70), width=2)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), h // 2, outline=(255, 90, 100, 130), width=2)
     r, cx, cy = 22, 40, h // 2
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 255, 255, 38), outline=(255, 255, 255, 150), width=2)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=RED + (255,))
     k = 8
     d.line([(cx - k, cy - k), (cx + k, cy + k)], fill=WHITE + (255,), width=5)
     d.line([(cx - k, cy + k), (cx + k, cy - k)], fill=WHITE + (255,), width=5)
@@ -873,7 +876,7 @@ def draw_pills(L, t):
         t0 = words[0][1] - 0.10
         if t < t0: continue
         sizes = [text_img(w, F_BOLD if w.strip(',') in VERBS else F_MED, 31,
-                          (WHITE + (255,)) if w.strip(',') in VERBS else (215, 218, 218, 255)) for w, _ in words]
+                          (WHITE + (255,)) if w.strip(',') in VERBS else (240, 205, 208, 255)) for w, _ in words]
         pw = 78 + sum(s.width for s in sizes) + 10 * (len(words) - 1) + 34
         f = (t - t0) * FPS
         sp = spring(f / FPS * 2.8)

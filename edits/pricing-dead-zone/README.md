@@ -12,7 +12,8 @@ The assets aren't in git: `src/money_rain.mov` and `src/pack/{trans,sfx}` come f
 v3 changes (client notes on v2):
 - **Hook (0:00–0:03.4).** The dashboard panel is gone. A money counter rolls from $0 to **$24,401,888** in the middle of the frame over the A-roll, placed below her face (second note). A soft dark plate sits behind it, and the client's **money rain** plays under the words from 0.9 s. SFX: digital ticks, then a ka-ching as it lands.
 - **Close (0:53).** **$25 MILLION** counts up from $0 as she says it, with ticks and a ka-ching.
-- **No red, apart from the strike-through on SELLING.** NOT, the dead-zone band, the "0 SOLD" stamp and the tag are clean white with no glow. The error pills are neutral charcoal glass with white ✖ icons.
+- **Red only where it helps.** NOT, the dead-zone band, the "0 SOLD" stamp and the tag are clean white with no glow. The red stays on the SELLING strike-through and on the error pills at 0:29–0:33; the client asked for red there ("use red here").
+- **Price cards count up** from $0 to each spoken price as the card lands (0.55 s), with soft digital ticks.
 - **0:36.5–0:53.3 is her own whiteboard explanation, untouched.** There's no panel, ruler or checkout over it.
 - **Bottom shadow.** The caption shadow stays on through the whole A-roll instead of switching on and off with each caption.
 - **Transitions from the client's pack** replace the blinds and dissolves at the section changes. Each one's full-cover or half-way frame lands exactly on the cut:
