@@ -1,6 +1,42 @@
 # "The pricing dead zone": 1-minute clip
 
-## Premium v2 (current deliverable, client-approved): `out/pricing_dead_zone_premium_v2_1920x1080.mp4`, 16:9, 62.5 s
+## Premium v3 (current deliverable): `out/pricing_dead_zone_premium_v3_1920x1080.mp4`, 16:9, 62.5 s, −13.7 LUFS
+Build steps:
+
+1. Run `python3 edit.py --hardcuts`. This makes the raw cut without dissolves at 15.12, 36.46 and 53.29, where pack transitions play.
+2. Run `python3 premium.py` to produce the graphics pass, `out/pass1_premium_v3.mp4`.
+3. Run `python3 finish.py` to add the client's transitions, light leaks and SFX mix.
+
+The assets aren't in git: `src/money_rain.mov` and `src/pack/{trans,sfx}` come from the client's Drive folders ("Transition", "SFX", "Money Rain").
+
+v3 changes (client notes on v2):
+- **Hook (0:00–0:03.4).** The dashboard panel is gone. A money counter rolls from $0 to **$24,401,888** in the middle of the frame over the A-roll, placed below her face (second note). A soft dark plate sits behind it, and the client's **money rain** plays under the words from 0.9 s. SFX: digital ticks, then a ka-ching as it lands.
+- **Close (0:53).** **$25 MILLION** counts up from $0 as she says it, with ticks and a ka-ching.
+- **No red, apart from the strike-through on SELLING.** NOT, the dead-zone band, the "0 SOLD" stamp and the tag are clean white with no glow. The error pills are neutral charcoal glass with white ✖ icons.
+- **0:36.5–0:53.3 is her own whiteboard explanation, untouched.** There's no panel, ruler or checkout over it.
+- **Bottom shadow.** The caption shadow stays on through the whole A-roll instead of switching on and off with each caption.
+- **Transitions from the client's pack** replace the blinds and dissolves at the section changes. Each one's full-cover or half-way frame lands exactly on the cut:
+
+  | Time | Change | Pack clip | Notes |
+  |---|---|---|---|
+  | 6.34 | A-roll → price scene | `clip6` ink shapes | 2× speed, recoloured to the scene's deep green |
+  | 15.12 | price scene → A-roll | `Wipe 07` paper tear | 1.5× |
+  | 36.46 | "NOT sell" → her whiteboard | `Wipe 01` paper tear | 1.5× |
+  | 53.29 | whiteboard → close | `Rip 08` circular rip | |
+
+  Light leaks (`Glow 1`, screen blend) play on the hook cut and on the "NOT sell" shot change.
+- **SFX from the client's library,** about 30 cues, each 1–2 dB under her voice:
+  - whooshes on transitions and panels
+  - pops for each price card
+  - an underline stroke for the rail and the strike-through
+  - UI blips for each error pill
+  - a cinematic impact on "NOT"
+  - paper peels on the tears
+  - a shine on the final line
+
+---
+
+## Premium v2 (superseded, client-approved before the v3 notes): `out/pricing_dead_zone_premium_v2_1920x1080.mp4`, 16:9, 62.5 s
 To build it, run `python3 premium.py` (after `python3 edit.py`). Run `python3 premium.py --frames` to regenerate the approval stills in `out/approval/`.
 
 Client feedback on v1, and what changed:

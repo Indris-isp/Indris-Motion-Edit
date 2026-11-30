@@ -24,7 +24,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src/source.mp4')
 VERTICAL = '--vertical' in sys.argv
 W, H = (1080, 1920) if VERTICAL else (1920, 1080)
-OUT = os.path.join(HERE, f'out/pricing_dead_zone_rawcut_v2_{W}x{H}.mp4')
+# --hardcuts: no dissolve at the section joins where the premium pass plays a transition from the client's pack
+HARDCUTS = '--hardcuts' in sys.argv
+HARD_AT = (15.12, 36.46, 53.29)          # output times of those joins (shots 2, 5 and 8)
+OUT = os.path.join(HERE, f'out/pricing_dead_zone_rawcut_v2{"_hardcuts" if HARDCUTS else ""}_{W}x{H}.mp4')
 FPS = 24
 SW, SH = 1920, 960
 
@@ -110,7 +113,9 @@ D = 3   # dissolve half-length in frames: a 6-frame (0.25 s) dissolve centred on
 
 
 def is_jump(i):
-    return 0 < i < len(SHOTS) and abs(SHOTS[i][0] - SHOTS[i - 1][1]) > 1e-6
+    if not (0 < i < len(SHOTS) and abs(SHOTS[i][0] - SHOTS[i - 1][1]) > 1e-6): return False
+    if HARDCUTS and any(abs(FRAMES[i] / FPS - h) < 0.05 for h in HARD_AT): return False
+    return True
 
 
 def render_frames(write):

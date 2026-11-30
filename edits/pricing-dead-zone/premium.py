@@ -27,8 +27,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.join(HERE, 'out/pricing_dead_zone_rawcut_v2_1920x1080.mp4')
-OUT = os.path.join(HERE, 'out/pricing_dead_zone_premium_v2_1920x1080.mp4')
+BASE = os.path.join(HERE, 'out/pricing_dead_zone_rawcut_v2_hardcuts_1920x1080.mp4')   # edit.py --hardcuts
+OUT = os.path.join(HERE, 'out/pass1_premium_v3.mp4')      # graphics pass; finish.py adds transitions + SFX
 W, H, FPS = 1920, 1080, 24
 DUR = 62.5
 NF = int(round(DUR * FPS))
@@ -208,13 +208,15 @@ def ws(s, *times): return list(zip(s.split(), times))
 def C(t_in, t_out, pre, key, post=(), **o): return dict(t_in=t_in, t_out=t_out, pre=list(pre), key=key, post=list(post), o=o)
 
 CAPTIONS = [
-    C(0.00, 0.84, ws("Now I've sold over", 0.00, 0.18, 0.40, 0.58), None),
+    C(0.00, 3.40, ws("Now I've sold over", 0.00, 0.18, 0.40, 0.58), ('$24,401,888', 0.94),
+      ws("worth of digital products.", 1.96, 2.40, 2.58, 2.76), y=640, size=150, count=(24401888, 0.94, 1.02, 'full'),
+      plate=True),
     C(4.80, 6.34, ws("I've tried literally every", 4.80, 4.80, 4.80, 4.80), ('PRICE POINT', 4.98), ws("known to man.", 5.62, 5.78, 5.90)),
     C(15.20, 17.95, ws("Now, the most important thing you need to", 15.20, 15.44, 15.54, 15.74, 15.98, 16.20, 16.36, 16.46),
       ('UNDERSTAND', 16.60)),
     C(25.30, 27.50, ws("is because you have chosen a", 25.30, 25.44, 25.66, 25.92, 26.12, 26.54), ('PRICE POINT', 26.82)),
     C(27.54, 28.88, ws("that is in the pricing", 27.54, 27.54, 27.60, 27.82, 27.94), ('DEAD ZONE', 28.22)),
-    C(53.36, 54.62, [], ('$25 MILLION', 53.44), ws("later,", 53.98), y=830),
+    C(53.36, 54.62, [], ('$25 MILLION', 53.44), ws("later,", 53.98), y=800, size=124, count=(25, 53.44, 0.50, 'm')),
     C(54.66, 56.96, ws("I'm convinced that especially if you're a", 54.68, 54.82, 55.26, 55.76, 56.04, 56.20, 56.32),
       ('BEGINNER', 56.44)),
     C(57.30, 58.96, ws("and you haven't made", 57.33, 57.54, 57.68, 57.98), ('MILLIONS', 58.10), ws("of dollars yet,", 58.36, 58.50, 58.68)),
@@ -223,8 +225,18 @@ CAPTIONS = [
 ]
 
 
+_plate = None
 def draw_caption(layer, c, t, behind_layer=None):
     if not (c['t_in'] <= t < c['t_out']): return
+    if c['o'].get('plate'):
+        # soft dark plate so the centred counter reads over her own (white) dashboard
+        global _plate
+        if _plate is None:
+            p_ = Image.new('RGBA', (1500, 560), (0, 0, 0, 0))
+            ImageDraw.Draw(p_).ellipse((150, 90, 1350, 470), fill=(0, 0, 0, 150))
+            _plate = p_.filter(ImageFilter.GaussianBlur(70))
+        ea = clamp((t - c['t_in']) * FPS / 6) * clamp((c['t_out'] - t) * FPS / 5)
+        put(layer, _plate, W / 2 - 750, c['o'].get('y', CAP_Y) + 90 - 280, ea)
     exit_u = clamp((t - (c['t_out'] - 4 / FPS)) * FPS / 4.0)          # 4-frame blur-up exit
     if c['o'].get('final'): exit_u = 0.0
     size = c['o'].get('size', KEY_SIZE)
@@ -248,7 +260,17 @@ def draw_caption(layer, c, t, behind_layer=None):
     ktext, tk = c['key']
     ktop = y0 + (CAR_SIZE + 6 if words else 0)
     tgt = behind_layer if (c['o'].get('behind') and behind_layer is not None) else layer
-    box = draw_keyword(tgt, ktext, size, CXc, ktop, t, tk, 1.0, exit_u)
+    cnt = c['o'].get('count')
+    if cnt:
+        # money counter: digits roll up to the spoken figure; anchored on the final width so it doesn't jitter
+        n, t0, d, kind = cnt
+        v = int(round(n * ease_io((t - t0) / d)))
+        cur = ('$' + f'{v:,}') if kind == 'full' else f'${v} MILLION'
+        fw = grad_text(ktext, F_KEY, size, track=-3).width
+        box = draw_keyword(tgt, cur, size, 0, ktop, t, tk, 1.0, exit_u, align='l', left=CXc - fw / 2)
+        if box: box = (CXc - fw / 2, box[1], fw, box[3])
+    else:
+        box = draw_keyword(tgt, ktext, size, CXc, ktop, t, tk, 1.0, exit_u)
     # post words: small, right-aligned under the keyword (R1)
     if box and c['post']:
         kx, ky, kw, kh = box
@@ -303,14 +325,14 @@ def panel_bg(w, h, glow_xy=(0.85, 0.1), r=38, full=False):
 
 
 # panels: (t_in, t_out, x, y, w, h, side) -- side = direction it slides from
-MORPH = (36.22, 36.70)      # right panel sweeps to full frame over the base dissolve (36.33-36.58), then settles left
+MORPH = (-1.0, -1.0)        # (v2 panel sweep; not used now that 36.5-53.3 is left as her own edit)
 PANELS = [
     # t_in: starts sliding in (5 frames, solid before the source graphic appears)
     # t_out: the source graphic is gone; only then does the panel slide out (5 frames)
-    dict(t_in=0.76, t_out=4.76, rect=(740, 36, 1146, 1008), side='r', glow=(0.9, 0.08), nin=3),     # over the dashboard
+     # over the dashboard
     dict(t_in=17.84, t_out=25.26, rect=(990, 36, 896, 1008), side='r', glow=(0.9, 0.1)),     # over the right whiteboard
-    dict(t_in=33.32, t_out=MORPH[0], rect=(1040, 36, 920, 1008), side='r', glow=(0.85, 0.12), no_in=True, no_out=True),  # "NOT sell"
-    dict(t_in=MORPH[1], t_out=53.27, rect=(34, 16, 930, 1048), side='l', glow=(0.12, 0.1), no_in=True),     # left whiteboard
+    dict(t_in=33.32, t_out=36.46, rect=(1040, 36, 920, 1008), side='r', glow=(0.85, 0.12), no_in=True, no_out=True),  # "NOT sell"
+    # 36.46-53.29: her own whiteboard explanation is left untouched (client note 5)
 ]
 FULL = (6.34, 15.12)        # full-frame gradient for the price list (covers the green number overlay)
 
@@ -480,11 +502,11 @@ def clean_overlay(crop):
 
 def draw_pip(L, base_arr, f, t):
     """She stays on screen during the full-frame design: a plain face-tracked crop in a framed window (no roto)."""
-    if not (FULL[0] + 0.04 <= t < FULL[1]): return
-    u_in = (t - (FULL[0] + 0.04)) * 2.6
+    if not (FULL[0] + 0.06 <= t < FULL[1]): return
+    u_in = (t - (FULL[0] + 0.06)) * 2.6
     sp = spring(u_in)
     u_out = clamp((FULL[1] - t) * FPS / 5)
-    a = clamp((t - FULL[0] - 0.04) * FPS / 4) * u_out
+    a = clamp((t - FULL[0] - 0.06) * FPS / 4) * u_out
     X, Y, Wp, Hp, r = PIP['x'], PIP['y'], PIP['w'], PIP['h'], PIP['r']
     cx, cy, fw = pip_track(t)
     ymin, ymax = pip_band(t)
@@ -598,9 +620,7 @@ def content_deadzone(L, t, ox, oy, a):
                 g = spring((t - 19.8) * 2.4)
                 bx0, bx1 = x0 + w * 0.42, x0 + w * (0.42 + 0.36 * g)
                 pulse = 0.75 + 0.25 * math.sin((t - 19.8) * 9)
-                band = rrect(max(2, bx1 - bx0), 22, 11, RED + (int(255 * pulse),))
-                gl = band.filter(ImageFilter.GaussianBlur(10))
-                put(L, gl, bx0, by - 11, a * e_out)
+                band = rrect(max(2, bx1 - bx0), 22, 11, WHITE + (int(235 * pulse),))
                 put(L, band, bx0, by - 11, a * e_out)
             for p, fx in (('$1', 0.0), ('$297', 0.42), ('$1,000', 0.78)):
                 put(L, text_img(p, F_MED, 24, (200, 220, 200, 255)), x0 + w * fx, by + 22, a * e_out * clamp((t - 18.8) * FPS / 5), anchor='ct' if fx else 'lt')
@@ -648,13 +668,12 @@ def content_deadzone(L, t, ox, oy, a):
             d.line([(kx - 14, ym + 8), (kx - 14 + (kw + 28) * u, ym + 8 - 16 * u)], fill=RED + (int(255 * a),), width=12)
         if t >= 24.86:
             st = spring((t - 24.86) * 3)
-            stamp = text_img('0 SOLD', F_KEY, 40, RED + (255,), 2)
+            stamp = text_img('0 SOLD', F_KEY, 40, WHITE + (255,), 2)
             put(L, stamp, x0 + w - 50, cyy + 436, a * clamp((t - 24.86) * FPS / 2), 0, 1.6 - 0.6 * st, anchor='rt', rot=-8)
 
 
 def content_notsell(L, t, ox, oy, a):
     """33.30-36.48 (panel right): 'your product will NOT SELL if it's in the dead zone.'"""
-    a = a * clamp((MORPH[0] - t) * FPS / 4.0)       # clear the words just before the panel sweeps across
     x0 = ox + 70
     put(L, label('YOUR PRODUCT', 30), x0, oy + 330, a * clamp((t - 33.44) * FPS / 5))
     put(L, text_img('WILL', F_KEY, 110, WHITE + (255,), -3), x0, oy + 380, a * clamp((t - 34.08) * FPS / 3),
@@ -663,19 +682,17 @@ def content_notsell(L, t, ox, oy, a):
         f = (t - (34.38 - LEAD)) * FPS
         sc = 1.9 - 0.9 * spring(f / FPS * 3)
         shake = (math.sin(f * 2.7) * 10 * max(0, 1 - f / 10)) if f < 10 else 0
-        no = text_img('NOT', F_KEY, 150, RED + (255,), -4)
-        g, pad = glow_of(no, 16, 0.45, RED)
-        put(L, g, x0 + 300 - pad + shake, oy + 360 - pad, a * clamp(f / 2), 0, 1.0)
+        no = text_img('NOT', F_KEY, 150, WHITE + (255,), -4)
         put(L, no, x0 + 300 + shake, oy + 360, a * clamp(f / 2), 0, sc)
     draw_keyword(L, 'SELL', 150, 0, oy + 520, t, 34.64, a, align='l', left=x0)
     # "if it's in the dead zone" tag
     if t >= 34.94:
         e = spring((t - 34.94) * 2.6)
-        tag = rrect(520, 70, 35, (255, 52, 64, 40), outline=RED + (180,))
+        tag = rrect(520, 70, 35, (255, 255, 255, 22), outline=(255, 255, 255, 120))
         put(L, tag, x0, oy + 730 + (1 - e) * 30, a * clamp((t - 34.94) * FPS / 3))
         pulse = 0.6 + 0.4 * math.sin((t - 34.94) * 10)
         ImageDraw.Draw(L).ellipse((x0 + 26, oy + 755 + (1 - e) * 30, x0 + 46, oy + 775 + (1 - e) * 30),
-                                  fill=RED + (int(255 * a * pulse),))
+                                  fill=WHITE + (int(255 * a * pulse),))
         xx = x0 + 64
         for w, tw in ws("if it's in the dead zone", 34.94, 35.42, 35.58, 35.68, 35.78, 36.00):
             im = text_img(w, F_CAR, 32, WHITE + (255,))
@@ -831,17 +848,17 @@ def pill_bg(w, h=78):
     if w in _pillbg: return _pillbg[w]
     grad = np.zeros((h, w, 4), np.uint8)
     xs = np.linspace(0, 1, w)[None, :]
-    grad[..., 0] = (92 * (1 - xs) + 30 * xs).astype(np.uint8)
-    grad[..., 1] = (12 * (1 - xs) + 8 * xs).astype(np.uint8)
-    grad[..., 2] = (20 * (1 - xs) + 12 * xs).astype(np.uint8)
+    grad[..., 0] = (34 * (1 - xs) + 18 * xs).astype(np.uint8)       # neutral charcoal glass
+    grad[..., 1] = (36 * (1 - xs) + 20 * xs).astype(np.uint8)
+    grad[..., 2] = (36 * (1 - xs) + 20 * xs).astype(np.uint8)
     grad[..., 3] = 228
     im = Image.fromarray(grad)
     m = Image.new('L', (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), h // 2, fill=255)
     im.putalpha(Image.fromarray(np.minimum(np.array(m), 228).astype(np.uint8)))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, w - 1, h - 1), h // 2, outline=(255, 90, 100, 130), width=2)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), h // 2, outline=(255, 255, 255, 70), width=2)
     r, cx, cy = 22, 40, h // 2
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=RED + (255,))
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 255, 255, 38), outline=(255, 255, 255, 150), width=2)
     k = 8
     d.line([(cx - k, cy - k), (cx + k, cy + k)], fill=WHITE + (255,), width=5)
     d.line([(cx - k, cy + k), (cx + k, cy - k)], fill=WHITE + (255,), width=5)
@@ -856,7 +873,7 @@ def draw_pills(L, t):
         t0 = words[0][1] - 0.10
         if t < t0: continue
         sizes = [text_img(w, F_BOLD if w.strip(',') in VERBS else F_MED, 31,
-                          (WHITE + (255,)) if w.strip(',') in VERBS else (240, 205, 208, 255)) for w, _ in words]
+                          (WHITE + (255,)) if w.strip(',') in VERBS else (215, 218, 218, 255)) for w, _ in words]
         pw = 78 + sum(s.width for s in sizes) + 10 * (len(words) - 1) + 34
         f = (t - t0) * FPS
         sp = spring(f / FPS * 2.8)
@@ -873,7 +890,7 @@ def draw_pills(L, t):
 
 
 # ------------------------------------------------------------------ base treatment
-JOINS_BLINDS = [15.12, 53.29]
+JOINS_BLINDS = []
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
 _r2 = ((_xx - W / 2) / (W / 2)) ** 2 + ((_yy - H / 2) / (H / 2)) ** 2
 VIGNETTE = (1 - 0.24 * np.clip(_r2, 0, 1.6) ** 1.2)[..., None].astype(np.float32)
@@ -929,23 +946,36 @@ def cap_active(t):
     return any(c['t_in'] <= t < c['t_out'] and c['pre'] for c in CAPTIONS)
 
 
+RAIN = os.path.join(HERE, 'src/money_rain.mov')     # Money_Rain_1.mov from the client's Drive (not in git)
+RAIN_T0 = 0.90                                     # starts as the counter starts rolling; clip is 3.04 s
+_rain = dict(p=None, k=-1, img=None)
+def rain_frame(t):
+    """sequential RGBA reader for the money rain (24000/1001 fps source, sampled at our 24 fps timeline)"""
+    k = int((t - RAIN_T0) * 24000 / 1001)
+    if k < 0 or k >= 72 or not os.path.exists(RAIN): return None
+    r = _rain
+    if r['p'] is None or k < r['k']:
+        if r['p']: r['p'].kill()
+        r['p'] = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{k * 1001 / 24000:.4f}', '-i', RAIN,
+                                   '-vf', 'scale=1920:1080', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'],
+                                  stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        r['k'] = k - 1; r['img'] = None
+    while r['k'] < k:
+        b = r['p'].stdout.read(W * H * 4)
+        if len(b) < W * H * 4: return r['img']
+        r['img'] = Image.frombuffer('RGBA', (W, H), b); r['k'] += 1
+    return r['img']
+
+
 def compose(base_arr, f):
     t = f / FPS
-    capw = 1.0 if cap_active(t) else 0.0
+    capw = 1.0          # bottom shadow stays on through the whole A-roll
     img = Image.fromarray(grade(base_arr, capw)).convert('RGBA')
     L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     behind = Image.new('RGBA', (W, H), (0, 0, 0, 0)) if MASK_RANGE[0] <= t < MASK_RANGE[1] else None
     # full-frame price scene
     if FULL[0] <= t < FULL[1]:
-        u_in = clamp((t - FULL[0]) * FPS / 7)
-        bg = full_bg(t)
-        # wipe in from the right with a soft edge
-        xcut = int(W * (1 - ease_out(u_in)))
-        if xcut > 0:
-            part = bg.crop((0, 0, W - xcut, H))
-            img.alpha_composite(part, (xcut, 0))
-        else:
-            img.alpha_composite(bg)
+        img.alpha_composite(full_bg(t))
         draw_pip(L, base_arr, f, t)
         content_prices(L, t)
     # side panels with content
@@ -953,16 +983,16 @@ def compose(base_arr, f):
     if p is not None:
         x, y, w, h = p['rect']
         C_ = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        if p is PANELS[0]: content_revenue(C_, t, x, y, a)
-        elif p is PANELS[1]: content_deadzone(C_, t, x, y, a)
-        elif p is PANELS[2]: content_notsell(C_, t, x, y, a)
-        elif p is PANELS[3]: content_ruler(C_, t, x, y, a)
+        if p is PANELS[0]: content_deadzone(C_, t, x, y, a)
+        elif p is PANELS[1]: content_notsell(C_, t, x, y, a)
         # clip content to the panel and move it with the panel
         m = Image.new('L', (W, H), 0)
         ImageDraw.Draw(m).rounded_rectangle((x, y, x + w, y + h), 38, fill=255)
         ca = np.array(C_); ca[..., 3] = (ca[..., 3].astype(np.float32) * np.array(m) / 255).astype(np.uint8)
         C_ = Image.fromarray(ca)
         L.alpha_composite(C_, (int(dx), 0)) if dx >= 0 else L.alpha_composite(C_.crop((int(-dx), 0, W, H)), (0, 0))
+    rf = rain_frame(t)
+    if rf is not None: img.alpha_composite(rf)
     draw_pills(L, t)
     for c in CAPTIONS:
         draw_caption(L, c, t, behind)
