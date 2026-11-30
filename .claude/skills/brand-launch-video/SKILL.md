@@ -16,6 +16,13 @@ Supporting files (read them at the step that names them):
 - `scripts/analyze_reference.py`: the frame-by-frame + word-by-word measurement.
 - `scripts/extract_brand.cjs`: the website → colours, fonts, logo, copy, screenshots.
 
+## Client standards (shared with premium-short-form; non-negotiable)
+1. **Premium, clean and neat design.** Every frame looks finished: one clear subject, real depth and materials, generous margins, nothing cluttered, cropped, washed out or empty.
+2. **Smooth animation.** Every move is eased, motion-blurred when fast and continuous. Nothing pops, jitters, snaps or stalls by accident.
+3. **Stills before video.** Before any animatic or render (the first one *and* every revision), send stills of every designed beat for approval, then **stop and wait**.
+4. **SFX only from the client's library** (Drive folder `1ogoXwqB9I2h5VPQdyBIO9XPVuKtQFC1J`, see `premium-short-form/references/sound-design.md`). In the storyboard, name SFX cues by their role ("soft whoosh, peak at the cut"). Never pick or synthesize sounds yourself.
+5. **Reuse the reviewed production kit** for frame mocks, stills and animatics: the scene renderer, three.js worlds and compositor in `edits/income-first/v2/` (see the "Start here" table in `premium-short-form/SKILL.md`). Do not invent a new pipeline.
+
 ## Inputs (ask only for what is missing)
 1. **Reference video(s)**: a file, a URL (yt-dlp) or a Google Drive link (`https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`).
 2. **Brand website URL** (and extra pages such as /features or /pricing, if useful).
@@ -31,8 +38,9 @@ Work in `edits/<brand-slug>/` (repo convention): `analysis/`, `brand/`, `storybo
 pip install -q opencv-python-headless faster-whisper soundfile yt-dlp
 ```
 ```bash
-python3 -I .claude/skills/brand-launch-video/scripts/analyze_reference.py <video_or_url> edits/<slug>/analysis/ref1 --fps 4 --model small
+python3 -I .claude/skills/brand-launch-video/scripts/analyze_reference.py <video_or_url> edits/<slug>/analysis/ref1 --fps 4 --model medium.en
 ```
+(`medium.en` gives tighter word timing; use `--model medium` with `--lang <code>` for other languages, or `small` for a quick first pass.)
 This gives you: `words.json` + `transcript.md` (word-level), `shots.json` (every cut, with the word and music hit it lands on), `frames.csv` (per-frame motion, luma, saturation, audio dB), `audio_beats.json`, `summary.json` (pace curve), `frames/shot_*` and `sheets/sheet_*` (contact sheets with timestamps and the spoken words burned in).
 - For fast motion-graphics references, re-run with `--fps 8` (or extract a 12 fps window with ffmpeg around a complex transition) so you can read the transitions frame by frame.
 - If whisper mishears a brand name, fix it in `words.json` before you go on.
@@ -77,7 +85,7 @@ Write `storyboard/storyboard.md` (template C).
 2. `brand/brand_kit.md`.
 3. `storyboard/storyboard.md`: the concept, the script, every frame, the transition map and the asset list.
 4. **A visual storyboard page** (template D): load the `artifact-design` skill, build the frame mocks in HTML/CSS with the real brand tokens, and publish it with the Artifact tool, so the user has a link to share with the client. Tell the user it was published privately.
-5. Optional, when asked: an animatic (template E), or rendered stills of the key frames sent with SendUserFile.
+5. **Stills of every designed beat** rendered with the production kit and sent with SendUserFile. Then stop and wait for approval. Only after approval, and only when asked, build the animatic (template E).
 Summarise in chat: the reference's concept in 2–3 lines, the new concept in 2–3 lines, the hero transition, and what still has to be produced (3D, footage, final VO, music licence).
 
 ## Quality bar (check before handing off)

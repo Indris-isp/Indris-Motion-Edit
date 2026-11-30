@@ -73,4 +73,4 @@ A visual board the client can scroll and comment on:
 Build it with the `artifact-design` guidance; every colour and font in the frame mocks comes from `brand_kit.md`.
 
 ## E. Animatic (optional, when asked)
-Render the frame mocks as an animatic with the repo's `video/` approach: every frame is a pure function of time (`renderAt(t)`), rendered headless with Playwright and encoded with ffmpeg. Use a temp VO (Kokoro, see `video/vo.py`) or the user's recording, and put the timings on the VO's word timestamps.
+Only after the stills are approved. Render the frame mocks as an animatic with the reviewed kit in `edits/income-first/v2/` (the same idea as `video/`): every frame is a pure function of time (`renderAt(t)`), rendered headless with Playwright and encoded with ffmpeg. Use a temp VO (Kokoro, see `video/vo.py`) or the user's recording, and put the timings on the VO's word timestamps.
