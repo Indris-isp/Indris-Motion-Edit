@@ -15,6 +15,9 @@ v1 feedback this pass answers:
 - "don't add captions while B-roll and A-roll share the frame": in those split windows the panel carries the words and
   there are no captions over her.
 - "more dynamic": springs, per-letter cascades, counters, card throws, shakes, stamp hits and panel slide/blur moves.
+- "can you crop her and show it in a frame while the design is running": during the full-frame price design she sits in
+  a framed window (plain face-tracked crop, kept inside the band that is free of her own green text).
+- "don't add roto for her": no rotoscoping anywhere (no cut-outs, no text behind her).
 
 Times are OUTPUT seconds of out/pricing_dead_zone_rawcut_v2_1920x1080.mp4.
 The source-overlay windows were measured by frame analysis (white-panel and green-pixel detection at 8 fps).
@@ -211,7 +214,7 @@ CAPTIONS = [
       ('UNDERSTAND', 16.60)),
     C(25.30, 27.50, ws("is because you have chosen a", 25.30, 25.44, 25.66, 25.92, 26.12, 26.54), ('PRICE POINT', 26.82)),
     C(27.54, 28.88, ws("that is in the pricing", 27.54, 27.54, 27.60, 27.82, 27.94), ('DEAD ZONE', 28.22)),
-    C(53.36, 54.62, [], ('$25 MILLION', 53.44), ws("later,", 53.98), behind=True, size=176, y=36),
+    C(53.36, 54.62, [], ('$25 MILLION', 53.44), ws("later,", 53.98), y=830),
     C(54.66, 56.96, ws("I'm convinced that especially if you're a", 54.68, 54.82, 55.26, 55.76, 56.04, 56.20, 56.32),
       ('BEGINNER', 56.44)),
     C(57.30, 58.96, ws("and you haven't made", 57.33, 57.54, 57.68, 57.98), ('MILLIONS', 58.10), ws("of dollars yet,", 58.36, 58.50, 58.68)),
@@ -390,35 +393,11 @@ def content_revenue(L, t, ox, oy, a):
 
 PRICES = [('$27', 6.48), ('$57', 7.66), ('$197', 8.95), ('$1,000', 10.30), ('$75,000', 11.66)]
 
-PRICE_CX = 750                       # centre of the design area when she is framed on the right
-PIP = dict(x=1440, y=180, w=420, h=650, r=36)
-PIP_MASKS = os.path.join(HERE, 'analysis/mask_pip.npz')
-_pipm = None
+PRICE_CX = 712                       # centre of the design area when she is framed on the right
+PIP = dict(x=1418, y=210, w=470, h=620, r=36)
 _ptrack = None
 _audio = None
-
-
-def pip_masks():
-    """person matte for every frame of the price scene (rembg u2net_human_seg, cached)"""
-    global _pipm
-    if _pipm is not None: return _pipm
-    if os.path.exists(PIP_MASKS):
-        _pipm = dict(np.load(PIP_MASKS)); return _pipm
-    from rembg import new_session, remove
-    sess = new_session('u2net_human_seg')
-    f0, f1 = int(FULL[0] * FPS) - 1, int(FULL[1] * FPS) + 1
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{f0 / FPS:.4f}', '-i', BASE, '-frames:v', str(f1 - f0),
-                          '-s', '960x540', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-    out = {}
-    for f in range(f0, f1):
-        b = p.stdout.read(960 * 540 * 3)
-        if len(b) < 960 * 540 * 3: break
-        out[str(f)] = np.array(remove(Image.fromarray(np.frombuffer(b, np.uint8).reshape(540, 960, 3)),
-                                      session=sess, only_mask=True))
-    p.wait()
-    np.savez_compressed(PIP_MASKS, **out)
-    _pipm = out
-    return out
+_pipglow = None
 
 
 def pip_track(t):
@@ -452,8 +431,26 @@ def speech_level(t):
     return float(np.sqrt((seg ** 2).mean())) if len(seg) else 0.0
 
 
+def pip_band(t):
+    """keep the window above the source's big "$1000" line (y >= ~898 from 12.0 s, measured)"""
+    return (0.0, 860.0) if t >= 12.0 else (0.0, 1080.0)
+
+
+def clean_overlay(crop):
+    """Remove the source's own green price lettering from the window crop (overlay cleanup, not a cut-out):
+    detect the bright-green letters and their glow, then fill them from the surrounding background."""
+    import cv2
+    c = crop.astype(np.int16)
+    core = (c[..., 1] > 140) & (c[..., 1] - c[..., 0] > 55) & (c[..., 1] - c[..., 2] > 55)
+    glow = (c[..., 1] - c[..., 0] > 28) & (c[..., 1] - c[..., 2] > 22) & (c[..., 1] > 90)
+    m = ((core | glow).astype(np.uint8)) * 255
+    if m.sum() == 0: return crop
+    m = cv2.dilate(m, np.ones((9, 9), np.uint8))
+    return cv2.inpaint(crop, m, 9, cv2.INPAINT_TELEA)
+
+
 def draw_pip(L, base_arr, f, t):
-    """She stays on screen during the full-frame design: cut out (person matte) and framed on the brand gradient."""
+    """She stays on screen during the full-frame design: a plain face-tracked crop in a framed window (no roto)."""
     if not (FULL[0] + 0.04 <= t < FULL[1]): return
     u_in = (t - (FULL[0] + 0.04)) * 2.6
     sp = spring(u_in)
@@ -461,23 +458,22 @@ def draw_pip(L, base_arr, f, t):
     a = clamp((t - FULL[0] - 0.04) * FPS / 4) * u_out
     X, Y, Wp, Hp, r = PIP['x'], PIP['y'], PIP['w'], PIP['h'], PIP['r']
     cx, cy, fw = pip_track(t)
-    ch_ = fw * 2.75; cw_ = ch_ * Wp / Hp
-    x0 = float(np.clip(cx - cw_ / 2, 0, W - cw_)); y0 = float(np.clip(cy - 0.40 * ch_, 0, H - ch_))
+    ymin, ymax = pip_band(t)
+    ch_ = min(fw * 2.75, ymax - ymin); cw_ = ch_ * Wp / Hp
+    x0 = float(np.clip(cx - cw_ / 2, 0, W - cw_)); y0 = float(np.clip(cy - 0.40 * ch_, ymin, ymax - ch_))
     box = (x0, y0, x0 + cw_, y0 + ch_)
-    person = Image.fromarray(base_arr).resize((Wp, Hp), Image.LANCZOS, box=box)
-    m = pip_masks().get(str(f))
-    if m is not None:
-        mm = Image.fromarray(m).resize((W, H), Image.BILINEAR).resize((Wp, Hp), Image.BILINEAR, box=box)
-        mm = mm.filter(ImageFilter.GaussianBlur(1.2))
-    else:
-        mm = Image.new('L', (Wp, Hp), 255)
-    # card: brand gradient, rim light from the matte, then her
-    card = panel_bg(Wp, Hp, (0.5, 0.18), r).copy()
-    rim = Image.new('RGBA', (Wp, Hp), GREEN + (0,))
-    rim.putalpha(mm.filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.55)))
-    card.alpha_composite(rim)
-    pr = person.convert('RGBA'); pr.putalpha(mm)
-    card.alpha_composite(pr)
+    # plain crop of the graded footage (no rotoscoping), with a soft inner vignette
+    xi0, yi0, xi1, yi1 = int(x0), int(y0), int(math.ceil(x0 + cw_)), int(math.ceil(y0 + ch_))
+    crop = np.ascontiguousarray(base_arr[yi0:yi1, xi0:xi1])
+    if t >= 7.7: crop = clean_overlay(crop)          # her green price overlay starts appearing around 7.8 s
+    f_ = crop.astype(np.float32) / 255.0
+    lum = f_ @ np.array([0.299, 0.587, 0.114], np.float32)
+    f_ = (lum[..., None] + (f_ - lum[..., None]) * 0.86 - 0.5) * 1.06 + 0.49      # same grade, no frame vignette
+    card = Image.fromarray(np.clip(f_ * 255, 0, 255).astype(np.uint8)).resize((Wp, Hp), Image.LANCZOS).convert('RGBA')
+    vg = panel_bg(Wp, Hp, (0.5, 0.0), r)
+    v = np.array(vg).astype(np.float32); v[..., 3] = 0
+    yy = np.linspace(0, 1, Hp)[:, None]; v[..., 3] = (np.clip((yy - 0.72) / 0.28, 0, 1) ** 1.5 * 150)[..., 0][:, None] * np.ones((1, Wp))
+    card.alpha_composite(Image.fromarray(v.astype(np.uint8)))
     # live speech meter (real audio level)
     d = ImageDraw.Draw(card)
     lvl = speech_level(t)
@@ -489,10 +485,14 @@ def draw_pip(L, base_arr, f, t):
     m2 = Image.new('L', (Wp, Hp), 0); ImageDraw.Draw(m2).rounded_rectangle((0, 0, Wp - 1, Hp - 1), r, fill=255)
     ca = np.array(card); ca[..., 3] = np.minimum(ca[..., 3], np.array(m2)); card = Image.fromarray(ca)
     ImageDraw.Draw(card).rounded_rectangle((0, 0, Wp - 1, Hp - 1), r, outline=GREEN + (200,), width=3)
-    glow = rrect(Wp + 40, Hp + 40, r + 20, GREEN + (90,)).filter(ImageFilter.GaussianBlur(22))
+    global _pipglow
+    if _pipglow is None:
+        g = Image.new('RGBA', (Wp + 160, Hp + 160), (0, 0, 0, 0))
+        ImageDraw.Draw(g).rounded_rectangle((70, 70, Wp + 90, Hp + 90), r + 10, fill=GREEN + (110,))
+        _pipglow = g.filter(ImageFilter.GaussianBlur(26))
     sc = 0.86 + 0.14 * sp
     dx = (1 - sp) * 160
-    put(L, glow, X - 20 + Wp * (1 - sc) / 2 + dx, Y - 20 + Hp * (1 - sc) / 2, a * 0.7, 0, sc)
+    put(L, _pipglow, X - 80 + Wp * (1 - sc) / 2 + dx, Y - 80 + Hp * (1 - sc) / 2, a * 0.75, 0, sc)
     put(L, card, X + Wp * (1 - sc) / 2 + dx, Y + Hp * (1 - sc) / 2, a, 0, sc)
 
 
@@ -886,7 +886,7 @@ def full_bg(t):
     return bg
 
 
-MASK_RANGE = (53.36, 54.66)
+MASK_RANGE = (-1.0, -1.0)      # no rotoscoped (behind-the-head) text in this version
 MASK_CACHE = os.path.join(HERE, 'analysis/mask_close.npz')
 _masks = None
 def masks():
@@ -961,7 +961,7 @@ APPROVAL = [  # (name, time)  style frames for client sign-off
     ('01_caption_aroll', 5.70), ('02_split_revenue', 2.90), ('03_price_cards', 12.40), ('04_in_between', 14.62), ('03b_pip_enter', 6.72),
     ('05_panel_deadzone', 20.30), ('06_panel_not_selling', 25.05), ('07_caption_dead_zone', 28.70),
     ('08_error_pills', 33.10), ('09_panel_not_sell', 36.20), ('10_ruler_dead_zone', 44.70),
-    ('11_ruler_sweet_spot', 48.40), ('12_impulse_checkout', 52.98), ('13_behind_head', 54.20),
+    ('11_ruler_sweet_spot', 48.40), ('12_impulse_checkout', 52.98), ('13_twenty_five_million', 54.20),
     ('14_final_thesis', 62.20),
 ]
 STRIPS = [('A_keyword_pop', 16.52, 10), ('B_card_throw', 10.18, 10), ('C_strike', 24.40, 12), ('D_not_stamp', 34.30, 10)]
