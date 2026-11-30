@@ -7,3 +7,4 @@ node_modules/
 edits/*/out/audio.wav
 edits/*/out/still_*.png
 __pycache__/
+edits/pricing-dead-zone/src/
