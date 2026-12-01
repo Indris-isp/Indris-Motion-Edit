@@ -5,7 +5,7 @@ V, B, BR, t, out = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]), sy
 plan = json.load(open(f"{BR}/plan.json")); els = json.load(open(f"{V}/elements.json"))["elements"]
 seg = next((p for p in plan if p["t0"] <= t < p["t1"]), None)
 if seg:
-    src = f"{BR}/clips/{seg['clip']}.mp4"; ts = seg["in"] + (t - seg["t0"])
+    src = f"{BR}/{seg.get('dir','clips')}/{seg['clip']}.mp4"; ts = seg["in"] + (t - seg["t0"])
     w = int(subprocess.run(["ffprobe","-v","error","-select_streams","v","-show_entries","stream=width","-of","csv=p=0",src],capture_output=True,text=True).stdout)
     cx = seg.get("cx", 0.5)
     crop = f"crop=ih*9/16:ih:'max(0,min(iw-ih*9/16,{cx}*iw-ih*9/32))':0," if w > 1100 else ""
