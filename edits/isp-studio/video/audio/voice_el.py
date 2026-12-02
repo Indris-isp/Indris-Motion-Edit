@@ -68,7 +68,7 @@ def fir_from_curve(cents, gain_db, taps=4097):
 
 def main():
     # 1. speed + gentle cleanup + compression (the reference voice is dense and even)
-    v = ff(SRC, f'atempo={SPEED},highpass=f=70,acompressor=threshold=-24dB:ratio=2.5:attack=6:release=110:makeup=1.5')
+    v = ff(SRC, f'apad=pad_dur=0.8,atempo={SPEED},highpass=f=70,acompressor=threshold=-24dB:ratio=2.5:attack=6:release=110:makeup=1.5')
     ref = sf.read(REFV, dtype='float32', always_2d=True)[0].mean(1)
     # 2. tone match (half strength)
     c, rb = bands_db(ref); _, vb = bands_db(v)
@@ -76,35 +76,51 @@ def main():
     d = np.clip(0.5 * d, -5, 5); d = np.where(c < 150, np.minimum(d, 2.0), d); d = np.convolve(np.pad(d, 1, mode='edge'), np.ones(3) / 3, 'valid')
     h = fir_from_curve(c, d)
     v = np.convolve(v, h, 'same').astype(np.float32)
-    e = env(v)
+    e = env(v, .02); quiet = e < e.max() * 10 ** (-40 / 20)
+    # cut points: the middle of the longest quiet run between the end of line i and the start of line i+1
+    cuts = [0]
+    for i in range(len(LINES) - 1):
+        b, a = LINES[i][2] / SPEED, LINES[i + 1][1] / SPEED
+        lo, hi = int((b - .15) * SR), int((a + .05) * SR)
+        best, run, bs = (None, 0), 0, lo
+        for k in range(lo, hi, 64):
+            if quiet[k]:
+                if run == 0: bs = k
+                run += 64
+                if run > best[1]: best = (bs, run)
+            else: run = 0
+        cuts.append(best[0] + best[1] // 2 if best[0] is not None else int((b + a) / 2 * SR))
+    cuts.append(len(v))
     out = np.zeros(int(DUR * SR) + SR, np.float32); meta = []
-    starts = [l[1] / SPEED for l in LINES]
+    loud = e > e.max() * 10 ** (-40 / 20)
     for i, (txt, s0, s1, at) in enumerate(LINES):
-        a, b = s0 / SPEED, s1 / SPEED
-        lo = (LINES[i - 1][2] / SPEED + a) / 2 if i else 0          # never cross the midpoint to a neighbour
-        hi = (b + starts[i + 1]) / 2 if i + 1 < len(LINES) else len(v) / SR
-        thr = e.max() * 10 ** (-32 / 20)
-        ia = int(a * SR)
-        while ia > int(max(lo, a - .12) * SR) and e[ia] > thr: ia -= 1
-        ib = int(b * SR)
-        while ib < int(min(hi, b + .25) * SR) and e[ib] > thr: ib += 1
-        seg = v[max(0, ia - int(.02 * SR)):ib + int(.03 * SR)].copy()
-        fi, fo = int(.008 * SR), int(.04 * SR); seg[:fi] *= np.linspace(0, 1, fi); seg[-fo:] *= np.linspace(1, 0, fo)
-        # level: match the reference narrator's level at this spot (speech RMS), limited to +/-4 dB around the average
-        rs = ref[int(at * SR):int((at + len(seg) / SR) * SR)]
-        meta.append(dict(text=txt, at=at, dur=round(len(seg) / SR, 3), src=[round(ia / SR * SPEED, 2), round(ib / SR * SPEED, 2)],
-                         seg_rms=float(np.sqrt((seg[np.abs(seg) > 1e-4] ** 2).mean())), ref_rms=float(np.sqrt((rs[np.abs(rs) > 1e-3] ** 2).mean()) if len(rs) else 0)))
-        meta[-1]['seg'] = seg
+        c0, c1 = cuts[i], cuts[i + 1]
+        idx = np.where(loud[c0:c1])[0]
+        on, off = c0 + idx[0], c0 + idx[-1]                       # speech onset / offset inside the segment
+        a0, a1 = max(c0, on - int(.12 * SR)), min(c1, off + int(.25 * SR))   # keep breath-in and the full tail
+        seg = v[a0:a1].copy()
+        fi, fo = int(.01 * SR), int(.06 * SR); seg[:fi] *= np.linspace(0, 1, fi); seg[-fo:] *= np.linspace(1, 0, fo)
+        lead = (on - a0) / SR
+        pk_ = np.abs(seg).max(); edge = lambda x: round(float(20 * np.log10(np.sqrt((x ** 2).mean()) / pk_ + 1e-9)), 1)
+        rs = ref[int(at * SR):int((at + (off - on) / SR) * SR)]
+        meta.append(dict(text=txt, at=at, lead=round(lead, 3), dur=round(len(seg) / SR, 3), speech=round((off - on) / SR, 3), edge_in=edge(seg[int(.01 * SR):int(.02 * SR)]), edge_out=edge(seg[-int(.07 * SR):-int(.06 * SR)]),
+                         seg_rms=float(np.sqrt((seg[np.abs(seg) > 1e-4] ** 2).mean())), ref_rms=float(np.sqrt((rs[np.abs(rs) > 1e-3] ** 2).mean())) if len(rs) else 0, seg=seg))
+    # keep lines from talking over each other: push a line later if the previous one is still speaking
+    for p_, n_ in zip(meta, meta[1:]):
+        end = p_['at'] + p_['speech'] + .06
+        if n_['at'] < end: n_['at'] = round(end, 3)
     gains = [20 * np.log10(m['ref_rms'] / m['seg_rms']) if m['ref_rms'] > 1e-4 else None for m in meta]
     avg = np.median([g for g in gains if g is not None])
     for m, g in zip(meta, gains):
         g = avg if g is None else float(np.clip(g, avg - 4, avg + 4)); m['gain_db'] = round(g, 2)
-        seg = m.pop('seg') * 10 ** (g / 20); i = int((m['at'] - .02) * SR); out[i:i + len(seg)] += seg[:len(out) - i]
-        m['end'] = round(m['at'] + m['dur'], 2)
+        seg = m.pop('seg') * 10 ** (g / 20); i = int((m['at'] - m['lead']) * SR)
+        if i < 0: seg = seg[-i:]; i = 0
+        out[i:i + len(seg)] += seg[:len(out) - i]
+        m['end'] = round(m['at'] + m['speech'], 2)
     sf.write(os.path.join(H, 'out', 'vo_el.wav'), out, SR, subtype='PCM_24')
     json.dump(dict(speed=SPEED, eq_db=dict(zip([round(x) for x in c], [round(float(x), 2) for x in d])), lines=meta), open(os.path.join(H, 'out', 'vo_el.json'), 'w'), indent=1)
     for m in meta: print(f"{m['at']:6.2f}-{m['end']:6.2f}  {m['gain_db']:+5.1f} dB  {m['text']}")
-    over = [(a['text'], b['text']) for a, b in zip(meta, meta[1:]) if a['end'] > b['at'] + .02]
+    over = [(a['text'], b['text']) for a, b in zip(meta, meta[1:]) if a['end'] > b['at']]
     print('overlaps:', over or 'none')
 
 
