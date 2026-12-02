@@ -9,7 +9,7 @@ def load(path):
     x, sr = sf.read(path, dtype='float32', always_2d=True)
     if sr != SR:
         tmp = path + f'.{SR}.wav'
-        if not os.path.exists(tmp): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-ar', str(SR), tmp], check=True)
+        if not os.path.exists(tmp) or os.path.getmtime(tmp) < os.path.getmtime(path): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-ar', str(SR), tmp], check=True)
         x, sr = sf.read(tmp, dtype='float32', always_2d=True)
     return x if x.shape[1] == 2 else np.repeat(x, 2, 1)
 def rms_active(x):
