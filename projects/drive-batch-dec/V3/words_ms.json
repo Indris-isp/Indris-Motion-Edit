@@ -1,0 +1,1352 @@
+[
+ {
+  "i": 0,
+  "word": "I",
+  "src_start_ms": 0,
+  "src_end_ms": 460,
+  "cut_start_ms": 0,
+  "cut_end_ms": 460,
+  "dur_ms": 460
+ },
+ {
+  "i": 1,
+  "word": "wasn't",
+  "src_start_ms": 460,
+  "src_end_ms": 760,
+  "cut_start_ms": 460,
+  "cut_end_ms": 760,
+  "dur_ms": 300
+ },
+ {
+  "i": 2,
+  "word": "at",
+  "src_start_ms": 760,
+  "src_end_ms": 1000,
+  "cut_start_ms": 760,
+  "cut_end_ms": 1000,
+  "dur_ms": 240
+ },
+ {
+  "i": 3,
+  "word": "zero,",
+  "src_start_ms": 1000,
+  "src_end_ms": 1470,
+  "cut_start_ms": 1000,
+  "cut_end_ms": 1470,
+  "dur_ms": 470
+ },
+ {
+  "i": 4,
+  "word": "I",
+  "src_start_ms": 1470,
+  "src_end_ms": 1740,
+  "cut_start_ms": 1470,
+  "cut_end_ms": 1740,
+  "dur_ms": 270
+ },
+ {
+  "i": 5,
+  "word": "was",
+  "src_start_ms": 1740,
+  "src_end_ms": 1880,
+  "cut_start_ms": 1740,
+  "cut_end_ms": 1880,
+  "dur_ms": 140
+ },
+ {
+  "i": 6,
+  "word": "at",
+  "src_start_ms": 1880,
+  "src_end_ms": 2120,
+  "cut_start_ms": 1880,
+  "cut_end_ms": 2120,
+  "dur_ms": 240
+ },
+ {
+  "i": 7,
+  "word": "minus,",
+  "src_start_ms": 2120,
+  "src_end_ms": 2490,
+  "cut_start_ms": 2120,
+  "cut_end_ms": 2490,
+  "dur_ms": 370
+ },
+ {
+  "i": 8,
+  "word": "and",
+  "src_start_ms": 2490,
+  "src_end_ms": 2680,
+  "cut_start_ms": 2490,
+  "cut_end_ms": 2680,
+  "dur_ms": 190
+ },
+ {
+  "i": 9,
+  "word": "I",
+  "src_start_ms": 2680,
+  "src_end_ms": 2840,
+  "cut_start_ms": 2680,
+  "cut_end_ms": 2840,
+  "dur_ms": 160
+ },
+ {
+  "i": 10,
+  "word": "started",
+  "src_start_ms": 2840,
+  "src_end_ms": 3340,
+  "cut_start_ms": 2840,
+  "cut_end_ms": 3340,
+  "dur_ms": 500
+ },
+ {
+  "i": 11,
+  "word": "just",
+  "src_start_ms": 3340,
+  "src_end_ms": 3720,
+  "cut_start_ms": 3340,
+  "cut_end_ms": 3720,
+  "dur_ms": 380
+ },
+ {
+  "i": 12,
+  "word": "to",
+  "src_start_ms": 3720,
+  "src_end_ms": 3920,
+  "cut_start_ms": 3720,
+  "cut_end_ms": 3920,
+  "dur_ms": 200
+ },
+ {
+  "i": 13,
+  "word": "become",
+  "src_start_ms": 3920,
+  "src_end_ms": 4180,
+  "cut_start_ms": 3920,
+  "cut_end_ms": 4180,
+  "dur_ms": 260
+ },
+ {
+  "i": 14,
+  "word": "zero,",
+  "src_start_ms": 4180,
+  "src_end_ms": 4680,
+  "cut_start_ms": 4180,
+  "cut_end_ms": 4680,
+  "dur_ms": 500
+ },
+ {
+  "i": 15,
+  "word": "just",
+  "src_start_ms": 4680,
+  "src_end_ms": 4916,
+  "cut_start_ms": 4680,
+  "cut_end_ms": 4916,
+  "dur_ms": 236
+ },
+ {
+  "i": 16,
+  "word": "to",
+  "src_start_ms": 4940,
+  "src_end_ms": 5120,
+  "cut_start_ms": 4940,
+  "cut_end_ms": 5120,
+  "dur_ms": 180
+ },
+ {
+  "i": 17,
+  "word": "reach",
+  "src_start_ms": 5120,
+  "src_end_ms": 5300,
+  "cut_start_ms": 5120,
+  "cut_end_ms": 5300,
+  "dur_ms": 180
+ },
+ {
+  "i": 18,
+  "word": "the",
+  "src_start_ms": 5300,
+  "src_end_ms": 5520,
+  "cut_start_ms": 5300,
+  "cut_end_ms": 5520,
+  "dur_ms": 220
+ },
+ {
+  "i": 19,
+  "word": "ground",
+  "src_start_ms": 5520,
+  "src_end_ms": 5800,
+  "cut_start_ms": 5520,
+  "cut_end_ms": 5800,
+  "dur_ms": 280
+ },
+ {
+  "i": 20,
+  "word": "level",
+  "src_start_ms": 5800,
+  "src_end_ms": 6100,
+  "cut_start_ms": 5800,
+  "cut_end_ms": 6100,
+  "dur_ms": 300
+ },
+ {
+  "i": 21,
+  "word": "so",
+  "src_start_ms": 6100,
+  "src_end_ms": 6380,
+  "cut_start_ms": 6100,
+  "cut_end_ms": 6380,
+  "dur_ms": 280
+ },
+ {
+  "i": 22,
+  "word": "that",
+  "src_start_ms": 6380,
+  "src_end_ms": 6540,
+  "cut_start_ms": 6380,
+  "cut_end_ms": 6540,
+  "dur_ms": 160
+ },
+ {
+  "i": 23,
+  "word": "I",
+  "src_start_ms": 6540,
+  "src_end_ms": 6640,
+  "cut_start_ms": 6540,
+  "cut_end_ms": 6640,
+  "dur_ms": 100
+ },
+ {
+  "i": 24,
+  "word": "could",
+  "src_start_ms": 6640,
+  "src_end_ms": 6860,
+  "cut_start_ms": 6640,
+  "cut_end_ms": 6860,
+  "dur_ms": 220
+ },
+ {
+  "i": 25,
+  "word": "finally",
+  "src_start_ms": 6860,
+  "src_end_ms": 7300,
+  "cut_start_ms": 6860,
+  "cut_end_ms": 7300,
+  "dur_ms": 440
+ },
+ {
+  "i": 26,
+  "word": "begin.",
+  "src_start_ms": 7300,
+  "src_end_ms": 7680,
+  "cut_start_ms": 7300,
+  "cut_end_ms": 7680,
+  "dur_ms": 380
+ },
+ {
+  "i": 27,
+  "word": "What",
+  "src_start_ms": 7680,
+  "src_end_ms": 7920,
+  "cut_start_ms": 7680,
+  "cut_end_ms": 7920,
+  "dur_ms": 240
+ },
+ {
+  "i": 28,
+  "word": "took",
+  "src_start_ms": 7920,
+  "src_end_ms": 8267,
+  "cut_start_ms": 7920,
+  "cut_end_ms": 8267,
+  "dur_ms": 347
+ },
+ {
+  "i": 29,
+  "word": "me",
+  "src_start_ms": 8280,
+  "src_end_ms": 8540,
+  "cut_start_ms": 8280,
+  "cut_end_ms": 8540,
+  "dur_ms": 260
+ },
+ {
+  "i": 30,
+  "word": "from",
+  "src_start_ms": 8540,
+  "src_end_ms": 8840,
+  "cut_start_ms": 8540,
+  "cut_end_ms": 8840,
+  "dur_ms": 300
+ },
+ {
+  "i": 31,
+  "word": "zero",
+  "src_start_ms": 8840,
+  "src_end_ms": 9240,
+  "cut_start_ms": 8840,
+  "cut_end_ms": 9240,
+  "dur_ms": 400
+ },
+ {
+  "i": 32,
+  "word": "to",
+  "src_start_ms": 9240,
+  "src_end_ms": 9540,
+  "cut_start_ms": 9240,
+  "cut_end_ms": 9540,
+  "dur_ms": 300
+ },
+ {
+  "i": 33,
+  "word": "minus",
+  "src_start_ms": 9540,
+  "src_end_ms": 9960,
+  "cut_start_ms": 9540,
+  "cut_end_ms": 9960,
+  "dur_ms": 420
+ },
+ {
+  "i": 34,
+  "word": "was",
+  "src_start_ms": 9960,
+  "src_end_ms": 10360,
+  "cut_start_ms": 9960,
+  "cut_end_ms": 10360,
+  "dur_ms": 400
+ },
+ {
+  "i": 35,
+  "word": "the",
+  "src_start_ms": 10360,
+  "src_end_ms": 10560,
+  "cut_start_ms": 10360,
+  "cut_end_ms": 10560,
+  "dur_ms": 200
+ },
+ {
+  "i": 36,
+  "word": "time",
+  "src_start_ms": 10561,
+  "src_end_ms": 10780,
+  "cut_start_ms": 10561,
+  "cut_end_ms": 10780,
+  "dur_ms": 219
+ },
+ {
+  "i": 37,
+  "word": "I",
+  "src_start_ms": 10780,
+  "src_end_ms": 10960,
+  "cut_start_ms": 10780,
+  "cut_end_ms": 10960,
+  "dur_ms": 180
+ },
+ {
+  "i": 38,
+  "word": "was",
+  "src_start_ms": 10960,
+  "src_end_ms": 11140,
+  "cut_start_ms": 10960,
+  "cut_end_ms": 11140,
+  "dur_ms": 180
+ },
+ {
+  "i": 39,
+  "word": "waiting",
+  "src_start_ms": 11140,
+  "src_end_ms": 11400,
+  "cut_start_ms": 11140,
+  "cut_end_ms": 11400,
+  "dur_ms": 260
+ },
+ {
+  "i": 40,
+  "word": "for",
+  "src_start_ms": 11400,
+  "src_end_ms": 11680,
+  "cut_start_ms": 11400,
+  "cut_end_ms": 11680,
+  "dur_ms": 280
+ },
+ {
+  "i": 41,
+  "word": "the",
+  "src_start_ms": 11680,
+  "src_end_ms": 11960,
+  "cut_start_ms": 11680,
+  "cut_end_ms": 11960,
+  "dur_ms": 280
+ },
+ {
+  "i": 42,
+  "word": "perfect",
+  "src_start_ms": 11967,
+  "src_end_ms": 12380,
+  "cut_start_ms": 11967,
+  "cut_end_ms": 12380,
+  "dur_ms": 413
+ },
+ {
+  "i": 43,
+  "word": "moment",
+  "src_start_ms": 12380,
+  "src_end_ms": 12720,
+  "cut_start_ms": 12380,
+  "cut_end_ms": 12720,
+  "dur_ms": 340
+ },
+ {
+  "i": 44,
+  "word": "to",
+  "src_start_ms": 12720,
+  "src_end_ms": 12980,
+  "cut_start_ms": 12720,
+  "cut_end_ms": 12980,
+  "dur_ms": 260
+ },
+ {
+  "i": 45,
+  "word": "come.",
+  "src_start_ms": 12980,
+  "src_end_ms": 13260,
+  "cut_start_ms": 12980,
+  "cut_end_ms": 13260,
+  "dur_ms": 280
+ },
+ {
+  "i": 46,
+  "word": "Trust",
+  "src_start_ms": 13260,
+  "src_end_ms": 13480,
+  "cut_start_ms": 13260,
+  "cut_end_ms": 13480,
+  "dur_ms": 220
+ },
+ {
+  "i": 47,
+  "word": "me,",
+  "src_start_ms": 13480,
+  "src_end_ms": 13721,
+  "cut_start_ms": 13480,
+  "cut_end_ms": 13721,
+  "dur_ms": 241
+ },
+ {
+  "i": 48,
+  "word": "it",
+  "src_start_ms": 13721,
+  "src_end_ms": 14020,
+  "cut_start_ms": 13721,
+  "cut_end_ms": 14020,
+  "dur_ms": 299
+ },
+ {
+  "i": 49,
+  "word": "doesn't",
+  "src_start_ms": 14020,
+  "src_end_ms": 14400,
+  "cut_start_ms": 14020,
+  "cut_end_ms": 14400,
+  "dur_ms": 380
+ },
+ {
+  "i": 50,
+  "word": "exist.",
+  "src_start_ms": 14400,
+  "src_end_ms": 14820,
+  "cut_start_ms": 14400,
+  "cut_end_ms": 14820,
+  "dur_ms": 420
+ },
+ {
+  "i": 51,
+  "word": "Never",
+  "src_start_ms": 14820,
+  "src_end_ms": 15200,
+  "cut_start_ms": 14820,
+  "cut_end_ms": 15200,
+  "dur_ms": 380
+ },
+ {
+  "i": 52,
+  "word": "ever",
+  "src_start_ms": 15200,
+  "src_end_ms": 15600,
+  "cut_start_ms": 15200,
+  "cut_end_ms": 15600,
+  "dur_ms": 400
+ },
+ {
+  "i": 53,
+  "word": "ever",
+  "src_start_ms": 15600,
+  "src_end_ms": 15960,
+  "cut_start_ms": 15600,
+  "cut_end_ms": 15960,
+  "dur_ms": 360
+ },
+ {
+  "i": 54,
+  "word": "make",
+  "src_start_ms": 15960,
+  "src_end_ms": 16180,
+  "cut_start_ms": 15960,
+  "cut_end_ms": 16180,
+  "dur_ms": 220
+ },
+ {
+  "i": 55,
+  "word": "this",
+  "src_start_ms": 16180,
+  "src_end_ms": 16420,
+  "cut_start_ms": 16180,
+  "cut_end_ms": 16420,
+  "dur_ms": 240
+ },
+ {
+  "i": 56,
+  "word": "mistake",
+  "src_start_ms": 16420,
+  "src_end_ms": 16820,
+  "cut_start_ms": 16420,
+  "cut_end_ms": 16820,
+  "dur_ms": 400
+ },
+ {
+  "i": 57,
+  "word": "of",
+  "src_start_ms": 16820,
+  "src_end_ms": 17040,
+  "cut_start_ms": 16820,
+  "cut_end_ms": 17040,
+  "dur_ms": 220
+ },
+ {
+  "i": 58,
+  "word": "waiting",
+  "src_start_ms": 17040,
+  "src_end_ms": 17380,
+  "cut_start_ms": 17040,
+  "cut_end_ms": 17380,
+  "dur_ms": 340
+ },
+ {
+  "i": 59,
+  "word": "for",
+  "src_start_ms": 17380,
+  "src_end_ms": 17640,
+  "cut_start_ms": 17380,
+  "cut_end_ms": 17640,
+  "dur_ms": 260
+ },
+ {
+  "i": 60,
+  "word": "a",
+  "src_start_ms": 17640,
+  "src_end_ms": 17860,
+  "cut_start_ms": 17640,
+  "cut_end_ms": 17860,
+  "dur_ms": 220
+ },
+ {
+  "i": 61,
+  "word": "perfect",
+  "src_start_ms": 17860,
+  "src_end_ms": 18220,
+  "cut_start_ms": 17860,
+  "cut_end_ms": 18220,
+  "dur_ms": 360
+ },
+ {
+  "i": 62,
+  "word": "moment",
+  "src_start_ms": 18220,
+  "src_end_ms": 18560,
+  "cut_start_ms": 18220,
+  "cut_end_ms": 18560,
+  "dur_ms": 340
+ },
+ {
+  "i": 63,
+  "word": "to",
+  "src_start_ms": 18560,
+  "src_end_ms": 18800,
+  "cut_start_ms": 18560,
+  "cut_end_ms": 18800,
+  "dur_ms": 240
+ },
+ {
+  "i": 64,
+  "word": "come.",
+  "src_start_ms": 18826,
+  "src_end_ms": 18990,
+  "cut_start_ms": 18826,
+  "cut_end_ms": 18990,
+  "dur_ms": 164
+ },
+ {
+  "i": 65,
+  "word": "If",
+  "src_start_ms": 18990,
+  "src_end_ms": 19200,
+  "cut_start_ms": 18990,
+  "cut_end_ms": 19200,
+  "dur_ms": 210
+ },
+ {
+  "i": 66,
+  "word": "I",
+  "src_start_ms": 19200,
+  "src_end_ms": 19360,
+  "cut_start_ms": 19200,
+  "cut_end_ms": 19360,
+  "dur_ms": 160
+ },
+ {
+  "i": 67,
+  "word": "had",
+  "src_start_ms": 19360,
+  "src_end_ms": 19540,
+  "cut_start_ms": 19360,
+  "cut_end_ms": 19540,
+  "dur_ms": 180
+ },
+ {
+  "i": 68,
+  "word": "waited",
+  "src_start_ms": 19540,
+  "src_end_ms": 19780,
+  "cut_start_ms": 19540,
+  "cut_end_ms": 19780,
+  "dur_ms": 240
+ },
+ {
+  "i": 69,
+  "word": "for",
+  "src_start_ms": 19780,
+  "src_end_ms": 20035,
+  "cut_start_ms": 19780,
+  "cut_end_ms": 20035,
+  "dur_ms": 255
+ },
+ {
+  "i": 70,
+  "word": "clarity,",
+  "src_start_ms": 20040,
+  "src_end_ms": 20546,
+  "cut_start_ms": 20040,
+  "cut_end_ms": 20546,
+  "dur_ms": 506
+ },
+ {
+  "i": 71,
+  "word": "I",
+  "src_start_ms": 20546,
+  "src_end_ms": 20840,
+  "cut_start_ms": 20546,
+  "cut_end_ms": 20840,
+  "dur_ms": 294
+ },
+ {
+  "i": 72,
+  "word": "would",
+  "src_start_ms": 20840,
+  "src_end_ms": 21020,
+  "cut_start_ms": 20840,
+  "cut_end_ms": 21020,
+  "dur_ms": 180
+ },
+ {
+  "i": 73,
+  "word": "still",
+  "src_start_ms": 21020,
+  "src_end_ms": 21240,
+  "cut_start_ms": 21020,
+  "cut_end_ms": 21240,
+  "dur_ms": 220
+ },
+ {
+  "i": 74,
+  "word": "be",
+  "src_start_ms": 21240,
+  "src_end_ms": 21440,
+  "cut_start_ms": 21240,
+  "cut_end_ms": 21440,
+  "dur_ms": 200
+ },
+ {
+  "i": 75,
+  "word": "waiting.",
+  "src_start_ms": 21440,
+  "src_end_ms": 21780,
+  "cut_start_ms": 21440,
+  "cut_end_ms": 21780,
+  "dur_ms": 340
+ },
+ {
+  "i": 76,
+  "word": "If",
+  "src_start_ms": 21780,
+  "src_end_ms": 22060,
+  "cut_start_ms": 21780,
+  "cut_end_ms": 22060,
+  "dur_ms": 280
+ },
+ {
+  "i": 77,
+  "word": "I",
+  "src_start_ms": 22060,
+  "src_end_ms": 22200,
+  "cut_start_ms": 22060,
+  "cut_end_ms": 22200,
+  "dur_ms": 140
+ },
+ {
+  "i": 78,
+  "word": "had",
+  "src_start_ms": 22200,
+  "src_end_ms": 22340,
+  "cut_start_ms": 22200,
+  "cut_end_ms": 22340,
+  "dur_ms": 140
+ },
+ {
+  "i": 79,
+  "word": "said",
+  "src_start_ms": 22340,
+  "src_end_ms": 22520,
+  "cut_start_ms": 22340,
+  "cut_end_ms": 22520,
+  "dur_ms": 180
+ },
+ {
+  "i": 80,
+  "word": "that",
+  "src_start_ms": 22520,
+  "src_end_ms": 22720,
+  "cut_start_ms": 22520,
+  "cut_end_ms": 22720,
+  "dur_ms": 200
+ },
+ {
+  "i": 81,
+  "word": "I",
+  "src_start_ms": 22720,
+  "src_end_ms": 22940,
+  "cut_start_ms": 22720,
+  "cut_end_ms": 22940,
+  "dur_ms": 220
+ },
+ {
+  "i": 82,
+  "word": "will",
+  "src_start_ms": 22940,
+  "src_end_ms": 23100,
+  "cut_start_ms": 22940,
+  "cut_end_ms": 23100,
+  "dur_ms": 160
+ },
+ {
+  "i": 83,
+  "word": "only",
+  "src_start_ms": 23100,
+  "src_end_ms": 23380,
+  "cut_start_ms": 23100,
+  "cut_end_ms": 23380,
+  "dur_ms": 280
+ },
+ {
+  "i": 84,
+  "word": "take",
+  "src_start_ms": 23380,
+  "src_end_ms": 23620,
+  "cut_start_ms": 23380,
+  "cut_end_ms": 23620,
+  "dur_ms": 240
+ },
+ {
+  "i": 85,
+  "word": "my",
+  "src_start_ms": 23620,
+  "src_end_ms": 23840,
+  "cut_start_ms": 23620,
+  "cut_end_ms": 23840,
+  "dur_ms": 220
+ },
+ {
+  "i": 86,
+  "word": "first",
+  "src_start_ms": 23840,
+  "src_end_ms": 24120,
+  "cut_start_ms": 23840,
+  "cut_end_ms": 24120,
+  "dur_ms": 280
+ },
+ {
+  "i": 87,
+  "word": "step",
+  "src_start_ms": 24120,
+  "src_end_ms": 24380,
+  "cut_start_ms": 24120,
+  "cut_end_ms": 24380,
+  "dur_ms": 260
+ },
+ {
+  "i": 88,
+  "word": "when",
+  "src_start_ms": 24380,
+  "src_end_ms": 24540,
+  "cut_start_ms": 24380,
+  "cut_end_ms": 24540,
+  "dur_ms": 160
+ },
+ {
+  "i": 89,
+  "word": "my",
+  "src_start_ms": 24540,
+  "src_end_ms": 24720,
+  "cut_start_ms": 24540,
+  "cut_end_ms": 24720,
+  "dur_ms": 180
+ },
+ {
+  "i": 90,
+  "word": "next",
+  "src_start_ms": 24720,
+  "src_end_ms": 24940,
+  "cut_start_ms": 24720,
+  "cut_end_ms": 24940,
+  "dur_ms": 220
+ },
+ {
+  "i": 91,
+  "word": "hundred",
+  "src_start_ms": 24940,
+  "src_end_ms": 25280,
+  "cut_start_ms": 24940,
+  "cut_end_ms": 25280,
+  "dur_ms": 340
+ },
+ {
+  "i": 92,
+  "word": "steps",
+  "src_start_ms": 25280,
+  "src_end_ms": 25560,
+  "cut_start_ms": 25280,
+  "cut_end_ms": 25560,
+  "dur_ms": 280
+ },
+ {
+  "i": 93,
+  "word": "are",
+  "src_start_ms": 25560,
+  "src_end_ms": 25760,
+  "cut_start_ms": 25560,
+  "cut_end_ms": 25760,
+  "dur_ms": 200
+ },
+ {
+  "i": 94,
+  "word": "clear,",
+  "src_start_ms": 25760,
+  "src_end_ms": 26055,
+  "cut_start_ms": 25760,
+  "cut_end_ms": 26055,
+  "dur_ms": 295
+ },
+ {
+  "i": 95,
+  "word": "I",
+  "src_start_ms": 26055,
+  "src_end_ms": 26320,
+  "cut_start_ms": 26055,
+  "cut_end_ms": 26320,
+  "dur_ms": 265
+ },
+ {
+  "i": 96,
+  "word": "would",
+  "src_start_ms": 26320,
+  "src_end_ms": 26500,
+  "cut_start_ms": 26320,
+  "cut_end_ms": 26500,
+  "dur_ms": 180
+ },
+ {
+  "i": 97,
+  "word": "still",
+  "src_start_ms": 26500,
+  "src_end_ms": 26740,
+  "cut_start_ms": 26500,
+  "cut_end_ms": 26740,
+  "dur_ms": 240
+ },
+ {
+  "i": 98,
+  "word": "have",
+  "src_start_ms": 26740,
+  "src_end_ms": 26960,
+  "cut_start_ms": 26740,
+  "cut_end_ms": 26960,
+  "dur_ms": 220
+ },
+ {
+  "i": 99,
+  "word": "never",
+  "src_start_ms": 26960,
+  "src_end_ms": 27280,
+  "cut_start_ms": 26960,
+  "cut_end_ms": 27280,
+  "dur_ms": 320
+ },
+ {
+  "i": 100,
+  "word": "moved.",
+  "src_start_ms": 27280,
+  "src_end_ms": 27635,
+  "cut_start_ms": 27280,
+  "cut_end_ms": 27635,
+  "dur_ms": 355
+ },
+ {
+  "i": 101,
+  "word": "The",
+  "src_start_ms": 27640,
+  "src_end_ms": 27860,
+  "cut_start_ms": 27640,
+  "cut_end_ms": 27860,
+  "dur_ms": 220
+ },
+ {
+  "i": 102,
+  "word": "first",
+  "src_start_ms": 27860,
+  "src_end_ms": 28200,
+  "cut_start_ms": 27860,
+  "cut_end_ms": 28200,
+  "dur_ms": 340
+ },
+ {
+  "i": 103,
+  "word": "step",
+  "src_start_ms": 28200,
+  "src_end_ms": 28420,
+  "cut_start_ms": 28200,
+  "cut_end_ms": 28420,
+  "dur_ms": 220
+ },
+ {
+  "i": 104,
+  "word": "doesn't",
+  "src_start_ms": 28420,
+  "src_end_ms": 28780,
+  "cut_start_ms": 28420,
+  "cut_end_ms": 28780,
+  "dur_ms": 360
+ },
+ {
+  "i": 105,
+  "word": "require",
+  "src_start_ms": 28780,
+  "src_end_ms": 29120,
+  "cut_start_ms": 28780,
+  "cut_end_ms": 29120,
+  "dur_ms": 340
+ },
+ {
+  "i": 106,
+  "word": "a",
+  "src_start_ms": 29120,
+  "src_end_ms": 29300,
+  "cut_start_ms": 29120,
+  "cut_end_ms": 29300,
+  "dur_ms": 180
+ },
+ {
+  "i": 107,
+  "word": "road",
+  "src_start_ms": 29300,
+  "src_end_ms": 29460,
+  "cut_start_ms": 29300,
+  "cut_end_ms": 29460,
+  "dur_ms": 160
+ },
+ {
+  "i": 108,
+  "word": "map",
+  "src_start_ms": 29460,
+  "src_end_ms": 29683,
+  "cut_start_ms": 29460,
+  "cut_end_ms": 29683,
+  "dur_ms": 223
+ },
+ {
+  "i": 109,
+  "word": "because",
+  "src_start_ms": 29788,
+  "src_end_ms": 30020,
+  "cut_start_ms": 29788,
+  "cut_end_ms": 30020,
+  "dur_ms": 232
+ },
+ {
+  "i": 110,
+  "word": "the",
+  "src_start_ms": 30020,
+  "src_end_ms": 30280,
+  "cut_start_ms": 30020,
+  "cut_end_ms": 30280,
+  "dur_ms": 260
+ },
+ {
+  "i": 111,
+  "word": "first",
+  "src_start_ms": 30280,
+  "src_end_ms": 30520,
+  "cut_start_ms": 30280,
+  "cut_end_ms": 30520,
+  "dur_ms": 240
+ },
+ {
+  "i": 112,
+  "word": "step",
+  "src_start_ms": 30520,
+  "src_end_ms": 30820,
+  "cut_start_ms": 30520,
+  "cut_end_ms": 30820,
+  "dur_ms": 300
+ },
+ {
+  "i": 113,
+  "word": "is",
+  "src_start_ms": 30820,
+  "src_end_ms": 31038,
+  "cut_start_ms": 30820,
+  "cut_end_ms": 31038,
+  "dur_ms": 218
+ },
+ {
+  "i": 114,
+  "word": "itself",
+  "src_start_ms": 31159,
+  "src_end_ms": 31620,
+  "cut_start_ms": 31159,
+  "cut_end_ms": 31620,
+  "dur_ms": 461
+ },
+ {
+  "i": 115,
+  "word": "the",
+  "src_start_ms": 31620,
+  "src_end_ms": 31920,
+  "cut_start_ms": 31620,
+  "cut_end_ms": 31920,
+  "dur_ms": 300
+ },
+ {
+  "i": 116,
+  "word": "road",
+  "src_start_ms": 31920,
+  "src_end_ms": 32100,
+  "cut_start_ms": 31920,
+  "cut_end_ms": 32100,
+  "dur_ms": 180
+ },
+ {
+  "i": 117,
+  "word": "map.",
+  "src_start_ms": 32100,
+  "src_end_ms": 32584,
+  "cut_start_ms": 32100,
+  "cut_end_ms": 32584,
+  "dur_ms": 484
+ },
+ {
+  "i": 118,
+  "word": "Clarity",
+  "src_start_ms": 32584,
+  "src_end_ms": 32980,
+  "cut_start_ms": 32584,
+  "cut_end_ms": 32980,
+  "dur_ms": 396
+ },
+ {
+  "i": 119,
+  "word": "doesn't",
+  "src_start_ms": 32980,
+  "src_end_ms": 33540,
+  "cut_start_ms": 32980,
+  "cut_end_ms": 33540,
+  "dur_ms": 560
+ },
+ {
+  "i": 120,
+  "word": "come",
+  "src_start_ms": 33540,
+  "src_end_ms": 33720,
+  "cut_start_ms": 33540,
+  "cut_end_ms": 33720,
+  "dur_ms": 180
+ },
+ {
+  "i": 121,
+  "word": "before",
+  "src_start_ms": 33720,
+  "src_end_ms": 34080,
+  "cut_start_ms": 33720,
+  "cut_end_ms": 34080,
+  "dur_ms": 360
+ },
+ {
+  "i": 122,
+  "word": "action,",
+  "src_start_ms": 34080,
+  "src_end_ms": 34730,
+  "cut_start_ms": 34080,
+  "cut_end_ms": 34730,
+  "dur_ms": 650
+ },
+ {
+  "i": 123,
+  "word": "clarity",
+  "src_start_ms": 34730,
+  "src_end_ms": 35200,
+  "cut_start_ms": 34730,
+  "cut_end_ms": 35200,
+  "dur_ms": 470
+ },
+ {
+  "i": 124,
+  "word": "comes",
+  "src_start_ms": 35200,
+  "src_end_ms": 35600,
+  "cut_start_ms": 35200,
+  "cut_end_ms": 35600,
+  "dur_ms": 400
+ },
+ {
+  "i": 125,
+  "word": "through",
+  "src_start_ms": 35600,
+  "src_end_ms": 35960,
+  "cut_start_ms": 35600,
+  "cut_end_ms": 35960,
+  "dur_ms": 360
+ },
+ {
+  "i": 126,
+  "word": "action.",
+  "src_start_ms": 35960,
+  "src_end_ms": 36494,
+  "cut_start_ms": 35960,
+  "cut_end_ms": 36494,
+  "dur_ms": 534
+ },
+ {
+  "i": 127,
+  "word": "Standing",
+  "src_start_ms": 36494,
+  "src_end_ms": 36900,
+  "cut_start_ms": 36494,
+  "cut_end_ms": 36900,
+  "dur_ms": 406
+ },
+ {
+  "i": 128,
+  "word": "here,",
+  "src_start_ms": 36900,
+  "src_end_ms": 37360,
+  "cut_start_ms": 36900,
+  "cut_end_ms": 37360,
+  "dur_ms": 460
+ },
+ {
+  "i": 129,
+  "word": "I",
+  "src_start_ms": 37360,
+  "src_end_ms": 37520,
+  "cut_start_ms": 37360,
+  "cut_end_ms": 37520,
+  "dur_ms": 160
+ },
+ {
+  "i": 130,
+  "word": "can",
+  "src_start_ms": 37520,
+  "src_end_ms": 37680,
+  "cut_start_ms": 37520,
+  "cut_end_ms": 37680,
+  "dur_ms": 160
+ },
+ {
+  "i": 131,
+  "word": "learn",
+  "src_start_ms": 37680,
+  "src_end_ms": 37920,
+  "cut_start_ms": 37680,
+  "cut_end_ms": 37920,
+  "dur_ms": 240
+ },
+ {
+  "i": 132,
+  "word": "how",
+  "src_start_ms": 37920,
+  "src_end_ms": 38340,
+  "cut_start_ms": 37920,
+  "cut_end_ms": 38340,
+  "dur_ms": 420
+ },
+ {
+  "i": 133,
+  "word": "much",
+  "src_start_ms": 38340,
+  "src_end_ms": 38600,
+  "cut_start_ms": 38340,
+  "cut_end_ms": 38600,
+  "dur_ms": 260
+ },
+ {
+  "i": 134,
+  "word": "ever",
+  "src_start_ms": 38600,
+  "src_end_ms": 38780,
+  "cut_start_ms": 38600,
+  "cut_end_ms": 38780,
+  "dur_ms": 180
+ },
+ {
+  "i": 135,
+  "word": "times",
+  "src_start_ms": 38780,
+  "src_end_ms": 39180,
+  "cut_start_ms": 38780,
+  "cut_end_ms": 39180,
+  "dur_ms": 400
+ },
+ {
+  "i": 136,
+  "word": "how",
+  "src_start_ms": 39180,
+  "src_end_ms": 39560,
+  "cut_start_ms": 39180,
+  "cut_end_ms": 39560,
+  "dur_ms": 380
+ },
+ {
+  "i": 137,
+  "word": "to",
+  "src_start_ms": 39560,
+  "src_end_ms": 39740,
+  "cut_start_ms": 39560,
+  "cut_end_ms": 39740,
+  "dur_ms": 180
+ },
+ {
+  "i": 138,
+  "word": "swim,",
+  "src_start_ms": 39740,
+  "src_end_ms": 40070,
+  "cut_start_ms": 39740,
+  "cut_end_ms": 40070,
+  "dur_ms": 330
+ },
+ {
+  "i": 139,
+  "word": "but",
+  "src_start_ms": 40070,
+  "src_end_ms": 40240,
+  "cut_start_ms": 40070,
+  "cut_end_ms": 40240,
+  "dur_ms": 170
+ },
+ {
+  "i": 140,
+  "word": "I",
+  "src_start_ms": 40240,
+  "src_end_ms": 40340,
+  "cut_start_ms": 40240,
+  "cut_end_ms": 40340,
+  "dur_ms": 100
+ },
+ {
+  "i": 141,
+  "word": "can",
+  "src_start_ms": 40340,
+  "src_end_ms": 40500,
+  "cut_start_ms": 40340,
+  "cut_end_ms": 40500,
+  "dur_ms": 160
+ },
+ {
+  "i": 142,
+  "word": "only",
+  "src_start_ms": 40500,
+  "src_end_ms": 40760,
+  "cut_start_ms": 40500,
+  "cut_end_ms": 40760,
+  "dur_ms": 260
+ },
+ {
+  "i": 143,
+  "word": "swim",
+  "src_start_ms": 40760,
+  "src_end_ms": 41100,
+  "cut_start_ms": 40760,
+  "cut_end_ms": 41100,
+  "dur_ms": 340
+ },
+ {
+  "i": 144,
+  "word": "if",
+  "src_start_ms": 41100,
+  "src_end_ms": 41500,
+  "cut_start_ms": 41100,
+  "cut_end_ms": 41500,
+  "dur_ms": 400
+ },
+ {
+  "i": 145,
+  "word": "I",
+  "src_start_ms": 41500,
+  "src_end_ms": 41760,
+  "cut_start_ms": 41500,
+  "cut_end_ms": 41760,
+  "dur_ms": 260
+ },
+ {
+  "i": 146,
+  "word": "jump",
+  "src_start_ms": 41760,
+  "src_end_ms": 41940,
+  "cut_start_ms": 41760,
+  "cut_end_ms": 41940,
+  "dur_ms": 180
+ },
+ {
+  "i": 147,
+  "word": "into",
+  "src_start_ms": 41940,
+  "src_end_ms": 42280,
+  "cut_start_ms": 41940,
+  "cut_end_ms": 42280,
+  "dur_ms": 340
+ },
+ {
+  "i": 148,
+  "word": "the",
+  "src_start_ms": 42280,
+  "src_end_ms": 42480,
+  "cut_start_ms": 42280,
+  "cut_end_ms": 42480,
+  "dur_ms": 200
+ },
+ {
+  "i": 149,
+  "word": "water.",
+  "src_start_ms": 42480,
+  "src_end_ms": 42763,
+  "cut_start_ms": 42480,
+  "cut_end_ms": 42763,
+  "dur_ms": 283
+ }
+]
