@@ -25,30 +25,51 @@ W1, W2, WA, AIR, SPK, SPK2 = '1461_short-wind-swoosh', '1462_quick-swoosh', '146
 POP, MPOP, HPOP, CLK, CHK = '3005_light-pop', '2354_message-pop', '2364_hard-pop-click', '1109_select-click', '1120_box-check'
 TYPE = '1390_hard-typing'
 CUES = [
- (0.02, POP, -20, 'peak'), (0.36, POP, -21, 'peak'), (1.18, POP, -20, 'peak'),
- *[(1.46 + i * .08, MPOP, -22, 'peak') for i in range(4)],
- (2.18, W1, -17, 'peak'), (2.3, POP, -21, 'peak'),
- (2.32, TYPE, -25, 'start', 0.4, 1.5),
- (4.5, W2, -14, 'peak'), (4.5, '2299_short-bass-hit', -15, 'start'),
- (4.7, HPOP, -19, 'start'), (5.32, HPOP, -19, 'start'), (5.74, HPOP, -19, 'start'), (5.87, HPOP, -20, 'start'),
- (6.43, SPK, -14, 'peak'), (6.43, '3144_undertone-bass', -15, 'start'),
- (7.0, CLK, -19, 'peak'), (7.3, TYPE, -25, 'start', 2.1, .95),
- (8.77, WA, -15, 'peak'), (8.86, MPOP, -20, 'peak'), (9.5, WA, -19, 'peak'),
- (9.86, W1, -16, 'peak'), (10.05, POP, -21, 'peak'), (10.2, TYPE, -25, 'start', 3.4, .9), (11.03, CLK, -18, 'peak'),
- (11.55, W1, -16, 'peak'), (12.2, AIR, -17, 'peak'),
- (12.3, TYPE, -25, 'start', 4.6, 1.0), (13.52, HPOP, -19, 'start'), (13.62, TYPE, -25, 'start', 5.7, 1.0), (14.8, TYPE, -25, 'start', 6.8, 1.2),
- (16.85, CHK, -17, 'peak'),
- (17.35, SPK2, -14, 'peak'), (17.35, '2896_movie-intro-impact', -15, 'peak', 2.4, 3.0),
- (19.05, AIR, -16, 'peak'), *[(19.37 + i * .2, CLK, -21, 'peak') for i in range(4)],
- (20.72, W1, -17, 'peak'), (20.97, MPOP, -20, 'peak'), (21.37, MPOP, -20, 'peak'), (22.57, MPOP, -20, 'peak'),
- (23.32, SPK, -15, 'peak'), (25.7, W2, -15, 'peak'), (26.3, CLK, -16, 'peak'),
- (27.72, WA, -16, 'peak'), (27.75, TYPE, -25, 'start', 8.0, .5), (29.62, W2, -16, 'peak'), (29.67, '2299_short-bass-hit', -14, 'start'),
- (30.37, '2301_bass-switch', -14, 'start'), (30.4, TYPE, -24, 'start', 1.0, .25), (30.95, TYPE, -24, 'start', 2.0, .85),
- (32.1, WA, -16, 'peak'), (32.95, CHK, -16, 'peak'), (33.35, SPK2, -15, 'peak'),
- *[(33.62 + i * .32, MPOP, -20, 'peak') for i in range(4)],
- (36.5, W2, -15, 'peak'), (36.55, TYPE, -25, 'start', 5.0, .65),
- (37.57, '563_drum-deep-impact', -13, 'start'), (38.12, '3066_arcade-glitch', -20, 'start', 0.3, 0.8),
- (38.95, SPK2, -14, 'peak'), (39.0, '3144_undertone-bass', -15, 'start'), (39.02, HPOP, -20, 'start'),
+ # 1 · letters build, snap, icons, whip
+ *[(t, POP, -23, 'peak') for t in (0.0, 0.12, 0.22, 0.31, 0.39, 0.49, 0.61)], (0.8, HPOP, -19, 'start'), (0.9, POP, -21, 'peak'),
+ *[(1.68 + i * .06, MPOP, -22, 'peak') for i in range(5)], (2.87, W2, -15, 'peak'),
+ # 2 · prompt bar, typing, orbit collapses into send
+ (2.93, TYPE, -25, 'start', 0.4, 1.0), (4.8, WA, -17, 'peak'),
+ # 3 · marquee slam, letters turn into chips, zoom out into the cut
+ (4.83, '2299_short-bass-hit', -14, 'start'), (4.86, W2, -15, 'peak'),
+ (5.7, HPOP, -19, 'start'), (5.88, HPOP, -19, 'start'), (6.0, HPOP, -20, 'start'), (6.12, HPOP, -20, 'start'),
+ # 4 · colour-cycle punch into the clouds, search pill
+ (6.43, SPK, -14, 'peak'), (6.43, '3144_undertone-bass', -15, 'start'), (6.8, CLK, -19, 'peak'), (7.38, TYPE, -25, 'start', 2.1, .62),
+ # 5a · cut, bold pulses
+ (8.77, WA, -15, 'peak'), (9.27, POP, -21, 'peak'), (9.38, POP, -21, 'peak'),
+ # 5b · new canvas, dock, ISP tap, tile flies to the prompt, typing
+ (10.0, W1, -16, 'peak'), (10.05, POP, -21, 'peak'), (10.2, CLK, -17, 'peak'), (10.55, AIR, -18, 'peak'), (10.75, MPOP, -20, 'peak'),
+ (10.72, TYPE, -25, 'start', 3.4, 1.0), (13.4, CLK, -18, 'peak'),
+ # whip pan to the chat, typing, folder drops in, send
+ (15.25, AIR, -14, 'peak'), (15.3, W1, -17, 'peak'), (15.45, TYPE, -25, 'start', 4.6, 1.05), (16.72, HPOP, -19, 'start'),
+ (16.85, TYPE, -25, 'start', 5.7, .65), (17.85, CHK, -16, 'peak'),
+ # 8a · lockup reveal, window flies in, ticks
+ (18.27, SPK2, -14, 'peak'), (18.27, '2896_movie-intro-impact', -15, 'peak', 2.4, 3.0),
+ (18.85, AIR, -16, 'peak'), *[(19.6 + i * .1, CLK, -21, 'peak') for i in range(4)],
+ # 9 · grey panel, cards spawn, thumbnails pop
+ (20.1, W1, -17, 'peak'), (20.12, POP, -21, 'peak'), (20.2, POP, -21, 'peak'), (20.28, POP, -21, 'peak'), (20.42, MPOP, -20, 'peak'),
+ (21.5, MPOP, -21, 'peak'), (21.6, MPOP, -21, 'peak'), (21.7, MPOP, -21, 'peak'), (22.0, MPOP, -20, 'peak'),
+ # 10 · streaks into the card orbit, status words typing
+ (22.93, SPK, -15, 'peak'), (23.0, W2, -18, 'peak'), (22.95, TYPE, -26, 'start', 0.2, .35), (23.9, TYPE, -26, 'start', 1.2, .3), (24.9, TYPE, -26, 'start', 2.2, .25),
+ # 11 · cascade, click Reels, shuffle, flip into the button
+ (25.87, W2, -15, 'peak'), (26.85, CLK, -16, 'peak'), (27.1, WA, -19, 'peak'), (27.52, WA, -17, 'peak'),
+ # 12 · Editing… typing
+ (27.68, TYPE, -25, 'start', 8.0, .3),
+ # 13 · window flies in, push to the outputs, Done
+ (28.75, AIR, -16, 'peak'), (29.45, W2, -16, 'peak'), (29.67, '2299_short-bass-hit', -14, 'start'),
+ # 14 · cut to black, huge letters, snap, typing, pill arrives
+ (30.37, '2301_bass-switch', -14, 'start'), *[(t, '2534_key-presses', -22, 'start', 0.2, .12) for t in (30.52, 30.62, 30.72, 30.82)],
+ (31.03, HPOP, -19, 'start'), (31.08, TYPE, -24, 'start', 2.0, .55), (32.1, WA, -16, 'peak'),
+ # 15a · circle wipe, click, swell
+ (32.2, SPK2, -15, 'peak'), (32.94, CHK, -16, 'peak'), (33.05, '3144_undertone-bass', -15, 'start'), (33.2, SPK, -17, 'peak'),
+ # 15b · slab flips up, cards deal out
+ (33.85, W1, -16, 'peak'), *[(t, MPOP, -20, 'peak') for t in (34.6, 34.72, 35.0, 35.4)],
+ # 16 · cut, typing, stretch
+ (36.5, W2, -15, 'peak'), *[(t, '2534_key-presses', -22, 'start', 0.2, .12) for t in (36.55, 36.7, 36.82, 36.95, 37.05)], (37.45, WA, -18, 'peak'),
+ # 17 · Yeah. (heavy beat), pixel blocks, bar shrinks
+ (37.57, '563_drum-deep-impact', -13, 'start'), (38.1, '3066_arcade-glitch', -20, 'start', 0.3, 0.8), (38.5, WA, -18, 'peak'),
+ # 18 · pixel logo resolves, wordmark, end
+ (38.93, SPK2, -14, 'peak'), (38.95, '3144_undertone-bass', -15, 'start'), (39.0, '3066_arcade-glitch', -22, 'start', 0.3, 0.25), (39.47, POP, -20, 'peak'),
 ]
 sfx = np.zeros((N, 2), np.float32); cache = {}; log = []
 for c in CUES:
