@@ -104,9 +104,9 @@ const chipSpan=(n,ch,id)=>`<span class="sw" id="${id}" style="display:inline-blo
 const gtw=w=>[...w].map((c,i)=>`<span class="gl" style="color:${['#FFB862','#FF9A44','#FF821C','#F2731A','#EC6410'][Math.min(4,Math.floor(i/w.length*5))]}">${c}</span>`).join('');
 scene('s3',4.83,6.43,()=>{const st='position:absolute;font-size:300px;font-weight:500;line-height:1;white-space:nowrap';
  return `<div class="cam" id="c3"><div class="r" data-d="-1" style="${st};left:-60px;top:-205px;color:#6E6660">So many editing So many</div>
- <div class="r" data-d="-1" style="${st};left:-200px;top:115px;color:#0A0A0A">tools ${chipSpan('premiere','e','e1')}v${chipSpan('canva','e','e2')}ry${gtw('where')} tools</div>
+ <div class="r" data-d="-1" style="${st};left:-60px;top:115px;color:#0A0A0A">agencies ${chipSpan('premiere','e','e1')}v${chipSpan('canva','e','e2')}ry${gtw('where')} agencies</div>
  <div class="r" data-d="1" style="${st};left:-120px;top:435px;color:#0A0A0A">${chipSpan('aftereffects','S','e3')}o m${chipSpan('davinci','a','e4')}ny <span id="edt">${gtw('editing')}</span></div>
- <div class="r" data-d="1" style="${st};left:-420px;top:755px;color:#A39A93;font-style:italic;font-weight:400">tools everywhere tools</div></div>`},
+ <div class="r" data-d="1" style="${st};left:-420px;top:755px;color:#A39A93;font-style:italic;font-weight:400">agencies everywhere agencies</div></div>`},
 (t,el)=>{const c=CAMAT('b3',t);camT($(el,'#c3'),c.s,0,0);const k=eo5(P(t,4.83,5.55));
  $$(el,'.r').forEach((r,i)=>{const d=+r.dataset.d;r.style.letterSpacing=L(.32,-.03,k)+'em';r.style.transform=`translateX(${d*((1-k)*-520+(t-4.83)*26*(i%2?1.3:1))}px)`});
  [['e4',5.7],['e1',5.88],['e3',6.0],['e2',6.12]].forEach(([id,t0])=>{const s=$(el,'#'+id),y=P(t,t0,t0+.22);$(s,'.let').style.opacity=1-cl(y*4);const ch=$(s,'.chip');ch.style.opacity=cl(y*4);ch.style.transform=`scale(${back(y,2)})`});
@@ -126,8 +126,8 @@ scene('s4',6.43,8.77,()=>{let cl='';const C=[[200,880,420,'#FFF4E8'],[620,960,38
  const a=P(t,6.43,6.8),b=P(t,6.43,7.2);$(el,'#s4tA').style.opacity=t<6.8?(.9*(1-a))*(.6+.4*Math.sin(t*40)):0;const B=$(el,'#s4tB');B.style.opacity=1-sm(b);B.style.backgroundPosition=`${(t-6.43)*260}% ${(t-6.43)*140}%`;img.style.filter=b<1?`saturate(${L(1.8,1,b)}) contrast(${L(1.15,1,b)})`:'none';
  el.style.background=s<1?'#FFF6EE':'';
  const bt=$(el,'#s4bt');bt.style.letterSpacing=L(.45,0,eo(P(t,6.45,7.05)))+'em';bt.style.opacity=P(t,6.43,6.6);
- const pill=$(el,'#s4pill');pill.style.transform=`scale(${back(P(t,6.78,6.98))})`;pill.style.transformOrigin='35px 35px';pill.style.width=L(70,560,eio(P(t,7.28,7.52)))+'px';
- const tx=$(el,'#s4txt');typeParts(tx,[['we use ',''],['ISP Agency','shim']],P(t,7.38,8.0));const sh=$(tx,'.shim');if(sh)sh.style.cssText=`background:linear-gradient(90deg,#fff 0%,#FFE3C4 35%,#FFB862 50%,#FFE3C4 65%,#fff 100%);background-size:300% 100%;background-position:${L(100,0,P(t,7.45,8.15))}% 0;-webkit-background-clip:text;background-clip:text;color:transparent`;
+ const pill=$(el,'#s4pill');pill.style.transform=`scale(${back(P(t,6.78,6.98))})`;pill.style.transformOrigin='35px 35px';pill.style.width=L(70,640,eio(P(t,7.28,7.52)))+'px';
+ const tx=$(el,'#s4txt');typeParts(tx,[["you're with ",''],['ISP Agency','shim']],P(t,7.38,8.05));const sh=$(tx,'.shim');if(sh)sh.style.cssText=`background:linear-gradient(90deg,#fff 0%,#FFE3C4 35%,#FFB862 50%,#FFE3C4 65%,#fff 100%);background-size:300% 100%;background-position:${L(100,0,P(t,7.45,8.15))}% 0;-webkit-background-clip:text;background-clip:text;color:transparent`;
  $(el,'#s4pill .caret').style.opacity=t>7.3?blink(t,8.0):0});
 
 /* ================= 5a · 8.77–10.00 · from [folder] Footage ================= */
@@ -306,7 +306,7 @@ scene('s15b',33.83,36.5,()=>{let g='';for(const x of [520,1400])g+=`<div class="
 /* ================= 16 · 36.50–37.57 · You built this ================= */
 scene('s16',36.5,37.57,()=>`${blobs(STRONG)}<div class="cam" id="c16"><div id="g16"></div><div id="bar16" class="c" style="left:960px;top:540px;height:340px;background:#FFF4EA;border-top:16px solid var(--char);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:84px;font-weight:500;letter-spacing:-.01em"><span id="t16" class="nw"></span><span class="caret" style="height:80px;width:5px"></span></div></div>`,
 (t,el)=>{drift(el,t,90);const c=CAMAT('b16',t),cs=c.s/1.17;camT($(el,'#c16'),cs,0,0);
- const tt=$(el,'#t16');const n=t<36.55?0:t<36.7?3:t<36.82?6:t<36.95?9:t<37.05?11:14;typeN(tt,[['You built this','']],n);$(el,'#bar16 .caret').style.opacity=t<37.3?blink(t,37.05):0;
+ const tt=$(el,'#t16');const n=t<36.55?0:t<36.68?2:t<36.8?8:t<36.92?13:t<37.02?16:19;typeN(tt,[['We built your style','']],n);$(el,'#bar16 .caret').style.opacity=t<37.3?blink(t,37.05):0;
  const bw=tt.getBoundingClientRect().width/cs+320;const st=ei(P(t,37.36,37.57));const bar=$(el,'#bar16');bar.style.width=bw+'px';bar.style.transform=`translate(-50%,-50%) scaleX(${L(1,1.8,st)})`;
  const g=$(el,'#g16'),hw=bw*L(1,1.8,st)/2;const h=`<div class="a" style="left:${960-hw}px;top:-600px;width:2px;height:2400px;background:rgba(255,255,255,.75)"></div><div class="a" style="left:${960+hw}px;top:-600px;width:2px;height:2400px;background:rgba(255,255,255,.75)"></div><div class="a" style="left:-600px;top:370px;width:3200px;height:2px;background:rgba(255,255,255,.75)"></div><div class="a" style="left:-600px;top:710px;width:3200px;height:2px;background:rgba(255,255,255,.75)"></div>`;if(g._h!==h){g.innerHTML=h;g._h=h}});
 
@@ -316,7 +316,7 @@ scene('s17',37.57,38.93,()=>{const px=[[-150,-40,26],[-110,-10,40],[-150,40,20],
 (t,el)=>{const c=CAMAT('b17',t);camT($(el,'#c17'),c.s*.92+.08,0,0);
  const cv=$(el,'#mos'),g=cv.getContext('2d');const ph=P(t,37.57,38.5),pal=[[255,130,28],[190,70,20],[255,154,68],[255,200,150],[255,236,220]];const idx=Math.min(3.999,ph*4),i0=Math.floor(idx),f=idx-i0,col=pal[i0].map((v,k)=>Math.round(L(v,pal[i0+1][k],f)));
  g.fillStyle='#FFF1E3';g.fillRect(0,0,48,27);for(let k=0;k<5;k++){const gx=24+Math.sin(t*1.7+k*1.3)*20,gy=(k%2?3:24)+Math.cos(t*2+k)*3,r=g.createRadialGradient(gx,gy,0,gx,gy,16);r.addColorStop(0,`rgba(${col},1)`);r.addColorStop(1,`rgba(${col},0)`);g.fillStyle=r;g.fillRect(0,0,48,27)}
- const tt=$(el,'#t17');if(t>38.68)typeN(tt,[['You','']],t<38.82?3:0);else typeN(tt,[['Yeah. You did','']],t<38.1?5:t<38.2?9:13);
+ const tt=$(el,'#t17');if(t>38.68)typeN(tt,[['We','']],t<38.82?2:0);else typeN(tt,[['Yeah. We did','']],t<38.1?5:t<38.2?8:12);
  const sk=eio(P(t,38.42,38.88)),bar=$(el,'#bar17');bar.style.width=L(1920,1000,sk)+'px';bar.style.height=L(380,330,sk)+'px';bar.style.borderRadius=L(0,46,sk)+'px';bar.style.boxShadow=sk>0?'0 0 0 6px rgba(255,255,255,.9)':'none';
  const inn=$(el,'#in17'),ik=eio(P(t,38.68,38.9));inn.style.width=L(0,880,ik)*L(1,.42,P(t,38.86,38.93))+'px';inn.style.height=L(0,260,ik)+'px';
  const step=Math.floor(t*14),tw=tt.getBoundingClientRect().width/2/(c.s*.92+.08);$$(el,'.px').forEach((p,i)=>{const h=Math.sin((step+i*7)*12.9898)*43758.5453,r=h-Math.floor(h);const side=+p.dataset.x<0?-1:1;p.style.left=960+side*(tw+40)+(+p.dataset.x-side*120)+(r-.5)*14+'px';p.style.top=540+(+p.dataset.y)+(r*7%1-.5)*14+'px';p.style.opacity=t>38.1&&t<38.86&&r>.3?1:0})});
