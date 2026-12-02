@@ -16,7 +16,7 @@ for gid,xs in groups.items():
     fb=[b for k,b in enumerate(fb) if sum(1 for j,c in enumerate(fb) if j!=k and near(b,c))>=1]   # confirmed in 2+ samples
     bx0=min(e["x"] for e in xs); bx1=max(e["x"]+e["w"] for e in xs); by0=min(e["y"] for e in xs); by1=max(e["y"]+e["h"] for e in xs); bh=by1-by0
     hit=lambda y0,y1:[b for b in fb if b[0]<bx1+20 and b[2]>bx0-20 and b[1]<y1+30 and b[3]>y0-30]
-    if gid in MAN: ny=min(MAN[gid],SAFE-bh)
+    if gid in MAN: ny=(-MAN[gid]-bh) if MAN[gid]<0 else min(MAN[gid],SAFE-bh)   # negative = bottom edge at that y (close-ups: just under the chin)
     elif hit(by0,by1) or by1>SAFE:
         cands=[y for y in range(TOP,SAFE-bh+1,10) if not hit(y,y+bh)]
         if cands: ny=min(cands,key=lambda y:abs(y-by0)+(0 if y>by0 else 120))   # prefer moving down (chest) over up
@@ -26,6 +26,6 @@ for gid,xs in groups.items():
     else: continue
     for e in xs: e["y"]+=ny-by0
     moved.append((gid,by0,ny,ny+bh))
-for e in els: e["dthr"]=0.9
-assert max(e["y"]+e["h"] for e in els)<=SAFE+2, max(e["y"]+e["h"] for e in els)
+for e in els: e["dthr"]=0.9 if e["group"] not in MAN or MAN[e["group"]]>=0 else 2.0   # close-ups under the chin: always plain white
+assert max(e["y"]+e["h"] for e in els)<=1480, max(e["y"]+e["h"] for e in els)
 json.dump(E,open(f"{V}/elements.json","w"),indent=1); print("moved",moved)
