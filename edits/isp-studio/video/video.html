@@ -126,9 +126,9 @@ scene('s4',6.43,8.77,()=>{let cl='';const C=[[200,880,420,'#FFF4E8'],[620,960,38
  const a=P(t,6.43,6.8),b=P(t,6.43,7.2);$(el,'#s4tA').style.opacity=t<6.8?(.9*(1-a))*(.6+.4*Math.sin(t*40)):0;const B=$(el,'#s4tB');B.style.opacity=1-sm(b);B.style.backgroundPosition=`${(t-6.43)*260}% ${(t-6.43)*140}%`;img.style.filter=b<1?`saturate(${L(1.8,1,b)}) contrast(${L(1.15,1,b)})`:'none';
  el.style.background=s<1?'#FFF6EE':'';
  const bt=$(el,'#s4bt');bt.style.letterSpacing=L(.45,0,eo(P(t,6.45,7.05)))+'em';bt.style.opacity=P(t,6.43,6.6);
- const pill=$(el,'#s4pill');pill.style.transform=`scale(${back(P(t,6.78,6.98))})`;pill.style.transformOrigin='35px 35px';pill.style.width=L(70,640,eio(P(t,7.28,7.52)))+'px';
- const tx=$(el,'#s4txt');typeParts(tx,[["you're with ",''],['ISP Agency','shim']],P(t,7.38,8.05));const sh=$(tx,'.shim');if(sh)sh.style.cssText=`background:linear-gradient(90deg,#fff 0%,#FFE3C4 35%,#FFB862 50%,#FFE3C4 65%,#fff 100%);background-size:300% 100%;background-position:${L(100,0,P(t,7.45,8.15))}% 0;-webkit-background-clip:text;background-clip:text;color:transparent`;
- $(el,'#s4pill .caret').style.opacity=t>7.3?blink(t,8.0):0});
+ const pill=$(el,'#s4pill');pill.style.transform=`scale(${back(P(t,6.78,6.98))})`;pill.style.transformOrigin='35px 35px';pill.style.width=L(70,640,eio(P(t,7.7,7.94)))+'px';
+ const tx=$(el,'#s4txt');typeParts(tx,[["you're with ",''],['ISP Agency','shim']],P(t,7.95,8.6));const sh=$(tx,'.shim');if(sh)sh.style.cssText=`background:linear-gradient(90deg,#fff 0%,#FFE3C4 35%,#FFB862 50%,#FFE3C4 65%,#fff 100%);background-size:300% 100%;background-position:${L(100,0,P(t,8.0,8.7))}% 0;-webkit-background-clip:text;background-clip:text;color:transparent`;
+ $(el,'#s4pill .caret').style.opacity=t>7.72?blink(t,8.6):0});
 
 /* ================= 5a · 8.77–10.00 · from [folder] Footage ================= */
 scene('s5a',8.77,10.0,()=>`<div class="cam" id="c5a"><div id="s5f" class="c" style="left:540px;top:540px;font-size:84px;font-weight:500;letter-spacing:-.01em">from</div><div id="s5card" class="c" style="left:960px;top:540px;width:420px;height:420px;border-radius:28px;background:var(--paper);box-shadow:0 20px 50px rgba(120,60,10,.10);display:flex;align-items:center;justify-content:center">${folder(290,'',true)}</div><div id="s5g" class="c" style="left:1410px;top:540px;font-size:84px;font-weight:500;letter-spacing:-.01em">Footage</div></div>`,

@@ -42,3 +42,24 @@ node render.cjs --sub 3
 - **Music:** there is none, because the library holds only SFX. Drop in a licensed track and add it to `mix.py`, about 15 dB under the voice.
 - **People and thumbnails** (beats 9, 13 and 15b) are drawn mock-ups. Replace them with ISP client footage and portfolio frames.
 - **Beat 4** uses a glass ISP tile over CSS sunset clouds, standing in for the AI hero image.
+
+## ElevenLabs cut (current)
+The current soundtrack is the client's ElevenLabs take (voice "Brielle", Eleven v3) over the reference's own music and SFX bed.
+1. `audio/separate.py`: splits the reference audio into narrator and music/SFX with the UVR MDX-Net model `Kim_Vocal_2.onnx` (onnxruntime, no PyTorch). It writes `audio/src/ref/vocals.wav` and `no_vocals.wav`.
+2. `audio/voice_el.py`: speeds the take up 7% (pitch kept), compresses it, and EQs it halfway toward the reference narrator's tone. It then cuts the 17 lines, places each on the reference VO's start time, and sets each line's level to the reference line at that spot. It writes `out/vo_el.wav` and `out/vo_el.json`.
+3. `audio/mix_ref.py`: mixes the bed and the voice into `out/mix_raw.wav`.
+4. `LUFS=-13.4 ./encode.sh`: masters the result to the reference's loudness.
+
+```bash
+python3 -I audio/separate.py Kim_Vocal_2.onnx audio/src/ref/ref.wav audio/src/ref
+```
+```bash
+python3 -I audio/voice_el.py
+```
+```bash
+python3 -I audio/mix_ref.py
+```
+```bash
+LUFS=-13.4 ./encode.sh
+```
+**Licence:** the music and SFX bed is the reference video's own audio. Use it for review only, and swap in licensed music before publishing.
