@@ -1,0 +1,1166 @@
+[
+ {
+  "w": "At",
+  "start": 0.0,
+  "end": 0.36,
+  "prob": 0.886
+ },
+ {
+  "w": "Teaster,",
+  "start": 0.36,
+  "end": 0.68,
+  "prob": 0.652
+ },
+ {
+  "w": "we",
+  "start": 0.96,
+  "end": 1.16,
+  "prob": 0.996
+ },
+ {
+  "w": "know",
+  "start": 1.16,
+  "end": 1.36,
+  "prob": 0.998
+ },
+ {
+  "w": "that",
+  "start": 1.36,
+  "end": 1.54,
+  "prob": 0.992
+ },
+ {
+  "w": "video",
+  "start": 1.54,
+  "end": 1.82,
+  "prob": 0.991
+ },
+ {
+  "w": "is",
+  "start": 1.82,
+  "end": 2.08,
+  "prob": 0.999
+ },
+ {
+  "w": "key",
+  "start": 2.08,
+  "end": 2.4,
+  "prob": 0.993
+ },
+ {
+  "w": "when",
+  "start": 2.4,
+  "end": 2.58,
+  "prob": 0.994
+ },
+ {
+  "w": "it",
+  "start": 2.58,
+  "end": 2.7,
+  "prob": 0.999
+ },
+ {
+  "w": "comes",
+  "start": 2.7,
+  "end": 2.86,
+  "prob": 0.999
+ },
+ {
+  "w": "to",
+  "start": 2.86,
+  "end": 3.04,
+  "prob": 0.999
+ },
+ {
+  "w": "marketing.",
+  "start": 3.04,
+  "end": 3.34,
+  "prob": 0.996
+ },
+ {
+  "w": "We",
+  "start": 3.88,
+  "end": 3.98,
+  "prob": 0.994
+ },
+ {
+  "w": "also",
+  "start": 3.98,
+  "end": 4.3,
+  "prob": 0.997
+ },
+ {
+  "w": "know",
+  "start": 4.3,
+  "end": 4.58,
+  "prob": 0.998
+ },
+ {
+  "w": "that",
+  "start": 4.58,
+  "end": 4.9,
+  "prob": 0.985
+ },
+ {
+  "w": "customers",
+  "start": 4.9,
+  "end": 5.28,
+  "prob": 0.991
+ },
+ {
+  "w": "trust",
+  "start": 5.28,
+  "end": 5.92,
+  "prob": 0.984
+ },
+ {
+  "w": "other",
+  "start": 5.92,
+  "end": 6.3,
+  "prob": 0.996
+ },
+ {
+  "w": "customers",
+  "start": 6.3,
+  "end": 6.78,
+  "prob": 0.998
+ },
+ {
+  "w": "when",
+  "start": 6.78,
+  "end": 7.52,
+  "prob": 0.772
+ },
+ {
+  "w": "it",
+  "start": 7.52,
+  "end": 7.62,
+  "prob": 0.999
+ },
+ {
+  "w": "comes",
+  "start": 7.62,
+  "end": 7.76,
+  "prob": 0.999
+ },
+ {
+  "w": "to",
+  "start": 7.76,
+  "end": 7.9,
+  "prob": 0.998
+ },
+ {
+  "w": "buying",
+  "start": 7.9,
+  "end": 8.08,
+  "prob": 1.0
+ },
+ {
+  "w": "things.",
+  "start": 8.08,
+  "end": 8.42,
+  "prob": 0.998
+ },
+ {
+  "w": "And",
+  "start": 9.08,
+  "end": 9.24,
+  "prob": 0.967
+ },
+ {
+  "w": "why",
+  "start": 9.24,
+  "end": 9.5,
+  "prob": 0.992
+ },
+ {
+  "w": "shouldn't",
+  "start": 9.5,
+  "end": 9.84,
+  "prob": 0.986
+ },
+ {
+  "w": "we?",
+  "start": 9.84,
+  "end": 10.04,
+  "prob": 0.999
+ },
+ {
+  "w": "Honest",
+  "start": 10.42,
+  "end": 10.76,
+  "prob": 0.988
+ },
+ {
+  "w": "recommendations",
+  "start": 10.76,
+  "end": 11.22,
+  "prob": 0.991
+ },
+ {
+  "w": "are",
+  "start": 11.22,
+  "end": 11.76,
+  "prob": 0.998
+ },
+ {
+  "w": "everything.",
+  "start": 11.76,
+  "end": 12.16,
+  "prob": 0.998
+ },
+ {
+  "w": "So,",
+  "start": 12.66,
+  "end": 12.86,
+  "prob": 0.982
+ },
+ {
+  "w": "we",
+  "start": 13.26,
+  "end": 13.48,
+  "prob": 0.987
+ },
+ {
+  "w": "built",
+  "start": 13.48,
+  "end": 13.72,
+  "prob": 0.967
+ },
+ {
+  "w": "a",
+  "start": 13.72,
+  "end": 13.88,
+  "prob": 0.998
+ },
+ {
+  "w": "platform",
+  "start": 13.88,
+  "end": 14.3,
+  "prob": 0.998
+ },
+ {
+  "w": "to",
+  "start": 14.3,
+  "end": 14.66,
+  "prob": 0.998
+ },
+ {
+  "w": "help",
+  "start": 14.66,
+  "end": 14.92,
+  "prob": 0.999
+ },
+ {
+  "w": "brands",
+  "start": 14.92,
+  "end": 15.32,
+  "prob": 0.996
+ },
+ {
+  "w": "and",
+  "start": 15.32,
+  "end": 15.46,
+  "prob": 0.996
+ },
+ {
+  "w": "retailers",
+  "start": 15.46,
+  "end": 15.92,
+  "prob": 0.998
+ },
+ {
+  "w": "drive",
+  "start": 15.92,
+  "end": 16.58,
+  "prob": 0.935
+ },
+ {
+  "w": "more",
+  "start": 16.58,
+  "end": 16.84,
+  "prob": 0.999
+ },
+ {
+  "w": "sales",
+  "start": 16.84,
+  "end": 17.24,
+  "prob": 0.999
+ },
+ {
+  "w": "with",
+  "start": 17.24,
+  "end": 17.48,
+  "prob": 0.993
+ },
+ {
+  "w": "trusted,",
+  "start": 17.48,
+  "end": 18.04,
+  "prob": 0.982
+ },
+ {
+  "w": "authentic,",
+  "start": 18.4,
+  "end": 18.8,
+  "prob": 0.999
+ },
+ {
+  "w": "and",
+  "start": 19.26,
+  "end": 19.34,
+  "prob": 0.996
+ },
+ {
+  "w": "engaging",
+  "start": 19.34,
+  "end": 19.68,
+  "prob": 0.999
+ },
+ {
+  "w": "videos",
+  "start": 19.68,
+  "end": 20.18,
+  "prob": 0.998
+ },
+ {
+  "w": "made",
+  "start": 20.18,
+  "end": 20.78,
+  "prob": 0.875
+ },
+ {
+  "w": "directly",
+  "start": 20.78,
+  "end": 21.2,
+  "prob": 0.999
+ },
+ {
+  "w": "by",
+  "start": 21.2,
+  "end": 21.42,
+  "prob": 0.999
+ },
+ {
+  "w": "their",
+  "start": 21.42,
+  "end": 21.56,
+  "prob": 0.998
+ },
+ {
+  "w": "customers.",
+  "start": 21.56,
+  "end": 21.92,
+  "prob": 0.999
+ },
+ {
+  "w": "Why?",
+  "start": 22.9,
+  "end": 23.56,
+  "prob": 0.996
+ },
+ {
+  "w": "Because",
+  "start": 24.14,
+  "end": 24.46,
+  "prob": 0.995
+ },
+ {
+  "w": "shops",
+  "start": 24.46,
+  "end": 24.82,
+  "prob": 0.996
+ },
+ {
+  "w": "that",
+  "start": 24.82,
+  "end": 25.12,
+  "prob": 0.999
+ },
+ {
+  "w": "feature",
+  "start": 25.12,
+  "end": 25.46,
+  "prob": 0.999
+ },
+ {
+  "w": "real",
+  "start": 25.46,
+  "end": 25.82,
+  "prob": 0.985
+ },
+ {
+  "w": "-life",
+  "start": 25.82,
+  "end": 26.06,
+  "prob": 0.89
+ },
+ {
+  "w": "customer",
+  "start": 26.06,
+  "end": 26.46,
+  "prob": 0.988
+ },
+ {
+  "w": "videos",
+  "start": 26.46,
+  "end": 26.98,
+  "prob": 0.998
+ },
+ {
+  "w": "in",
+  "start": 26.98,
+  "end": 27.24,
+  "prob": 0.978
+ },
+ {
+  "w": "their",
+  "start": 27.24,
+  "end": 27.34,
+  "prob": 0.999
+ },
+ {
+  "w": "product",
+  "start": 27.34,
+  "end": 27.64,
+  "prob": 0.996
+ },
+ {
+  "w": "pages",
+  "start": 27.64,
+  "end": 28.12,
+  "prob": 0.998
+ },
+ {
+  "w": "see",
+  "start": 28.12,
+  "end": 28.86,
+  "prob": 0.304
+ },
+ {
+  "w": "an",
+  "start": 28.86,
+  "end": 28.98,
+  "prob": 0.99
+ },
+ {
+  "w": "average",
+  "start": 28.98,
+  "end": 29.26,
+  "prob": 0.996
+ },
+ {
+  "w": "increase",
+  "start": 29.26,
+  "end": 29.84,
+  "prob": 0.991
+ },
+ {
+  "w": "of",
+  "start": 29.84,
+  "end": 30.34,
+  "prob": 0.994
+ },
+ {
+  "w": "68",
+  "start": 30.34,
+  "end": 30.8,
+  "prob": 0.923
+ },
+ {
+  "w": "percent",
+  "start": 30.8,
+  "end": 31.24,
+  "prob": 0.171
+ },
+ {
+  "w": "in",
+  "start": 31.24,
+  "end": 31.72,
+  "prob": 0.752
+ },
+ {
+  "w": "conversion",
+  "start": 31.72,
+  "end": 32.04,
+  "prob": 0.997
+ },
+ {
+  "w": "rates.",
+  "start": 32.04,
+  "end": 32.44,
+  "prob": 0.998
+ },
+ {
+  "w": "But",
+  "start": 32.84,
+  "end": 33.26,
+  "prob": 0.98
+ },
+ {
+  "w": "more",
+  "start": 33.26,
+  "end": 33.58,
+  "prob": 0.972
+ },
+ {
+  "w": "than",
+  "start": 33.58,
+  "end": 33.82,
+  "prob": 0.998
+ },
+ {
+  "w": "that,",
+  "start": 33.82,
+  "end": 34.18,
+  "prob": 0.999
+ },
+ {
+  "w": "it",
+  "start": 34.48,
+  "end": 34.68,
+  "prob": 0.995
+ },
+ {
+  "w": "gives",
+  "start": 34.68,
+  "end": 34.94,
+  "prob": 0.994
+ },
+ {
+  "w": "your",
+  "start": 34.94,
+  "end": 35.1,
+  "prob": 0.951
+ },
+ {
+  "w": "brand",
+  "start": 35.1,
+  "end": 35.42,
+  "prob": 0.998
+ },
+ {
+  "w": "transparency,",
+  "start": 35.42,
+  "end": 36.36,
+  "prob": 0.995
+ },
+ {
+  "w": "confidence,",
+  "start": 36.98,
+  "end": 37.72,
+  "prob": 0.992
+ },
+ {
+  "w": "and",
+  "start": 38.34,
+  "end": 38.72,
+  "prob": 0.999
+ },
+ {
+  "w": "real",
+  "start": 38.72,
+  "end": 39.02,
+  "prob": 0.998
+ },
+ {
+  "w": "engagement.",
+  "start": 39.02,
+  "end": 39.5,
+  "prob": 0.998
+ },
+ {
+  "w": "We'll",
+  "start": 40.22,
+  "end": 40.4,
+  "prob": 0.986
+ },
+ {
+  "w": "find",
+  "start": 40.4,
+  "end": 40.62,
+  "prob": 0.996
+ },
+ {
+  "w": "the",
+  "start": 40.62,
+  "end": 40.8,
+  "prob": 0.999
+ },
+ {
+  "w": "right",
+  "start": 40.8,
+  "end": 40.98,
+  "prob": 0.999
+ },
+ {
+  "w": "customers",
+  "start": 40.98,
+  "end": 41.44,
+  "prob": 0.997
+ },
+ {
+  "w": "to",
+  "start": 41.44,
+  "end": 41.9,
+  "prob": 0.996
+ },
+ {
+  "w": "make",
+  "start": 41.9,
+  "end": 42.1,
+  "prob": 0.999
+ },
+ {
+  "w": "the",
+  "start": 42.1,
+  "end": 42.32,
+  "prob": 0.997
+ },
+ {
+  "w": "best",
+  "start": 42.32,
+  "end": 42.66,
+  "prob": 0.998
+ },
+ {
+  "w": "videos.",
+  "start": 42.66,
+  "end": 43.06,
+  "prob": 0.998
+ },
+ {
+  "w": "Then,",
+  "start": 43.68,
+  "end": 43.94,
+  "prob": 0.991
+ },
+ {
+  "w": "streamline",
+  "start": 44.14,
+  "end": 44.64,
+  "prob": 0.975
+ },
+ {
+  "w": "the",
+  "start": 44.64,
+  "end": 44.94,
+  "prob": 0.997
+ },
+ {
+  "w": "video",
+  "start": 44.94,
+  "end": 45.18,
+  "prob": 0.994
+ },
+ {
+  "w": "creation",
+  "start": 45.18,
+  "end": 45.56,
+  "prob": 0.975
+ },
+ {
+  "w": "process",
+  "start": 45.56,
+  "end": 46.08,
+  "prob": 0.998
+ },
+ {
+  "w": "for",
+  "start": 46.08,
+  "end": 46.44,
+  "prob": 0.998
+ },
+ {
+  "w": "them",
+  "start": 46.44,
+  "end": 46.72,
+  "prob": 0.999
+ },
+ {
+  "w": "with",
+  "start": 46.72,
+  "end": 47.22,
+  "prob": 0.938
+ },
+ {
+  "w": "an",
+  "start": 47.22,
+  "end": 47.34,
+  "prob": 0.996
+ },
+ {
+  "w": "easy,",
+  "start": 47.34,
+  "end": 47.8,
+  "prob": 0.996
+ },
+ {
+  "w": "step",
+  "start": 48.06,
+  "end": 48.32,
+  "prob": 0.999
+ },
+ {
+  "w": "-by",
+  "start": 48.32,
+  "end": 48.56,
+  "prob": 0.964
+ },
+ {
+  "w": "-step",
+  "start": 48.56,
+  "end": 48.8,
+  "prob": 0.999
+ },
+ {
+  "w": "user",
+  "start": 48.8,
+  "end": 49.16,
+  "prob": 0.965
+ },
+ {
+  "w": "journey.",
+  "start": 49.16,
+  "end": 49.54,
+  "prob": 0.986
+ },
+ {
+  "w": "They",
+  "start": 50.18,
+  "end": 50.34,
+  "prob": 0.995
+ },
+ {
+  "w": "just",
+  "start": 50.34,
+  "end": 50.64,
+  "prob": 0.997
+ },
+ {
+  "w": "drop",
+  "start": 50.64,
+  "end": 50.96,
+  "prob": 0.993
+ },
+ {
+  "w": "in",
+  "start": 50.96,
+  "end": 51.14,
+  "prob": 0.768
+ },
+ {
+  "w": "raw",
+  "start": 51.14,
+  "end": 51.32,
+  "prob": 0.815
+ },
+ {
+  "w": "videos",
+  "start": 51.32,
+  "end": 51.64,
+  "prob": 0.998
+ },
+ {
+  "w": "and",
+  "start": 51.64,
+  "end": 52.26,
+  "prob": 0.547
+ },
+ {
+  "w": "our",
+  "start": 52.26,
+  "end": 52.44,
+  "prob": 0.995
+ },
+ {
+  "w": "post",
+  "start": 52.44,
+  "end": 52.68,
+  "prob": 0.881
+ },
+ {
+  "w": "-production",
+  "start": 52.68,
+  "end": 53.14,
+  "prob": 0.943
+ },
+ {
+  "w": "technology",
+  "start": 53.14,
+  "end": 53.88,
+  "prob": 0.998
+ },
+ {
+  "w": "automatically",
+  "start": 53.88,
+  "end": 54.64,
+  "prob": 0.991
+ },
+ {
+  "w": "edits",
+  "start": 54.64,
+  "end": 55.22,
+  "prob": 0.998
+ },
+ {
+  "w": "and",
+  "start": 55.22,
+  "end": 55.74,
+  "prob": 0.975
+ },
+ {
+  "w": "optimizes",
+  "start": 55.74,
+  "end": 56.5,
+  "prob": 0.972
+ },
+ {
+  "w": "them.",
+  "start": 56.5,
+  "end": 56.76,
+  "prob": 0.998
+ },
+ {
+  "w": "To",
+  "start": 57.3,
+  "end": 57.68,
+  "prob": 0.282
+ },
+ {
+  "w": "create",
+  "start": 57.68,
+  "end": 57.94,
+  "prob": 0.981
+ },
+ {
+  "w": "beautiful",
+  "start": 57.94,
+  "end": 58.38,
+  "prob": 0.99
+ },
+ {
+  "w": "videos",
+  "start": 58.38,
+  "end": 58.78,
+  "prob": 0.995
+ },
+ {
+  "w": "for",
+  "start": 58.78,
+  "end": 59.18,
+  "prob": 0.991
+ },
+ {
+  "w": "your",
+  "start": 59.18,
+  "end": 59.36,
+  "prob": 0.997
+ },
+ {
+  "w": "brand.",
+  "start": 59.36,
+  "end": 59.72,
+  "prob": 0.998
+ },
+ {
+  "w": "Yep,",
+  "start": 60.24,
+  "end": 60.48,
+  "prob": 0.535
+ },
+ {
+  "w": "it's",
+  "start": 60.74,
+  "end": 60.92,
+  "prob": 0.979
+ },
+ {
+  "w": "that",
+  "start": 60.92,
+  "end": 61.06,
+  "prob": 0.997
+ },
+ {
+  "w": "simple.",
+  "start": 61.06,
+  "end": 61.42,
+  "prob": 0.998
+ },
+ {
+  "w": "We",
+  "start": 61.94,
+  "end": 62.12,
+  "prob": 0.989
+ },
+ {
+  "w": "even",
+  "start": 62.12,
+  "end": 62.4,
+  "prob": 0.998
+ },
+ {
+  "w": "auto",
+  "start": 62.4,
+  "end": 62.76,
+  "prob": 0.924
+ },
+ {
+  "w": "-broadcast",
+  "start": 62.76,
+  "end": 63.34,
+  "prob": 0.882
+ },
+ {
+  "w": "videos",
+  "start": 63.34,
+  "end": 63.74,
+  "prob": 0.992
+ },
+ {
+  "w": "to",
+  "start": 63.74,
+  "end": 64.04,
+  "prob": 0.992
+ },
+ {
+  "w": "all",
+  "start": 64.04,
+  "end": 64.28,
+  "prob": 0.997
+ },
+ {
+  "w": "your",
+  "start": 64.28,
+  "end": 64.4,
+  "prob": 0.987
+ },
+ {
+  "w": "relevant",
+  "start": 64.4,
+  "end": 64.78,
+  "prob": 0.996
+ },
+ {
+  "w": "channels.",
+  "start": 64.78,
+  "end": 65.26,
+  "prob": 0.997
+ },
+ {
+  "w": "Then,",
+  "start": 65.82,
+  "end": 66.02,
+  "prob": 0.994
+ },
+ {
+  "w": "track",
+  "start": 66.06,
+  "end": 66.5,
+  "prob": 0.994
+ },
+ {
+  "w": "ROI",
+  "start": 66.5,
+  "end": 66.9,
+  "prob": 0.985
+ },
+ {
+  "w": "with",
+  "start": 66.9,
+  "end": 67.38,
+  "prob": 0.981
+ },
+ {
+  "w": "full",
+  "start": 67.38,
+  "end": 67.72,
+  "prob": 0.97
+ },
+ {
+  "w": "analytics",
+  "start": 67.72,
+  "end": 68.28,
+  "prob": 0.994
+ },
+ {
+  "w": "from",
+  "start": 68.28,
+  "end": 68.66,
+  "prob": 0.726
+ },
+ {
+  "w": "conversion",
+  "start": 68.66,
+  "end": 68.98,
+  "prob": 0.909
+ },
+ {
+  "w": "rate",
+  "start": 68.98,
+  "end": 69.36,
+  "prob": 0.982
+ },
+ {
+  "w": "to",
+  "start": 69.36,
+  "end": 69.6,
+  "prob": 0.902
+ },
+ {
+  "w": "reach",
+  "start": 69.6,
+  "end": 69.88,
+  "prob": 0.96
+ },
+ {
+  "w": "and",
+  "start": 69.88,
+  "end": 70.34,
+  "prob": 0.969
+ },
+ {
+  "w": "SEO",
+  "start": 70.34,
+  "end": 70.74,
+  "prob": 0.995
+ },
+ {
+  "w": "impact.",
+  "start": 70.74,
+  "end": 71.22,
+  "prob": 0.992
+ },
+ {
+  "w": "Fresh,",
+  "start": 71.9,
+  "end": 72.2,
+  "prob": 0.994
+ },
+ {
+  "w": "authentic,",
+  "start": 72.62,
+  "end": 73.08,
+  "prob": 0.996
+ },
+ {
+  "w": "and",
+  "start": 73.66,
+  "end": 73.72,
+  "prob": 0.993
+ },
+ {
+  "w": "engaging",
+  "start": 73.72,
+  "end": 74.2,
+  "prob": 0.999
+ },
+ {
+  "w": "customer",
+  "start": 74.2,
+  "end": 74.7,
+  "prob": 0.99
+ },
+ {
+  "w": "videos",
+  "start": 74.7,
+  "end": 75.24,
+  "prob": 0.997
+ },
+ {
+  "w": "at",
+  "start": 75.24,
+  "end": 75.62,
+  "prob": 0.988
+ },
+ {
+  "w": "scale.",
+  "start": 75.62,
+  "end": 76.0,
+  "prob": 0.995
+ },
+ {
+  "w": "That's",
+  "start": 76.8,
+  "end": 77.22,
+  "prob": 0.995
+ },
+ {
+  "w": "Teaster.",
+  "start": 77.22,
+  "end": 77.52,
+  "prob": 0.615
+ },
+ {
+  "w": "Find",
+  "start": 78.1,
+  "end": 78.54,
+  "prob": 0.997
+ },
+ {
+  "w": "out",
+  "start": 78.54,
+  "end": 78.86,
+  "prob": 0.996
+ },
+ {
+  "w": "what",
+  "start": 78.86,
+  "end": 79.06,
+  "prob": 0.996
+ },
+ {
+  "w": "we",
+  "start": 79.06,
+  "end": 79.22,
+  "prob": 0.992
+ },
+ {
+  "w": "can",
+  "start": 79.22,
+  "end": 79.38,
+  "prob": 0.997
+ },
+ {
+  "w": "do",
+  "start": 79.38,
+  "end": 79.58,
+  "prob": 0.997
+ },
+ {
+  "w": "for",
+  "start": 79.58,
+  "end": 79.8,
+  "prob": 0.995
+ },
+ {
+  "w": "your",
+  "start": 79.8,
+  "end": 79.98,
+  "prob": 0.995
+ },
+ {
+  "w": "brand",
+  "start": 79.98,
+  "end": 80.46,
+  "prob": 0.999
+ },
+ {
+  "w": "at",
+  "start": 80.46,
+  "end": 80.84,
+  "prob": 0.961
+ },
+ {
+  "w": "teaster",
+  "start": 80.84,
+  "end": 81.28,
+  "prob": 0.849
+ },
+ {
+  "w": ".com.",
+  "start": 81.28,
+  "end": 81.86,
+  "prob": 0.995
+ }
+]

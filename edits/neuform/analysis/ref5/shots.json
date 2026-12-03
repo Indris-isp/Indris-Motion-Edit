@@ -1,0 +1,178 @@
+[
+ {
+  "shot": 1,
+  "enters_by": "hard cut",
+  "in": 0.0,
+  "out": 25.72,
+  "dur": 25.72,
+  "avg_motion": 2.09,
+  "luma": 157.3,
+  "colors": [
+   "#716cf8",
+   "#548ef9",
+   "#bcbefb"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "At",
+  "words": "At Teaster, we know that video is key when it comes to marketing. We also know that customers trust other customers when it comes to buying things. And why shouldn't we? Honest recommendations are everything. So, we built a platform to help brands and retailers drive more sales with trusted, authentic, and engaging videos made directly by their customers. Why? Because shops that feature real",
+  "frames": {
+   "in": "frames/shot_001_in.jpg",
+   "mid": "frames/shot_001_mid.jpg",
+   "out": "frames/shot_001_out.jpg"
+  }
+ },
+ {
+  "shot": 2,
+  "enters_by": "hard cut",
+  "in": 25.72,
+  "out": 30.44,
+  "dur": 4.72,
+  "avg_motion": 1.34,
+  "luma": 238.7,
+  "colors": [
+   "#fdfcfd",
+   "#cac6c4",
+   "#847f8c"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "-life",
+  "words": "real -life customer videos in their product pages see an average increase of 68",
+  "frames": {
+   "in": "frames/shot_002_in.jpg",
+   "mid": "frames/shot_002_mid.jpg",
+   "out": "frames/shot_002_out.jpg"
+  }
+ },
+ {
+  "shot": 3,
+  "enters_by": "soft (dissolve/fade/morph)",
+  "in": 30.44,
+  "out": 34.96,
+  "dur": 4.52,
+  "avg_motion": 1.04,
+  "luma": 138.4,
+  "colors": [
+   "#6f70f8",
+   "#5fa2fa",
+   "#25c7fa"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "68",
+  "words": "68 percent in conversion rates. But more than that, it gives your",
+  "frames": {
+   "in": "frames/shot_003_in.jpg",
+   "mid": "frames/shot_003_mid.jpg",
+   "out": "frames/shot_003_out.jpg"
+  }
+ },
+ {
+  "shot": 4,
+  "enters_by": "hard cut",
+  "in": 34.96,
+  "out": 35.16,
+  "dur": 0.2,
+  "avg_motion": 19.56,
+  "luma": 202.0,
+  "colors": [
+   "#c8c9fb",
+   "#d4d9f7",
+   "#b8e1fa"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": "your",
+  "words": "your brand",
+  "frames": {
+   "in": "frames/shot_004_in.jpg",
+   "mid": "frames/shot_004_mid.jpg",
+   "out": "frames/shot_004_out.jpg"
+  }
+ },
+ {
+  "shot": 5,
+  "enters_by": "hard cut",
+  "in": 35.16,
+  "out": 51.24,
+  "dur": 16.08,
+  "avg_motion": 1.23,
+  "luma": 245.2,
+  "colors": [
+   "#fdfcfd",
+   "#94736f",
+   "#55a3f2"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "brand",
+  "words": "brand transparency, confidence, and real engagement. We'll find the right customers to make the best videos. Then, streamline the video creation process for them with an easy, step -by -step user journey. They just drop in raw",
+  "frames": {
+   "in": "frames/shot_005_in.jpg",
+   "mid": "frames/shot_005_mid.jpg",
+   "out": "frames/shot_005_out.jpg"
+  }
+ },
+ {
+  "shot": 6,
+  "enters_by": "hard cut",
+  "in": 51.24,
+  "out": 58.36,
+  "dur": 7.12,
+  "avg_motion": 2.18,
+  "luma": 208.3,
+  "colors": [
+   "#fbfafd",
+   "#4d4240",
+   "#9b8ea0"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "raw",
+  "words": "raw videos and our post -production technology automatically edits and optimizes them. To create beautiful",
+  "frames": {
+   "in": "frames/shot_006_in.jpg",
+   "mid": "frames/shot_006_mid.jpg",
+   "out": "frames/shot_006_out.jpg"
+  }
+ },
+ {
+  "shot": 7,
+  "enters_by": "soft (dissolve/fade/morph)",
+  "in": 58.36,
+  "out": 66.0,
+  "dur": 7.64,
+  "avg_motion": 3.02,
+  "luma": 158.4,
+  "colors": [
+   "#7175f8",
+   "#5f95fb",
+   "#42a7f7"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": "videos",
+  "words": "beautiful videos for your brand. Yep, it's that simple. We even auto -broadcast videos to all your relevant channels. Then,",
+  "frames": {
+   "in": "frames/shot_007_in.jpg",
+   "mid": "frames/shot_007_mid.jpg",
+   "out": "frames/shot_007_out.jpg"
+  }
+ },
+ {
+  "shot": 8,
+  "enters_by": "hard cut",
+  "in": 66.0,
+  "out": 85.24,
+  "dur": 19.24,
+  "avg_motion": 2.36,
+  "luma": 197.3,
+  "colors": [
+   "#e9eaef",
+   "#8694c2",
+   "#61514b"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": "track",
+  "words": "Then, track ROI with full analytics from conversion rate to reach and SEO impact. Fresh, authentic, and engaging customer videos at scale. That's Teaster. Find out what we can do for your brand at teaster .com.",
+  "frames": {
+   "in": "frames/shot_008_in.jpg",
+   "mid": "frames/shot_008_mid.jpg",
+   "out": "frames/shot_008_out.jpg"
+  }
+ }
+]

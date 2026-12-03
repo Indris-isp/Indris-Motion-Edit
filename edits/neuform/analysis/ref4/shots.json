@@ -1,0 +1,46 @@
+[
+ {
+  "shot": 1,
+  "enters_by": "hard cut",
+  "in": 0.0,
+  "out": 3.3,
+  "dur": 3.3,
+  "avg_motion": 2.23,
+  "luma": 184.6,
+  "colors": [
+   "#ccd0f2",
+   "#71a2f3",
+   "#483e6b"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": null,
+  "words": "",
+  "frames": {
+   "in": "frames/shot_001_in.jpg",
+   "mid": "frames/shot_001_mid.jpg",
+   "out": "frames/shot_001_out.jpg"
+  }
+ },
+ {
+  "shot": 2,
+  "enters_by": "hard cut",
+  "in": 3.3,
+  "out": 8.933,
+  "dur": 5.633,
+  "avg_motion": 2.0,
+  "luma": 72.9,
+  "colors": [
+   "#180e42",
+   "#3e3ba1",
+   "#9f8cde"
+  ],
+  "cut_on_audio_hit": false,
+  "cut_on_word": null,
+  "words": "",
+  "frames": {
+   "in": "frames/shot_002_in.jpg",
+   "mid": "frames/shot_002_mid.jpg",
+   "out": "frames/shot_002_out.jpg"
+  }
+ }
+]
