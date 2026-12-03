@@ -9,7 +9,7 @@ for w in W:
     else: o.append(w)
 json.dump(o,open("words.json","w"),indent=1)
 P
-ffmpeg -v error -y -i ../dl/$n.mp4 -c:v libx264 -crf 14 -preset medium -pix_fmt yuv420p -r 50 -c:a pcm_s16le base.mov
+ffmpeg -v error -y -i ../dl/$n.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -crf 14 -preset medium -pix_fmt yuv420p -r 50 -c:a pcm_s16le base.mov
 ffmpeg -v error -y -i base.mov -ar 16000 -ac 1 a16.wav
 NF=$(ffprobe -v error -select_streams v -count_packets -show_entries stream=nb_read_packets -of csv=p=0 base.mov); echo $NF > nframes
 python3 -I -c "
@@ -36,5 +36,5 @@ for i in range(0,NF,5):
     out.append({"f":i,"top":int(top),"hx0":int(hx.min()) if len(hx) else 0,"hx1":int(hx.max()) if len(hx) else 1079,"hcx":round(float((np.arange(1080)*cols).sum()/max(1,cols.sum()))),"shoulder_y":int(top+260)})
 json.dump(out,open(f"{B}/head_track.json","w"))
 P
-python3 -I $S/batch4/tools/faces.py base.mov faces.json
+python3 -I $S/batch4/tools/faces2.py base.mov faces.json $S/models/yunet/yunet.onnx
 echo PREPPED > prep.done
