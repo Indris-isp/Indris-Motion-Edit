@@ -1,0 +1,390 @@
+<title>neuform Launch Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a production board. Header with concept + tokens, a 45 s timeline strip, the hero transition as a filmstrip,
+   then one card per beat (9:16 frame mock + notes), joined by transition chips, ending with the transition map. */
+:root{
+  /* page chrome (light) */
+  --bg:#eef0f3; --panel:#ffffff; --ink:#13161b; --muted:#5b6470; --line:#d6dbe2; --chip:#e4e8ee;
+  --act-problem:#c9483f; --act-reveal:#1d8fb8; --act-feature:#3c6fd8; --act-bridge:#7a5bd1; --act-end:#2f3640;
+  /* frame tokens (the video). PROVISIONAL until neuform's real brand is supplied */
+  --f-base:#0b0c0e; --f-support:#1a1c20; --f-text:#eef1f4; --f-muted:#8a8f98; --f-accent:#59d2ff; --f-error:#ff5a4e;
+  --display:"Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f1216; --panel:#171b21; --ink:#e8ebef; --muted:#97a0ab; --line:#2a3038; --chip:#222830;
+  --act-problem:#e0665d; --act-reveal:#3fb1d8; --act-feature:#6d95ee; --act-bridge:#9b80e6; --act-end:#8994a2;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f1216; --panel:#171b21; --ink:#e8ebef; --muted:#97a0ab; --line:#2a3038; --chip:#222830;
+  --act-problem:#e0665d; --act-reveal:#3fb1d8; --act-feature:#6d95ee; --act-bridge:#9b80e6; --act-end:#8994a2;
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding-block:40px 72px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05}
+h1{font-size:clamp(34px,5.2vw,64px);font-weight:850;font-stretch:112%;letter-spacing:-.02em}
+h2{font-size:clamp(22px,2.4vw,30px);font-weight:800;font-stretch:108%;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:800;font-stretch:105%}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+p{margin:0;max-width:68ch}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* header */
+header{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.lede{display:flex;flex-direction:column;gap:16px}
+.lede p.intro{font-size:18px;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-family:var(--mono);font-size:12px;background:var(--chip);border-radius:6px;padding:4px 9px}
+.notice{border:1px dashed var(--act-problem);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--act-problem) 7%,transparent)}
+.notice b{color:var(--act-problem)}
+.kit{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw{display:flex;flex-direction:column;gap:6px;font-size:12px}
+.sw i{display:block;height:42px;border-radius:8px;border:1px solid var(--line)}
+.sw small{font-family:var(--mono);color:var(--muted)}
+.specimen{background:var(--f-base);color:var(--f-text);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.specimen .d{font-family:var(--display);font-weight:850;font-stretch:118%;font-size:30px;letter-spacing:-.01em;line-height:1}
+.specimen .d em{font-style:normal;color:var(--f-accent)}
+.specimen .c{font-size:13px;color:var(--f-muted)}
+
+/* timeline */
+.timeline{display:flex;flex-direction:column;gap:10px}
+.track{display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.track a{display:flex;align-items:flex-end;padding:4px 5px;color:#fff;text-decoration:none;font-family:var(--mono);font-size:11px;font-weight:600;min-width:0;border-right:1px solid rgba(255,255,255,.25);overflow:hidden}
+.track a:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* hero strip */
+.hero-strip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.strip figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.strip figcaption{font-size:13px;color:var(--muted)}
+.strip figcaption b{color:var(--ink);font-family:var(--mono);font-weight:600;font-size:12px;display:block}
+
+/* beats */
+.beats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.beat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:18px;align-content:start;scroll-margin-top:16px}
+.beat .notes{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.role{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;border-radius:5px;padding:3px 7px}
+.time{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.num{font-family:var(--display);font-weight:900;font-stretch:115%;font-size:22px;line-height:1}
+.vo{font-size:15px;font-weight:500;border-left:3px solid var(--line);padding-left:10px}
+.vo.silent{color:var(--muted);font-style:italic;font-weight:400}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:13.5px}
+dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:2px}
+dd{margin:0}
+.out{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
+.tchip{font-family:var(--mono);font-size:11.5px;background:var(--chip);border-radius:12px;padding:4px 10px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.tchip b{color:var(--act-reveal)}
+.refchip{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;max-width:100%}
+
+/* map */
+.map{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:12px}
+.chain .n{background:var(--ink);color:var(--bg);border-radius:6px;padding:3px 7px;font-weight:600}
+.chain .t{color:var(--muted)}
+.chain .t.hero{color:var(--act-reveal);font-weight:600}
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.needs div{border-top:2px solid var(--line);padding-top:10px;font-size:14px}
+.needs b{display:block;font-family:var(--display);font-size:16px;font-stretch:105%;margin-bottom:4px}
+
+/* ============ the 9:16 frame mocks (always the video's dark world) ============ */
+.frame{position:relative;aspect-ratio:9/16;width:100%;max-width:100%;border-radius:12px;overflow:hidden;background:var(--f-base);color:var(--f-text);container-type:inline-size;isolation:isolate;box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+.frame::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(45% 30% at 30% 85%, color-mix(in srgb,var(--f-accent) 22%,transparent), transparent 70%),radial-gradient(40% 25% at 80% 15%, color-mix(in srgb,var(--f-accent) 10%,transparent), transparent 70%)}
+.frame.alarm::before{background:radial-gradient(45% 30% at 50% 80%, color-mix(in srgb,var(--f-error) 20%,transparent), transparent 70%)}
+.frame.void::before{background:none}
+.safe{position:absolute;inset:12% 0 18% 0;border-block:1px dashed rgba(255,255,255,.07);pointer-events:none}
+.fx{position:absolute}
+.cap{position:absolute;left:8%;right:8%;top:62%;font-family:var(--display);font-weight:850;font-stretch:112%;font-size:9.5cqw;line-height:1;letter-spacing:-.01em;text-align:center;text-wrap:balance}
+.cap em{font-style:normal;color:var(--f-accent)}
+.cap em.err{color:var(--f-error)}
+.cap.small{font-size:6cqw;font-weight:700;color:var(--f-muted)}
+.tc{position:absolute;left:5cqw;top:4cqw;font-family:var(--mono);font-size:4.2cqw;color:var(--f-muted)}
+.phone{position:absolute;border-radius:7cqw;border:1.4cqw solid #2a2d33;background:#08090b;overflow:hidden;box-shadow:0 4cqw 10cqw rgba(0,0,0,.6)}
+.phone::after{content:"";position:absolute;top:2cqw;left:50%;width:22%;height:3cqw;border-radius:2cqw;background:#000;transform:translateX(-50%)}
+.pill{position:absolute;white-space:nowrap;font-family:var(--body);font-size:4.4cqw;font-weight:600;color:var(--f-text);background:var(--f-support);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:1.6cqw 3.6cqw;display:flex;align-items:center;gap:1.8cqw}
+.pill i{width:2.2cqw;height:2.2cqw;border-radius:50%;background:var(--f-muted);display:inline-block}
+.pill i.e{background:var(--f-error)} .pill i.a{background:var(--f-accent)}
+.ui-card{position:absolute;background:var(--f-support);border:1px solid rgba(255,255,255,.07);border-radius:3.5cqw;padding:2.6cqw 3.4cqw;font-size:4cqw;line-height:1.25}
+.ui-card b{display:block;font-family:var(--display);font-stretch:108%;font-size:4.8cqw}
+.ui-card small{color:var(--f-muted);font-size:3.4cqw}
+.big{font-family:var(--display);font-weight:900;font-stretch:120%;line-height:.9;font-variant-numeric:tabular-nums}
+.tile{position:absolute;width:30cqw;aspect-ratio:9/16;border-radius:3cqw;border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,#2a2f37,#15181c);box-shadow:0 3cqw 6cqw rgba(0,0,0,.5)}
+.tile::after{content:"";position:absolute;right:2.5cqw;top:2.5cqw;width:3.4cqw;height:4.4cqw;background:var(--f-text);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);opacity:.85}
+.tile.p{background:linear-gradient(160deg,#3a3430,#1c1a18)} .tile.q{background:linear-gradient(160deg,#283340,#141a20)}
+.photo{position:absolute;border-radius:3.5cqw;overflow:hidden;background:linear-gradient(180deg,#5a4c40 0%,#3b322b 55%,#2a231e 100%)}
+.photo.park{background:linear-gradient(180deg,#e9b77a 0%,#9c7a4f 45%,#3f3a28 100%)}
+.photo.gym{background:linear-gradient(180deg,#3d4652 0%,#262c34 60%,#1b1f25 100%)}
+.photo .floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:rgba(0,0,0,.28)}
+.photo .body{position:absolute;inset:0}
+.ring{position:absolute;border-radius:50%;border:1.6cqw solid var(--f-accent)}
+.ring.dim{border-color:rgba(255,255,255,.12)}
+.ghost{position:absolute;border:1px dashed rgba(255,255,255,.35);border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:3.6cqw;color:var(--f-muted);text-align:center}
+.blur{filter:blur(1.4cqw);opacity:.45}
+.badge{position:absolute;border:1px solid rgba(255,255,255,.35);border-radius:2.4cqw;padding:1.6cqw 3cqw;font-size:3.6cqw;font-weight:600;white-space:nowrap}
+svg{display:block}
+
+@media (max-width:1100px){ .beats{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:760px){
+  header{grid-template-columns:minmax(0,1fr)}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .needs{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .beat{grid-template-columns:minmax(0,1fr)}
+  .beat .frame{max-width:260px;margin:0 auto}
+  .track a{font-size:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .pulse{animation:pulse 1.026s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="lede">
+    <span class="eyebrow">Launch film · storyboard v1 · for client review</span>
+    <h1>neuform: the form line</h1>
+    <p class="intro">One line of light carries the whole film. It starts broken (bad form, saved workouts never done), collapses every problem into itself, straightens into a perfect squat and folds into the neuform mark. That mark becomes the app's scan ring. From there the line is the interface, and at the end it signs the logo.</p>
+    <div class="meta"><span>9:16 · 1080×1920</span><span>45.1 s · 22 bars</span><span>30 fps</span><span>~117 BPM · 1 beat = 0.513 s</span><span>drop at 8.21 s</span><span>4 transition types</span></div>
+    <div class="notice"><b>Provisional brand.</b> The neuform Instagram page could not be opened from the production environment, so the colours and type in these frames are stand-ins. Feature names in [brackets] and the proof numbers are placeholders too. Structure, timing, motion and transitions are final for review.</div>
+  </div>
+  <aside class="kit" aria-label="Frame tokens">
+    <span class="eyebrow">Frame tokens (provisional)</span>
+    <div class="swatches">
+      <div class="sw"><i style="background:var(--f-base)"></i>Base 60<small>stage</small></div>
+      <div class="sw"><i style="background:var(--f-support)"></i>Support 30<small>cards, UI</small></div>
+      <div class="sw"><i style="background:var(--f-accent)"></i>Accent 10<small>the line, joints, keyword</small></div>
+      <div class="sw"><i style="background:var(--f-text)"></i>Text<small>captions</small></div>
+      <div class="sw"><i style="background:var(--f-muted)"></i>Muted<small>labels</small></div>
+      <div class="sw"><i style="background:var(--f-error)"></i>Error<small>problem act only</small></div>
+    </div>
+    <div class="specimen"><span class="d">Train <em>RIGHT.</em></span><span class="c">Display: wide grotesque, heavy, tight tracking · keyword only in the accent · captions at 55–75 % of frame height</span></div>
+  </aside>
+</header>
+
+<section class="timeline" aria-label="Timeline">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
+    <h2>45 seconds, beat by beat</h2>
+    <div class="legend">
+      <span><i style="background:var(--act-problem)"></i>Problem</span>
+      <span><i style="background:var(--act-reveal)"></i>Reveal</span>
+      <span><i style="background:var(--act-feature)"></i>Features</span>
+      <span><i style="background:var(--act-bridge)"></i>Real world + proof</span>
+      <span><i style="background:var(--act-end)"></i>Climax + end</span>
+    </div>
+  </div>
+  <nav class="track" id="track" aria-label="Jump to beat"></nav>
+  <div class="ticks"><span>0 s</span><span>8.2 drop</span><span>15</span><span>22.5</span><span>30</span><span>37.5</span><span>45.1</span></div>
+</section>
+
+<section class="hero-strip" aria-labelledby="hero-h">
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <span class="eyebrow">Hero transition · beat 04 → 05 · 6.15–12.31 s · T7 morph → T4 pull-out</span>
+    <h2 id="hero-h">The broken line becomes the product</h2>
+    <p>Designed first. Each stage lands on a beat pair after the drop. The skeleton's joints snap into place one beat at a time, so the fix reads as exact.</p>
+  </div>
+  <div class="strip">
+    <figure><div class="frame void" data-mock="h1"></div><figcaption><b>6.15–8.21</b>Only the line is left. It calms over one bar while the riser builds.</figcaption></figure>
+    <figure><div class="frame" data-mock="h2"></div><figcaption><b>8.21–9.24 · drop</b>It snaps straight, folds into a squat. Joints light up one per beat.</figcaption></figure>
+    <figure><div class="frame" data-mock="h3"></div><figcaption><b>9.24–10.26 · "Meet neuform"</b>The skeleton morphs into the mark. The wordmark rises under it.</figcaption></figure>
+    <figure><div class="frame" data-mock="h4"></div><figcaption><b>10.26–12.31</b>The mark's outline becomes the scan ring, and the phone forms around it as the camera pulls back.</figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="beats-h" style="display:flex;flex-direction:column;gap:16px">
+  <h2 id="beats-h">Frames</h2>
+  <div class="beats" id="beats"></div>
+</section>
+
+<section class="map" aria-labelledby="map-h">
+  <h2 id="map-h">Transition map</h2>
+  <div class="chain" id="chain"></div>
+  <p style="font-size:14px;color:var(--muted)">Four picture transitions only: T7 morph, T4 zoom-through, T11 tap cut, T14 type bridge. J/L sound cuts at 02→03, 04→05 and 11→12. The one hard cut (13→14) sits on a music hit.</p>
+  <div class="needs">
+    <div><b>Needed from neuform</b>Logo (SVG), colours, fonts, the app's real feature names and screens, the tagline.</div>
+    <div><b>Needed to be real</b>Proof numbers for beat 12 (users, store rating). If none are approved, the beat shows "Free to start" and the rating only.</div>
+    <div><b>Still to produce</b>Squat footage (bad → good form, same person), gym and park clips, final VO, licensed ~117 BPM track. SFX come from the client library.</div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const A={problem:'var(--act-problem)',reveal:'var(--act-reveal)',feature:'var(--act-feature)',bridge:'var(--act-bridge)',end:'var(--act-end)'};
+
+/* ---------- skeleton (side-view squat) ---------- */
+function skel(kind, o={}){
+  const acc='var(--f-accent)', err='var(--f-error)', w=o.w||3.2;
+  if(kind==='bad'){
+    return `<svg viewBox="0 0 100 120" width="100%" height="100%" aria-hidden="true">
+      <path d="M55 18 Q51 24 50 29 Q44 34 42 44 Q38 52 41 57 Q53 58 66 70 Q60 82 54 96 L63 98 M50 30 Q60 34 66 40 L77 44" fill="none" stroke="${acc}" stroke-opacity=".55" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 3 2 3"/>
+      <circle cx="55" cy="14" r="5" fill="none" stroke="${acc}" stroke-opacity=".55" stroke-width="2.4"/>
+      <circle cx="42" cy="46" r="3.6" fill="${err}" class="pulse"/><circle cx="66" cy="70" r="3.8" fill="${err}" class="pulse"/>
+      <circle cx="41" cy="57" r="2.6" fill="${acc}" fill-opacity=".6"/><circle cx="54" cy="96" r="2.6" fill="${acc}" fill-opacity=".6"/><circle cx="66" cy="40" r="2.2" fill="${acc}" fill-opacity=".6"/>
+    </svg>`;
+  }
+  const c=o.color||acc, g=o.glow!==false;
+  return `<svg viewBox="0 0 100 120" width="100%" height="100%" aria-hidden="true">
+    ${g?`<defs><filter id="gl${o.id||''}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`:''}
+    <g filter="${g?`url(#gl${o.id||''})`:'none'}">
+    <path d="M53 22 L51 29 L37 60 L61 70 L53 96 L63 98 M51 30 L66 37 L80 37" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="54" cy="15" r="5.5" fill="none" stroke="${c}" stroke-width="2.4"/>
+    ${[[51,29],[37,60],[61,70],[53,96],[66,37]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${c}"/>`).join('')}
+    </g></svg>`;
+}
+const silhouette=(c='var(--f-accent)')=>`<svg viewBox="0 0 100 120" width="100%" height="100%" aria-hidden="true"><path d="M54 9a6 6 0 1 1 0 12a6 6 0 1 1 0-12zM49 25l5 1 13 9 14 0 0 5-16 0-9-4-6 14 3 4 12 4c4 1 5 4 4 7l-6 26 7 2-1 4-13-2 6-28-15-5c-6-2-8-7-6-12l10-25z" fill="${c}"/></svg>`;
+const wobble=`<svg viewBox="0 0 100 20" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q8 2 16 10 T32 10 T48 10 T64 10 T80 10 T100 10" fill="none" stroke="var(--f-accent)" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+const phoneUI=(inner,style)=>`<div class="phone" style="${style}">${inner}</div>`;
+const tc=t=>`<span class="tc">${t}</span>`;
+const markGhost=(style,label='mark<br>TBC')=>`<div class="ghost" style="${style}">${label}</div>`;
+
+/* ---------- frame mocks ---------- */
+const M={
+ h1:()=>`<div class="fx" style="left:6%;right:6%;top:44%;height:6%">${wobble}</div><div class="safe"></div>`,
+ h2:()=>`<div class="fx" style="left:14%;right:14%;top:22%;height:48%">${skel('good',{id:'h2',w:3.6})}</div><div class="safe"></div>`,
+ h3:()=>`<div class="fx" style="left:30%;right:30%;top:26%;height:24%;opacity:.25">${skel('good',{id:'h3',glow:false})}</div>${markGhost('left:31%;width:38%;top:30%;aspect-ratio:1;border:1.4cqw solid var(--f-accent);color:var(--f-text)')}<div class="cap" style="top:58%">neuform</div><div class="safe"></div>`,
+ h4:()=>phoneUI(`<div class="ring" style="left:18%;width:64%;top:22%;aspect-ratio:1"></div><div class="fx" style="left:30%;right:30%;top:26%;height:22%">${skel('good',{id:'h4',w:3})}</div><div class="ui-card" style="left:8%;right:8%;bottom:8%;text-align:center"><b>[Live Form Check]</b><small>Point the camera at your side</small></div>`,'left:15%;right:15%;top:14%;bottom:14%;transform:rotate(-6deg)'),
+
+ b01:()=>`${tc('0.00')}
+   <div class="tile p" style="left:8%;top:44%;transform:rotate(-14deg)"></div>
+   <div class="tile" style="left:36%;top:47%;transform:rotate(6deg)"></div>
+   <div class="tile q" style="left:60%;top:42%;transform:rotate(16deg)"></div>
+   <div class="tile" style="left:22%;top:52%;transform:rotate(-4deg)"></div>
+   <div class="tile p" style="left:48%;top:55%;transform:rotate(9deg)"></div>
+   <div class="tile q" style="left:72%;top:20%;transform:rotate(24deg);opacity:.6;filter:blur(1px)"></div>
+   <div class="fx big" style="left:0;right:0;top:15%;text-align:center;font-size:40cqw;color:var(--f-accent)">47</div>
+   <div class="fx" style="left:0;right:0;top:38%;text-align:center;font-family:var(--display);font-weight:800;font-stretch:125%;letter-spacing:.2em;font-size:6cqw">SAVED</div>`,
+ b02:()=>`${tc('2.05')}<div class="photo" style="inset:8% 6% 30% 6%"><div class="floor"></div><div class="fx" style="right:6%;top:8%;width:28%;height:70%;border:2px solid rgba(255,255,255,.15);border-radius:2cqw"></div><div class="fx" style="left:18%;width:56%;top:10%;height:82%">${silhouette('rgba(0,0,0,.55)')}</div><div class="fx" style="left:18%;width:56%;top:10%;height:82%">${skel('bad')}</div></div><div class="cap" style="top:74%">doing them <em class="err">RIGHT?</em></div>`,
+ b03:()=>`${tc('4.10')}
+   <div class="pill" style="left:-10%;top:24%"><i></i>knees in</div><div class="pill" style="left:34%;top:24%"><i class="e"></i>back rounding</div><div class="pill" style="left:88%;top:24%"><i></i>too fast</div>
+   <div class="fx" style="left:4%;right:4%;top:43%;height:4%;opacity:.8">${wobble}</div>
+   <div class="pill" style="left:-24%;top:56%"><i></i>half reps</div><div class="pill" style="left:20%;top:56%"><i class="e"></i>wrong depth</div><div class="pill" style="left:68%;top:56%"><i></i>no plan</div>
+   <div class="pill" style="left:2%;top:68%"><i></i>skipped again</div><div class="pill" style="left:50%;top:68%"><i class="e"></i>quit week 3</div>
+   <div class="cap small" style="top:84%">Nobody's watching.</div>`,
+ b04:()=>`${tc('6.15')}<div class="fx" style="left:6%;right:6%;top:44%;height:5%">${wobble}</div><div class="cap small" style="top:54%;color:var(--f-text)">Until now.</div>`,
+ b05:()=>`${tc('8.21')}<div class="ring" style="left:14%;width:72%;top:20%;aspect-ratio:1;opacity:.5"></div><div class="fx" style="left:24%;right:24%;top:23%;height:34%">${skel('good',{id:'b5',w:3.6})}</div><div class="cap" style="top:64%">neuform</div><div class="cap small" style="top:72%">mark + ring: logo TBC</div>`,
+ b06:()=>`${tc('12.31')}<div class="blur">${phoneUI('<div class="ring" style="left:18%;width:64%;top:22%;aspect-ratio:1"></div>','left:-22%;width:66%;top:16%;bottom:16%')}</div><div class="cap" style="top:38%;font-size:11cqw;text-align:left;left:30%">the coach that <em>WATCHES.</em></div>`,
+ b07:()=>`${tc('14.36')}${phoneUI(`<div class="photo gym" style="inset:0;border-radius:0"><div class="floor"></div><div class="fx" style="left:16%;width:68%;top:16%;height:62%">${silhouette('rgba(0,0,0,.5)')}</div><div class="fx" style="left:16%;width:68%;top:16%;height:62%">${skel('good',{id:'b7',w:3})}</div></div><div class="ui-card" style="left:8%;right:8%;bottom:6%;text-align:center"><b>[Live Form Check]</b><small>Set 2 · squat</small></div>`,'left:12%;right:12%;top:10%;bottom:12%;transform:rotate(-5deg)')}
+   <div class="pill" style="left:50%;top:44%;font-size:5cqw;background:var(--f-support);box-shadow:0 3cqw 6cqw rgba(0,0,0,.6);border-color:var(--f-accent)"><i class="a"></i>knees <b style="color:var(--f-accent)">OUT</b></div>`,
+ b08:()=>`${tc('18.46')}${phoneUI(`<svg class="fx" viewBox="0 0 100 100" style="left:10%;width:80%;top:16%" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--f-accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="92" transform="rotate(-90 50 50)"/></svg>
+   <div class="fx big" style="left:0;right:0;top:27%;text-align:center;font-size:26cqw">12</div><div class="fx" style="left:0;right:0;top:46%;text-align:center;font-size:3.8cqw;letter-spacing:.2em;color:var(--f-muted)">REP · OF 15</div>
+   <div class="fx big" style="left:0;right:0;top:66%;text-align:center;font-size:13cqw;color:var(--f-text)">00:26</div>`,'left:10%;right:10%;top:9%;bottom:14%;transform:rotate(4deg)')}<div class="cap small" style="top:89%;color:var(--f-text)">You just <em style="font-style:normal;color:var(--f-accent)">train.</em></div>`,
+ b09:()=>`${tc('22.56')}<div class="cap" style="top:9%;font-size:8cqw">Built for your <em>GOAL</em></div><div class="cap small" style="top:19%;font-size:4.6cqw">→ TIME → BODY (swap on the beat)</div>
+   <div class="fx" style="left:22%;top:28%;bottom:12%;width:1.4cqw;border-radius:1cqw;background:var(--f-accent)"></div>
+   ${[['Mon','Lower body','20 min',30],['Wed','Mobility','12 min',48],['Fri','Push','25 min',66]].map((d,i)=>`<div class="fx" style="left:20.2%;top:calc(${d[3]}% + 3cqw);width:5cqw;aspect-ratio:1;border-radius:50%;background:var(--f-base);border:1.2cqw solid var(--f-accent)"></div><div class="ui-card" style="left:32%;right:6%;top:${d[3]}%;${i===1?'transform:translateX(-4cqw) scale(1.06);box-shadow:0 4cqw 8cqw rgba(0,0,0,.6);border-color:var(--f-accent)':''}"><small>${d[0]}</small><b>${d[1]}</b><small>${d[2]}</small></div>`).join('')}`,
+ b10:()=>`${tc('26.67')}<svg class="fx" viewBox="0 0 100 70" style="left:6%;width:88%;top:24%" aria-hidden="true"><path d="M4 64 H96" stroke="rgba(255,255,255,.18)" stroke-width=".6"/><path d="M4 58 C18 56 26 52 38 50 S54 46 58 42 S76 22 96 10" fill="none" stroke="var(--f-accent)" stroke-width="2" stroke-linecap="round"/><path d="M58 42 V64" stroke="var(--f-text)" stroke-width=".5" stroke-dasharray="1.5 1.5"/><circle cx="58" cy="42" r="2.2" fill="var(--f-text)"/><circle cx="96" cy="10" r="2.6" fill="var(--f-accent)"/><text x="4" y="69" font-size="3.4" fill="var(--f-muted)" font-family="monospace">W1</text><text x="30" y="69" font-size="3.4" fill="var(--f-muted)" font-family="monospace">W2</text><text x="55" y="69" font-size="3.4" fill="var(--f-text)" font-family="monospace">W3</text><text x="88" y="69" font-size="3.4" fill="var(--f-muted)" font-family="monospace">W4</text></svg>
+   <div class="pill" style="left:36%;top:22%;font-size:4cqw">WEEK 3</div>
+   <div class="ui-card" style="left:18%;right:18%;top:62%;text-align:center;border-color:var(--f-accent);box-shadow:0 4cqw 8cqw rgba(0,0,0,.6)"><b class="big" style="font-size:14cqw;color:var(--f-accent)">Day 21</b><small>streak</small></div>`,
+ b11:()=>`${tc('30.77')}<div class="photo" style="left:10%;right:22%;top:14%;height:30%;opacity:.7"><div class="floor"></div></div><div class="photo gym" style="left:18%;right:14%;top:20%;height:30%;opacity:.85"><div class="floor"></div></div>
+   <div class="photo park" style="left:26%;right:6%;top:26%;height:34%;box-shadow:0 4cqw 8cqw rgba(0,0,0,.6)"><div class="floor"></div><div class="fx" style="left:24%;width:52%;top:8%;height:88%">${silhouette('rgba(20,16,10,.6)')}</div><div class="fx" style="left:24%;width:52%;top:8%;height:88%">${skel('good',{id:'b11',w:3})}</div></div>
+   <div class="cap" style="top:70%">Train <em>RIGHT.</em></div>`,
+ b12:()=>`${tc('34.87')}<div class="ring" style="left:16%;width:68%;top:22%;aspect-ratio:1"></div><div class="fx" style="left:30%;right:30%;top:27%;height:28%">${silhouette()}</div>
+   <div class="ui-card" style="left:4%;top:64%;text-align:center"><b class="big" style="font-size:9cqw">[N]</b><small>people training</small></div><div class="ui-card" style="right:4%;top:68%;text-align:center"><b class="big" style="font-size:9cqw">[4.x]★</b><small>App Store</small></div>`,
+ b13:()=>`${tc('36.92')}${phoneUI(`<div class="fx" style="left:0;right:0;top:14%;text-align:center;font-family:var(--display);font-weight:800;font-size:7cqw">Ready?</div><div class="ui-card" style="left:8%;right:8%;top:30%;bottom:10%;display:grid;place-items:center;overflow:hidden"><span class="big" style="font-size:52cqw;color:var(--f-text)">2</span><span class="fx big" style="left:0;right:0;bottom:-30%;text-align:center;font-size:52cqw;color:var(--f-muted);opacity:.35;filter:blur(.6cqw)">1</span></div>`,'left:12%;right:12%;top:10%;bottom:12%;transform:rotate(-10deg) translate(-4%,4%)')}<div class="cap small" style="top:90%">3 · 2 · 1 · <em style="font-style:normal;color:var(--f-accent)">GO</em></div>`,
+ b14:()=>`${tc('38.97')}${markGhost('left:34%;width:32%;top:26%;aspect-ratio:1;border:1.4cqw solid var(--f-accent);color:var(--f-text)')}
+   <div class="fx" style="left:0;right:0;top:48%;text-align:center;font-family:var(--display);font-weight:850;font-stretch:115%;font-size:13cqw;letter-spacing:-.02em">neuform</div>
+   <div class="fx" style="left:10%;right:10%;top:58%;text-align:center;font-size:4.6cqw;color:var(--f-muted)">[tagline from the IG bio]</div>
+   <div class="fx" style="left:0;right:0;top:67%;text-align:center"><span style="display:inline-block;background:var(--f-accent);color:var(--f-base);font-weight:700;font-size:4.8cqw;border-radius:999px;padding:2cqw 6cqw">Download free</span></div>
+   <div class="badge" style="left:14%;top:76%">App Store</div><div class="badge" style="right:14%;top:76%">Google Play</div>`
+};
+
+/* ---------- beats ---------- */
+const B=[
+ {n:'01',id:'b01',t:'0.00–2.05',role:'Hook',act:'problem',vo:"You've saved forty-seven workouts.",scr:'47 SAVED',
+  motion:'Starts mid-motion. Tiles fly in on 3 depth layers and stack, 2 f stagger, out-quint with a small settle. The counter counts 0 → 47 with ease-out. Camera: linear push 100 → 106 %.',
+  why:'Things flying in and stacking read as overload. The viewer sees their own Saved folder in under a second.',
+  ref:'R1 0:00 wall of screens',out:['T7 morph','the top tile','"And" · 2.20 s','10 f']},
+ {n:'02',id:'b02',t:'2.05–4.10',role:'Problem',act:'problem',vo:'And the ones you do… are you doing them right?',scr:'doing them RIGHT?',
+  motion:'The form line traces the body in 10 f, then jitters ±3 px. The knee and lower-back joints pulse in the error colour on each beat. Push toward the knee 100 → 110 %.',
+  why:'The doubt every home trainer has. A person feeling it plus a broken line: the first state of the metaphor.',
+  ref:'R3 problem framing',out:['T4 zoom-through','the red knee joint','"Knees" · 4.20 s','12 f']},
+ {n:'03',id:'b03',t:'4.10–6.15',role:'Agitation',act:'problem',vo:"Knees caving. Back rounding. Nobody's watching.",scr:'problem pills',
+  motion:'Three marquee rows of pills at three speeds, entering with motion blur. The speed rises a little each beat. The broken line floats in the middle.',
+  why:'Quantity reads as overload. It names many small failures without any footage.',
+  ref:'R3 0:04 pill marquee',out:['T7 morph','pills pulled into the line','end of "watching" · 6.40 s','14 f']},
+ {n:'04',id:'b04',t:'6.15–8.21',role:'Turn / breath',act:'reveal',vo:'(silence, riser) … Until now.',silent:true,scr:'Until now.',
+  motion:'Only the line. Its wave decays over one bar. The background glow breathes once. Slow push 100 → 115 % under the riser.',
+  why:'A reset before the answer. Silence makes the drop land.',
+  ref:'R1 0:39 black + tiny square',out:['T7 morph','the line','drop · 8.21 s','18 f','hero']},
+ {n:'05',id:'b05',t:'8.21–12.31',role:'Reveal',act:'reveal',vo:'(drop) Meet neuform.',scr:'neuform mark',
+  motion:'The line snaps straight (0 → 104 → 100 %), folds into a squat, joints snap on 4 beats. It morphs into the mark (16 f), then the ring scales 300 → 100 % as the phone forms around it.',
+  why:'The problem object becomes the product. The brand and the app\'s hero element are one shape.',
+  ref:'R2 0:05–0:09 dot → logo → app ring',out:['T14 type bridge','"the coach that"','"coach" · 12.85 s','—']},
+ {n:'06',id:'b06',t:'12.31–14.36',role:'Thesis',act:'reveal',vo:'The coach that actually watches.',scr:'the coach that WATCHES.',
+  motion:'Phone blurred and dimmed at the left. Words go blur-to-sharp in 8 f. "WATCHES" lands on the beat with a 104 % pop.',
+  why:'One type-only beat that names the category, so the viewer reads the claim without competing UI.',
+  ref:'R2 0:10 "Introducing…"',out:['T14 type bridge','"WATCHES" holds','bar · 14.36 s','—']},
+ {n:'07',id:'b07',t:'14.36–18.46',role:'Feature 1',act:'feature',vo:'It sees every rep and fixes your form while you move.',scr:'[Live Form Check] · knees OUT',
+  motion:'The phone drifts ±6° yaw. The knee turns red, a "knees OUT" chip lifts 80 px off the glass with a shadow, the user corrects, the joint turns accent and the chip flies back as a ✓.',
+  why:'Lifting a UI element off the screen gives depth. One correction shows before → after inside a single shot.',
+  ref:'R2 0:32 badges lift out',out:['T11 tap cut','"Start set"','bar · 18.46 s','2 f bump']},
+ {n:'08',id:'b08',t:'18.46–22.56',role:'Feature 2',act:'feature',vo:'Counts every rep. Times every set. You just train.',scr:'REP 08 → 12 · 00:30',
+  motion:'The rep number slot-rolls on every beat (6 f, motion blur). The timer ticks every 2 beats. The ring fill steps forward with each rep. A tiny 102 % bump on each downbeat.',
+  why:'A number ticking on the beat is hypnotic. The viewer counts along with it.',
+  ref:'R1 0:14–0:36 countdown + fill',out:['T4 zoom-through','the rep ring','bar · 22.56 s','14 f']},
+ {n:'09',id:'b09',t:'22.56–26.67',role:'Feature 3',act:'feature',vo:'Then builds the plan around your goal, your time, your body.',scr:'Built for your GOAL → TIME → BODY',
+  motion:'The line draws downward as a week timeline. Session cards slide in from alternating sides. The keyword swaps on each beat. One card lifts out on "body".',
+  why:'Personal is the answer to 47 generic saved workouts. The word swap says three benefits in one sentence.',
+  ref:'R4 "Make it personal → work"',out:['T7 morph','timeline → chart line','"So" · 26.80 s','16 f']},
+ {n:'10',id:'b10',t:'26.67–30.77',role:'Feature 4',act:'feature',vo:"So week three isn't where you quit. It's where you see it.",scr:'WEEK 3 · Day 21',
+  motion:'The progress line draws left → right over 1.5 bars. A WEEK 3 pin drops on "quit". The Day 21 badge lifts out on "see it" while the count runs 0 → 21.',
+  why:'Pays off the opening problem: the week people quit becomes the turning point.',
+  ref:'R5 1:00 "+68 %" line',out:['T7 morph','chart line → card edge','"At" · 31.10 s','12 f']},
+ {n:'11',id:'b11',t:'30.77–34.87',role:'Real world',act:'bridge',vo:'At home. At the gym. Anywhere. Train right.',scr:'Train RIGHT.',
+  motion:'Footage cards stack in from the right (15 f). The park card goes full-bleed on "Anywhere". The line traces the person, the footage dims, and an accent silhouette is left in the same pose.',
+  why:'The one human beat. It is the same person as beat 02, now with good form: before → after.',
+  ref:'R2 0:16–0:22 cards → runner → silhouette',out:['T7 morph','silhouette → ring','bar · 34.87 s','12 f']},
+ {n:'12',id:'b12',t:'34.87–36.92',role:'Proof',act:'bridge',vo:'[Proof line, e.g. "Join [N] people already training with neuform."]',scr:'[N] people · [4.x ★]',
+  motion:'Numbers count up with ease-out over one bar. Stat chips float in, 3 f apart. The ring fills as they count.',
+  why:'One number counting makes it believable. These numbers must be real before release.',
+  ref:'R2 0:23 ring + counters',out:['T11 tap cut','"Start" button','"Your" · 37.00 s','—']},
+ {n:'13',id:'b13',t:'36.92–38.97',role:'Climax',act:'end',vo:'Your next rep starts… now.',scr:'3 · 2 · 1 · GO',
+  motion:'One number per beat, slot roll with vertical blur. On "now" the phone tilts 35° and falls out of frame bottom-left (10 f, in-quint).',
+  why:'Anticipation, then release. Moving the phone out of frame keeps the world continuous.',
+  ref:'R1 0:36 Round 2 · 3-2-1-Go',out:['Hard cut on the hit','the phone exits','38.97 s','—']},
+ {n:'14',id:'b14',t:'38.97–45.13',role:'Lock-up + CTA',act:'end',vo:'neuform. [tagline]',scr:'mark · wordmark · tagline · Download free',
+  motion:'A single accent dot draws the mark, one stroke per beat. The wordmark rises (12 f). The tagline types on. Store badges pop 4 f apart. Hold 2.6 s with a 100 → 102 % push.',
+  why:'The line that carried the film signs it. The held end card leaves the name and the next step.',
+  ref:'R1 0:40 mark built on the beat',out:['End','loop to beat 01 for Reels','—','hold 2.6 s']}
+];
+
+const toS=t=>{const [a,b]=t.split('–').map(Number);return [a,b]};
+const track=document.getElementById('track');
+track.innerHTML=B.map(b=>{const [a,c]=toS(b.t);return `<a href="#beat-${b.n}" style="flex:${(c-a).toFixed(2)};background:${A[b.act]}" title="${b.n} ${b.role} ${b.t} s">${b.n}</a>`}).join('');
+
+document.getElementById('beats').innerHTML=B.map(b=>`
+ <article class="beat" id="beat-${b.n}" aria-label="Beat ${b.n}, ${b.role}">
+  <div class="frame${b.act==='problem'?' alarm':''}${b.id==='b04'?' void':''}" data-mock="${b.id}"></div>
+  <div class="notes">
+   <div class="bhead"><span class="num">${b.n}</span><span class="role" style="background:${A[b.act]}">${b.role}</span><span class="time">${b.t} s</span></div>
+   <p class="vo${b.silent?' silent':''}">${b.vo}</p>
+   <dl>
+    <dt>On screen</dt><dd>${b.scr}</dd>
+    <dt>Motion</dt><dd>${b.motion}</dd>
+    <dt>Why</dt><dd>${b.why}</dd>
+   </dl>
+   <div class="out"><span class="tchip">out → <b>${b.out[0]}</b> · ${b.out[1]} · ${b.out[2]}${b.out[3]&&b.out[3]!=='—'?' · '+b.out[3]:''}</span><span class="refchip">from ${b.ref}</span></div>
+  </div>
+ </article>`).join('');
+
+document.querySelectorAll('[data-mock]').forEach(el=>{const f=M[el.dataset.mock]; if(f) el.insertAdjacentHTML('beforeend',f());});
+
+const chain=[['01','T7 the top tile'],['02','T4 the knee joint'],['03','T7 pills → line'],['04','T7 line → mark → ring',1],['05','T14 "the coach that"'],['06','T14 "WATCHES"'],['07','T11 tap "Start set"'],['08','T4 the rep ring'],['09','T7 timeline → chart'],['10','T7 chart → card edge'],['11','T7 silhouette → ring'],['12','T11 tap "Start"'],['13','hard cut on the hit'],['14']];
+document.getElementById('chain').innerHTML=chain.map(c=>`<span class="n">${c[0]}</span>${c[1]?`<span class="t${c[2]?' hero':''}">→ ${c[1]} →</span>`:''}`).join('');
+</script>
