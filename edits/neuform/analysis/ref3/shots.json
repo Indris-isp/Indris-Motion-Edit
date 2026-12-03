@@ -1,0 +1,46 @@
+[
+ {
+  "shot": 1,
+  "enters_by": "hard cut",
+  "in": 0.0,
+  "out": 34.167,
+  "dur": 34.167,
+  "avg_motion": 2.18,
+  "luma": 205.2,
+  "colors": [
+   "#f3f1f2",
+   "#9b9b85",
+   "#3b3633"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": "what",
+  "words": "what if getting help was as seamless as talking meet a bag where all your problems get solved please i need a wedding gown i can't afford one at the moment and my wedding is tomorrow i stay in chevron thank you hi everyone please i'm on my way back from work right now and i'm just stranded here please if you can help me out please it's okay or any amount i really thank you guys and within seconds your request is granted highly confidential free for everyone a bag",
+  "frames": {
+   "in": "frames/shot_001_in.jpg",
+   "mid": "frames/shot_001_mid.jpg",
+   "out": "frames/shot_001_out.jpg"
+  }
+ },
+ {
+  "shot": 2,
+  "enters_by": "hard cut",
+  "in": 34.167,
+  "out": 37.033,
+  "dur": 2.867,
+  "avg_motion": 1.6,
+  "luma": 180.5,
+  "colors": [
+   "#f3f1f2",
+   "#0ebd51",
+   "#95df92"
+  ],
+  "cut_on_audio_hit": true,
+  "cut_on_word": null,
+  "words": "",
+  "frames": {
+   "in": "frames/shot_002_in.jpg",
+   "mid": "frames/shot_002_mid.jpg",
+   "out": "frames/shot_002_out.jpg"
+  }
+ }
+]

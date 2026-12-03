@@ -1,0 +1,668 @@
+<title>neuform Launch Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a live production board. Header with concept + tokens → a master player that plays the 45 s cut (frame, VO, scrubbable
+   beat timeline) → the hero transition as a filmstrip → one card per beat whose 9:16 frame loops its own motion → transition map. */
+:root{
+  --bg:#eef0f3; --panel:#ffffff; --ink:#13161b; --muted:#5b6470; --line:#d6dbe2; --chip:#e4e8ee;
+  --act-problem:#c9483f; --act-reveal:#1d8fb8; --act-feature:#3c6fd8; --act-bridge:#7a5bd1; --act-end:#2f3640;
+  /* frame tokens (the video). PROVISIONAL until neuform's real brand is supplied */
+  --f-base:#0b0c0e; --f-support:#1a1c20; --f-text:#eef1f4; --f-muted:#8a8f98; --f-accent:#59d2ff; --f-error:#ff5a4e;
+  --display:"Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f1216; --panel:#171b21; --ink:#e8ebef; --muted:#97a0ab; --line:#2a3038; --chip:#222830;
+  --act-problem:#e0665d; --act-reveal:#3fb1d8; --act-feature:#6d95ee; --act-bridge:#9b80e6; --act-end:#8994a2;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f1216; --panel:#171b21; --ink:#e8ebef; --muted:#97a0ab; --line:#2a3038; --chip:#222830;
+  --act-problem:#e0665d; --act-reveal:#3fb1d8; --act-feature:#6d95ee; --act-bridge:#9b80e6; --act-end:#8994a2;
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding-block:40px 72px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05}
+h1{font-size:clamp(34px,5.2vw,64px);font-weight:850;font-stretch:112%;letter-spacing:-.02em}
+h2{font-size:clamp(22px,2.4vw,30px);font-weight:800;font-stretch:108%;letter-spacing:-.01em}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+p{margin:0;max-width:68ch}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--act-reveal);outline-offset:2px}
+
+/* header */
+header{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.lede{display:flex;flex-direction:column;gap:16px}
+.lede p.intro{font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-family:var(--mono);font-size:12px;background:var(--chip);border-radius:6px;padding:4px 9px}
+.notice{border:1px dashed var(--act-problem);border-radius:10px;padding:12px 14px;font-size:14px;background:color-mix(in srgb,var(--act-problem) 7%,transparent)}
+.notice b{color:var(--act-problem)}
+.kit{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw{display:flex;flex-direction:column;gap:6px;font-size:12px}
+.sw i{display:block;height:42px;border-radius:8px;border:1px solid var(--line)}
+.sw small{font-family:var(--mono);color:var(--muted)}
+.specimen{background:var(--f-base);color:var(--f-text);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.specimen .d{font-family:var(--display);font-weight:850;font-stretch:118%;font-size:30px;letter-spacing:-.01em;line-height:1}
+.specimen .d em{font-style:normal;color:var(--f-accent)}
+.specimen .c{font-size:13px;color:#8a8f98}
+
+/* master player */
+.player{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:28px;align-items:center}
+.player .screen{width:100%}
+.pside{display:flex;flex-direction:column;gap:18px;min-width:0}
+.now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.now .bn{font-family:var(--display);font-weight:900;font-stretch:120%;font-size:clamp(48px,7vw,84px);line-height:.85;font-variant-numeric:tabular-nums}
+.now .rl{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;border-radius:6px;padding:4px 9px}
+.now .clock{font-family:var(--mono);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:auto}
+.voline{font-family:var(--display);font-weight:700;font-stretch:104%;font-size:clamp(20px,2.4vw,28px);line-height:1.2;min-height:2.4em;text-wrap:balance}
+.voline span{opacity:.18;transition:opacity .12s}
+.voline span.on{opacity:1}
+.voline.silent{color:var(--muted);font-style:italic;font-weight:500}
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn svg{width:14px;height:14px}
+.pulse-dot{width:12px;height:12px;border-radius:50%;background:var(--act-reveal);opacity:.25;transition:opacity .06s}
+.bpm{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.trackwrap{position:relative;display:flex;flex-direction:column;gap:6px;touch-action:none}
+.track{position:relative;display:flex;height:48px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--chip);cursor:pointer;user-select:none}
+.track .seg{display:flex;align-items:flex-end;padding:4px 5px;color:#fff;font-family:var(--mono);font-size:11px;font-weight:600;min-width:0;border-right:1px solid rgba(255,255,255,.25);overflow:hidden;opacity:.55;transition:opacity .15s}
+.track .seg.cur{opacity:1}
+.track .head{position:absolute;top:-2px;bottom:-2px;width:3px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--panel);pointer-events:none;left:0}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* hero strip */
+.hero-strip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.strip figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.strip figcaption{font-size:13px;color:var(--muted)}
+.strip figcaption b{color:var(--ink);font-family:var(--mono);font-weight:600;font-size:12px;display:block}
+
+/* beats */
+.beats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.beat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:18px;align-content:start;scroll-margin-top:16px;transition:border-color .2s, box-shadow .2s}
+.beat.playing{border-color:var(--act-reveal);box-shadow:0 0 0 3px color-mix(in srgb,var(--act-reveal) 22%,transparent)}
+.fcol{display:flex;flex-direction:column;gap:6px}
+.loopbar{position:relative;height:4px;border-radius:2px;background:var(--chip);overflow:hidden}
+.loopbar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0}
+.loopbar b{position:absolute;top:0;bottom:0;width:1px;background:var(--panel)}
+.fcap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.notes{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.role{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;border-radius:5px;padding:3px 7px}
+.time{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.num{font-family:var(--display);font-weight:900;font-stretch:115%;font-size:22px;line-height:1}
+.jump{margin-left:auto;font-family:var(--mono);font-size:11px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 9px;cursor:pointer}
+.vo{font-size:15px;font-weight:500;border-left:3px solid var(--line);padding-left:10px}
+.vo.silent{color:var(--muted);font-style:italic;font-weight:400}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:13.5px}
+dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:2px}
+dd{margin:0}
+.out{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
+.tchip{font-family:var(--mono);font-size:11.5px;background:var(--chip);border-radius:12px;padding:4px 10px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.tchip b{color:var(--act-reveal)}
+.refchip{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;max-width:100%}
+
+/* map */
+.map{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:12px}
+.chain .n{background:var(--ink);color:var(--bg);border-radius:6px;padding:3px 7px;font-weight:600}
+.chain .t{color:var(--muted)}
+.chain .t.hero{color:var(--act-reveal);font-weight:600}
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.needs div{border-top:2px solid var(--line);padding-top:10px;font-size:14px}
+.needs b{display:block;font-family:var(--display);font-size:16px;font-stretch:105%;margin-bottom:4px}
+
+/* ============ the 9:16 frames (the video's own dark world) ============ */
+.frame{position:relative;aspect-ratio:9/16;width:100%;max-width:100%;border-radius:12px;overflow:hidden;background:var(--f-base);color:var(--f-text);container-type:inline-size;isolation:isolate}
+.frame .glow{position:absolute;inset:-25%;z-index:0;pointer-events:none;background:radial-gradient(42% 28% at 30% 80%, color-mix(in srgb,var(--f-accent) 24%,transparent), transparent 70%),radial-gradient(38% 24% at 78% 18%, color-mix(in srgb,var(--f-accent) 11%,transparent), transparent 70%)}
+.frame .glow.err{background:radial-gradient(45% 30% at 50% 78%, color-mix(in srgb,var(--f-error) 22%,transparent), transparent 70%)}
+.cam{position:absolute;inset:0;z-index:1;transform-origin:50% 50%;will-change:transform}
+.safe{position:absolute;inset:12% 0 18% 0;border-block:1px dashed rgba(255,255,255,.06);pointer-events:none;z-index:3}
+.tc{position:absolute;left:5cqw;top:4cqw;z-index:4;font-family:var(--mono);font-size:4.2cqw;color:var(--f-muted);font-variant-numeric:tabular-nums}
+.fx{position:absolute}
+.cap{position:absolute;left:8%;right:8%;top:62%;font-family:var(--display);font-weight:850;font-stretch:112%;font-size:9.5cqw;line-height:1;letter-spacing:-.01em;text-align:center;text-wrap:balance}
+.cap em{font-style:normal;color:var(--f-accent)}
+.cap em.err{color:var(--f-error)}
+.cap.small{font-size:6cqw;font-weight:700;color:var(--f-muted)}
+.persp{position:absolute;inset:0;perspective:140cqw}
+.phone{position:absolute;border-radius:7cqw;border:1.4cqw solid #2a2d33;background:#08090b;overflow:hidden;box-shadow:0 4cqw 10cqw rgba(0,0,0,.6)}
+.phone::after{content:"";position:absolute;top:2cqw;left:50%;width:22%;height:3cqw;border-radius:2cqw;background:#000;transform:translateX(-50%);z-index:5}
+.pill{white-space:nowrap;font-family:var(--body);font-size:4.4cqw;font-weight:600;color:var(--f-text);background:var(--f-support);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:1.6cqw 3.6cqw;display:inline-flex;align-items:center;gap:1.8cqw}
+.pill i{width:2.2cqw;height:2.2cqw;border-radius:50%;background:var(--f-muted);display:inline-block}
+.pill i.e{background:var(--f-error)} .pill i.a{background:var(--f-accent)}
+.row{position:absolute;left:0;display:flex;gap:3cqw;white-space:nowrap;will-change:transform}
+.ui-card{position:absolute;background:var(--f-support);border:1px solid rgba(255,255,255,.07);border-radius:3.5cqw;padding:2.6cqw 3.4cqw;font-size:4cqw;line-height:1.25}
+.ui-card b{display:block;font-family:var(--display);font-stretch:108%;font-size:4.8cqw}
+.ui-card small{color:var(--f-muted);font-size:3.4cqw}
+.big{font-family:var(--display);font-weight:900;font-stretch:120%;line-height:.9;font-variant-numeric:tabular-nums}
+.tile{position:absolute;width:30cqw;aspect-ratio:9/16;border-radius:3cqw;border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,#2a2f37,#15181c);box-shadow:0 3cqw 6cqw rgba(0,0,0,.5)}
+.tile::after{content:"";position:absolute;right:2.5cqw;top:2.5cqw;width:3.4cqw;height:4.4cqw;background:var(--f-text);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);opacity:.85}
+.tile.p{background:linear-gradient(160deg,#3a3430,#1c1a18)} .tile.q{background:linear-gradient(160deg,#283340,#141a20)}
+.photo{position:absolute;border-radius:3.5cqw;overflow:hidden;background:linear-gradient(180deg,#5a4c40 0%,#3b322b 55%,#2a231e 100%)}
+.photo.park{background:linear-gradient(180deg,#e9b77a 0%,#9c7a4f 45%,#3f3a28 100%)}
+.photo.gym{background:linear-gradient(180deg,#3d4652 0%,#262c34 60%,#1b1f25 100%)}
+.photo .floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:rgba(0,0,0,.28)}
+.mask{overflow:hidden;display:block}
+.flood{position:absolute;inset:0;opacity:0;pointer-events:none}
+.badge{position:absolute;border:1px solid rgba(255,255,255,.35);border-radius:2.4cqw;padding:1.6cqw 3cqw;font-size:3.6cqw;font-weight:600;white-space:nowrap}
+.tapring{position:absolute;width:14cqw;aspect-ratio:1;border-radius:50%;border:1cqw solid var(--f-accent);opacity:0;transform:translate(-50%,-50%)}
+svg{display:block;overflow:visible}
+
+@media (max-width:1100px){ .beats{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:760px){
+  header{grid-template-columns:minmax(0,1fr)}
+  .player{grid-template-columns:minmax(0,1fr)}
+  .player .screen{max-width:280px;margin:0 auto}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .needs{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .beat{grid-template-columns:minmax(0,1fr)}
+  .beat .fcol{max-width:260px;width:100%;margin:0 auto}
+  .track .seg{font-size:0}
+}
+/* render mode (?render): the bare 1080x1920 frame for the animatic render */
+html.render,html.render body{margin:0;padding:0;background:#000;overflow:hidden}
+html.render body>*:not(#pframe){display:none!important}
+html.render #pframe{position:fixed;left:0;top:0;width:1080px;height:1920px;max-width:none;border-radius:0}
+html.render #pframe .tc,html.render #pframe .safe{display:none}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="lede">
+    <span class="eyebrow">Launch film · storyboard v2 · motion preview</span>
+    <h1>neuform: the form line</h1>
+    <p class="intro">One line of light carries the whole film. It starts broken, swallows every problem, straightens into a perfect squat and folds into the neuform mark. The mark becomes the app's scan ring, the line becomes the interface, and at the end it signs the logo. Every frame below now plays its real motion on the 117 BPM beat grid.</p>
+    <div class="meta"><span>9:16 · 1080×1920</span><span>45.1 s · 22 bars</span><span>30 fps</span><span>~117 BPM · 1 beat = 0.513 s</span><span>drop at 8.21 s</span><span>4 transition types</span></div>
+    <div class="notice"><b>Provisional brand.</b> The neuform Instagram page could not be opened from the production environment, so the colours and type in these frames are stand-ins. Feature names in [brackets] and the proof numbers are placeholders. Motion, timing and transitions are the part to review.</div>
+  </div>
+  <aside class="kit" aria-label="Frame tokens">
+    <span class="eyebrow">Frame tokens (provisional)</span>
+    <div class="swatches">
+      <div class="sw"><i style="background:var(--f-base)"></i>Base 60<small>stage</small></div>
+      <div class="sw"><i style="background:var(--f-support)"></i>Support 30<small>cards, UI</small></div>
+      <div class="sw"><i style="background:var(--f-accent)"></i>Accent 10<small>the line, joints, keyword</small></div>
+      <div class="sw"><i style="background:var(--f-text)"></i>Text<small>captions</small></div>
+      <div class="sw"><i style="background:var(--f-muted)"></i>Muted<small>labels</small></div>
+      <div class="sw"><i style="background:var(--f-error)"></i>Error<small>problem act only</small></div>
+    </div>
+    <div class="specimen"><span class="d">Train <em>RIGHT.</em></span><span class="c">Display: wide grotesque, heavy, tight tracking · keyword only in the accent · captions at 55–75 % of frame height</span></div>
+  </aside>
+</header>
+
+<section class="player" aria-label="Motion preview of the full cut">
+  <div class="screen"><div class="frame" id="pframe"></div></div>
+  <div class="pside">
+    <div class="now"><span class="bn" id="pnum">01</span><span class="rl" id="prole">Hook</span><span class="clock" id="pclock">00.00 / 45.13</span></div>
+    <p class="voline" id="pvo" aria-live="off"></p>
+    <div class="ctrl">
+      <button class="btn primary" id="pplay" type="button" aria-label="Pause"></button>
+      <button class="btn" id="prestart" type="button">Restart</button>
+      <button class="btn" id="phero" type="button">Jump to the drop</button>
+      <span class="pulse-dot" id="ppulse" aria-hidden="true"></span><span class="bpm">117 BPM</span>
+    </div>
+    <div class="trackwrap">
+      <div class="track" id="track" role="slider" tabindex="0" aria-label="Playhead" aria-valuemin="0" aria-valuemax="45.13" aria-valuenow="0"><span class="head" id="phead"></span></div>
+      <div class="ticks"><span>0 s</span><span>8.2 drop</span><span>15</span><span>22.5</span><span>30</span><span>37.5</span><span>45.1</span></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--act-problem)"></i>Problem</span>
+      <span><i style="background:var(--act-reveal)"></i>Reveal</span>
+      <span><i style="background:var(--act-feature)"></i>Features</span>
+      <span><i style="background:var(--act-bridge)"></i>Real world + proof</span>
+      <span><i style="background:var(--act-end)"></i>Climax + end</span>
+    </div>
+  </div>
+</section>
+
+<section class="hero-strip" aria-labelledby="hero-h">
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <span class="eyebrow">Hero transition · beat 04 → 05 · 6.15–12.31 s · T7 morph → T4 pull-out</span>
+    <h2 id="hero-h">The broken line becomes the product</h2>
+    <p>The same line, frozen at four moments. The joints snap into place one beat at a time after the drop, so the fix reads as exact.</p>
+  </div>
+  <div class="strip">
+    <figure><div class="frame" data-still="b04" data-at="0.9"></div><figcaption><b>6.15–8.21</b>Only the line is left. It calms over one bar while the riser builds.</figcaption></figure>
+    <figure><div class="frame" data-still="b05" data-at="0.95"></div><figcaption><b>8.21–9.24 · drop</b>It snaps straight and folds into a squat. Joints light up one per beat.</figcaption></figure>
+    <figure><div class="frame" data-still="b05" data-at="1.85"></div><figcaption><b>9.24–10.26 · "Meet neuform"</b>The skeleton collapses into the mark. The wordmark rises under it.</figcaption></figure>
+    <figure><div class="frame" data-still="b05" data-at="3.7"></div><figcaption><b>10.26–12.31</b>The mark's outline becomes the scan ring, and the phone forms around it as the camera pulls back.</figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="beats-h" style="display:flex;flex-direction:column;gap:16px">
+  <h2 id="beats-h">Frames</h2>
+  <div class="beats" id="beats"></div>
+</section>
+
+<section class="map" aria-labelledby="map-h">
+  <h2 id="map-h">Transition map</h2>
+  <div class="chain" id="chain"></div>
+  <p style="font-size:14px;color:var(--muted)">Four picture transitions only: T7 morph, T4 zoom-through, T11 tap cut, T14 type bridge. J/L sound cuts at 02→03, 04→05 and 11→12. The one hard cut (13→14) sits on a music hit.</p>
+  <div class="needs">
+    <div><b>Needed from neuform</b>Logo (SVG), colours, fonts, the app's real feature names and screens, the tagline.</div>
+    <div><b>Needed to be real</b>Proof numbers for beat 12 (users, store rating). If none are approved, the beat shows "Free to start" and the rating only.</div>
+    <div><b>Still to produce</b>Squat footage (bad → good form, same person), gym and park clips, final VO, licensed ~117 BPM track. SFX come from the client library.</div>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* ================= timing + easing ================= */
+const BEAT=60/117;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const E={
+  outQuint:p=>1-Math.pow(1-p,5), outCubic:p=>1-Math.pow(1-p,3), inQuint:p=>p*p*p*p*p,
+  inExpo:p=>p<=0?0:Math.pow(2,10*p-10), outExpo:p=>p>=1?1:1-Math.pow(2,-10*p),
+  inOutQuint:p=>p<.5?16*p*p*p*p*p:1-Math.pow(-2*p+2,5)/2, inOutCubic:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,
+  outBack:(p,s=1.7)=>1+(s+1)*Math.pow(p-1,3)+s*Math.pow(p-1,2)
+};
+const beatHit=t=>Math.exp(-((t%BEAT+BEAT)%BEAT)*9); // 1 on each beat, decays
+const ACC='var(--f-accent)', ERR='var(--f-error)';
+
+/* ================= the form line (one skeleton that morphs between states) ================= */
+// chain: toe, ankle, knee, hip, shoulder, neck · arm: shoulder, elbow, hand · head centre
+const P={
+  flat:{c:[[2,60],[21,60],[40,60],[59,60],[78,60],[98,60]],a:[[78,60],[88,60],[98,60]],h:[98,60]},
+  bad:{c:[[63,98],[54,96],[66,70],[41,57],[46,42],[55,22]],a:[[48,34],[66,40],[77,44]],h:[55,15]},
+  good:{c:[[63,98],[53,96],[61,70],[37,60],[51,29],[53,22]],a:[[51,29],[66,37],[80,37]],h:[54,15]}
+};
+let SK=0;
+function skelHTML(k){
+  const id='g'+(SK++);
+  return `<svg viewBox="0 0 100 120" width="100%" height="100%" aria-hidden="true"><defs><filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g filter="url(#${id})"><path data-k="${k}c" pathLength="100" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path data-k="${k}a" pathLength="100" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle data-k="${k}h" fill="none" stroke-width="2.4"/>${[0,1,2,3,4].map(i=>`<circle data-k="${k}j${i}" r="3"/>`).join('')}</g></svg>`;
+}
+// o: {from,to,p,amp,jit,t,draw,dash,color,jo:[5],jc:[5],js:[5],w,head}
+function skelRender(R,k,o){
+  const A=P[o.from||'flat'],B=P[o.to||o.from||'flat'],p=o.p??1,t=o.t||0,amp=o.amp||0,jit=o.jit||0;
+  const mix=(a,b,i)=>{let x=lerp(a[0],b[0],p),y=lerp(a[1],b[1],p);y+=amp*Math.sin(x*.21+t*7);x+=jit*Math.sin(t*61+i*1.7);y+=jit*Math.cos(t*53+i*2.3);return [x,y]};
+  const c=A.c.map((pt,i)=>mix(pt,B.c[i],i)), a=A.a.map((pt,i)=>mix(pt,B.a[i],i+7)), h=mix(A.h,B.h,12);
+  const d=pts=>'M'+pts.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join(' L');
+  const col=o.color||ACC, w=o.w||3.2;
+  [[R[k+'c'],c],[R[k+'a'],a]].forEach(([el,pts],i)=>{
+    el.setAttribute('d', i===0&&o.from==='flat'&&(o.to||'flat')==='flat'?waveD(amp,t):d(pts));
+    el.setAttribute('stroke',col);el.setAttribute('stroke-width',w);
+    if(o.dash){el.setAttribute('stroke-dasharray',o.dash);el.removeAttribute('stroke-dashoffset')}
+    else{const dr=o.draw??1;el.setAttribute('stroke-dasharray','100 100');el.setAttribute('stroke-dashoffset',(100*(1-dr)).toFixed(2))}
+    el.style.opacity = i===1 && o.from==='flat' && (o.to||'flat')==='flat' ? 0 : 1;
+  });
+  const hp=o.head??(o.from==='flat'?p:1);
+  R[k+'h'].setAttribute('cx',h[0]);R[k+'h'].setAttribute('cy',h[1]);R[k+'h'].setAttribute('r',(5.5*hp).toFixed(2));R[k+'h'].setAttribute('stroke',col);R[k+'h'].style.opacity=hp>0.02?1:0;
+  const J=[c[1],c[2],c[3],c[4],a[1]];
+  J.forEach((pt,i)=>{const e=R[k+'j'+i];e.setAttribute('cx',pt[0]);e.setAttribute('cy',pt[1]);
+    const s=(o.js?o.js[i]:1);e.setAttribute('r',(3*s).toFixed(2));e.setAttribute('fill',o.jc?o.jc[i]:col);e.style.opacity=o.jo?o.jo[i]:1});
+}
+function waveD(amp,t){let s='';for(let x=2;x<=98;x+=1.5){const y=60+amp*Math.sin(x*.21+t*7);s+=(s?' L':'M')+x.toFixed(1)+' '+y.toFixed(2)}return s}
+const silhouette=(c=ACC)=>`<svg viewBox="0 0 100 120" width="100%" height="100%" aria-hidden="true"><path d="M54 9a6 6 0 1 1 0 12a6 6 0 1 1 0-12zM49 25l5 1 13 9 14 0 0 5-16 0-9-4-6 14 3 4 12 4c4 1 5 4 4 7l-6 26 7 2-1 4-13-2 6-28-15-5c-6-2-8-7-6-12l10-25z" fill="${c}"/></svg>`;
+const ringSVG=(k,sw=4)=>`<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="${sw}" data-k="${k}bg"/><circle data-k="${k}" cx="50" cy="50" r="44" fill="none" stroke="var(--f-accent)" stroke-width="${sw}" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" transform="rotate(-90 50 50)"/></svg>`;
+const setRing=(el,p)=>el.setAttribute('stroke-dashoffset',(100*(1-cl(p))).toFixed(2));
+const T=(el,s)=>{el.style.transform=s};
+const O=(el,v)=>{el.style.opacity=v};
+
+/* ================= the 14 beats: build(html) + render(refs, t) ================= */
+const M={
+b01:{dur:2.05,key:1.6,glow:'',
+ html:()=>`${[['p',8,44,-14],['',36,47,6],['q',60,42,16],['',22,52,-4],['p',48,55,9],['q',68,46,20]].map((d,i)=>`<div class="tile ${d[0]}" data-k="t${i}" data-x="${d[1]}" data-y="${d[2]}" data-r="${d[3]}" style="left:${d[1]}%;top:${d[2]}%"></div>`).join('')}
+  <div class="fx big" data-k="n" style="left:0;right:0;top:15%;text-align:center;font-size:40cqw;color:var(--f-accent)">0</div>
+  <div class="fx" data-k="lb" style="left:0;right:0;top:38%;text-align:center;font-family:var(--display);font-weight:800;font-stretch:125%;letter-spacing:.2em;font-size:6cqw">SAVED</div>`,
+ render(R,t){
+  for(let i=0;i<6;i++){const el=R['t'+i],r=+el.dataset.r,ti=.06+i*.15,p=seg(t,ti,ti+.42),e=E.outBack(p,1.1);
+   const ex=t>1.7&&i!==4?E.inExpo(seg(t,1.7,2.0)):0;
+   let s=`translate(${lerp(70,0,e)}cqw,${lerp(-110,0,e)}cqw) rotate(${lerp(r+50,r,e)}deg)`;
+   if(i===4&&t>1.7){const z=E.inExpo(seg(t,1.7,2.05));s+=` scale(${1+z*3.2})`}
+   T(el,s);O(el,p>0?1-ex:0);el.style.filter=p>0&&p<.6?`blur(${(1-p)*1.2}cqw)`:'none'}
+  R.n.textContent=Math.round(47*E.outCubic(seg(t,.05,1.75)));
+  O(R.n,1-E.inExpo(seg(t,1.75,2.0)));O(R.lb,(seg(t,.2,.5))*(1-seg(t,1.75,2)));
+  T(R.cam,`scale(${1+.06*t/2.05}) rotate(${lerp(-3,0,E.outCubic(seg(t,0,2)))}deg)`);
+ }},
+b02:{dur:2.05,key:1.0,glow:'err',
+ html:()=>`<div class="photo" style="inset:8% 6% 30% 6%"><div class="floor"></div><div class="fx" style="right:6%;top:8%;width:28%;height:70%;border:2px solid rgba(255,255,255,.15);border-radius:2cqw"></div><div class="fx" style="left:18%;width:56%;top:10%;height:82%">${silhouette('rgba(0,0,0,.55)')}</div><div class="fx" style="left:18%;width:56%;top:10%;height:82%">${skelHTML('s')}</div></div>
+  <div class="cap" style="top:74%"><span class="mask"><span data-k="cap" style="display:inline-block">doing them <em class="err">RIGHT?</em></span></span></div>
+  <div class="flood" data-k="fl" style="background:var(--f-error)"></div>`,
+ render(R,t){
+  const hit=beatHit(t);
+  skelRender(R,'s',{from:'bad',t,jit:t>.35?.9:0,draw:E.outQuint(seg(t,0,.35)),color:ACC,w:3,
+    jc:[ACC,ERR,ERR,ACC,ACC],jo:[.6,.45+.55*hit,.45+.55*hit,.6,.6],js:[1,1+.5*hit,1+.5*hit,1,1]});
+  const r=E.outQuint(seg(t,.45,.8));T(R.cap,`translateY(${(1-r)*110}%)`);
+  const z=E.inExpo(seg(t,1.62,2.05));
+  R.cam.style.transformOrigin='58% 50%';T(R.cam,`scale(${(1+.1*E.inOutCubic(seg(t,0,1.62)))*(1+z*7)})`);
+  O(R.fl,seg(t,1.85,2.05));
+ }},
+b03:{dur:2.05,key:1.0,glow:'err',
+ html:()=>{const p=(l,e)=>`<span class="pill"><i class="${e||''}"></i>${l}</span>`;
+  return `<div class="row" data-k="r0" style="top:24%">${p('knees in')}${p('back rounding','e')}${p('too fast')}${p('knees in')}${p('back rounding','e')}</div>
+  <div class="fx" data-k="ln" style="left:0;width:100cqw;height:120cqw;top:calc(44% - 60cqw)">${skelHTML('s')}</div>
+  <div class="row" data-k="r1" style="top:56%">${p('half reps')}${p('wrong depth','e')}${p('no plan')}${p('half reps')}${p('wrong depth','e')}</div>
+  <div class="row" data-k="r2" style="top:68%">${p('skipped again')}${p('quit week 3','e')}${p('skipped again')}${p('quit week 3','e')}</div>
+  <div class="cap small" data-k="cap" style="top:84%">Nobody's watching.</div>`},
+ render(R,t){
+  const v=[[-14,-30],[10,-60],[-18,-20]],c=E.inExpo(seg(t,1.55,2.0));
+  ['r0','r1','r2'].forEach((k,i)=>{const x=v[i][1]+v[i][0]*(t+.35*t*t);const ty=[20,-12,-24][i];
+   T(R[k],`translate(${x}cqw,${c*ty*1.6}cqw) scale(${1-c*.9})`);R[k].style.transformOrigin=`${50-x}cqw 50%`;O(R[k],(seg(t,0,.2))*(1-c));R[k].style.filter=t<.25?`blur(${(1-seg(t,0,.25))*1}cqw)`:'none'});
+  skelRender(R,'s',{from:'flat',t,amp:2.6+1.2*beatHit(t),dash:'8 4 3 5',color:ACC,w:1.4,head:0,jo:[0,0,0,0,0]});
+  O(R.cap,seg(t,1.0,1.25)*(1-c));
+  T(R.cam,`scale(${1+.04*t/2})`);
+ }},
+b04:{dur:2.05,key:1.5,glow:'',
+ html:()=>`<div class="fx" style="left:0;width:100cqw;height:120cqw;top:calc(44% - 60cqw)">${skelHTML('s')}</div><div class="cap small" data-k="cap" style="top:54%;color:var(--f-text)">Until now.</div>`,
+ render(R,t){
+  skelRender(R,'s',{from:'flat',t,amp:3.2*(1-E.inOutCubic(seg(t,0,1.9))),color:ACC,w:1.4,head:0,jo:[0,0,0,0,0]});
+  const r=E.outQuint(seg(t,1.3,1.6));O(R.cap,r);T(R.cap,`translateY(${(1-r)*3}cqw)`);
+  T(R.cam,`scale(${1+.15*E.inOutCubic(t/2.05)})`);O(R.glow,.5+.5*Math.sin(t*1.6));
+ }},
+b05:{dur:4.10,key:1.75,glow:'',
+ html:()=>`<div class="fx" data-k="sk" style="left:0;width:100cqw;height:120cqw;top:calc(44% - 60cqw)">${skelHTML('s')}</div>
+  <div class="fx" data-k="ring" style="left:25%;width:50%;top:calc(38% - 25cqw);aspect-ratio:1">${ringSVG('rc',3)}</div>
+  <div class="fx" data-k="mk" style="left:0;right:0;top:calc(38% - 2.4cqw);text-align:center;font-family:var(--mono);font-size:3.4cqw;color:var(--f-muted)">mark TBC</div>
+  <div class="cap" style="top:60%"><span class="mask"><span data-k="wm" style="display:inline-block">neuform</span></span></div>
+  <div class="persp"><div class="phone" data-k="ph" style="left:15%;right:15%;top:13%;bottom:13%">
+    <div class="fx" data-k="mini" style="left:30%;right:30%;top:16%;height:28%"><div style="position:absolute;left:0;right:0;top:0;bottom:0">${skelHTML('m')}</div></div>
+    <div class="ui-card" style="left:8%;right:8%;bottom:7%;text-align:center"><b>[Live Form Check]</b><small>Point the camera at your side</small></div></div></div>`,
+ render(R,t){
+  // A: snap + fold into a squat, joints on the beat
+  const pA=E.outBack(seg(t,0,.5),1.3), jt=[.12,.37,.62,.87].map(x=>E.outBack(seg(t,x,x+.18),2));
+  const fold=E.inOutQuint(seg(t,1.03,1.5));
+  skelRender(R,'s',{from:'flat',to:'good',p:cl(pA,0,1.08),t,amp:0,color:ACC,w:lerp(1.4,3.6,cl(pA)),head:jt[3],
+    jo:[jt[0],jt[1],jt[2],jt[3],jt[3]],js:[jt[0],jt[1],jt[2],jt[3],jt[3]].map(x=>x*(1+.4*beatHit(t)*(t<1.03)))});
+  R.sk.style.transformOrigin='50% 46%';T(R.sk,`scale(${lerp(.62,.18,fold)})`);O(R.sk,1-fold);
+  // B: ring + wordmark
+  const ringIn=E.outQuint(seg(t,1.1,1.6)); setRing(R.rc,ringIn);
+  const big=E.inExpo(seg(t,2.1,2.6)), back=E.outExpo(seg(t,2.6,3.5));
+  const rs=t<2.6?1+big*2.4:lerp(3.4,1,back);
+  T(R.ring,`scale(${rs})`);O(R.ring,t<1.1?0:1);O(R.rcbg,t<2.6?.0:1);
+  O(R.mk,seg(t,1.4,1.6)*(1-seg(t,2.05,2.25)));
+  const w=E.outQuint(seg(t,1.5,1.8)), wd=E.inQuint(seg(t,2.05,2.3));
+  T(R.wm,`translateY(${(1-w)*110+wd*110}%)`);
+  // C: the phone forms around the ring
+  const ph=E.outExpo(seg(t,2.6,3.3));O(R.ph,ph);
+  T(R.ph,`scale(${lerp(1.7,1,ph)}) rotateY(${lerp(0,-12,E.inOutCubic(seg(t,3.2,4.1)))}deg) rotateZ(${lerp(0,-4,E.inOutCubic(seg(t,3.2,4.1)))}deg)`);
+  const m=E.outBack(seg(t,3.2,3.6));O(R.mini,m);
+  skelRender(R,'m',{from:'good',t,color:ACC,w:3,jo:[1,1,1,1,1]});
+  T(R.cam,`scale(${t<2.05?1:1+.03*seg(t,3.3,4.1)})`);
+ }},
+b06:{dur:2.05,key:1.4,glow:'',
+ html:()=>`<div class="persp"><div class="phone" data-k="ph" style="left:-22%;width:66%;top:16%;bottom:16%"><div class="fx" style="left:18%;width:64%;top:20%;aspect-ratio:1">${ringSVG('r',4)}</div></div></div>
+  <div class="cap" style="top:36%;font-size:11cqw;text-align:left;left:30%;right:6%">${['the','coach','that'].map((w,i)=>`<span data-k="w${i}" style="display:inline-block;margin-right:2.4cqw">${w}</span>`).join('')}<span data-k="w3" style="display:inline-block;color:var(--f-accent)">WATCHES.</span></div>`,
+ render(R,t){
+  setRing(R.r,1);
+  [.08,.22,.36,1.03].forEach((s,i)=>{const p=seg(t,s,s+.25),e=E.outQuint(p);const el=R['w'+i];O(el,e);
+   el.style.filter=`blur(${((1-p)*2.2).toFixed(2)}cqw)`;T(el,i===3?`scale(${lerp(.7,1,E.outBack(p,2.2))})`:`translateY(${(1-e)*3}cqw)`)});
+  const u=E.inOutCubic(seg(t,1.7,2.05));
+  R.ph.style.filter=`blur(${lerp(1.4,0,u)}cqw)`;O(R.ph,lerp(.45,1,u));T(R.ph,`translateX(${u*30}cqw) rotateY(${lerp(24,0,u)}deg)`);
+  T(R.cam,`scale(${1+.05*t/2.05})`);
+ }},
+b07:{dur:4.10,key:2.2,glow:'',
+ html:()=>`<div class="persp"><div class="phone" data-k="ph" style="left:12%;right:12%;top:10%;bottom:12%">
+   <div class="photo gym" style="inset:0;border-radius:0"><div class="floor"></div><div class="fx" style="left:16%;width:68%;top:16%;height:62%">${silhouette('rgba(0,0,0,.5)')}</div><div class="fx" style="left:16%;width:68%;top:16%;height:62%">${skelHTML('s')}</div></div>
+   <div class="ui-card" data-k="btn" style="left:8%;right:8%;bottom:6%;text-align:center"><b>[Live Form Check]</b><small data-k="st">Set 2 · squat</small></div></div></div>
+  <div class="fx" data-k="chip" style="left:47%;top:44%"><span class="pill" style="font-size:5cqw;box-shadow:0 3cqw 6cqw rgba(0,0,0,.6);border-color:var(--f-accent)"><i data-k="ci" class="e"></i><span data-k="ct">knees <b style="color:var(--f-accent)">OUT</b></span></span></div>
+  <span class="tapring" data-k="tap" style="left:50%;top:84%"></span>`,
+ render(R,t){
+  const bad=t>1.35&&t<2.8, hit=beatHit(t);
+  skelRender(R,'s',{from:'good',t,jit:bad?.6:0,color:ACC,w:3,jc:[ACC,bad?ERR:ACC,ACC,ACC,ACC],js:[1,bad?1+.5*hit:(t>2.8?1+.6*Math.exp(-(t-2.8)*6):1),1,1,1]});
+  T(R.ph,`rotateY(${Math.sin(t*1.5)*8}deg) rotateZ(${-5+Math.sin(t*1.1)*1.5}deg)`);
+  const ci=E.outBack(seg(t,1.55,1.95),1.6), back=E.inOutCubic(seg(t,2.9,3.3));
+  O(R.chip,t<1.55?0:1-seg(t,3.25,3.45));
+  T(R.chip,`translate(${lerp(-8,4,ci)*(1-back)+back*-10}cqw,${lerp(10,0,ci)*(1-back)+back*14}cqw) scale(${ci*(1-back*.7)})`);
+  R.ci.className=t>2.8?'a':'e'; R.ct.innerHTML=t>2.8?'<b style="color:var(--f-accent)">✓</b> knees out':'knees <b style="color:var(--f-accent)">OUT</b>';
+  const tp=seg(t,3.65,4.05);O(R.tap,tp>0?1-tp:0);T(R.tap,`translate(-50%,-50%) scale(${.3+tp*1.4})`);
+  T(R.btn,`scale(${1+.05*Math.exp(-Math.max(0,t-3.65)*14)*(t>3.65)})`);
+  T(R.cam,`scale(${1+.18*E.inOutCubic(seg(t,2.2,3.0))*(1-E.inOutCubic(seg(t,3.2,3.7)))})`);R.cam.style.transformOrigin='55% 46%';
+ }},
+b08:{dur:4.10,key:2.5,glow:'',
+ html:()=>`<div class="persp"><div class="phone" data-k="ph" style="left:10%;right:10%;top:9%;bottom:14%">
+   <div class="fx" style="left:10%;width:80%;top:14%;aspect-ratio:1">${ringSVG('r',6)}</div>
+   <div class="fx big" style="left:0;right:0;top:25%;text-align:center;font-size:26cqw;height:24cqw;overflow:hidden"><span data-k="a" style="position:absolute;left:0;right:0">08</span><span data-k="b" style="position:absolute;left:0;right:0">07</span></div>
+   <div class="fx" style="left:0;right:0;top:46%;text-align:center;font-size:3.8cqw;letter-spacing:.2em;color:var(--f-muted)">REP · OF 15</div>
+   <div class="fx big" data-k="tm" style="left:0;right:0;top:66%;text-align:center;font-size:13cqw">00:30</div></div></div>
+  <div class="cap small" data-k="cap" style="top:89%;color:var(--f-text)">You just <em style="font-style:normal;color:var(--f-accent)">train.</em></div>
+  <div class="flood" data-k="fl" style="background:var(--f-base)"></div>`,
+ render(R,t){
+  const k=Math.min(7,Math.floor(t/BEAT)), f=E.outQuint(seg(t-k*BEAT,0,.14)), cur=8+k;
+  R.a.textContent=String(cur).padStart(2,'0');R.b.textContent=String(cur-1).padStart(2,'0');
+  T(R.a,`translateY(${(1-f)*100}%)`);T(R.b,`translateY(${-f*100}%)`);R.a.style.filter=f<1?`blur(${(1-f)*.8}cqw)`:'none';O(R.b,1-f);
+  setRing(R.r,(cur-1+f)/15);
+  R.tm.textContent='00:'+String(30-Math.floor(t/(2*BEAT))).padStart(2,'0');
+  O(R.cap,E.outQuint(seg(t,2.35,2.6)));
+  const bump=1+.025*Math.exp(-((t%(4*BEAT)))*8), z=E.inExpo(seg(t,3.65,4.1));
+  T(R.ph,`rotateY(${-8+Math.sin(t*1.2)*5}deg) rotateZ(4deg) scale(${bump})`);
+  R.cam.style.transformOrigin='50% 34%';T(R.cam,`scale(${1+z*6})`);O(R.fl,seg(t,3.9,4.1));
+ }},
+b09:{dur:4.10,key:2.8,glow:'',
+ html:()=>`<div class="cap" style="top:9%;font-size:8cqw">Built for your <span style="display:inline-block;position:relative;overflow:hidden;vertical-align:bottom;height:1.05em;width:5.2ch;text-align:left">${['GOAL','TIME','BODY'].map((w,i)=>`<em data-k="k${i}" style="position:absolute;left:0">${w}</em>`).join('')}</span></div>
+  <div class="fx" data-k="ln" style="left:22%;top:26%;height:62%;width:1.4cqw;border-radius:1cqw;background:var(--f-accent);transform-origin:top"></div>
+  ${[['Mon','Lower body','20 min',30],['Wed','Mobility','12 min',48],['Fri','Push','25 min',66]].map((d,i)=>`<div class="fx" data-k="d${i}" style="left:20.2%;top:calc(${d[3]}% + 3cqw);width:5cqw;aspect-ratio:1;border-radius:50%;background:var(--f-base);border:1.2cqw solid var(--f-accent)"></div><div class="ui-card" data-k="c${i}" style="left:32%;right:6%;top:${d[3]}%"><small>${d[0]}</small><b>${d[1]}</b><small>${d[2]}</small></div>`).join('')}`,
+ render(R,t){
+  T(R.ln,`scaleY(${E.outQuint(seg(t,0,.8))})`);
+  const sw=[0,1.03,2.05];[0,1,2].forEach(i=>{const on=seg(t,sw[i],sw[i]+.16),off=i<2?seg(t,sw[i+1],sw[i+1]+.16):0;const e=E.outQuint(on),eo=E.outQuint(off);
+   T(R['k'+i],`translateY(${(i===0?0:(1-e)*100)-eo*100}%)`);O(R['k'+i],i===0?1-eo:e*(1-eo))});
+  [0,1,2].forEach(i=>{const s=.45+i*.45,p=E.outQuint(seg(t,s,s+.4)),side=i%2?-1:1;
+   const lift=i===1?E.outBack(seg(t,2.55,2.9)):0;
+   T(R['c'+i],`translateX(${(1-p)*side*50}cqw) translateX(${-4*lift}cqw) scale(${1+.07*lift})`);O(R['c'+i],p);
+   R['c'+i].style.boxShadow=lift?`0 ${4*lift}cqw ${8*lift}cqw rgba(0,0,0,.6)`:'none';R['c'+i].style.borderColor=lift>.5?'var(--f-accent)':'rgba(255,255,255,.07)';
+   T(R['d'+i],`scale(${E.outBack(seg(t,s-.1,s+.2),2.5)})`)});
+  const out=E.inOutCubic(seg(t,3.7,4.1));T(R.cam,`translateY(${-6*t/4.1}cqw) scale(${1+.06*t/4.1})`);O(R.cam,1-out*.7);
+ }},
+b10:{dur:4.10,key:3.2,glow:'',
+ html:()=>`<svg class="fx" viewBox="0 0 100 70" style="left:6%;width:88%;top:24%" aria-hidden="true"><path d="M4 64 H96" stroke="rgba(255,255,255,.18)" stroke-width=".6"/>
+   <path data-k="p" d="M4 58 C18 56 26 52 38 50 S54 46 58 42 S76 22 96 10" fill="none" stroke="var(--f-accent)" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100"/>
+   <path data-k="pl" d="M58 42 V64" stroke="var(--f-text)" stroke-width=".5" stroke-dasharray="1.5 1.5"/><circle data-k="hd" r="2.4" fill="var(--f-accent)"/>
+   ${['W1','W2','W3','W4'].map((w,i)=>`<text x="${[4,30,55,88][i]}" y="69" font-size="3.4" fill="${i===2?'var(--f-text)':'var(--f-muted)'}" font-family="monospace">${w}</text>`).join('')}</svg>
+  <div class="fx" data-k="pin" style="left:36%;top:22%"><span class="pill" style="font-size:4cqw">WEEK 3</span></div>
+  <div class="ui-card" data-k="bd" style="left:18%;right:18%;top:62%;text-align:center;border-color:var(--f-accent);box-shadow:0 4cqw 8cqw rgba(0,0,0,.6)"><b class="big" style="font-size:14cqw;color:var(--f-accent)" data-k="dn">Day 0</b><small>streak</small></div>`,
+ render(R,t){
+  const d=E.inOutCubic(seg(t,.1,3.0));R.p.setAttribute('stroke-dashoffset',(100*(1-d)).toFixed(2));
+  const L=R.p.getTotalLength?R.p.getTotalLength():0;if(L){const q=R.p.getPointAtLength(L*d);R.hd.setAttribute('cx',q.x);R.hd.setAttribute('cy',q.y)}
+  O(R.hd,d>0&&d<1?1:d>=1?1:0);O(R.pl,seg(t,1.2,1.4));
+  const pin=seg(t,1.15,1.5);O(R.pin,pin>0?1:0);T(R.pin,`translateY(${lerp(-14,0,E.outBack(pin,2.4))}cqw)`);
+  const b=E.outBack(seg(t,2.55,2.95),1.8);O(R.bd,seg(t,2.55,2.7));T(R.bd,`translateY(${(1-b)*10}cqw) scale(${.6+.4*b})`);
+  R.dn.textContent='Day '+Math.round(21*E.outCubic(seg(t,2.6,3.4)));
+  T(R.cam,`scale(${1+.1*E.inOutCubic(seg(t,0,4.1))})`);R.cam.style.transformOrigin=`${lerp(20,80,d)}% 40%`;
+ }},
+b11:{dur:4.10,key:3.5,glow:'',
+ html:()=>`<div class="photo" data-k="c0" style="left:10%;right:22%;top:14%;height:30%"><div class="floor"></div></div><div class="photo gym" data-k="c1" style="left:18%;right:14%;top:20%;height:30%"><div class="floor"></div></div>
+  <div class="photo park" data-k="c2" style="left:26%;right:6%;top:26%;height:34%;box-shadow:0 4cqw 8cqw rgba(0,0,0,.6)"><div class="floor"></div><div class="fx" data-k="hu" style="left:24%;width:52%;top:8%;height:88%">${silhouette('rgba(20,16,10,.6)')}</div><div class="fx" style="left:24%;width:52%;top:8%;height:88%">${skelHTML('s')}</div></div>
+  <div class="fx" data-k="sil" style="left:28%;width:44%;top:22%;height:40%">${silhouette()}</div>
+  <div class="cap" style="top:70%"><span class="mask"><span data-k="cap" style="display:inline-block">Train <em>RIGHT.</em></span></span></div>`,
+ render(R,t){
+  [0,1,2].forEach(i=>{const s=i*.5,p=E.outQuint(seg(t,s,s+.5));T(R['c'+i],`translateX(${(1-p)*90}cqw)`);O(R['c'+i],i<2?p*(1-seg(t,1.8,2.1)):p)});
+  const full=E.inOutQuint(seg(t,1.8,2.25));const c2=R.c2;
+  c2.style.left=lerp(26,0,full)+'%';c2.style.right=lerp(6,0,full)+'%';c2.style.top=lerp(26,0,full)+'%';c2.style.height=lerp(34,100,full)+'%';c2.style.borderRadius=lerp(3.5,0,full)+'cqw';
+  skelRender(R,'s',{from:'good',t,color:ACC,w:3,draw:E.inOutCubic(seg(t,2.35,2.85)),head:E.outBack(seg(t,2.3,2.55)),jo:[1,1,1,1,1].map(()=>seg(t,2.7,2.9))});
+  const dim=seg(t,2.9,3.3);O(c2,t<2.9?1:1-dim);O(R.sil,dim);
+  const cp=E.outQuint(seg(t,3.15,3.5));T(R.cap,`translateY(${(1-cp)*110}%)`);
+  T(R.cam,`scale(${1+.05*seg(t,0,2.9)})`);
+ }},
+b12:{dur:2.05,key:1.5,glow:'',
+ html:()=>`<div class="fx" style="left:16%;width:68%;top:22%;aspect-ratio:1">${ringSVG('r',4)}</div><div class="fx" data-k="sil" style="left:30%;right:30%;top:27%;height:28%">${silhouette()}</div>
+  <div class="ui-card" data-k="a" style="left:4%;top:64%;text-align:center"><b class="big" style="font-size:9cqw" data-k="an">[N]</b><small>people training</small></div>
+  <div class="ui-card" data-k="b" style="right:4%;top:68%;text-align:center"><b class="big" style="font-size:9cqw" data-k="bn">[4.x]★</b><small>App Store</small></div>`,
+ render(R,t){
+  setRing(R.r,E.outCubic(seg(t,0,1.6)));T(R.sil,`scale(${lerp(1.4,1,E.outQuint(seg(t,0,.4)))})`);
+  ['a','b'].forEach((k,i)=>{const p=E.outBack(seg(t,.25+i*.12,.65+i*.12));O(R[k],seg(t,.25+i*.12,.4+i*.12));T(R[k],`translateY(${(1-p)*8+Math.sin(t*3+i)*1}cqw)`)});
+  // placeholders only: a count-up runs here once real numbers are approved
+  [R.an,R.bn].forEach((el,i)=>{const p=E.outBack(seg(t,.55+i*.15,.85+i*.15),2.4);el.style.display='inline-block';T(el,`scale(${p})`)});
+  T(R.cam,`scale(${1+.04*t/2.05})`);
+ }},
+b13:{dur:2.05,key:0.8,glow:'',
+ html:()=>`<div class="persp"><div class="phone" data-k="ph" style="left:12%;right:12%;top:10%;bottom:12%">
+   <div class="fx" style="left:0;right:0;top:14%;text-align:center;font-family:var(--display);font-weight:800;font-size:7cqw">Ready?</div>
+   <div class="ui-card" style="left:8%;right:8%;top:30%;bottom:10%;overflow:hidden">${['3','2','1','GO'].map((n,i)=>`<span data-k="n${i}" class="fx big" style="left:0;right:0;top:50%;text-align:center;font-size:${i===3?30:52}cqw;margin-top:-${i===3?15:26}cqw;${i===3?'color:var(--f-accent)':''}">${n}</span>`).join('')}</div></div></div>
+  <div class="cap small" data-k="cap" style="top:90%">3 · 2 · 1 · <em style="font-style:normal;color:var(--f-accent)">GO</em></div>`,
+ render(R,t){
+  const k=Math.min(3,Math.floor(t/BEAT));
+  for(let i=0;i<4;i++){let y=100;if(i===k){const f=E.outQuint(seg(t-k*BEAT,0,.16));y=(1-f)*100}else if(i===k-1){const f=E.outQuint(seg(t-k*BEAT,0,.16));y=-f*100}else if(i<k)y=-100;
+   T(R['n'+i],`translateY(${y}%)`);R['n'+i].style.filter=Math.abs(y)>2&&Math.abs(y)<98?'blur(.8cqw)':'none';O(R['n'+i],Math.abs(y)<99?1:0)}
+  const fall=E.inQuint(seg(t,1.6,1.95));
+  T(R.ph,`rotate(${lerp(-10,35,fall)}deg) translate(${lerp(-4,-40,fall)}%,${lerp(4,130,fall)}%)`);R.ph.style.filter=fall>.1?`blur(${fall*1.5}cqw)`:'none';
+  O(R.cap,1-seg(t,1.6,1.8));O(R.glow,1-seg(t,1.7,1.95));
+  T(R.cam,`scale(${1+.12*E.inOutCubic(seg(t,0,1.6))})`);
+ }},
+b14:{dur:6.16,key:4.5,glow:'',
+ html:()=>`<div class="fx" data-k="ring" style="left:34%;width:32%;top:26%;aspect-ratio:1">${ringSVG('r',5)}</div><div class="fx" data-k="dot" style="left:calc(50% - 1.6cqw);top:calc(26% - 1.6cqw);width:3.2cqw;aspect-ratio:1;border-radius:50%;background:var(--f-accent)"></div>
+  <div class="fx" data-k="mk" style="left:0;right:0;top:calc(26% + 14cqw);text-align:center;font-family:var(--mono);font-size:3.4cqw;color:var(--f-muted)">mark TBC</div>
+  <div class="fx" style="left:0;right:0;top:48%;text-align:center;overflow:hidden;height:15cqw"><span data-k="wm" style="display:inline-block;font-family:var(--display);font-weight:850;font-stretch:115%;font-size:13cqw;letter-spacing:-.02em">neuform</span></div>
+  <div class="fx" data-k="tg" style="left:10%;right:10%;top:58%;text-align:center;font-size:4.6cqw;color:var(--f-muted);min-height:6cqw"></div>
+  <div class="fx" data-k="cta" style="left:0;right:0;top:67%;text-align:center"><span style="display:inline-block;background:var(--f-accent);color:var(--f-base);font-weight:700;font-size:4.8cqw;border-radius:999px;padding:2cqw 6cqw">Download free</span></div>
+  <div class="badge" data-k="b0" style="left:14%;top:76%">App Store</div><div class="badge" data-k="b1" style="right:14%;top:76%">Google Play</div>`,
+ render(R,t){
+  const d=E.outBack(seg(t,0,.25),2);O(R.dot,t<.3?1:1-seg(t,.3,.45));T(R.dot,`scale(${d})`);
+  const strokes=[.3,.3+BEAT,.3+2*BEAT,.3+3*BEAT];let rp=0;strokes.forEach(s=>rp+=.25*E.outQuint(seg(t,s,s+.35)));setRing(R.r,rp);
+  O(R.rbg,0);O(R.mk,seg(t,1.2,1.5));
+  T(R.ring,`scale(${1+.12*Math.exp(-Math.max(0,t-(.3+4*BEAT))*7)*(t>.3+4*BEAT)})`);
+  const w=E.outQuint(seg(t,1.53,1.9));T(R.wm,`translateY(${(1-w)*110}%)`);
+  const tag='[tagline from the IG bio]';R.tg.textContent=tag.slice(0,Math.round(tag.length*seg(t,2.33,3.0)));
+  const c=E.outBack(seg(t,3.0,3.3),2.2);T(R.cta,`scale(${c})`);O(R.cta,c>0?1:0);
+  [3.2,3.35].forEach((s,i)=>{const p=E.outBack(seg(t,s,s+.3),2.2);T(R['b'+i],`scale(${p})`);O(R['b'+i],p>0?1:0)});
+  T(R.cam,`scale(${1+.02*seg(t,3.5,6.16)})`);
+ }}
+};
+
+/* ================= mounting ================= */
+function mount(frame,id){
+  const m=M[id];
+  frame.innerHTML=`<div class="glow ${m.glow}"></div><div class="cam" data-k="cam">${m.html()}</div><div class="safe"></div><span class="tc"></span>`;
+  const R={};frame.querySelectorAll('[data-k]').forEach(e=>R[e.dataset.k]=e);R.glow=frame.querySelector('.glow');R.tc=frame.querySelector('.tc');
+  return {id,m,R,render(t,label){t=cl(t,0,m.dur);R.cam.style.opacity='';m.render(R,t);if(label!==undefined)R.tc.textContent=label}};
+}
+
+/* ================= data ================= */
+const A={problem:'var(--act-problem)',reveal:'var(--act-reveal)',feature:'var(--act-feature)',bridge:'var(--act-bridge)',end:'var(--act-end)'};
+const B=[
+ {n:'01',id:'b01',s:0.00,role:'Hook',act:'problem',vo:"You've saved forty-seven workouts.",w:[.15,1.9],scr:'47 SAVED',
+  motion:'Starts mid-motion. Tiles fly in on 3 depth layers and stack, 2 f stagger, out-quint with a small settle. The counter counts 0 → 47 with ease-out. Camera: linear push 100 → 106 %.',
+  why:'Things flying in and stacking read as overload. The viewer sees their own Saved folder in under a second.',ref:'R1 0:00 wall of screens',out:['T7 morph','the top tile','"And" · 2.20 s','10 f']},
+ {n:'02',id:'b02',s:2.05,role:'Problem',act:'problem',vo:'And the ones you do… are you doing them right?',w:[.15,2.0],scr:'doing them RIGHT?',
+  motion:'The form line traces the body in 10 f, then jitters. The knee and lower-back joints pulse in the error colour on each beat. Push toward the knee, then zoom through it into a red flood.',
+  why:'The doubt every home trainer has. A person feeling it plus a broken line: the first state of the metaphor.',ref:'R3 problem framing',out:['T4 zoom-through','the red knee joint','"Knees" · 4.20 s','12 f']},
+ {n:'03',id:'b03',s:4.10,role:'Agitation',act:'problem',vo:"Knees caving. Back rounding. Nobody's watching.",w:[.1,1.9],scr:'problem pills',
+  motion:'Three marquee rows of pills at three speeds, entering with motion blur and accelerating. On the last half-beat every row is sucked into the broken line.',
+  why:'Quantity reads as overload. The collapse into one line is the many → one move that sets up the reveal.',ref:'R3 0:04 pill marquee',out:['T7 morph','pills pulled into the line','end of "watching" · 6.40 s','14 f']},
+ {n:'04',id:'b04',s:6.15,role:'Turn / breath',act:'reveal',vo:'Until now.',w:[1.3,1.9],stage:'(silence, riser)',scr:'Until now.',
+  motion:'Only the line. Its wave decays over one bar. The background glow breathes once. Slow push 100 → 115 % under the riser.',
+  why:'A reset before the answer. Silence makes the drop land.',ref:'R1 0:39 black + tiny square',out:['T7 morph','the line','drop · 8.21 s','18 f','hero']},
+ {n:'05',id:'b05',s:8.21,role:'Reveal',act:'reveal',vo:'Meet neuform.',w:[1.04,1.9],stage:'(drop)',scr:'neuform mark',
+  motion:'The line snaps straight and folds into a squat, joints popping on 4 beats. It collapses into the mark, the wordmark rises, the ring blows up to fill the frame, then pulls back as the phone forms around it.',
+  why:'The problem object becomes the product. The brand and the app\'s hero element are one shape.',ref:'R2 0:05–0:09 dot → logo → app ring',out:['T14 type bridge','"the coach that"','"coach" · 12.85 s','—']},
+ {n:'06',id:'b06',s:12.31,role:'Thesis',act:'reveal',vo:'The coach that actually watches.',w:[.09,1.6],scr:'the coach that WATCHES.',
+  motion:'Phone blurred and dimmed at the left. Words go blur-to-sharp, 8 f each. "WATCHES" lands on the beat with an overshoot pop. On the last half-beat the phone sharpens and swings to centre.',
+  why:'One type-only beat that names the category, so the viewer reads the claim without competing UI.',ref:'R2 0:10 "Introducing…"',out:['T14 type bridge','"WATCHES" holds','bar · 14.36 s','—']},
+ {n:'07',id:'b07',s:14.36,role:'Feature 1',act:'feature',vo:'It sees every rep and fixes your form while you move.',w:[.24,3.2],scr:'[Live Form Check] · knees OUT',
+  motion:'The phone sways in 3D. The knee flashes red, a "knees OUT" chip lifts off the glass, the camera pushes in, the user corrects, the joint turns accent and the chip flies back as a ✓. A tap ring on the button makes the cut.',
+  why:'Lifting a UI element off the screen gives depth. One correction shows before → after inside a single shot.',ref:'R2 0:32 badges lift out',out:['T11 tap cut','"Start set"','bar · 18.46 s','2 f bump']},
+ {n:'08',id:'b08',s:18.46,role:'Feature 2',act:'feature',vo:'Counts every rep. Times every set. You just train.',w:[.14,3.1],scr:'REP 08 → 15 · 00:30',
+  motion:'The rep number slot-rolls on every beat with motion blur. The timer ticks every 2 beats. The ring fill steps forward with each rep. A small bump on each bar. Then a zoom through the ring.',
+  why:'A number ticking on the beat is hypnotic. The viewer counts along with it.',ref:'R1 0:14–0:36 countdown + fill',out:['T4 zoom-through','the rep ring','bar · 22.56 s','14 f']},
+ {n:'09',id:'b09',s:22.56,role:'Feature 3',act:'feature',vo:'Then builds the plan around your goal, your time, your body.',w:[.14,3.4],scr:'Built for your GOAL → TIME → BODY',
+  motion:'The line draws downward as a week timeline. Session cards slide in from alternating sides. The keyword slot-swaps on the beat. One card lifts out on "body".',
+  why:'Personal is the answer to 47 generic saved workouts. The word swap says three benefits in one sentence.',ref:'R4 "Make it personal → work"',out:['T7 morph','timeline → chart line','"So" · 26.80 s','16 f']},
+ {n:'10',id:'b10',s:26.67,role:'Feature 4',act:'feature',vo:"So week three isn't where you quit. It's where you see it.",w:[.13,3.0],scr:'WEEK 3 · Day 21',
+  motion:'The progress line draws left → right with a glowing head; the camera follows it. A WEEK 3 pin drops on "quit". The Day 21 badge springs up on "see it" while the count runs 0 → 21.',
+  why:'Pays off the opening problem: the week people quit becomes the turning point.',ref:'R5 1:00 "+68 %" line',out:['T7 morph','chart line → card edge','"At" · 31.10 s','12 f']},
+ {n:'11',id:'b11',s:30.77,role:'Real world',act:'bridge',vo:'At home. At the gym. Anywhere. Train right.',w:[.33,3.4],scr:'Train RIGHT.',
+  motion:'Footage cards stack in from the right. The park card opens to full-bleed on "Anywhere". The line traces the person, the footage dims, and an accent silhouette is left in the same pose.',
+  why:'The one human beat. It is the same person as beat 02, now with good form: before → after.',ref:'R2 0:16–0:22 cards → runner → silhouette',out:['T7 morph','silhouette → ring','bar · 34.87 s','12 f']},
+ {n:'12',id:'b12',s:34.87,role:'Proof',act:'bridge',vo:'Join [N] people already training with neuform.',w:[.13,1.9],scr:'[N] people · [4.x ★]',
+  motion:'The ring draws around the silhouette. Stat chips spring in and bob, and the figures pop in. In the final cut the figures count up with ease-out; real numbers replace the placeholders before release.',
+  why:'One number counting makes it believable.',ref:'R2 0:23 ring + counters',out:['T11 tap cut','"Start" button','"Your" · 37.00 s','—']},
+ {n:'13',id:'b13',s:36.92,role:'Climax',act:'end',vo:'Your next rep starts… now.',w:[.08,1.7],scr:'3 · 2 · 1 · GO',
+  motion:'One number per beat, slot roll with vertical blur. On "now" the phone tilts and falls out of frame bottom-left with motion blur, leaving black.',
+  why:'Anticipation, then release. Moving the phone out of frame keeps the world continuous.',ref:'R1 0:36 Round 2 · 3-2-1-Go',out:['Hard cut on the hit','the phone exits','38.97 s','—']},
+ {n:'14',id:'b14',s:38.97,role:'Lock-up + CTA',act:'end',vo:'neuform. [tagline]',w:[1.53,2.9],scr:'mark · wordmark · tagline · Download free',
+  motion:'A single accent dot draws the mark one stroke per beat, with a pop when it closes. The wordmark rises, the tagline types on, the button and store badges spring in. Hold 2.6 s.',
+  why:'The line that carried the film signs it. The held end card leaves the name and the next step.',ref:'R1 0:40 mark built on the beat',out:['End','loop to beat 01 for Reels','—','hold 2.6 s']}
+];
+B.forEach(b=>{b.dur=M[b.id].dur;b.e=+(b.s+b.dur).toFixed(2)});
+const TOTAL=45.13;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=x=>x.toFixed(2).padStart(5,'0');
+
+/* ================= cards ================= */
+document.getElementById('beats').innerHTML=B.map(b=>`
+ <article class="beat" id="beat-${b.n}" aria-label="Beat ${b.n}, ${b.role}">
+  <div class="fcol"><div class="frame" data-loop="${b.id}"></div>
+   <div class="loopbar" aria-hidden="true"><i></i>${Array.from({length:Math.round(b.dur/BEAT)-1},(_,i)=>`<b style="left:${((i+1)*BEAT/b.dur*100).toFixed(2)}%"></b>`).join('')}</div>
+   <div class="fcap"><span>loops on the beat</span><span>${b.dur.toFixed(2)} s</span></div></div>
+  <div class="notes">
+   <div class="bhead"><span class="num">${b.n}</span><span class="role" style="background:${A[b.act]}">${b.role}</span><span class="time">${b.s.toFixed(2)}–${b.e.toFixed(2)} s</span><button class="jump" type="button" data-jump="${b.s}">▶ play in cut</button></div>
+   <p class="vo${b.stage?' silent':''}">${b.stage?b.stage+' ':''}${b.vo}</p>
+   <dl><dt>On screen</dt><dd>${b.scr}</dd><dt>Motion</dt><dd>${b.motion}</dd><dt>Why</dt><dd>${b.why}</dd></dl>
+   <div class="out"><span class="tchip">out → <b>${b.out[0]}</b> · ${b.out[1]} · ${b.out[2]}${b.out[3]&&b.out[3]!=='—'?' · '+b.out[3]:''}</span><span class="refchip">from ${b.ref}</span></div>
+  </div>
+ </article>`).join('');
+
+const loops=[...document.querySelectorAll('[data-loop]')].map(el=>{const b=B.find(x=>x.id===el.dataset.loop);const inst=mount(el,b.id);
+  inst.bar=el.parentElement.querySelector('.loopbar i');inst.b=b;inst.visible=false;inst.render(M[b.id].key,(b.s+M[b.id].key).toFixed(2));return inst});
+document.querySelectorAll('[data-still]').forEach(el=>{const b=B.find(x=>x.id===el.dataset.still);const t=+el.dataset.at;mount(el,b.id).render(t,(b.s+t).toFixed(2))});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const l=loops.find(x=>x.R.cam.parentElement===e.target);if(l)l.visible=e.isIntersecting}),{rootMargin:'100px'});loops.forEach(l=>io.observe(l.R.cam.parentElement))}else loops.forEach(l=>l.visible=true);
+
+/* ================= master player ================= */
+const pf=document.getElementById('pframe'),track=document.getElementById('track'),head=document.getElementById('phead');
+track.insertAdjacentHTML('afterbegin',B.map(b=>`<span class="seg" data-n="${b.n}" style="flex:${b.dur.toFixed(2)};background:${A[b.act]}">${b.n}</span>`).join(''));
+const segs=[...track.querySelectorAll('.seg')];
+let cur=null,T0=0,playing=!reduce,last=performance.now();
+const pnum=document.getElementById('pnum'),prole=document.getElementById('prole'),pclock=document.getElementById('pclock'),pvo=document.getElementById('pvo'),ppulse=document.getElementById('ppulse'),pplay=document.getElementById('pplay');
+const ICON={play:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Play',pause:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor"/></svg>Pause'};
+function setPlay(v){playing=v;pplay.innerHTML=v?ICON.pause:ICON.play;pplay.setAttribute('aria-label',v?'Pause':'Play')}
+function beatAt(t){return B.find(b=>t<b.e)||B[B.length-1]}
+function drawPlayer(t){
+  const b=beatAt(t);
+  if(!cur||cur.id!==b.id){cur=mount(pf,b.id);pnum.textContent=b.n;prole.textContent=b.role;prole.style.background=A[b.act];
+    const words=b.vo.split(' ');pvo.className='voline'+(b.stage?' silent':'');pvo.innerHTML=(b.stage?`<span class="on">${b.stage}</span> `:'')+words.map(w=>`<span>${w}</span>`).join(' ');
+    segs.forEach(s=>s.classList.toggle('cur',s.dataset.n===b.n));document.querySelectorAll('.beat').forEach(c=>c.classList.toggle('playing',c.id==='beat-'+b.n))}
+  const lt=t-b.s;cur.render(lt,fmt(t));
+  const spans=[...pvo.querySelectorAll('span')].slice(b.stage?1:0),[w0,w1]=b.w;const k=Math.floor(seg(lt,w0,w1)*spans.length+.001)+(lt>=w0?1:0);
+  spans.forEach((s,i)=>s.classList.toggle('on',i<k));
+  pclock.textContent=fmt(t)+' / '+TOTAL.toFixed(2);head.style.left=`calc(${(t/TOTAL*100).toFixed(3)}% - 1.5px)`;track.setAttribute('aria-valuenow',t.toFixed(2));
+  ppulse.style.opacity=(.25+.75*beatHit(t)).toFixed(2);
+}
+function frameLoop(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){T0+=dt;if(T0>=TOTAL+0.8)T0=0}
+  drawPlayer(Math.min(T0,TOTAL-0.001));
+  if(!reduce){const s=now/1000;loops.forEach(l=>{if(!l.visible)return;const d=l.b.dur,per=d+.7,lt=s%per;const tt=Math.min(lt,d);l.render(tt,fmt(l.b.s+tt));l.bar.style.width=(tt/d*100).toFixed(2)+'%'})}
+  requestAnimationFrame(frameLoop);
+}
+setPlay(playing);
+pplay.addEventListener('click',()=>setPlay(!playing));
+document.getElementById('prestart').addEventListener('click',()=>{T0=0;setPlay(true)});
+document.getElementById('phero').addEventListener('click',()=>{T0=6.4;setPlay(true)});
+document.querySelectorAll('[data-jump]').forEach(btn=>btn.addEventListener('click',()=>{T0=+btn.dataset.jump;setPlay(true);document.querySelector('.player').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}));
+const scrub=e=>{const r=track.getBoundingClientRect();T0=cl((e.clientX-r.left)/r.width)*TOTAL};
+let dragging=false;
+track.addEventListener('pointerdown',e=>{dragging=true;track.setPointerCapture(e.pointerId);scrub(e)});
+track.addEventListener('pointermove',e=>{if(dragging)scrub(e)});
+track.addEventListener('pointerup',()=>dragging=false);
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){T0=Math.min(TOTAL-.01,T0+BEAT*2);e.preventDefault()}else if(e.key==='ArrowLeft'){T0=Math.max(0,T0-BEAT*2);e.preventDefault()}else if(e.key===' '){setPlay(!playing);e.preventDefault()}});
+if(new URLSearchParams(location.search).has('render')){
+  document.documentElement.classList.add('render');document.body.appendChild(pf);
+  window.renderAt=t=>drawPlayer(cl(t,0,TOTAL-0.001));
+  document.fonts.ready.then(()=>{drawPlayer(0);window.READY=true});
+}else{
+if(reduce){T0=9.9}
+drawPlayer(T0);requestAnimationFrame(frameLoop);
+}
+
+/* ================= transition map ================= */
+const chain=[['01','T7 the top tile'],['02','T4 the knee joint'],['03','T7 pills → line'],['04','T7 line → mark → ring',1],['05','T14 "the coach that"'],['06','T14 "WATCHES"'],['07','T11 tap "Start set"'],['08','T4 the rep ring'],['09','T7 timeline → chart'],['10','T7 chart → card edge'],['11','T7 silhouette → ring'],['12','T11 tap "Start"'],['13','hard cut on the hit'],['14']];
+document.getElementById('chain').innerHTML=chain.map(c=>`<span class="n">${c[0]}</span>${c[1]?`<span class="t${c[2]?' hero':''}">→ ${c[1]} →</span>`:''}`).join('');
+</script>

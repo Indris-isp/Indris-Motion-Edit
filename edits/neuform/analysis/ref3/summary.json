@@ -1,0 +1,53 @@
+{
+ "file": "edits/neuform/analysis/src/ref3.mp4",
+ "width": 714,
+ "height": 442,
+ "aspect": 1.615,
+ "fps": 30.0,
+ "duration": 37.03,
+ "shots": 2,
+ "soft_transitions": 0,
+ "avg_shot": 18.52,
+ "median_shot": 18.52,
+ "shortest": 2.87,
+ "longest": 34.17,
+ "words": 91,
+ "wpm": 147.4,
+ "audio_hits": 53,
+ "cuts_on_audio_hits": 2,
+ "cuts_on_words": 1,
+ "pace_per_5s": [
+  {
+   "from": 0.0,
+   "cuts": 1
+  },
+  {
+   "from": 5.0,
+   "cuts": 0
+  },
+  {
+   "from": 10.0,
+   "cuts": 0
+  },
+  {
+   "from": 15.0,
+   "cuts": 0
+  },
+  {
+   "from": 20.0,
+   "cuts": 0
+  },
+  {
+   "from": 25.0,
+   "cuts": 0
+  },
+  {
+   "from": 30.0,
+   "cuts": 1
+  },
+  {
+   "from": 35.0,
+   "cuts": 0
+  }
+ ]
+}
