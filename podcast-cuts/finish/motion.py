@@ -451,31 +451,51 @@ BRANDS = [  # name, fill, style
 GOLD = (206, 170, 98)
 
 
-def brand_tile(name, fill, style, w=440, h=270):
+def _play(size, wname):
+    f = ImageFont.truetype(f'{FONT_DIR}/PlayfairDisplay.ttf', size)
+    f.set_variation_by_name(wname)
+    return f
+
+
+def fit_text(d, xy, txt, mk, size, col, maxw, tracking=0.0):
+    """Draw txt centred at xy, shrinking the font until it fits maxw (tracking is per-size)."""
+    while True:
+        f = mk(int(size))
+        tw = sum(f.getlength(c) for c in txt) + tracking * size * (len(txt) - 1)
+        if tw <= maxw or size < 10:
+            break
+        size *= 0.96
+    ctext(d, xy, txt, f, col, tracking=tracking * size if tracking else 0)
+    return tw
+
+
+def brand_tile(name, fill, style, w=440, h=270, shadow=(WARM_SH, 26, 0.38, 18), raw=False):
+    """Brand-identity tile: brand colour + lettering style (no logos). Lettering always keeps
+    a safe margin inside the tile."""
     def fn(d, img, ox, oy, S):
         cx, cy = ox + w * S / 2, oy + h * S / 2
+        mw = (w - 120) * S                       # 60 px safe margin each side
         if style == 'kitkat':
-            ctext(d, (cx, cy), 'KitKat', F('inter:Black', 104 * S), (255, 255, 255))
+            fit_text(d, (cx, cy), 'KitKat', lambda z: F('inter:Black', z), 104 * S, (255, 255, 255), mw)
         elif style == 'rothmans':
-            d.line([(cx - 150 * S, cy - 58 * S), (cx + 150 * S, cy - 58 * S)], fill=GOLD + (255,), width=3 * S)
-            d.line([(cx - 150 * S, cy + 58 * S), (cx + 150 * S, cy + 58 * S)], fill=GOLD + (255,), width=3 * S)
-            f = ImageFont.truetype(f'{FONT_DIR}/PlayfairDisplay.ttf', 64 * S)
-            f.set_variation_by_name('Bold')
-            ctext(d, (cx, cy + 2 * S), 'ROTHMANS', f, (255, 255, 255), tracking=6 * S)
+            tw = fit_text(d, (cx, cy + 2 * S), 'ROTHMANS', lambda z: _play(z, 'Bold'), 60 * S, (255, 255, 255),
+                          mw, tracking=0.08)
+            for yy in (cy - 56 * S, cy + 56 * S):
+                d.line([(cx - tw / 2, yy), (cx + tw / 2, yy)], fill=GOLD + (255,), width=3 * S)
         elif style == 'dunhill':
-            f = ImageFont.truetype(f'{FONT_DIR}/PlayfairDisplay.ttf', 100 * S)
-            f.set_variation_by_name('Medium')
-            ctext(d, (cx, cy - 8 * S), 'dunhill', f, GOLD)
+            fit_text(d, (cx, cy - 8 * S), 'dunhill', lambda z: _play(z, 'Medium'), 100 * S, GOLD, mw)
         elif style == 'vogue':
-            f = ImageFont.truetype(f'{FONT_DIR}/PlayfairDisplay.ttf', 104 * S)
-            f.set_variation_by_name('Bold')
-            ctext(d, (cx, cy + 6 * S), 'VOGUE', f, (255, 255, 255), tracking=4 * S)
+            fit_text(d, (cx, cy + 6 * S), 'VOGUE', lambda z: _play(z, 'Bold'), 104 * S, (255, 255, 255), mw,
+                     tracking=0.04)
         elif style == 'heineken':
-            ctext(d, (cx, cy), 'Heineken', F('inter:ExtraBold', 88 * S), (255, 255, 255))
+            fit_text(d, (cx, cy), 'Heineken', lambda z: F('inter:ExtraBold', z), 88 * S, (255, 255, 255), mw)
         elif style == 'nespresso':
-            ctext(d, (cx, cy - 6 * S), 'NESPRESSO', F('inter:Light', 56 * S), (255, 255, 255), tracking=12 * S)
+            fit_text(d, (cx, cy - 6 * S), 'NESPRESSO', lambda z: F('inter:Regular', z), 50 * S, (255, 255, 255),
+                     mw, tracking=0.2)
             d.line([(cx - 60 * S, cy + 42 * S), (cx + 60 * S, cy + 42 * S)], fill=GOLD + (255,), width=3 * S)
-    img, anc = card_img(w, h, 34, fill, border=None, shadow=(WARM_SH, 26, 0.38, 18), fn=fn, grad=0.10)
+    img, anc = card_img(w, h, 34, fill, border=None, shadow=shadow, fn=fn, grad=0.10)
+    if raw:
+        return img, anc
     return BS(img, anc, sig=(0, 4, 8, 13, 20))
 
 
@@ -1248,24 +1268,40 @@ def draw_persp(frame, arr, dst, op):
 
 
 class BrandCarousel(Scene):
-    """Six brand-identity tiles on a rotating 3D ring. It spins in, idles, then turns one
-    step on every brand name so that brand lands at the front (sharp, big, counter 0N/06)."""
+    """Six brand blocks on a rotating 3D ring. Each block is a solid slab (front face, thick
+    shaded sides, plain back) with a moving gloss and a floor reflection. The ring spins in,
+    idles, then turns one step on every brand name so that brand lands at the front."""
     world = 'peach'
     push = 0.03
-    CX, CY, R, D, TILT = 540, 780, 470, 1900.0, math.radians(11)
-    K, REST = 0.9, 0.93          # tile size on the ring, ring scale at rest
+    CX, CY, R, D, TILT = 540, 800, 470, 1900.0, math.radians(12)
+    K, REST, THICK, LAYERS, TH = 0.9, 0.93, 46.0, 12, 270
 
     def __init__(self, t0, t1, fly0, names):
         super().__init__(t0, t1)
-        self.fly0, self.names = fly0, names            # absolute times of each brand word
-        self.tiles = [brand_tile(*b) for b in BRANDS]
-        self.backs = [brand_tile(n, c, 'back') for n, c, _ in BRANDS]     # plain reverse side
-        self.idx = [T(f'0{i + 1}  /  06', F('inter:SemiBold', 38), ORANGE, tracking=3, sig=(0, 4, 8, 12))
+        self.fly0, self.names = fly0, names
+        self.face, self.back, self.refl, self.side, self.uv = [], [], [], [], []
+        for n, c, st in BRANDS:
+            img, anc = brand_tile(n, c, st, shadow=None, raw=True)
+            self.face.append(BS(img, anc, sig=(0, 4, 8, 13, 20)))
+            bimg, _ = brand_tile(n, c, 'back', shadow=None, raw=True)
+            self.back.append(BS(bimg, anc, sig=(0, 4, 8, 13, 20)))
+            f = img.transpose(Image.FLIP_TOP_BOTTOM).filter(ImageFilter.GaussianBlur(2))
+            a = np.asarray(f).copy()
+            hh = a.shape[0]
+            top = (hh - self.TH) / 2
+            g = np.clip(1 - (np.arange(hh) - top) / (0.55 * self.TH), 0, 1) ** 1.6
+            a[..., 3] = (a[..., 3] * g[:, None]).astype(np.uint8)
+            self.refl.append(BS(Image.fromarray(a, 'RGBA'), anc, sig=(0,)))
+            self.side.append(np.array(c, np.float32) / 255)
+            hh, ww = self.face[-1].lv[0].shape[:2]
+            v, u = np.mgrid[0:hh, 0:ww].astype(np.float32)
+            self.uv.append(u / ww + 0.35 * v / hh)
+        self.idx = [T(f'0{i + 1}  /  06', F('inter:ExtraBold', 66), ORANGE, tracking=4, sig=(0, 4, 8, 12))
                     for i in range(6)]
         sh = Image.new('L', (1300, 400))
-        ImageDraw.Draw(sh).ellipse((150, 140, 1150, 260), fill=150)
+        ImageDraw.Draw(sh).ellipse((150, 150, 1150, 250), fill=150)
         sl = Image.new('RGBA', sh.size, WARM_SH + (0,))
-        sl.putalpha(sh.filter(ImageFilter.GaussianBlur(40)))
+        sl.putalpha(sh.filter(ImageFilter.GaussianBlur(36)))
         self.shadow = BS(sl, (650, 200), sig=(0,))
         self.settle = fly0 + 1.2
 
@@ -1283,11 +1319,10 @@ class BrandCarousel(Scene):
             a = lerp(a, 60 * i, k)
             if k < 1:
                 return a
-            a = 60 * i + 6 * (t - ts - 0.55)        # tiny drift after landing
+            a = 60 * i + 6 * (t - ts - 0.55)
         return a
 
     def front(self, t):
-        """Index of the brand currently at the front (or -1) and its weight."""
         best, w = -1, 0.0
         for i, tw in enumerate(self.names):
             if t >= tw - 0.05:
@@ -1296,17 +1331,31 @@ class BrandCarousel(Scene):
             w = out_cubic((t - self.names[best] + 0.05) / 0.35)
         return best, w
 
-    def project(self, th, lx, ly, ring_s, lift):
+    def project(self, th, lx, ly, n, ring_s, lift):
+        """Local tile point (lx, ly) offset n along the tile normal -> screen (x, y, scale)."""
         th_r = math.radians(th)
-        phi = th_r                       # every tile faces straight out (regular ring)
-        lx, ly, ring_s = lx * self.K, ly * self.K, ring_s * self.REST
-        X = (self.R * math.sin(th_r) + lx * math.cos(phi)) * ring_s
+        lx, ly, n, ring_s = lx * self.K, ly * self.K, n * self.K, ring_s * self.REST
+        X = (self.R * math.sin(th_r) + lx * math.cos(th_r) + n * math.sin(th_r)) * ring_s
         Y = ly * ring_s
-        Z = (self.R * math.cos(th_r) - lx * math.sin(phi)) * ring_s
+        Z = (self.R * math.cos(th_r) - lx * math.sin(th_r) + n * math.cos(th_r)) * ring_s
         Y2 = Y * math.cos(self.TILT) + Z * math.sin(self.TILT)
         Z2 = -Y * math.sin(self.TILT) + Z * math.cos(self.TILT)
         s = self.D / (self.D - Z2)
         return self.CX + X * s, self.CY + lift + Y2 * s, s
+
+    def quad(self, arr, ax, ay, th, n, ring_s, lift, flip=None):
+        h, w = arr.shape[:2]
+        pts = []
+        for u, v in ((0, 0), (w, 0), (w, h), (0, h)):
+            ly = (v - ay) if flip is None else (v + flip)
+            pts.append(self.project(th, u - ax, ly, n, ring_s, lift)[:2])
+        return np.float32(pts)
+
+    @staticmethod
+    def _warp(arr, q, x0, y0, wR, hR):
+        h, w = arr.shape[:2]
+        Hm = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), q - np.float32([x0, y0]))
+        return cv2.warpPerspective(arr, Hm, (wR, hR), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
 
     def draw(self, fr, lt, t):
         if t < self.fly0:
@@ -1315,41 +1364,78 @@ class BrandCarousel(Scene):
         e = out_cubic(k)
         ring_s, lift, gop = 0.7 + 0.3 * e, 320 * (1 - e), in_out(k * 1.6)
         rot, rot1 = self.rot(t), self.rot(t + 0.5 / FPS)
-        draw(fr, self.shadow, self.CX, self.CY + 300 + lift, s=ring_s, op=gop * 0.8)
+        draw(fr, self.shadow, self.CX, self.CY + 250 + lift, s=ring_s, op=gop * 0.55)
         fi, fw = self.front(t)
-        order = []
-        for i in range(6):
+        order = sorted((math.cos(math.radians(rot - 60 * i)), i) for i in range(6))
+        hd = self.THICK / 2
+        # floor reflections of the front half (drawn first, under everything)
+        for z, i in order:
+            if z <= 0.2:
+                continue
             th = rot - 60 * i
-            order.append((math.cos(math.radians(th)), i, th))
-        order.sort()
-        for z, i, th in order:
+            bs = self.refl[i]
+            arr = bs.lv[0]
+            h = arr.shape[0]
+            q = self.quad(arr, bs.ax, bs.ay, th, hd, ring_s, lift, flip=self.TH - h / 2 + 2 * hd * 0)
+            draw_persp(fr, arr, q, gop * 0.32 * (z - 0.2) / 0.8)
+        for z, i in order:
+            th = rot - 60 * i
             zn = (z + 1) / 2
-            bs = self.tiles[i] if z > 0 else self.backs[i]
             hl = 1.0 if i == fi else 0.0
             blur = (1 - zn) * 14 * (1 - 0.5 * hl * fw)
-            arr = bs.get(blur)
-            # screen-space velocity of this tile -> motion blur along its path
-            x0, y0, s0 = self.project(th, 0, 0, ring_s, lift)
-            x1, _, _ = self.project(rot1 - 60 * i, 0, 0, ring_s, lift)
-            vx = (x1 - x0) / s0
+            # which face looks at the camera?
+            sp = self.project(th, 0, 0, hd, ring_s, lift)[2]
+            sm = self.project(th, 0, 0, -hd, ring_s, lift)[2]
+            near = hd if sp >= sm else -hd
+            bs = (self.face if near > 0 else self.back)[i]
+            arr = bs.get(blur).copy()
+            # light: darker when turned away, plus a gloss band that sweeps as the ring turns
+            arr[..., :3] *= 0.70 + 0.30 * max(z, 0.0)
+            if near > 0:
+                u0 = 0.65 - 1.2 * math.sin(math.radians(th))
+                band = np.exp(-((self.uv[i] - u0) ** 2) / 0.010) * (0.22 * max(z, 0.0))
+                arr[..., :3] += band[..., None] * arr[..., 3:4]
+            alpha = bs.get(blur)[..., 3]
+            qn = self.quad(arr, bs.ax, bs.ay, th, near, ring_s, lift)
+            qf = self.quad(arr, bs.ax, bs.ay, th, -near, ring_s, lift)
+            # screen-space motion of the block
+            x0s = self.project(th, 0, 0, 0, ring_s, lift)[0]
+            vx = self.project(rot1 - 60 * i, 0, 0, 0, ring_s, lift)[0] - x0s
+            m = int(abs(vx) / 2) + 6
+            allq = np.vstack([qn, qf])
+            x0 = max(int(allq[:, 0].min()) - m, 0)
+            y0 = max(int(allq[:, 1].min()) - 4, 0)
+            x1 = min(int(allq[:, 0].max()) + m, W)
+            y1 = min(int(allq[:, 1].max()) + 4, H)
+            if x1 <= x0 or y1 <= y0:
+                continue
+            wR, hR = x1 - x0, y1 - y0
+            buf = np.zeros((hR, wR, 4), np.float32)
+            col = self.side[i]
+            for L in range(self.LAYERS):          # extruded sides, far face -> near face
+                f = L / self.LAYERS
+                q = qf + (qn - qf) * f
+                a = self._warp(alpha, q, x0, y0, wR, hR)[..., None]
+                c = col * (0.42 + 0.22 * f) * (0.75 + 0.25 * zn)
+                buf[..., :3] = buf[..., :3] * (1 - a) + c * a
+                buf[..., 3:] = buf[..., 3:] * (1 - a) + a
+            fa = self._warp(arr, qn, x0, y0, wR, hR)
+            buf *= 1 - fa[..., 3:4]
+            buf += fa
             if abs(vx) > 2:
-                arr, p = motion_blur(arr, vx, 0)
-            else:
-                p = 0
-            h, w = arr.shape[:2]
-            ax, ay = bs.ax + p, bs.ay + p
-            quad = [self.project(th, (u - ax), (v - ay), ring_s, lift)[:2] for u, v in ((0, 0), (w, 0), (w, h), (0, h))]
-            shade = 0.72 + 0.28 * zn
-            if shade < 0.999:
-                arr = arr.copy()
-                arr[..., :3] *= shade
-            draw_persp(fr, arr, quad, gop * (0.55 + 0.45 * zn) if zn < 0.5 else gop)
-        # counter above the front tile
+                buf, p = motion_blur(buf, vx, 0)
+                if p:
+                    buf = buf[p:-p, p:-p]
+            op = gop * (0.55 + 0.45 * zn) if zn < 0.5 else gop
+            reg = fr[y0:y1, x0:x1]
+            a = buf[..., 3:4] * op
+            reg *= 1 - a
+            reg += buf[..., :3] * 255 * op
         if fi >= 0:
             for j in (fi - 1, fi):
                 if j < 0:
                     continue
                 w_ = fw if j == fi else 1 - fw
                 if w_ > 0.01:
-                    self.idx[j].put(fr, self.CX, self.CY - 230 - 26 * ((1 - w_) if j == fi else -(1 - w_)),
+                    self.idx[j].put(fr, self.CX, self.CY - 340 - 26 * ((1 - w_) if j == fi else -(1 - w_)),
                                     op=w_, blur=8 * (1 - w_))
