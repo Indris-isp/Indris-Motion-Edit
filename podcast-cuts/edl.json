@@ -1,0 +1,165 @@
+{
+ "title": "CVO Podcast - Anna: 'I should have stopped' (burnout / value = health)",
+ "source": "The CVO Podcast - Green Apples (1080p).mp4",
+ "segments": [
+  {
+   "note": "COLD OPEN hook",
+   "in": 1604.67,
+   "out": 1608.53,
+   "shots": [
+    [
+     1604.67,
+     "anna_t"
+    ]
+   ]
+  },
+  {
+   "note": "Host: Is there...",
+   "in": 1565.24,
+   "out": 1565.54,
+   "snap": false,
+   "shots": [
+    [
+     1565.24,
+     "anna_m"
+    ]
+   ],
+   "cover": {
+    "src": 1565.24,
+    "shot": "anna_m",
+    "group": "q"
+   }
+  },
+  {
+   "note": "Host: ...one...",
+   "in": 1565.8,
+   "out": 1566.02,
+   "snap": false,
+   "shots": [
+    [
+     1565.8,
+     "anna_m"
+    ]
+   ],
+   "cover": {
+    "src": 1565.24,
+    "shot": "anna_m",
+    "group": "q"
+   }
+  },
+  {
+   "note": "Host: ...thing that you would have done differently?",
+   "in": 1566.4,
+   "out": 1567.71,
+   "shots": [
+    [
+     1566.4,
+     "anna_m"
+    ]
+   ],
+   "cover": {
+    "src": 1565.24,
+    "shot": "anna_m",
+    "group": "q"
+   }
+  },
+  {
+   "note": "Anna: quite personal / global brands",
+   "in": 1568.55,
+   "out": 1581.27,
+   "shots": [
+    [
+     1568.55,
+     "anna_m"
+    ],
+    [
+     1575.41,
+     "split"
+    ]
+   ]
+  },
+  {
+   "note": "Anna: left much earlier... my health",
+   "in": 1583.3,
+   "out": 1589.79,
+   "shots": [
+    [
+     1583.3,
+     "anna_t"
+    ]
+   ]
+  },
+  {
+   "note": "Anna: the pressure... burnout... longer holiday",
+   "in": 1592.82,
+   "out": 1611.69,
+   "shots": [
+    [
+     1592.82,
+     "anna_m"
+    ],
+    [
+     1598.4,
+     "vlad_m"
+    ],
+    [
+     1602.5,
+     "anna_t"
+    ],
+    [
+     1608.53,
+     "anna_m"
+    ]
+   ]
+  },
+  {
+   "note": "Anna: because value is self-worth",
+   "in": 1614.79,
+   "out": 1617.71,
+   "shots": [
+    [
+     1614.79,
+     "anna_t"
+    ]
+   ]
+  },
+  {
+   "note": "Anna: it's your health, mental/physical wellbeing",
+   "in": 1619.54,
+   "out": 1623.29,
+   "shots": [
+    [
+     1619.54,
+     "anna_m"
+    ]
+   ]
+  },
+  {
+   "note": "Anna: my advice... look after yourself",
+   "in": 1688.47,
+   "out": 1697.41,
+   "shots": [
+    [
+     1688.47,
+     "split"
+    ],
+    [
+     1692.57,
+     "anna_t"
+    ]
+   ]
+  },
+  {
+   "note": "Vlad button: you cannot deliver value...",
+   "in": 1698.71,
+   "out": 1701.24,
+   "shots": [
+    [
+     1698.71,
+     "vlad_t"
+    ]
+   ],
+   "tail": 0.6
+  }
+ ]
+}
