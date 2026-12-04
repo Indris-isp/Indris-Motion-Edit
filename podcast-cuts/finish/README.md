@@ -52,3 +52,29 @@ About 13 s of the 61 s (21%) is now full-screen motion-graphics B-roll. That is 
 - **Film burns:** stay on the chapter changes. Hard cuts stay on face-to-face sentence boundaries.
 
 **SFX added:** a swoosh on every flash-zoom, a sparkle when the globe pins appear, a low pulsing bass as the pressure builds, a pop for the out-of-office pill, a message pop for each notification, and an electric pop on "Disconnected". The phone replaces the earlier on/off toggle.
+
+## v3: motion-graphic edit, built to the references (stills for approval)
+
+`edit_v3.py` and `motion.py` rebuild the cut as a motion-graphic piece: **58.3% graphics** (35.9 s of 61.6 s) and 41.7% A-roll. `../reference-analysis/QA.md` explains every choice as a question and answer, word by word.
+
+```bash
+python3 edit_v3.py ../out/CVO_Anna_burnout_rawcut_9x16.mp4 ../captions/words_rawcut.json FONT_DIR ASSET_DIR OUT.mp4
+python3 edit_v3.py ../out/CVO_Anna_burnout_rawcut_9x16.mp4 ../captions/words_rawcut.json FONT_DIR ASSET_DIR STILLS_DIR --stills 3.9,13.6,...
+```
+
+- **Captions:** one blur-in motion for every word.
+  - Words go from 16 px blur to sharp over 0.55 s; hero words go from 22 px over 0.70 s, settling from 110%.
+  - They exit over 0.32 s (fade, blur out, drift up).
+  - On graphics, captions take the scene's typography (Playfair plus orange DM Serif italic), or are hidden when the graphic itself shows the word.
+- **Worlds:**
+  - **Peach** (cards; refs 1 and 2): brands, career/health, review, calendar, self-worth, well-being, phone.
+  - **Dark** (glowing line art; ref 1): burnout battery, pressure gauge, racing clock.
+  - **White** (heavy type; ref 3): "Corporate / HIGH".
+- **Brands:** six identity tiles, using each brand's colour and lettering style, no logos. They fly in with motion blur and depth of field, and each is spotlit on its name.
+- **Transitions:**
+  - Flash on most graphic boundaries.
+  - Whip between the dark scenes and into the phone.
+  - Push between the calm peach scenes.
+  - Film burns `fb188`, `fb332` and `fb300` on the chapter changes.
+
+Approval stills are in `../out/v3_approval/`. The final video renders after approval.
