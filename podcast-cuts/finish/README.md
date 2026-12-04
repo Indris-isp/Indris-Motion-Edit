@@ -1,6 +1,8 @@
-# Finishing pass (edit v1)
+# Finishing pass (edit v2)
 
-`finish.py` takes the vertical raw cut and adds captions, motion elements, film-burn transitions and SFX. Output: `../out/CVO_Anna_burnout_edit_v1_9x16.mp4`.
+`finish.py` takes the vertical raw cut and adds captions, motion elements, film-burn transitions and SFX. Output: `../out/CVO_Anna_burnout_edit_v2_9x16.mp4`. v1 (no B-roll) is kept for comparison.
+
+`broll.py` holds the B-roll scenes, the battery overlay and the transitions. Every graphic is drawn in code in the edit's palette, so no stock footage is used.
 
 ```bash
 python3 finish.py ../out/CVO_Anna_burnout_rawcut_9x16.mp4 ../captions/words_rawcut.json FONT_DIR ASSET_DIR OUT.mp4
@@ -30,3 +32,23 @@ python3 finish.py ../out/CVO_Anna_burnout_rawcut_9x16.mp4 ../captions/words_rawc
 - **Sub-pixel positioning:** words are placed at fractional positions, so slow moves don't jitter.
 
 **Levels:** SFX sit about 8–15 dB under the dialogue. The mix goes through a limiter at −1 dBFS. Integrated loudness stays at −14.6 LUFS.
+
+## v2: B-roll, overlays and transitions
+
+About 13 s of the 61 s (21%) is now full-screen motion-graphics B-roll. That is near Reference 3's ~30%: concrete ideas get graphics, while personal or emotional lines stay on the face.
+
+| Time | Line | B-roll / element | In → out |
+|---|---|---|---|
+| 10.4–12.6 s | "of having worked for global brands" | Wireframe globe turning; office pins pop in and arcs connect them from London | Flash-zoom in → film burn into the brand list |
+| 24.5–27.1 s | "The pressure, sometimes you get into" | Pressure gauge: the needle sweeps into the red and trembles; the % readout counts up | Flash-zoom in → whip up |
+| 27.1–29.0 s | "working, working, working" | Clock hands racing with a motion trail; the weekday pill flips faster and faster | Whip in → flash-zoom out |
+| 38.2–39.9 s | "you are in a burnout" | Overlay on the face: an ENERGY battery drains from 100% to 4% and blinks red | Pops in and out |
+| 40.2–42.6 s | "take a break, or take a longer holiday" | August calendar: two weeks fill in, then an "Out of office · 2 weeks" pill pops | Flash-zoom in and out |
+| 53.4–56.9 s | "but stop, switch off and really disconnect" | Phone: notifications pile up and shake on "stop"; Do Not Disturb turns on at "off" and clears them; the signal drops and "Disconnected" appears on "disconnect" | Flash-zoom in and out |
+
+**Transitions, as in the references**
+- **Flash-zoom:** over-exposure plus a push-in and defocus, 7 frames in total (Reference 3).
+- **Whip:** a vertical whip with motion blur between the two graphic scenes.
+- **Film burns:** stay on the chapter changes. Hard cuts stay on face-to-face sentence boundaries.
+
+**SFX added:** a swoosh on every flash-zoom, a sparkle when the globe pins appear, a low pulsing bass as the pressure builds, a pop for the out-of-office pill, a message pop for each notification, and an electric pop on "Disconnected". The phone replaces the earlier on/off toggle.

@@ -20,6 +20,7 @@ import json, math, os, re, subprocess, sys, tempfile
 import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import broll
 
 RAW, WORDS, FONTS, ASSETS, OUT = sys.argv[1:6]
 W, H, FPS = 1080, 1920, 24
@@ -43,6 +44,44 @@ BURNS = [(4.042, 'fb188', 17), (12.625, 'fb222', 19), (49.25, 'fb300', 24)]
 # punch-ins on "burnout": (start, end = next cut, zoom centre y)
 PUNCHES = [(3.40, 4.042, 760), (38.78, 39.292, 760)]
 FADE_OUT = 0.45                     # fade to black over the last 0.45 s
+TR = 3.5 / FPS                      # half-length of a flash / whip transition
+
+
+class BRoll:
+    def __init__(self):
+        broll.FONT_DIR = FONTS
+        bg, gr = broll.make_background(), broll.Grain()
+        self.scenes = [
+            broll.Globe(bg, gr, 10.38, 12.625, cue=0.55),
+            broll.Gauge(bg, gr, 24.54, 27.10, cue=0.4),
+            broll.Clock(bg, gr, 27.10, 29.042),
+            broll.Calendar(bg, gr, 40.20, 42.583, 40.54, 41.74, 42.04),
+            broll.Phone(bg, gr, 53.375, 56.90, 54.08, 55.12, 56.46),
+        ]
+        # (time, kind): flash = over-exposure push + defocus, whip = vertical whip pan
+        self.trans = [(10.38, 'flash'), (24.54, 'flash'), (27.10, 'whip'), (29.042, 'flash'),
+                      (40.20, 'flash'), (42.583, 'flash'), (53.375, 'flash'), (56.90, 'flash')]
+        self.battery = broll.Battery(38.24, 39.92, 38.40, 39.00)
+
+    def active(self, t):
+        return next((s for s in self.scenes if s.t0 <= t < s.t1), None)
+
+    def compose(self, frame, t):
+        sc = self.active(t)
+        if sc is not None:
+            frame = sc.render(t)
+        else:
+            self.battery.draw(frame, t)
+        for T, kind in self.trans:
+            if T - TR <= t < T + TR:
+                k = (t - (T - TR)) / TR if t < T else (T + TR - t) / TR
+                k = min(max(k, 0.0), 1.0)
+                if kind == 'flash':
+                    frame = broll.flash_zoom(frame, k)
+                else:
+                    frame = broll.whip(frame, k, -1 if t < T else 1)
+        return frame
+
 
 # (time, sfx, peak level dBFS, max length s) - aligned on the sound's own peak
 SFX = [
@@ -56,6 +95,13 @@ SFX = [
     (49.25, 'quick-swoosh', -11, 1.0),          # film burn -> "my advice"
     (55.12, 'light-switch-tap', -2, 0.6),      # "switch off"
     (60.70, 'undertone-bass', -5, 1.8),        # "your best" -> end
+    # B-roll transitions and graphics
+    *[(t, 'quick-swoosh-accent', -10, 0.6) for t in (10.38, 24.54, 29.042, 40.20, 42.583, 53.375, 56.90)],
+    (11.20, 'sweeping-sparkle', -14, 1.2),      # globe pins
+    (25.0, 'pulsating-bass-transition', -18, 2.0),   # pressure builds
+    (42.04, 'pops-whoosh-light-pop', -11, 0.3),  # out-of-office pill
+    *[(53.375 + 0.06 + 0.17 * i, 'message-pop', -7, 0.4) for i in range(4)],   # notifications
+    (56.46, 'electric-pop', -9, 0.5),          # disconnected
 ]
 
 SPEC = """I should have|stopped
@@ -106,6 +152,7 @@ BRANDS = range(8, 14)        # chunk indices shown as brand cards instead of cap
 WORKING = range(19, 22)      # stacked
 CHECKS = range(32, 35)       # checklist cards
 TOGGLE = (39, 40)            # toggle shown above these captions
+TOGGLE_ON = False            # replaced by the phone B-roll
 
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 tidy = lambda s: s.rstrip('.,')
@@ -469,7 +516,7 @@ class Elements:
                 if act < 0.997:
                     draw_sprite(frame, c['off'], xx, y, s=s, op=op * (1 - act) * 0.9, sharp=sh)
         # --- toggle (pops in ON, flips OFF on "off")
-        if self.tog_t0 <= t < self.tog_end:
+        if TOGGLE_ON and self.tog_t0 <= t < self.tog_end:
             dt = t - self.tog_t0
             ex = in_out(clamp((self.tog_end - t) / 0.16))
             e = out_back(dt / 0.30, 1.4)
@@ -541,7 +588,7 @@ def mix_audio(path_out, dur):
     tmp = path_out + '.f32'
     mix.astype(np.float32).tofile(tmp)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', tmp,
-                    '-af', f'alimiter=limit=0.89:level=false,afade=t=out:st={dur - FADE_OUT:.3f}:d={FADE_OUT}',
+                    '-af', f'alimiter=limit=0.75:attack=1:release=40:level=false,afade=t=out:st={dur - FADE_OUT:.3f}:d={FADE_OUT}',
                     '-c:a', 'pcm_s16le', path_out], check=True)
     os.remove(tmp)
 
@@ -549,7 +596,7 @@ def mix_audio(path_out, dur):
 # ---------------------------------------------------------------- main
 def main():
     chunks = build_chunks(load_words())
-    caps, els, burns = Captions(chunks), Elements(chunks), Burns()
+    caps, els, burns, br = Captions(chunks), Elements(chunks), Burns(), BRoll()
     stills = {}
     args = sys.argv[6:]
     while '--still' in args:
@@ -584,6 +631,7 @@ def main():
         t = n / FPS
         frame = np.frombuffer(buf, np.uint8).reshape(H, W, 3).astype(np.float32)
         frame = punch(frame, t)
+        frame = br.compose(frame, t)
         split = any(a <= t < b for a, b in SPLITS)
         caps.draw(frame, t, split)
         els.draw(frame, t)
