@@ -31,7 +31,7 @@ python3 finish.py ../out/CVO_Anna_burnout_rawcut_9x16.mp4 ../captions/words_rawc
 - **Exit:** captions ease out over 0.16 s, drifting up slightly, instead of cutting off after 2 frames.
 - **Sub-pixel positioning:** words are placed at fractional positions, so slow moves don't jitter.
 
-**Levels:** SFX sit about 8–15 dB under the dialogue. The mix goes through a limiter at −1 dBFS. Integrated loudness stays at −14.6 LUFS.
+**Levels:** SFX sit about 8–15 dB under the dialogue. The mix goes through a limiter at −2.5 dBFS (true peak −0.2 dBTP after AAC). Integrated loudness is −14.7 LUFS.
 
 ## v2: B-roll, overlays and transitions
 
