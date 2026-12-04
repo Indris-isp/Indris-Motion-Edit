@@ -1,0 +1,1037 @@
+[
+ {
+  "i": 0,
+  "word": "My",
+  "src_start_ms": 4,
+  "src_end_ms": 440,
+  "cut_start_ms": 4,
+  "cut_end_ms": 440,
+  "dur_ms": 436
+ },
+ {
+  "i": 1,
+  "word": "family",
+  "src_start_ms": 440,
+  "src_end_ms": 820,
+  "cut_start_ms": 440,
+  "cut_end_ms": 820,
+  "dur_ms": 380
+ },
+ {
+  "i": 2,
+  "word": "was",
+  "src_start_ms": 820,
+  "src_end_ms": 1020,
+  "cut_start_ms": 820,
+  "cut_end_ms": 1020,
+  "dur_ms": 200
+ },
+ {
+  "i": 3,
+  "word": "not",
+  "src_start_ms": 1020,
+  "src_end_ms": 1240,
+  "cut_start_ms": 1020,
+  "cut_end_ms": 1240,
+  "dur_ms": 220
+ },
+ {
+  "i": 4,
+  "word": "supportive,",
+  "src_start_ms": 1240,
+  "src_end_ms": 1846,
+  "cut_start_ms": 1240,
+  "cut_end_ms": 1846,
+  "dur_ms": 606
+ },
+ {
+  "i": 5,
+  "word": "my",
+  "src_start_ms": 1846,
+  "src_end_ms": 2240,
+  "cut_start_ms": 1846,
+  "cut_end_ms": 2240,
+  "dur_ms": 394
+ },
+ {
+  "i": 6,
+  "word": "friends,",
+  "src_start_ms": 2240,
+  "src_end_ms": 2810,
+  "cut_start_ms": 2240,
+  "cut_end_ms": 2810,
+  "dur_ms": 570
+ },
+ {
+  "i": 7,
+  "word": "oh,",
+  "src_start_ms": 2810,
+  "src_end_ms": 3160,
+  "cut_start_ms": 2810,
+  "cut_end_ms": 3160,
+  "dur_ms": 350
+ },
+ {
+  "i": 8,
+  "word": "well,",
+  "src_start_ms": 3160,
+  "src_end_ms": 3500,
+  "cut_start_ms": 3160,
+  "cut_end_ms": 3500,
+  "dur_ms": 340
+ },
+ {
+  "i": 9,
+  "word": "I",
+  "src_start_ms": 3500,
+  "src_end_ms": 3720,
+  "cut_start_ms": 3500,
+  "cut_end_ms": 3720,
+  "dur_ms": 220
+ },
+ {
+  "i": 10,
+  "word": "didn't",
+  "src_start_ms": 3720,
+  "src_end_ms": 3860,
+  "cut_start_ms": 3720,
+  "cut_end_ms": 3860,
+  "dur_ms": 140
+ },
+ {
+  "i": 11,
+  "word": "have",
+  "src_start_ms": 3860,
+  "src_end_ms": 4120,
+  "cut_start_ms": 3860,
+  "cut_end_ms": 4120,
+  "dur_ms": 260
+ },
+ {
+  "i": 12,
+  "word": "any,",
+  "src_start_ms": 4120,
+  "src_end_ms": 4329,
+  "cut_start_ms": 4120,
+  "cut_end_ms": 4329,
+  "dur_ms": 209
+ },
+ {
+  "i": 13,
+  "word": "but",
+  "src_start_ms": 4446,
+  "src_end_ms": 4580,
+  "cut_start_ms": 4446,
+  "cut_end_ms": 4580,
+  "dur_ms": 134
+ },
+ {
+  "i": 14,
+  "word": "when",
+  "src_start_ms": 4580,
+  "src_end_ms": 4760,
+  "cut_start_ms": 4580,
+  "cut_end_ms": 4760,
+  "dur_ms": 180
+ },
+ {
+  "i": 15,
+  "word": "I",
+  "src_start_ms": 4760,
+  "src_end_ms": 4900,
+  "cut_start_ms": 4760,
+  "cut_end_ms": 4900,
+  "dur_ms": 140
+ },
+ {
+  "i": 16,
+  "word": "stopped",
+  "src_start_ms": 4900,
+  "src_end_ms": 5100,
+  "cut_start_ms": 4900,
+  "cut_end_ms": 5100,
+  "dur_ms": 200
+ },
+ {
+  "i": 17,
+  "word": "chasing",
+  "src_start_ms": 5100,
+  "src_end_ms": 5560,
+  "cut_start_ms": 5100,
+  "cut_end_ms": 5560,
+  "dur_ms": 460
+ },
+ {
+  "i": 18,
+  "word": "those",
+  "src_start_ms": 5560,
+  "src_end_ms": 5860,
+  "cut_start_ms": 5560,
+  "cut_end_ms": 5860,
+  "dur_ms": 300
+ },
+ {
+  "i": 19,
+  "word": "connections",
+  "src_start_ms": 5860,
+  "src_end_ms": 6380,
+  "cut_start_ms": 5860,
+  "cut_end_ms": 6380,
+  "dur_ms": 520
+ },
+ {
+  "i": 20,
+  "word": "and",
+  "src_start_ms": 6380,
+  "src_end_ms": 6840,
+  "cut_start_ms": 6380,
+  "cut_end_ms": 6840,
+  "dur_ms": 460
+ },
+ {
+  "i": 21,
+  "word": "started",
+  "src_start_ms": 6840,
+  "src_end_ms": 7240,
+  "cut_start_ms": 6840,
+  "cut_end_ms": 7240,
+  "dur_ms": 400
+ },
+ {
+  "i": 22,
+  "word": "following",
+  "src_start_ms": 7240,
+  "src_end_ms": 7680,
+  "cut_start_ms": 7240,
+  "cut_end_ms": 7680,
+  "dur_ms": 440
+ },
+ {
+  "i": 23,
+  "word": "only",
+  "src_start_ms": 7680,
+  "src_end_ms": 8080,
+  "cut_start_ms": 7680,
+  "cut_end_ms": 8080,
+  "dur_ms": 400
+ },
+ {
+  "i": 24,
+  "word": "my",
+  "src_start_ms": 8080,
+  "src_end_ms": 8440,
+  "cut_start_ms": 8080,
+  "cut_end_ms": 8440,
+  "dur_ms": 360
+ },
+ {
+  "i": 25,
+  "word": "passion",
+  "src_start_ms": 8440,
+  "src_end_ms": 8740,
+  "cut_start_ms": 8440,
+  "cut_end_ms": 8740,
+  "dur_ms": 300
+ },
+ {
+  "i": 26,
+  "word": "and",
+  "src_start_ms": 8740,
+  "src_end_ms": 9120,
+  "cut_start_ms": 8740,
+  "cut_end_ms": 9120,
+  "dur_ms": 380
+ },
+ {
+  "i": 27,
+  "word": "when",
+  "src_start_ms": 9120,
+  "src_end_ms": 9280,
+  "cut_start_ms": 9120,
+  "cut_end_ms": 9280,
+  "dur_ms": 160
+ },
+ {
+  "i": 28,
+  "word": "I",
+  "src_start_ms": 9280,
+  "src_end_ms": 9440,
+  "cut_start_ms": 9280,
+  "cut_end_ms": 9440,
+  "dur_ms": 160
+ },
+ {
+  "i": 29,
+  "word": "did",
+  "src_start_ms": 9440,
+  "src_end_ms": 9640,
+  "cut_start_ms": 9440,
+  "cut_end_ms": 9640,
+  "dur_ms": 200
+ },
+ {
+  "i": 30,
+  "word": "what",
+  "src_start_ms": 9640,
+  "src_end_ms": 9895,
+  "cut_start_ms": 9640,
+  "cut_end_ms": 9895,
+  "dur_ms": 255
+ },
+ {
+  "i": 31,
+  "word": "I",
+  "src_start_ms": 9900,
+  "src_end_ms": 10180,
+  "cut_start_ms": 9900,
+  "cut_end_ms": 10180,
+  "dur_ms": 280
+ },
+ {
+  "i": 32,
+  "word": "loved,",
+  "src_start_ms": 10180,
+  "src_end_ms": 10490,
+  "cut_start_ms": 10180,
+  "cut_end_ms": 10490,
+  "dur_ms": 310
+ },
+ {
+  "i": 33,
+  "word": "my",
+  "src_start_ms": 10490,
+  "src_end_ms": 10760,
+  "cut_start_ms": 10490,
+  "cut_end_ms": 10760,
+  "dur_ms": 270
+ },
+ {
+  "i": 34,
+  "word": "passion",
+  "src_start_ms": 10782,
+  "src_end_ms": 11100,
+  "cut_start_ms": 10782,
+  "cut_end_ms": 11100,
+  "dur_ms": 318
+ },
+ {
+  "i": 35,
+  "word": "gave",
+  "src_start_ms": 11100,
+  "src_end_ms": 11440,
+  "cut_start_ms": 11100,
+  "cut_end_ms": 11440,
+  "dur_ms": 340
+ },
+ {
+  "i": 36,
+  "word": "me",
+  "src_start_ms": 11440,
+  "src_end_ms": 11720,
+  "cut_start_ms": 11440,
+  "cut_end_ms": 11720,
+  "dur_ms": 280
+ },
+ {
+  "i": 37,
+  "word": "people",
+  "src_start_ms": 11720,
+  "src_end_ms": 12100,
+  "cut_start_ms": 11720,
+  "cut_end_ms": 12100,
+  "dur_ms": 380
+ },
+ {
+  "i": 38,
+  "word": "who",
+  "src_start_ms": 12100,
+  "src_end_ms": 12620,
+  "cut_start_ms": 12100,
+  "cut_end_ms": 12620,
+  "dur_ms": 520
+ },
+ {
+  "i": 39,
+  "word": "are",
+  "src_start_ms": 12620,
+  "src_end_ms": 12940,
+  "cut_start_ms": 12620,
+  "cut_end_ms": 12940,
+  "dur_ms": 320
+ },
+ {
+  "i": 40,
+  "word": "really,",
+  "src_start_ms": 12940,
+  "src_end_ms": 13500,
+  "cut_start_ms": 12940,
+  "cut_end_ms": 13500,
+  "dur_ms": 560
+ },
+ {
+  "i": 41,
+  "word": "really",
+  "src_start_ms": 13500,
+  "src_end_ms": 13880,
+  "cut_start_ms": 13500,
+  "cut_end_ms": 13880,
+  "dur_ms": 380
+ },
+ {
+  "i": 42,
+  "word": "good",
+  "src_start_ms": 13880,
+  "src_end_ms": 14120,
+  "cut_start_ms": 13880,
+  "cut_end_ms": 14120,
+  "dur_ms": 240
+ },
+ {
+  "i": 43,
+  "word": "people.",
+  "src_start_ms": 14120,
+  "src_end_ms": 14748,
+  "cut_start_ms": 14120,
+  "cut_end_ms": 14748,
+  "dur_ms": 628
+ },
+ {
+  "i": 44,
+  "word": "They",
+  "src_start_ms": 14748,
+  "src_end_ms": 14940,
+  "cut_start_ms": 14748,
+  "cut_end_ms": 14940,
+  "dur_ms": 192
+ },
+ {
+  "i": 45,
+  "word": "are",
+  "src_start_ms": 14940,
+  "src_end_ms": 15060,
+  "cut_start_ms": 14940,
+  "cut_end_ms": 15060,
+  "dur_ms": 120
+ },
+ {
+  "i": 46,
+  "word": "the",
+  "src_start_ms": 15060,
+  "src_end_ms": 15200,
+  "cut_start_ms": 15060,
+  "cut_end_ms": 15200,
+  "dur_ms": 140
+ },
+ {
+  "i": 47,
+  "word": "kind",
+  "src_start_ms": 15200,
+  "src_end_ms": 15460,
+  "cut_start_ms": 15200,
+  "cut_end_ms": 15460,
+  "dur_ms": 260
+ },
+ {
+  "i": 48,
+  "word": "of",
+  "src_start_ms": 15460,
+  "src_end_ms": 15700,
+  "cut_start_ms": 15460,
+  "cut_end_ms": 15700,
+  "dur_ms": 240
+ },
+ {
+  "i": 49,
+  "word": "people",
+  "src_start_ms": 15710,
+  "src_end_ms": 16000,
+  "cut_start_ms": 15710,
+  "cut_end_ms": 16000,
+  "dur_ms": 290
+ },
+ {
+  "i": 50,
+  "word": "who",
+  "src_start_ms": 16000,
+  "src_end_ms": 16240,
+  "cut_start_ms": 16000,
+  "cut_end_ms": 16240,
+  "dur_ms": 240
+ },
+ {
+  "i": 51,
+  "word": "value",
+  "src_start_ms": 16240,
+  "src_end_ms": 16600,
+  "cut_start_ms": 16240,
+  "cut_end_ms": 16600,
+  "dur_ms": 360
+ },
+ {
+  "i": 52,
+  "word": "me,",
+  "src_start_ms": 16600,
+  "src_end_ms": 16980,
+  "cut_start_ms": 16600,
+  "cut_end_ms": 16980,
+  "dur_ms": 380
+ },
+ {
+  "i": 53,
+  "word": "who",
+  "src_start_ms": 16980,
+  "src_end_ms": 17160,
+  "cut_start_ms": 16980,
+  "cut_end_ms": 17160,
+  "dur_ms": 180
+ },
+ {
+  "i": 54,
+  "word": "understand",
+  "src_start_ms": 17160,
+  "src_end_ms": 17620,
+  "cut_start_ms": 17160,
+  "cut_end_ms": 17620,
+  "dur_ms": 460
+ },
+ {
+  "i": 55,
+  "word": "me,",
+  "src_start_ms": 17620,
+  "src_end_ms": 18065,
+  "cut_start_ms": 17620,
+  "cut_end_ms": 18065,
+  "dur_ms": 445
+ },
+ {
+  "i": 56,
+  "word": "who",
+  "src_start_ms": 18065,
+  "src_end_ms": 18200,
+  "cut_start_ms": 18065,
+  "cut_end_ms": 18200,
+  "dur_ms": 135
+ },
+ {
+  "i": 57,
+  "word": "love",
+  "src_start_ms": 18200,
+  "src_end_ms": 18480,
+  "cut_start_ms": 18200,
+  "cut_end_ms": 18480,
+  "dur_ms": 280
+ },
+ {
+  "i": 58,
+  "word": "me",
+  "src_start_ms": 18480,
+  "src_end_ms": 18700,
+  "cut_start_ms": 18480,
+  "cut_end_ms": 18700,
+  "dur_ms": 220
+ },
+ {
+  "i": 59,
+  "word": "and",
+  "src_start_ms": 18836,
+  "src_end_ms": 19140,
+  "cut_start_ms": 18836,
+  "cut_end_ms": 19140,
+  "dur_ms": 304
+ },
+ {
+  "i": 60,
+  "word": "these",
+  "src_start_ms": 19140,
+  "src_end_ms": 19652,
+  "cut_start_ms": 19140,
+  "cut_end_ms": 19652,
+  "dur_ms": 512
+ },
+ {
+  "i": 61,
+  "word": "people,",
+  "src_start_ms": 19660,
+  "src_end_ms": 20100,
+  "cut_start_ms": 19660,
+  "cut_end_ms": 20100,
+  "dur_ms": 440
+ },
+ {
+  "i": 62,
+  "word": "they",
+  "src_start_ms": 20100,
+  "src_end_ms": 20480,
+  "cut_start_ms": 20100,
+  "cut_end_ms": 20480,
+  "dur_ms": 380
+ },
+ {
+  "i": 63,
+  "word": "would",
+  "src_start_ms": 20480,
+  "src_end_ms": 20620,
+  "cut_start_ms": 20480,
+  "cut_end_ms": 20620,
+  "dur_ms": 140
+ },
+ {
+  "i": 64,
+  "word": "stand",
+  "src_start_ms": 20620,
+  "src_end_ms": 20960,
+  "cut_start_ms": 20620,
+  "cut_end_ms": 20960,
+  "dur_ms": 340
+ },
+ {
+  "i": 65,
+  "word": "with",
+  "src_start_ms": 20960,
+  "src_end_ms": 21200,
+  "cut_start_ms": 20960,
+  "cut_end_ms": 21200,
+  "dur_ms": 240
+ },
+ {
+  "i": 66,
+  "word": "me",
+  "src_start_ms": 21200,
+  "src_end_ms": 21440,
+  "cut_start_ms": 21200,
+  "cut_end_ms": 21440,
+  "dur_ms": 240
+ },
+ {
+  "i": 67,
+  "word": "against",
+  "src_start_ms": 21440,
+  "src_end_ms": 21880,
+  "cut_start_ms": 21440,
+  "cut_end_ms": 21880,
+  "dur_ms": 440
+ },
+ {
+  "i": 68,
+  "word": "the",
+  "src_start_ms": 21880,
+  "src_end_ms": 22100,
+  "cut_start_ms": 21880,
+  "cut_end_ms": 22100,
+  "dur_ms": 220
+ },
+ {
+  "i": 69,
+  "word": "whole",
+  "src_start_ms": 22100,
+  "src_end_ms": 22300,
+  "cut_start_ms": 22100,
+  "cut_end_ms": 22300,
+  "dur_ms": 200
+ },
+ {
+  "i": 70,
+  "word": "world.",
+  "src_start_ms": 22300,
+  "src_end_ms": 22610,
+  "cut_start_ms": 22300,
+  "cut_end_ms": 22610,
+  "dur_ms": 310
+ },
+ {
+  "i": 71,
+  "word": "I",
+  "src_start_ms": 22610,
+  "src_end_ms": 22700,
+  "cut_start_ms": 22610,
+  "cut_end_ms": 22700,
+  "dur_ms": 90
+ },
+ {
+  "i": 72,
+  "word": "am",
+  "src_start_ms": 22700,
+  "src_end_ms": 22920,
+  "cut_start_ms": 22700,
+  "cut_end_ms": 22920,
+  "dur_ms": 220
+ },
+ {
+  "i": 73,
+  "word": "damn",
+  "src_start_ms": 22920,
+  "src_end_ms": 23100,
+  "cut_start_ms": 22920,
+  "cut_end_ms": 23100,
+  "dur_ms": 180
+ },
+ {
+  "i": 74,
+  "word": "sure",
+  "src_start_ms": 23100,
+  "src_end_ms": 23360,
+  "cut_start_ms": 23100,
+  "cut_end_ms": 23360,
+  "dur_ms": 260
+ },
+ {
+  "i": 75,
+  "word": "you",
+  "src_start_ms": 23360,
+  "src_end_ms": 23560,
+  "cut_start_ms": 23360,
+  "cut_end_ms": 23560,
+  "dur_ms": 200
+ },
+ {
+  "i": 76,
+  "word": "only",
+  "src_start_ms": 23560,
+  "src_end_ms": 23940,
+  "cut_start_ms": 23560,
+  "cut_end_ms": 23940,
+  "dur_ms": 380
+ },
+ {
+  "i": 77,
+  "word": "get",
+  "src_start_ms": 23940,
+  "src_end_ms": 24220,
+  "cut_start_ms": 23940,
+  "cut_end_ms": 24220,
+  "dur_ms": 280
+ },
+ {
+  "i": 78,
+  "word": "to",
+  "src_start_ms": 24220,
+  "src_end_ms": 24440,
+  "cut_start_ms": 24220,
+  "cut_end_ms": 24440,
+  "dur_ms": 220
+ },
+ {
+  "i": 79,
+  "word": "find",
+  "src_start_ms": 24440,
+  "src_end_ms": 24600,
+  "cut_start_ms": 24440,
+  "cut_end_ms": 24600,
+  "dur_ms": 160
+ },
+ {
+  "i": 80,
+  "word": "people",
+  "src_start_ms": 24600,
+  "src_end_ms": 24940,
+  "cut_start_ms": 24600,
+  "cut_end_ms": 24940,
+  "dur_ms": 340
+ },
+ {
+  "i": 81,
+  "word": "like",
+  "src_start_ms": 24940,
+  "src_end_ms": 25160,
+  "cut_start_ms": 24940,
+  "cut_end_ms": 25160,
+  "dur_ms": 220
+ },
+ {
+  "i": 82,
+  "word": "that",
+  "src_start_ms": 25160,
+  "src_end_ms": 25500,
+  "cut_start_ms": 25160,
+  "cut_end_ms": 25500,
+  "dur_ms": 340
+ },
+ {
+  "i": 83,
+  "word": "in",
+  "src_start_ms": 25500,
+  "src_end_ms": 25760,
+  "cut_start_ms": 25500,
+  "cut_end_ms": 25760,
+  "dur_ms": 260
+ },
+ {
+  "i": 84,
+  "word": "the",
+  "src_start_ms": 25760,
+  "src_end_ms": 25940,
+  "cut_start_ms": 25760,
+  "cut_end_ms": 25940,
+  "dur_ms": 180
+ },
+ {
+  "i": 85,
+  "word": "journey",
+  "src_start_ms": 25940,
+  "src_end_ms": 26200,
+  "cut_start_ms": 25940,
+  "cut_end_ms": 26200,
+  "dur_ms": 260
+ },
+ {
+  "i": 86,
+  "word": "of",
+  "src_start_ms": 26200,
+  "src_end_ms": 26460,
+  "cut_start_ms": 26200,
+  "cut_end_ms": 26460,
+  "dur_ms": 260
+ },
+ {
+  "i": 87,
+  "word": "finding",
+  "src_start_ms": 26460,
+  "src_end_ms": 26780,
+  "cut_start_ms": 26460,
+  "cut_end_ms": 26780,
+  "dur_ms": 320
+ },
+ {
+  "i": 88,
+  "word": "your",
+  "src_start_ms": 26780,
+  "src_end_ms": 27080,
+  "cut_start_ms": 26780,
+  "cut_end_ms": 27080,
+  "dur_ms": 300
+ },
+ {
+  "i": 89,
+  "word": "passion.",
+  "src_start_ms": 27080,
+  "src_end_ms": 27360,
+  "cut_start_ms": 27080,
+  "cut_end_ms": 27360,
+  "dur_ms": 280
+ },
+ {
+  "i": 90,
+  "word": "You",
+  "src_start_ms": 27360,
+  "src_end_ms": 27780,
+  "cut_start_ms": 27360,
+  "cut_end_ms": 27780,
+  "dur_ms": 420
+ },
+ {
+  "i": 91,
+  "word": "don't",
+  "src_start_ms": 27780,
+  "src_end_ms": 28100,
+  "cut_start_ms": 27780,
+  "cut_end_ms": 28100,
+  "dur_ms": 320
+ },
+ {
+  "i": 92,
+  "word": "find",
+  "src_start_ms": 28100,
+  "src_end_ms": 28320,
+  "cut_start_ms": 28100,
+  "cut_end_ms": 28320,
+  "dur_ms": 220
+ },
+ {
+  "i": 93,
+  "word": "your",
+  "src_start_ms": 28320,
+  "src_end_ms": 28540,
+  "cut_start_ms": 28320,
+  "cut_end_ms": 28540,
+  "dur_ms": 220
+ },
+ {
+  "i": 94,
+  "word": "people",
+  "src_start_ms": 28540,
+  "src_end_ms": 28940,
+  "cut_start_ms": 28540,
+  "cut_end_ms": 28940,
+  "dur_ms": 400
+ },
+ {
+  "i": 95,
+  "word": "by",
+  "src_start_ms": 28940,
+  "src_end_ms": 29400,
+  "cut_start_ms": 28940,
+  "cut_end_ms": 29400,
+  "dur_ms": 460
+ },
+ {
+  "i": 96,
+  "word": "searching",
+  "src_start_ms": 29400,
+  "src_end_ms": 29780,
+  "cut_start_ms": 29400,
+  "cut_end_ms": 29780,
+  "dur_ms": 380
+ },
+ {
+  "i": 97,
+  "word": "for",
+  "src_start_ms": 29780,
+  "src_end_ms": 30040,
+  "cut_start_ms": 29780,
+  "cut_end_ms": 30040,
+  "dur_ms": 260
+ },
+ {
+  "i": 98,
+  "word": "them,",
+  "src_start_ms": 30040,
+  "src_end_ms": 30290,
+  "cut_start_ms": 30040,
+  "cut_end_ms": 30290,
+  "dur_ms": 250
+ },
+ {
+  "i": 99,
+  "word": "you",
+  "src_start_ms": 30290,
+  "src_end_ms": 30420,
+  "cut_start_ms": 30290,
+  "cut_end_ms": 30420,
+  "dur_ms": 130
+ },
+ {
+  "i": 100,
+  "word": "find",
+  "src_start_ms": 30420,
+  "src_end_ms": 30720,
+  "cut_start_ms": 30420,
+  "cut_end_ms": 30720,
+  "dur_ms": 300
+ },
+ {
+  "i": 101,
+  "word": "your",
+  "src_start_ms": 30720,
+  "src_end_ms": 30940,
+  "cut_start_ms": 30720,
+  "cut_end_ms": 30940,
+  "dur_ms": 220
+ },
+ {
+  "i": 102,
+  "word": "people",
+  "src_start_ms": 30952,
+  "src_end_ms": 31260,
+  "cut_start_ms": 30952,
+  "cut_end_ms": 31260,
+  "dur_ms": 308
+ },
+ {
+  "i": 103,
+  "word": "by",
+  "src_start_ms": 31260,
+  "src_end_ms": 31480,
+  "cut_start_ms": 31260,
+  "cut_end_ms": 31480,
+  "dur_ms": 220
+ },
+ {
+  "i": 104,
+  "word": "finding",
+  "src_start_ms": 31480,
+  "src_end_ms": 31880,
+  "cut_start_ms": 31480,
+  "cut_end_ms": 31880,
+  "dur_ms": 400
+ },
+ {
+  "i": 105,
+  "word": "yourself",
+  "src_start_ms": 31880,
+  "src_end_ms": 32400,
+  "cut_start_ms": 31880,
+  "cut_end_ms": 32400,
+  "dur_ms": 520
+ },
+ {
+  "i": 106,
+  "word": "and",
+  "src_start_ms": 32400,
+  "src_end_ms": 32980,
+  "cut_start_ms": 32400,
+  "cut_end_ms": 32980,
+  "dur_ms": 580
+ },
+ {
+  "i": 107,
+  "word": "they",
+  "src_start_ms": 32980,
+  "src_end_ms": 33360,
+  "cut_start_ms": 32980,
+  "cut_end_ms": 33360,
+  "dur_ms": 380
+ },
+ {
+  "i": 108,
+  "word": "are",
+  "src_start_ms": 33360,
+  "src_end_ms": 33480,
+  "cut_start_ms": 33360,
+  "cut_end_ms": 33480,
+  "dur_ms": 120
+ },
+ {
+  "i": 109,
+  "word": "just",
+  "src_start_ms": 33480,
+  "src_end_ms": 33660,
+  "cut_start_ms": 33480,
+  "cut_end_ms": 33660,
+  "dur_ms": 180
+ },
+ {
+  "i": 110,
+  "word": "the",
+  "src_start_ms": 33660,
+  "src_end_ms": 33780,
+  "cut_start_ms": 33660,
+  "cut_end_ms": 33780,
+  "dur_ms": 120
+ },
+ {
+  "i": 111,
+  "word": "by-product",
+  "src_start_ms": 33780,
+  "src_end_ms": 34560,
+  "cut_start_ms": 33780,
+  "cut_end_ms": 34560,
+  "dur_ms": 780
+ },
+ {
+  "i": 112,
+  "word": "of",
+  "src_start_ms": 34560,
+  "src_end_ms": 34900,
+  "cut_start_ms": 34560,
+  "cut_end_ms": 34900,
+  "dur_ms": 340
+ },
+ {
+  "i": 113,
+  "word": "your",
+  "src_start_ms": 34900,
+  "src_end_ms": 35080,
+  "cut_start_ms": 34900,
+  "cut_end_ms": 35080,
+  "dur_ms": 180
+ },
+ {
+  "i": 114,
+  "word": "becoming.",
+  "src_start_ms": 35080,
+  "src_end_ms": 35517,
+  "cut_start_ms": 35080,
+  "cut_end_ms": 35517,
+  "dur_ms": 437
+ }
+]
