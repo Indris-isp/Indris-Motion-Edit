@@ -467,7 +467,7 @@ def brand_tile(name, fill, style, w=440, h=270):
             f.set_variation_by_name('Medium')
             ctext(d, (cx, cy - 8 * S), 'dunhill', f, GOLD)
         elif style == 'vogue':
-            f = ImageFont.truetype(f'{FONT_DIR}/PlayfairDisplay.ttf', 128 * S)
+            f = ImageFont.truetype(f'{FONT_DIR}/PlayfairDisplay.ttf', 104 * S)
             f.set_variation_by_name('Bold')
             ctext(d, (cx, cy + 6 * S), 'VOGUE', f, (255, 255, 255), tracking=4 * S)
         elif style == 'heineken':
@@ -489,6 +489,7 @@ class Brands(Scene):
         super().__init__(t0, t1)
         self.fly0, self.spots = fly0, spots              # absolute times
         self.tiles = [brand_tile(*b) for b in BRANDS]
+        self.backs = [brand_tile(n, c, 'back') for n, c, _ in BRANDS]     # plain reverse side
         self.idx = [T(f'0{i + 1}  /  06', F('inter:SemiBold', 38), ORANGE, tracking=3) for i in range(6)]
         self.names = [T(n, F('inter:Medium', 30), GREY, tracking=3) for n, _, _ in BRANDS]
 
@@ -1251,12 +1252,14 @@ class BrandCarousel(Scene):
     step on every brand name so that brand lands at the front (sharp, big, counter 0N/06)."""
     world = 'peach'
     push = 0.03
-    CX, CY, R, D, TILT = 540, 760, 400, 1500.0, math.radians(11)
+    CX, CY, R, D, TILT = 540, 780, 470, 1900.0, math.radians(11)
+    K, REST = 0.9, 0.93          # tile size on the ring, ring scale at rest
 
     def __init__(self, t0, t1, fly0, names):
         super().__init__(t0, t1)
         self.fly0, self.names = fly0, names            # absolute times of each brand word
         self.tiles = [brand_tile(*b) for b in BRANDS]
+        self.backs = [brand_tile(n, c, 'back') for n, c, _ in BRANDS]     # plain reverse side
         self.idx = [T(f'0{i + 1}  /  06', F('inter:SemiBold', 38), ORANGE, tracking=3, sig=(0, 4, 8, 12))
                     for i in range(6)]
         sh = Image.new('L', (1300, 400))
@@ -1295,7 +1298,8 @@ class BrandCarousel(Scene):
 
     def project(self, th, lx, ly, ring_s, lift):
         th_r = math.radians(th)
-        phi = 0.72 * math.radians(((th + 180) % 360) - 180)
+        phi = th_r                       # every tile faces straight out (regular ring)
+        lx, ly, ring_s = lx * self.K, ly * self.K, ring_s * self.REST
         X = (self.R * math.sin(th_r) + lx * math.cos(phi)) * ring_s
         Y = ly * ring_s
         Z = (self.R * math.cos(th_r) - lx * math.sin(phi)) * ring_s
@@ -1320,7 +1324,7 @@ class BrandCarousel(Scene):
         order.sort()
         for z, i, th in order:
             zn = (z + 1) / 2
-            bs = self.tiles[i]
+            bs = self.tiles[i] if z > 0 else self.backs[i]
             hl = 1.0 if i == fi else 0.0
             blur = (1 - zn) * 14 * (1 - 0.5 * hl * fw)
             arr = bs.get(blur)
@@ -1347,5 +1351,5 @@ class BrandCarousel(Scene):
                     continue
                 w_ = fw if j == fi else 1 - fw
                 if w_ > 0.01:
-                    self.idx[j].put(fr, self.CX, self.CY - 250 - 26 * ((1 - w_) if j == fi else -(1 - w_)),
+                    self.idx[j].put(fr, self.CX, self.CY - 230 - 26 * ((1 - w_) if j == fi else -(1 - w_)),
                                     op=w_, blur=8 * (1 - w_))
