@@ -14,54 +14,28 @@
    ]
   },
   {
-   "note": "Host: Is there...",
+   "note": "Host on camera: Is there...",
    "in": 1565.24,
-   "out": 1565.54,
+   "out": 1565.56,
    "snap": false,
    "shots": [
     [
      1565.24,
-     "anna_m"
+     "host_m"
     ]
-   ],
-   "cover": {
-    "src": 1565.24,
-    "shot": "anna_m",
-    "group": "q"
-   }
+   ]
   },
   {
-   "note": "Host: ...one...",
-   "in": 1565.8,
-   "out": 1566.02,
+   "note": "Host on camera (punch-in): ...one thing that you would have done differently?",
+   "in": 1566.4,
+   "out": 1567.71,
    "snap": false,
    "shots": [
     [
-     1565.8,
-     "anna_m"
-    ]
-   ],
-   "cover": {
-    "src": 1565.24,
-    "shot": "anna_m",
-    "group": "q"
-   }
-  },
-  {
-   "note": "Host: ...thing that you would have done differently?",
-   "in": 1566.4,
-   "out": 1567.71,
-   "shots": [
-    [
      1566.4,
-     "anna_m"
+     "host_t"
     ]
-   ],
-   "cover": {
-    "src": 1565.24,
-    "shot": "anna_m",
-    "group": "q"
-   }
+   ]
   },
   {
    "note": "Anna: quite personal / global brands",
