@@ -25,8 +25,8 @@ if '--old-glow' in sys.argv:                                  # previous, strong
     GLOW_OUTER, GLOW_INNER = ((240, 138, 62), 28, 2.2), ((255, 178, 122), 8, 1.6)
 
 # y positions of the base line / hero word (text baseline)
-POS_NORMAL = (1150, 1310)      # was (990, 1150): moved 160 px lower
-POS_SPLIT = (905, 1052)     # straddle the split-screen divider, above guests' heads
+POS_NORMAL = (1290, 1410)      # below chins, clear of the bottom UI zone; tight 120 px line gap
+POS_SPLIT = (932, 1052)     # on the split-screen divider, above the guests' heads
 SPLITS = [(12.625, 18.625), (49.25, 53.375)]
 
 # caption chunks: "setup words|hero word" -- consumed in order against the transcript
