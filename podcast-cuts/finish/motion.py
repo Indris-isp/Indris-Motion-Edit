@@ -1224,3 +1224,128 @@ def slide(img, k, direction, axis):
     if ln > 2:
         img = cv2.blur(img, (ln, 1) if axis == 0 else (1, ln))
     return img
+
+
+# ================================================================ G2b brand carousel (3D ring, one turn per name)
+def draw_persp(frame, arr, dst, op):
+    """Warp the whole premultiplied sprite arr onto the screen quad dst (TL, TR, BR, BL)."""
+    if op <= 0.003:
+        return
+    h, w = arr.shape[:2]
+    dst = np.asarray(dst, np.float32)
+    x0, y0 = max(int(math.floor(dst[:, 0].min())) - 1, 0), max(int(math.floor(dst[:, 1].min())) - 1, 0)
+    x1, y1 = min(int(math.ceil(dst[:, 0].max())) + 1, W), min(int(math.ceil(dst[:, 1].max())) + 1, H)
+    if x1 <= x0 or y1 <= y0:
+        return
+    src = np.float32([[0, 0], [w, 0], [w, h], [0, h]])
+    Hm = cv2.getPerspectiveTransform(src, dst - np.float32([x0, y0]))
+    out = cv2.warpPerspective(arr, Hm, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+    a = out * op
+    reg = frame[y0:y1, x0:x1]
+    reg *= 1 - a[..., 3:4]
+    reg += a[..., :3] * 255
+
+
+class BrandCarousel(Scene):
+    """Six brand-identity tiles on a rotating 3D ring. It spins in, idles, then turns one
+    step on every brand name so that brand lands at the front (sharp, big, counter 0N/06)."""
+    world = 'peach'
+    push = 0.03
+    CX, CY, R, D, TILT = 540, 760, 400, 1500.0, math.radians(11)
+
+    def __init__(self, t0, t1, fly0, names):
+        super().__init__(t0, t1)
+        self.fly0, self.names = fly0, names            # absolute times of each brand word
+        self.tiles = [brand_tile(*b) for b in BRANDS]
+        self.idx = [T(f'0{i + 1}  /  06', F('inter:SemiBold', 38), ORANGE, tracking=3, sig=(0, 4, 8, 12))
+                    for i in range(6)]
+        sh = Image.new('L', (1300, 400))
+        ImageDraw.Draw(sh).ellipse((150, 140, 1150, 260), fill=150)
+        sl = Image.new('RGBA', sh.size, WARM_SH + (0,))
+        sl.putalpha(sh.filter(ImageFilter.GaussianBlur(40)))
+        self.shadow = BS(sl, (650, 200), sig=(0,))
+        self.settle = fly0 + 1.2
+
+    def rot(self, t):
+        """Ring angle in degrees; brand i is at the front when rot == 60 i."""
+        if t < self.settle:
+            k = clamp((t - self.fly0) / (self.settle - self.fly0))
+            return -40 - 470 * (1 - out_cubic(k))
+        a = -40 + 10 * (t - self.settle)
+        for i, tw in enumerate(self.names):
+            ts = tw - 0.22
+            if t < ts:
+                return a
+            k = in_out_cubic((t - ts) / 0.55)
+            a = lerp(a, 60 * i, k)
+            if k < 1:
+                return a
+            a = 60 * i + 6 * (t - ts - 0.55)        # tiny drift after landing
+        return a
+
+    def front(self, t):
+        """Index of the brand currently at the front (or -1) and its weight."""
+        best, w = -1, 0.0
+        for i, tw in enumerate(self.names):
+            if t >= tw - 0.05:
+                best = i
+        if best >= 0:
+            w = out_cubic((t - self.names[best] + 0.05) / 0.35)
+        return best, w
+
+    def project(self, th, lx, ly, ring_s, lift):
+        th_r = math.radians(th)
+        phi = 0.72 * math.radians(((th + 180) % 360) - 180)
+        X = (self.R * math.sin(th_r) + lx * math.cos(phi)) * ring_s
+        Y = ly * ring_s
+        Z = (self.R * math.cos(th_r) - lx * math.sin(phi)) * ring_s
+        Y2 = Y * math.cos(self.TILT) + Z * math.sin(self.TILT)
+        Z2 = -Y * math.sin(self.TILT) + Z * math.cos(self.TILT)
+        s = self.D / (self.D - Z2)
+        return self.CX + X * s, self.CY + lift + Y2 * s, s
+
+    def draw(self, fr, lt, t):
+        if t < self.fly0:
+            return
+        k = clamp((t - self.fly0) / 0.9)
+        e = out_cubic(k)
+        ring_s, lift, gop = 0.7 + 0.3 * e, 320 * (1 - e), in_out(k * 1.6)
+        rot, rot1 = self.rot(t), self.rot(t + 0.5 / FPS)
+        draw(fr, self.shadow, self.CX, self.CY + 300 + lift, s=ring_s, op=gop * 0.8)
+        fi, fw = self.front(t)
+        order = []
+        for i in range(6):
+            th = rot - 60 * i
+            order.append((math.cos(math.radians(th)), i, th))
+        order.sort()
+        for z, i, th in order:
+            zn = (z + 1) / 2
+            bs = self.tiles[i]
+            hl = 1.0 if i == fi else 0.0
+            blur = (1 - zn) * 14 * (1 - 0.5 * hl * fw)
+            arr = bs.get(blur)
+            # screen-space velocity of this tile -> motion blur along its path
+            x0, y0, s0 = self.project(th, 0, 0, ring_s, lift)
+            x1, _, _ = self.project(rot1 - 60 * i, 0, 0, ring_s, lift)
+            vx = (x1 - x0) / s0
+            if abs(vx) > 2:
+                arr, p = motion_blur(arr, vx, 0)
+            else:
+                p = 0
+            h, w = arr.shape[:2]
+            ax, ay = bs.ax + p, bs.ay + p
+            quad = [self.project(th, (u - ax), (v - ay), ring_s, lift)[:2] for u, v in ((0, 0), (w, 0), (w, h), (0, h))]
+            shade = 0.72 + 0.28 * zn
+            if shade < 0.999:
+                arr = arr.copy()
+                arr[..., :3] *= shade
+            draw_persp(fr, arr, quad, gop * (0.55 + 0.45 * zn) if zn < 0.5 else gop)
+        # counter above the front tile
+        if fi >= 0:
+            for j in (fi - 1, fi):
+                if j < 0:
+                    continue
+                w_ = fw if j == fi else 1 - fw
+                if w_ > 0.01:
+                    self.idx[j].put(fr, self.CX, self.CY - 250 - 26 * ((1 - w_) if j == fi else -(1 - w_)),
+                                    op=w_, blur=8 * (1 - w_))

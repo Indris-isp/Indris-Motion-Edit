@@ -261,7 +261,7 @@ class Edit:
         self.brands = brands
         self.scenes = [
             (M.Burnout(2.84, 4.042, hit=wt('burnout')), ('dark', 1180, 1330)),
-            (M.Brands(9.06, 18.625, fly0=10.45, spots=[b - 0.15 for b in brands]), ('peach', 905, 1045)),
+            (M.BrandCarousel(9.06, 18.625, fly0=10.45, names=brands), ('peach', 905, 1045)),
             (M.Earlier(20.52, 24.54, t_left=wt('left'), t_morph=23.10), ('peach', 1080, 1215)),
             (M.Gauge(24.54, 27.10), ('dark', 1230, 1370)),
             (M.Clock(27.10, 29.042), ('dark', 1190, 1410)),
@@ -316,7 +316,7 @@ class Edit:
         plan[find(ch, "It's your")].update(hide_hero=True, bs=60)
         plan[find(ch, 'because value is')].update(hs=200, bs=64)
         plan[find(ch, 'my own')].update(hs=180, bs=66, yb=880, yh=1060)
-        plan[find(ch, 'of having worked')].update(hs=170, bs=62, yb=880, yh=1050)
+        plan[find(ch, 'of having worked')].update(hs=160, bs=60, yb=1360, yh=1510)
         wk = [k for k, c in enumerate(ch) if c['text'] == 'working,']
         for k in wk:
             plan[k].update(t1=plan[wk[-1]]['t1'], stack=[ch[j]['parts'][0]['words'][0]['s'] for j in wk])
@@ -328,7 +328,8 @@ class Edit:
             sw(2.84), (wt('burnout') + 0.0, 'drum-deep-impact', -8, 1.6),
             (4.042, 'short-wind-swoosh', -9, 1.0),
             sw(9.06), (10.62, 'quick-air-woosh', -13, 1.0), (10.9, 'sweeping-sparkle', -17, 1.2),
-            *[(b, 'pops-whoosh-light-pop', -11, 0.3) for b in brands],
+            *[(b - 0.18, 'quick-swoosh-accent', -15, 0.5) for b in brands],
+            *[(b + 0.12, 'pops-whoosh-light-pop', -12, 0.3) for b in brands],
             sw(18.625), (20.56, 'quick-swoosh', -13, 0.8), (wt('left') + 0.1, 'select-click', -12, 0.3),
             (23.12, 'quick-air-woosh', -15, 0.8),
             (24.54, 'quick-swoosh', -11, 1.0), (25.0, 'pulsating-bass-transition', -18, 2.0),
@@ -389,7 +390,10 @@ class Edit:
 
 def main():
     raw, words, fonts, assets, out = sys.argv[1:6]
-    stills = None
+    stills, rng = None, None
+    if '--range' in sys.argv:
+        k = sys.argv.index('--range')
+        rng = (float(sys.argv[k + 1]), float(sys.argv[k + 2]))
     if '--stills' in sys.argv:
         stills = sorted({int(round(float(v) * FPS)) for v in sys.argv[sys.argv.index('--stills') + 1].split(',')})
     ed = Edit(words, fonts, assets)
@@ -404,7 +408,7 @@ def main():
         mix_audio(raw, assets, ed.sfx, wav, dur, ed.FADE)
         enc = subprocess.Popen(
             ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
-             '-i', '-', '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16',
+             '-i', '-', *(['-ss', f'{math.ceil(rng[0] * FPS - 1e-9) / FPS:.4f}'] if rng else []), '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16',
              '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out],
             stdin=subprocess.PIPE)
     else:
@@ -416,6 +420,11 @@ def main():
         buf = dec.stdout.read(W * H * 3)
         if len(buf) < W * H * 3:
             break
+        if rng and not (rng[0] * FPS <= n < rng[1] * FPS):
+            n += 1
+            if n >= rng[1] * FPS:
+                break
+            continue
         if stills is not None and n not in stills:
             n += 1
             if n > stills[-1]:
