@@ -1103,19 +1103,21 @@ class Phone(Scene):
         disc = out_cubic((lt - self.cd) / 0.3)
         ox, oy = self.ox, self.oy + yoff
         self.time.put(fr, ox + 70, oy + 72, 'l')
-        ic = Layer((ox + 330, oy + 30, ox + 470, oy + 90))
+        # status bar: signal | wifi | battery, laid out with clear gaps (no overlap)
+        ic = Layer((ox + 326, oy + 46, ox + 466, oy + 92))
         sc = mix(INK2, (190, 176, 168), disc)
-        for q in range(3):
-            r = 8 + 9 * q
-            ic.lines([[(ox + 390 + r * math.cos(a), oy + 76 - r * math.sin(a))
-                       for a in np.linspace(math.radians(45), math.radians(135), 12)]], sc, 4)
-        for q in range(4):
-            hh = 8 + 5 * q
-            ic.rrect((ox + 346 + 9 * q, oy + 78 - hh, ox + 352 + 9 * q, oy + 78), 2, sc)
-        ic.rrect((ox + 420, oy + 60, ox + 460, oy + 80), 5, sc, th=2)
-        ic.rrect((ox + 424, oy + 64, ox + 450, oy + 76), 2, sc)
+        for q in range(4):                                     # signal bars  x 336..365
+            hh = 7 + 5 * q
+            ic.rrect((ox + 336 + 8 * q, oy + 79 - hh, ox + 341 + 8 * q, oy + 79), 1.5, sc)
+        for r in (7, 13, 19):                                  # wifi         x 381..407
+            ic.lines([[(ox + 394 + r * math.cos(a), oy + 79 - r * math.sin(a))
+                       for a in np.linspace(math.radians(48), math.radians(132), 12)]], sc, 3)
+        ic.circle((ox + 394, oy + 78), 2.5, sc)
+        ic.rrect((ox + 418, oy + 61, ox + 452, oy + 79), 5, sc, th=2)   # battery x 418..456
+        ic.rrect((ox + 421, oy + 64, ox + 444, oy + 76), 2, sc)
+        ic.rrect((ox + 453, oy + 66, ox + 456, oy + 74), 1, sc)
         if disc > 0:
-            ic.lines([[(ox + 338, oy + 86), (ox + 338 + 70 * disc, oy + 86 - 46 * disc)]], RED, 4)
+            ic.lines([[(ox + 330, oy + 86), (ox + 330 + 84 * disc, oy + 86 - 32 * disc)]], RED, 4)
         ic.comp(fr)
         py = oy + 160
         D = Layer((ox + 30, py - 48, ox + 470, py + 48))
@@ -1439,3 +1441,339 @@ class BrandCarousel(Scene):
                 if w_ > 0.01:
                     self.idx[j].put(fr, self.CX, self.CY - 340 - 26 * ((1 - w_) if j == fi else -(1 - w_)),
                                     op=w_, blur=8 * (1 - w_))
+
+
+# ================================================================ v3.1 redesigns (bigger, bolder, numbers that move)
+def heart_pts(cx, cy, r, n=120):
+    return [(cx + r * 16 * math.sin(a) ** 3, cy - r * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a)
+                                                      - math.cos(4 * a))) for a in np.linspace(0, 2 * math.pi, n)]
+
+
+def disc_card(r, shadow=0.30):
+    """White disc with a thin peach border and a warm soft shadow (ref 2 card language)."""
+    S, pad = 2, 70
+    n = (2 * r + 2 * pad) * S
+    img = Image.new('RGBA', (n, n), (0, 0, 0, 0))
+    m = Image.new('L', (n, n))
+    ImageDraw.Draw(m).ellipse((pad * S + 10 * S, pad * S + 16 * S, (pad + 2 * r) * S - 10 * S, (pad + 2 * r) * S + 16 * S),
+                              fill=int(255 * shadow))
+    sl = Image.new('RGBA', (n, n), WARM_SH + (0,))
+    sl.putalpha(m.filter(ImageFilter.GaussianBlur(26 * S)))
+    img.alpha_composite(sl)
+    ImageDraw.Draw(img).ellipse((pad * S, pad * S, (pad + 2 * r) * S, (pad + 2 * r) * S), fill=(255, 255, 255, 255),
+                                outline=BORDER + (255,), width=2 * S)
+    img = img.resize((n // S, n // S), Image.LANCZOS)
+    return BS(img, (pad + r, pad + r), sig=(0, 8, 16))
+
+
+class Rolling:
+    """Number that rolls: cached sprites per value, vertical motion blur from its speed."""
+
+    def __init__(self, fnt, col, fmt='{}', tracking=0, glow=None):
+        self.fnt, self.col, self.fmt, self.tr, self.glow, self.c = fnt, col, fmt, tracking, glow, {}
+
+    def put(self, fr, v, v_next, x, y, op=1.0, blur=0.0, col=None):
+        n = int(round(v))
+        key = (n, col)
+        if key not in self.c:
+            self.c[key] = T(self.fmt.format(n), self.fnt, col or self.col, tracking=self.tr, glow=self.glow,
+                            sig=(0, 4, 8, 14))
+        sp = (v_next - v)
+        self.c[key].put(fr, x, y, op=op, blur=blur, mb=(0, max(min(sp * 60, 90), -90)))
+
+
+# ---------------------------------------------------------------- G3: career rewind -> beating heart
+class Career(Scene):
+    world = 'peach'
+    Y0, Y1, YL = 2001, 2019, 2012
+    X0, X1, TY = 120, 960, 1040
+
+    def __init__(self, t0, t1, t_left, t_much, t_morph):
+        super().__init__(t0, t1)
+        self.tl, self.tm, self.tmo = t_left, t_much, t_morph
+        self.lab = T('C A R E E R', F('inter:SemiBold', 34), GREY, sig=(0, 6, 12))
+        self.num = Rolling(F('inter:ExtraBold', 250), INK2)
+        self.ticks = {y: T(f"'{y % 100:02d}", F('inter:SemiBold', 30), GREY, sig=(0,)) for y in (2001, 2005, 2010, 2015, 2019)}
+        self.burn = T('BURNOUT', F('inter:Bold', 30), (255, 255, 255), tracking=3, sig=(0, 6))
+        self.leave = T("I'd leave here", F('dmsi', 44), (255, 255, 255), sig=(0, 6))
+        self.hlab = T('H E A L T H', F('inter:SemiBold', 34), GREY, sig=(0, 6, 12))
+        self.bpm = Rolling(F('inter:ExtraBold', 92), INK2, fmt='{} bpm')
+
+    def xof(self, y):
+        return self.X0 + (self.X1 - self.X0) * (y - self.Y0) / (self.Y1 - self.Y0)
+
+    def year(self, t):
+        y = lerp(self.Y0, self.Y1, in_out_cubic((t - self.t0 - 0.15) / 1.05))
+        k = in_out_cubic((t - self.tl + 0.05) / 0.8)
+        return lerp(y, self.YL, k), k
+
+    def draw(self, fr, lt, t):
+        m = in_out_cubic((t - self.tmo) / 0.5)
+        if m < 1:
+            self.draw_career(fr, lt, t, 1 - m, m)
+        if m > 0:
+            self.draw_heart(fr, t - self.tmo, m)
+
+    def draw_career(self, fr, lt, t, op, m):
+        op0, b0, dy0, _ = blur_in(lt, 0.5, 16, 30)
+        op *= op0
+        b = b0 + 14 * m
+        y, rk = self.year(t)
+        y1, _ = self.year(t + 1 / FPS)
+        self.lab.put(fr, 540, 600 + dy0, op=op, blur=b)
+        hot = clamp((y - 2015) / 4) * (1 - rk)
+        col = mix(INK2, RED, hot) if rk < 0.5 else ORANGE
+        self.num.put(fr, y, y1, 540, 860 + dy0, op=op, blur=b, col=col)
+        ty = self.TY + dy0
+        L = Layer((self.X0 - 40, ty - 60, self.X1 + 40, ty + 60))
+        L.lines([[(self.X0, ty), (self.X1, ty)]], (238, 220, 208), 14)
+        for yy in range(self.Y0, self.Y1 + 1):
+            x = self.xof(yy)
+            L.lines([[(x, ty - 22), (x, ty - 12)]], (214, 192, 180), 3)
+        xr = self.xof(max(y, self.Y0))
+        if rk > 0.02:                       # the years she should have skipped: red, dashed
+            xe = self.xof(self.Y1)
+            for xx in np.arange(xr + 18, xe, 30):
+                L.lines([[(xx, ty), (min(xx + 14, xe), ty)]], mix((238, 220, 208), RED, rk), 10)
+        L.lines([[(self.X0, ty), (xr, ty)]], ORANGE, 14)
+        L.comp(fr, op)
+        K = Layer((xr - 50, ty - 50, xr + 50, ty + 50))
+        K.circle((xr, ty), 24, ORANGE)
+        K.circle((xr, ty), 11, (255, 255, 255))
+        K.comp(fr, op, glow=((255, 140, 70), 22, 0.7))
+        for yy, sp in self.ticks.items():
+            sp.put(fr, self.xof(yy), ty + 62, op=op * 0.9)
+        # BURNOUT tag at the end of the forward run, LEAVE pill after the rewind
+        pk = out_back((t - (self.t0 + 1.15)) / 0.35, 1.8)
+        bop = 1 - 0.45 * rk
+        if pk > 0.01:
+            xe = self.xof(self.Y1)
+            bw = self.burn.w / 2 + 26
+            P_ = Layer((xe - bw - 30, ty - 140, xe + bw + 30, ty - 40))
+            P_.rrect((xe - bw * pk, ty - 122, xe + bw * pk, ty - 66), 28, RED)
+            P_.lines([[(xe, ty - 66), (xe, ty - 34)]], RED, 3)
+            P_.comp(fr, op * bop)
+            self.burn.put(fr, xe, ty - 83, op=op * bop * clamp(pk), s=clamp(pk))
+        lk = out_back((t - self.tl - 0.6) / 0.4, 1.8)
+        if lk > 0.01:
+            w = self.leave.w + 56
+            P_ = Layer((xr - w / 2 - 20, ty - 150, xr + w / 2 + 20, ty - 30))
+            P_.rrect((xr - w / 2 * lk, ty - 132, xr + w / 2 * lk, ty - 66), 33, ORANGE)
+            P_.lines([[(xr, ty - 66), (xr, ty - 26)]], ORANGE, 3)
+            P_.comp(fr, op)
+            self.leave.put(fr, xr, ty - 85, op=op * clamp(lk), s=clamp(lk))
+
+    def draw_heart(self, fr, lt, m):
+        e = out_back(lt / 0.55, 1.5)
+        beat = 1 + 0.07 * max(0.0, math.sin(lt * 7.4 - 0.6)) ** 10
+        s = (0.6 + 0.4 * clamp(e)) * beat
+        cx, cy = 540, 720
+        self.hlab.put(fr, 540, 500, op=m, blur=10 * (1 - m))
+        L = Layer((cx - 260, cy - 250, cx + 260, cy + 240))
+        L.fill(heart_pts(cx, cy, 12.5 * s), ORANGE)
+        L.fill(heart_pts(cx - 10 * s, cy - 14 * s, 10.2 * s), (246, 118, 52))
+        L.comp(fr, m, glow=((255, 120, 50), 34, 0.55))
+        v = 72 * out_cubic(lt / 0.9)
+        self.bpm.put(fr, v, 72 * out_cubic((lt + 1 / FPS) / 0.9), 540, 1075, op=m, blur=10 * (1 - m))
+        # ECG across the full width, drawing on with a glowing head
+        x0, x1, y = 60, 1020, 1170
+        pts = []
+        for xx in np.linspace(0, 1, 300):
+            ph = (xx * 3.2) % 1
+            v = 0
+            if 0.40 < ph < 0.46:
+                v = -12 * math.sin((ph - 0.40) / 0.06 * math.pi)
+            elif 0.50 < ph < 0.54:
+                v = 60 * (ph - 0.50) / 0.04
+            elif 0.54 < ph < 0.59:
+                v = 60 - 104 * (ph - 0.54) / 0.05
+            elif 0.59 < ph < 0.62:
+                v = -44 + 44 * (ph - 0.59) / 0.03
+            pts.append((x0 + (x1 - x0) * xx, y - v))
+        n = int(len(pts) * out_cubic(lt / 1.2))
+        if n > 1:
+            E = Layer((x0 - 14, y - 80, x1 + 14, y + 70))
+            E.lines([pts[:n]], ORANGE, 6)
+            E.circle(pts[n - 1], 9, ORANGE)
+            E.comp(fr, m, glow=((255, 130, 60), 14, 0.6))
+
+
+# ---------------------------------------------------------------- G6: performance ring 98% + stars
+class Performance(Scene):
+    world = 'peach'
+    push = 0.05
+
+    def __init__(self, t0, t1):
+        super().__init__(t0, t1)
+        self.disc = disc_card(330)
+        self.lab = T('P E R F O R M A N C E', F('inter:SemiBold', 28), GREY, sig=(0, 6))
+        self.num = Rolling(F('inter:ExtraBold', 140), INK2, fmt='{}%')
+        rng = np.random.default_rng(9)
+        self.parts = [(rng.uniform(0, 2 * math.pi), rng.uniform(260, 560), rng.uniform(4, 9),
+                       rng.choice([0, 1])) for _ in range(40)]
+
+    def draw(self, fr, lt, t):
+        cx, cy, R = 540, 760, 262
+        k = lt / 0.55
+        e = out_quint(k)
+        dy = 120 * (1 - e)
+        draw(fr, self.disc, cx, cy + dy, op=in_out(k * 1.6), blur=12 * (1 - e), s=0.9 + 0.1 * e)
+        if k < 0.3:
+            return
+        op = in_out((lt - 0.15) / 0.3)
+        p = 0.98 * out_cubic((lt - 0.25) / 1.0)
+        L = Layer((cx - R - 40, cy + dy - R - 40, cx + R + 40, cy + dy + R + 40))
+        L.lines([[(cx + R * math.sin(a), cy + dy - R * math.cos(a)) for a in np.linspace(0, 2 * math.pi, 180)]],
+                (250, 230, 218), 30)
+        if p > 0.005:
+            arc = [(cx + R * math.sin(a), cy + dy - R * math.cos(a)) for a in np.linspace(0, 2 * math.pi * p, 160)]
+            L.lines([arc], ORANGE, 30)
+            L.circle(arc[0], 15, ORANGE)
+            L.circle(arc[-1], 15, ORANGE)
+        L.comp(fr, op, glow=((255, 140, 70), 20, 0.35))
+        self.lab.put(fr, cx, cy + dy - 90, op=op)
+        self.num.put(fr, p * 100, 98 * out_cubic((lt + 1 / FPS - 0.25) / 1.0), cx, cy + dy + 62, op=op)
+        S_ = Layer((40, 1020, 1040, 1220))
+        for i in range(5):
+            pk = out_back((lt - 0.45 - 0.11 * i) / 0.32, 2.4)
+            if pk > 0:
+                S_.fill(star_pts(300 + 120 * i, 1115, 52 * pk), ORANGE)
+        S_.comp(fr, glow=((255, 150, 80), 16, 0.4))
+        bk = (lt - 1.15) / 0.6                                   # sparkle burst when the ring completes
+        if 0 < bk < 1:
+            B = Layer((0, 300, W, 1250))
+            for a, d, r, c in self.parts:
+                rr = R + (d - R) * out_cubic(bk)
+                B.circle((cx + rr * math.cos(a), cy + rr * math.sin(a)), r * (1 - bk),
+                         ORANGE if c else (255, 200, 150))
+            B.comp(fr, 1 - bk ** 2)
+
+
+# ---------------------------------------------------------------- G7: holiday: plane + days-off counter
+PLANE = dict(
+    body=[(70, 0), (52, -9), (-46, -9), (-66, -4), (-66, 4), (-46, 9), (52, 9)],
+    wing=[(14, -6), (-22, -66), (-40, -66), (-18, -6)],
+    tail=[(-48, -6), (-62, -32), (-72, -32), (-62, -4)])
+
+
+class Holiday(Scene):
+    world = 'peach'
+
+    def __init__(self, t0, t1, cue_break, cue_longer, cue_holiday):
+        super().__init__(t0, t1)
+        self.cb, self.cl, self.ch = cue_break, cue_longer, cue_holiday
+        img, anc = card_img(860, 640, 40)
+        self.card = BS(img, anc, sig=(0, 6, 12, 20))
+        self.lab = T('D A Y S   O F F', F('inter:SemiBold', 32), GREY, sig=(0,))
+        self.num = Rolling(F('inter:ExtraBold', 270), ORANGE)
+        self.pill = T('Out of office', F('dmsi', 52), (255, 255, 255), sig=(0,))
+
+    def days(self, t):
+        return 5 * out_cubic((t - self.cb) / 0.6) + 9 * out_cubic((t - self.cl) / 0.6)
+
+    def path(self, u):
+        p0, p1, p2 = np.array([-120, 470]), np.array([540, 230]), np.array([1200, 400])
+        pos = (1 - u) ** 2 * p0 + 2 * (1 - u) * u * p1 + u * u * p2
+        d = 2 * (1 - u) * (p1 - p0) + 2 * u * (p2 - p1)
+        return pos, math.atan2(d[1], d[0])
+
+    def draw(self, fr, lt, t):
+        # plane along a dashed arc (motion keeps going the whole scene)
+        u = 0.08 + 0.92 * in_out((t - self.t0 - 0.1) / 2.5)
+        Dd = Layer((0, 180, W, 520))
+        for a in np.arange(0.0, u - 0.04, 0.025):
+            p, _ = self.path(a)
+            q, _ = self.path(a + 0.012)
+            Dd.lines([[tuple(p), tuple(q)]], (232, 170, 136), 4)
+        Dd.comp(fr, 0.9)
+        pos, ang = self.path(u)
+        ca, sa = math.cos(ang), math.sin(ang)
+        tr = lambda pts, sy=1: [(pos[0] + x * ca - y * sy * sa, pos[1] + x * sa + y * sy * ca) for x, y in pts]
+        Pl = Layer((pos[0] - 110, pos[1] - 110, pos[0] + 110, pos[1] + 110))
+        for sy in (1, -1):
+            Pl.fill(tr(PLANE['wing'], sy), ORANGE_D)
+            Pl.fill(tr(PLANE['tail'], sy), ORANGE_D)
+        Pl.fill(tr(PLANE['body']), ORANGE)
+        Pl.comp(fr)
+        # the card with the counter and a two-week grid
+        k = lt / 0.6
+        e = out_quint(k)
+        dy = 150 * (1 - e)
+        cy = 870 + dy
+        draw(fr, self.card, 540, cy, op=in_out(k * 1.6), blur=14 * (1 - e))
+        if k < 0.3:
+            return
+        op = in_out((lt - 0.18) / 0.3)
+        self.lab.put(fr, 540, cy - 230, op=op)
+        d, d1 = self.days(t), self.days(t + 1 / FPS)
+        self.num.put(fr, d, d1, 540, cy + 60, op=op)
+        G = Layer((100, cy + 90, 980, cy + 300))
+        for i in range(14):
+            x, y = 540 + (i % 7 - 3) * 104, cy + 140 + (i // 7) * 96
+            G.circle((x, y), 30, (246, 226, 214), th=3)
+            f = clamp(d - i)
+            if f > 0:
+                G.circle((x, y), 30 * out_back(f, 2.0), ORANGE)
+        G.comp(fr, op)
+        pk = out_back((t - self.ch) / 0.42, 1.6)
+        if pk > 0.01:
+            w = self.pill.w + 140
+            py = cy + 320
+            P_ = Layer((540 - w / 2 - 20, py - 60, 540 + w / 2 + 20, py + 60))
+            P_.rrect((540 - w / 2 * pk, py - 46 * pk, 540 + w / 2 * pk, py + 46 * pk), 46, ORANGE)
+            sx = 540 - w / 2 * pk + 52 * pk
+            P_.circle((sx, py), 13 * pk, (255, 255, 255))
+            for a in np.linspace(0, 2 * math.pi, 9)[:-1]:
+                P_.lines([[(sx + 19 * pk * math.cos(a), py + 19 * pk * math.sin(a)),
+                           (sx + 27 * pk * math.cos(a), py + 27 * pk * math.sin(a))]], (255, 255, 255), 3)
+            P_.comp(fr, glow=((255, 140, 70), 18, 0.4))
+            self.pill.put(fr, 540 + 26 * pk, py + 17, op=clamp(pk), s=clamp(pk))
+
+
+# ---------------------------------------------------------------- G9: well-being checklist (big cards)
+class WellBeingList(Scene):
+    world = 'peach'
+    LAB = [('Health', icon_heart), ('Mental well-being', icon_mind), ('Physical well-being', icon_dumbbell)]
+    YS = (720, 980, 1240)
+
+    def __init__(self, t0, t1, cues):
+        super().__init__(t0, t1)
+        self.cues = cues
+        self.cards = []
+        for lab, ic in self.LAB:
+            def fn(d, img, ox, oy, S, lab=lab, ic=ic):
+                cy = oy + 110 * S
+                d.ellipse((ox + 40 * S, cy - 66 * S, ox + 172 * S, cy + 66 * S), fill=ORANGE + (255,))
+                ic(d, ox + 106 * S, cy + (4 * S if ic is icon_heart else 0), 34 * S, S, (255, 255, 255))
+                fit_text(d, (ox + 470 * S, cy - 4 * S), lab, lambda z: F('dms', z), 64 * S, INK2, 540 * S)
+            img, anc = card_img(900, 220, 40, fn=fn)
+            self.cards.append(BS(img, anc, sig=(0, 6, 12, 18)))
+
+    def draw(self, fr, lt, t):
+        pull = in_out_cubic((t - (self.cues[-1] + 0.6)) / 0.6)
+        for i, c in enumerate(self.cards):
+            k = (t - self.cues[i] + 0.15) / 0.5
+            if k <= 0:
+                continue
+            e = out_quint(k)
+            y = 980 + (self.YS[i] - 980) * (1 - 0.06 * pull)
+            x = 540 + 700 * (1 - e)
+            s = (1.06 - 0.06 * e) * (1 - 0.05 * pull)
+            vel = (-700 * 5 * (1 - clamp(k)) ** 4 / FPS, 0)
+            draw(fr, c, x, y, s=s, op=in_out(k * 2), blur=10 * (1 - e), mb=vel)
+            nxt = self.cues[i + 1] if i + 1 < len(self.cues) else 1e9
+            act = clamp(k * 2) * (1 - in_out((t - nxt + 0.15) / 0.3))
+            if act > 0.01:                                   # active card: orange outline
+                Lo = Layer((x - 470 * s, y - 130 * s, x + 470 * s, y + 130 * s))
+                Lo.rrect((x - 450 * s, y - 110 * s, x + 450 * s, y + 110 * s), 40 * s, ORANGE, th=4)
+                Lo.comp(fr, act)
+            ck = out_back((t - self.cues[i] - 0.3) / 0.35, 2.0)
+            cx_ = x + 360 * s
+            C = Layer((cx_ - 50, y - 50, cx_ + 50, y + 50))
+            C.circle((cx_, y), 34 * s, (238, 220, 208), th=4)
+            if ck > 0:
+                C.circle((cx_, y), 34 * s * ck, ORANGE)
+                if ck > 0.5:
+                    C.lines([[(cx_ - 14 * s, y + 1), (cx_ - 4 * s, y + 12 * s), (cx_ + 16 * s, y - 12 * s)]],
+                            (255, 255, 255), 6)
+            C.comp(fr, clamp(k * 2))

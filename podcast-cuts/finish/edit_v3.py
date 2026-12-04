@@ -262,13 +262,13 @@ class Edit:
         self.scenes = [
             (M.Burnout(2.84, 4.042, hit=wt('burnout')), ('dark', 1180, 1330)),
             (M.BrandCarousel(9.06, 18.625, fly0=10.45, names=brands), ('peach', 905, 1045)),
-            (M.Earlier(20.52, 24.54, t_left=wt('left'), t_morph=23.10), ('peach', 1080, 1215)),
+            (M.Career(20.52, 24.54, wt('left'), wt('much'), 23.10), ('peach', 1330, 1470)),
             (M.Gauge(24.54, 27.10), ('dark', 1230, 1370)),
             (M.Clock(27.10, 29.042), ('dark', 1190, 1410)),
-            (M.GreatJob(32.42, 34.18), ('peach', 1090, 1225)),
-            (M.Calendar(39.92, 42.583, wt('break', 39), wt('longer'), wt('holiday')), ('peach', 1235, 1365)),
+            (M.Performance(32.42, 34.18), ('peach', 1330, 1470)),
+            (M.Holiday(39.92, 42.583, wt('break', 39), wt('longer'), wt('holiday')), ('peach', 1400, 1530)),
             (M.SelfWorth(42.583, 45.44, hero_t=wt('self-worth')), ('peach', 870, 1040)),
-            (M.WellBeing(45.44, 49.25, [wt('health', 45), wt('mental'), wt('physical')]), ('peach', 560, 0)),
+            (M.WellBeingList(45.44, 49.25, [wt('health', 45), wt('mental'), wt('physical')]), ('peach', 520, 0)),
             (M.Corporate(51.38, 53.375, dict(who=wt('who'), corporate=wt('corporate'), pressure=wt('pressure', 51),
                                              high=wt('high'))), None),
             (M.Phone(53.375, 56.90, wt('stop', 53), wt('off', 54), wt('disconnect')), ('peach', 1290, 1420)),
@@ -313,7 +313,7 @@ class Edit:
         for b in ('like KitKat', 'like Rothmans', 'Dunhill', 'Vogue', 'Heineken', 'Nespresso',
                   'mental well-being', 'physical well-being'):
             hide(b)
-        plan[find(ch, "It's your")].update(hide_hero=True, bs=60)
+        plan[find(ch, "It's your")].update(hide_hero=True, bs=70)
         plan[find(ch, 'because value is')].update(hs=200, bs=64)
         plan[find(ch, 'my own')].update(hs=180, bs=66, yb=880, yh=1060)
         plan[find(ch, 'of having worked')].update(hs=160, bs=60, yb=1360, yh=1510)
@@ -330,16 +330,17 @@ class Edit:
             sw(9.06), (10.62, 'quick-air-woosh', -13, 1.0), (10.9, 'sweeping-sparkle', -17, 1.2),
             *[(b - 0.18, 'quick-swoosh-accent', -15, 0.5) for b in brands],
             *[(b + 0.12, 'pops-whoosh-light-pop', -12, 0.3) for b in brands],
-            sw(18.625), (20.56, 'quick-swoosh', -13, 0.8), (wt('left') + 0.1, 'select-click', -12, 0.3),
+            sw(18.625), (20.56, 'quick-swoosh', -13, 0.8), (wt('left'), 'quick-swoosh', -13, 0.8), (wt('left') + 0.65, 'pops-whoosh-light-pop', -12, 0.3),
             (23.12, 'quick-air-woosh', -15, 0.8),
             (24.54, 'quick-swoosh', -11, 1.0), (25.0, 'pulsating-bass-transition', -18, 2.0),
             sw(27.10), *[sw(ts, -13) for ts in (27.16, 27.72, 28.20)],
-            sw(29.042), sw(32.42), (32.85, 'sweeping-sparkle', -15, 1.2), sw(34.18),
+            sw(29.042), sw(32.42), (33.6, 'sweeping-sparkle', -15, 1.2), *[(32.42 + 0.55 + 0.11 * i, 'hard-pop-click', -17, 0.2) for i in range(5)], sw(34.18),
             (38.84, 'short-bass-hit', -14, 1.0),
-            sw(39.92), (42.04, 'pops-whoosh-light-pop', -11, 0.3),
+            sw(39.92), (40.3, 'quick-air-woosh', -17, 1.0), (42.04, 'pops-whoosh-light-pop', -11, 0.3),
             (42.583, 'quick-air-woosh', -11, 0.8), (wt('self-worth') + 0.1, 'sparkle-transition', -17, 1.2),
             (45.44, 'quick-air-woosh', -11, 0.8),
-            *[(t, 'click-box-check', -7, 0.3) for t in (wt('health', 45), wt('mental'), wt('physical'))],
+            *[(t + 0.35, 'click-box-check', -7, 0.3) for t in (wt('health', 45), wt('mental'), wt('physical'))],
+            *[(t - 0.1, 'quick-swoosh-accent', -16, 0.5) for t in (wt('health', 45), wt('mental'), wt('physical'))],
             (49.25, 'quick-swoosh', -11, 1.0),
             (wt('corporate') - 0.05, 'quick-swoosh', -11, 0.8), (wt('high') + 0.05, 'short-bass-hit', -12, 1.0),
             sw(53.375), *[(53.375 + 0.35 + 0.16 * i + 0.1, 'message-pop', -8, 0.4) for i in range(4)],
