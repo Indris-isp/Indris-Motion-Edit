@@ -1,6 +1,6 @@
 # TEDx KK – raw cuts 07–14
 
-Raw cuts (9:16, 1080x1920, 50fps) from "Nobody Finds Passion. Passion Finds You" (TEDxKPRCAS).
+v2 raw cuts (9:16, 1080x1920, 50fps) from "Nobody Finds Passion. Passion Finds You" (TEDxKPRCAS).
 These avoid everything already used in cuts 01–06. Edits: pauses jump-cut out, speaker-tracked
 vertical crop, punch-in zoom alternating on every jump cut. No captions, music, grading or effects.
 
@@ -16,3 +16,9 @@ vertical crop, punch-in zoom alternating on every jump cut. No captions, music, 
 | 14_passion_gave_me_identity | 0:33 | 14:40–15:17 | "National-level tennis player… I lost my identity" |
 
 `clips.json` holds the exact raw spans; `render.py` rebuilds the cuts from them.
+
+## v2 changes
+- Speaker locked to frame center (pose tracking every frame, smoothed per camera shot) to remove shake.
+- Cuts land only in real silences found in the audio waveform, so no words are cut off.
+- Edits requested: 07 removed "Okay"/"Great"; 09 silences tightened, ends at "…purpose of your life" (0:45);
+  11 starts at "My passion"; 12 ends at "…how much it loves me" (0:28).
