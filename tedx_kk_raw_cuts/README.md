@@ -22,3 +22,7 @@ vertical crop, punch-in zoom alternating on every jump cut. No captions, music, 
 - Cuts land only in real silences found in the audio waveform, so no words are cut off.
 - Edits requested: 07 removed "Okay"/"Great"; 09 silences tightened, ends at "…purpose of your life" (0:45);
   11 starts at "My passion"; 12 ends at "…how much it loves me" (0:28).
+
+## v3 changes
+- Zoom punch-ins removed. One fixed framing per source camera shot (zoom only where needed to keep her
+  centered in a wide shot), steady vertical position; framing changes only at the original camera cuts.

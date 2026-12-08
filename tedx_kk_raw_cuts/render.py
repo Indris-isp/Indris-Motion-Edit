@@ -105,6 +105,15 @@ def render(name,cfg):
     enc=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{OW}x{OH}","-r",str(FPS),"-i","-",
         "-c:v","libx264","-preset","medium","-crf","17","-pix_fmt","yuv420p",f"{name}_v.mp4"],stdin=subprocess.PIPE)
     alist=[]
+    used={}
+    for st,en in segs:
+        for t in np.arange(st,en,0.04):
+            k=int(np.clip((t-a)*TF,0,len(R)-1)); used.setdefault(R[k,3],[]).append(k)
+    SHOTCW={}; SHOTY={}
+    for sid,ks in used.items():
+        xs=R[ks,0]; room=2*min(xs.min(),1920-xs.max())
+        cw=max(min(1080*9/16,room),340.0); SHOTCW[sid]=cw; ch=cw*16/9
+        SHOTY[sid]=float(np.clip(np.median(R[ks,1]-0.10*R[ks,2])-0.06*ch,0,1080-ch))
     for i,(st,en) in enumerate(segs):
         zoom=1.0 if i%2==0 else 1.28
         nf=int(round((en-st)*FPS))
@@ -113,18 +122,14 @@ def render(name,cfg):
             t=st+f/FPS; q=(t-a)*TF; k=int(np.clip(np.floor(q),0,len(R)-1)); k2=min(k+1,len(R)-1)
             fr=q-k if R[k,3]==R[k2,3] else 0
             CX[f]=R[k,0]*(1-fr)+R[k2,0]*fr; NY[f]=R[k,1]*(1-fr)+R[k2,1]*fr; HH[f]=R[k,2]; SH[f]=R[k,3]
-        CW=np.zeros(nf)
-        for sid in np.unique(SH):
-            m=SH==sid; cw=1080/zoom*9/16
-            room=2*min(CX[m].min(),1920-CX[m].max())
-            CW[m]=max(min(cw,room),340.0)
+        CW=np.array([SHOTCW.get(sh,1080*9/16) for sh in SH])
         dec=subprocess.Popen(["ffmpeg","-v","error","-ss",f"{st:.3f}","-i",RAW,"-frames:v",str(nf),"-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
         for f in range(nf):
             buf=dec.stdout.read(1920*1080*3)
             if len(buf)<1920*1080*3: buf=last
             last=buf
             cw=CW[f]; ch=cw*16/9
-            x0=float(np.clip(CX[f]-cw/2,0,1920-cw)); y0=float(np.clip(NY[f]-0.10*HH[f]-0.06*ch,0,1080-ch)) if ch<1079 else 0.0
+            x0=float(np.clip(CX[f]-cw/2,0,1920-cw)); y0=SHOTY.get(SH[f],0.0) if ch<1079 else 0.0
             img=np.frombuffer(buf,np.uint8).reshape(1080,1920,3)
             M=np.float32([[OW/cw,0,-x0*OW/cw],[0,OH/ch,-y0*OH/ch]])
             enc.stdin.write(cv2.warpAffine(img,M,(OW,OH),flags=cv2.INTER_LANCZOS4).tobytes())
@@ -133,7 +138,7 @@ def render(name,cfg):
     fc=";".join(f"[0:a]atrim={s:.4f}:{s+d:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={d-0.01:.4f}:d=0.01[a{i}]" for i,(s,d) in enumerate(alist))
     fc+=";"+"".join(f"[a{i}]" for i in range(len(alist)))+f"concat=n={len(alist)}:v=0:a=1[a]"
     subprocess.run(["ffmpeg","-v","error","-y","-i",RAW,"-filter_complex",fc,"-map","[a]","-c:a","aac","-b:a","192k",f"{name}_a.m4a"],check=True)
-    subprocess.run(["ffmpeg","-v","error","-y","-i",f"{name}_v.mp4","-i",f"{name}_a.m4a","-c","copy","-shortest","-movflags","+faststart",f"out2/{name}.mp4"],check=True)
+    subprocess.run(["ffmpeg","-v","error","-y","-i",f"{name}_v.mp4","-i",f"{name}_a.m4a","-c","copy","-shortest","-movflags","+faststart",f"out3/{name}.mp4"],check=True)
     print(name,len(segs),"segs",round(sum(d for _,d in alist),2),"s",flush=True)
 
 for name in sys.argv[1:]: render(name,CL[name])
