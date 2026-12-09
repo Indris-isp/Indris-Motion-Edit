@@ -42,6 +42,7 @@ def font(k,s):
     return _f[k,s]
 def wid(k,s,t): return font(k,s).getlength(t)
 WH=[250,246,238]; RED=[226,18,27]
+LAG=0.02   # captions appear on the word (never before it is spoken); user asked for this
 def clean(w): return re.sub(r"[.,?!]+$","",w)
 def disp(w,cap=False):
     t=clean(w)
@@ -102,8 +103,8 @@ def A1(ph,te,c):
         t,n=bigtext(ph,k); skip={k+j for j in range(n)}
         size=min(540,540*1505/wid("A",540,t)); wn=wid("A",size,t)
         trk=max(0,(1380-wn)/max(len(t)-1,1)) if len(t)>1 else 0
-        out.append({"text":t,"t_in":ph[k]["s"],"t_out":te,"x":fo["cx"],"y":727,"font":"A","size":size,"color":RED,"anchor":"c","fade":0.06,"opacity":0.9,"behind":1,"shadow":None,"trk":trk})
-        kin=ph[k]["s"]; rows_pre=[566]; rows_post=[150]
+        out.append({"text":t,"t_in":ph[k]["s"]+LAG,"t_out":te,"x":fo["cx"],"y":727,"font":"A","size":size,"color":RED,"anchor":"c","fade":0.06,"opacity":0.9,"behind":1,"shadow":None,"trk":trk})
+        kin=ph[k]["s"]+LAG; rows_pre=[566]; rows_post=[150]
     else: rows_pre=[566,150,360]; rows_post=[]
     pend=[]; slot=0; post=False
     for i,w in enumerate(ph):
@@ -113,12 +114,12 @@ def A1(ph,te,c):
             pend=[]; slot=0; post=True
         rows=rows_post if post else rows_pre
         if slot>=2*len(rows):
-            nxt=max(w["s"]-0.06,ph[0]["s"])-0.02
+            nxt=w["s"]-0.02
             for it in pend: it["t_out"]=nxt
             pend=[]; slot=0
         r=rows[slot//2]; left=slot%2==0; slot+=1
         t=disp(w["w"],cap=(i==0)); room=(Lx-50) if left else (1870-Rx)
-        it=sm(t,max(w["s"]-0.06,ph[0]["s"]),te,(Lx if left else Rx),r+(0 if left else -10),"r" if left else "l",fit("M",62,t,max(room,180)))
+        it=sm(t,w["s"]+LAG,te,(Lx if left else Rx),r+(0 if left else -10),"r" if left else "l",fit("M",62,t,max(room,180)))
         out.append(it); pend.append(it)
     if kin is not None and not post:
         for it in pend: it["t_out"]=min(it["t_out"],kin-0.02)
@@ -129,7 +130,7 @@ def A2(ph,te,c):
     if k is not None:
         t,n=bigtext(ph,k); skip={k+j for j in range(n)}; small=[(i,w) for i,w in small if i not in skip]
         cap=min(210,1060-(rowy+38)); size=fit("A",240*cap/210,t,1500); capr=size*210/240
-        ts=ph[k]["s"]-0.02
+        ts=ph[k]["s"]+LAG
         out.append({"text":t,"t_in":ts,"t_out":te,"x":960,"y":rowy+38+capr,"font":"A","size":size,"color":RED,"anchor":"c","fade":0,"shadow":[6,6,6,0.6],
                     "flash":[[ts,"box"],[ts+0.02,"text"],[ts+0.04,"box"],[ts+0.06,"text"]]})
     rowsets=[small[i:i+4] for i in range(0,len(small),4)]
@@ -140,9 +141,9 @@ def A2(ph,te,c):
         gap=max(60,min(gap,260)); total=sum(widths)+gap*(len(rs)-1)
         if total>1720: sc=1720/total; fs=62*sc; widths=[wid("M",fs,t) for t in texts]; gap=60*sc; total=sum(widths)+gap*(len(rs)-1)
         x=960-total/2
-        tend=max(rowsets[ri+1][0][1]["s"]-0.06,ph[0]["s"])-0.02 if ri+1<len(rowsets) else te
+        tend=rowsets[ri+1][0][1]["s"]+LAG-0.02 if ri+1<len(rowsets) else te
         for j,((i,w),t) in enumerate(zip(rs,texts)):
-            out.append(sm(t,max(w["s"]-0.06,ph[0]["s"]),tend,x,rowy+jit[j],size=fs)); x+=widths[j]+gap
+            out.append(sm(t,w["s"]+LAG,tend,x,rowy+jit[j],size=fs)); x+=widths[j]+gap
     return out
 def Bstack(ph,te):
     cam=mkcam(1.32,0.33,0.36,ph[0]["s"],te,rx=0.22,ry=0.45)
@@ -150,7 +151,7 @@ def Bstack(ph,te):
     spec=[("B",95,0,470),("R",66,None,470),("SB",92,-30,570),("R",72,300,662)]
     out=[]; groups=[ph[i:i+4] for i in range(0,len(ph),4)]; right_side=fo["R"]+60<1250
     for gi,g in enumerate(groups):
-        tend=groups[gi+1][0]["s"]-0.06 if gi+1<len(groups) else te
+        tend=groups[gi+1][0]["s"]+LAG-0.02 if gi+1<len(groups) else te
         texts=[disp(w["w"],cap=(j in (0,2))) for j,w in enumerate(g)]; sizes=[spec[j][1] for j in range(len(g))]
         def layout(sizes,left):
             xs=[left+wid("B",sizes[0],texts[0])+28*sizes[0]/95 if spec[j][2] is None else left+spec[j][2]*sizes[0]/95 for j in range(len(texts))]
@@ -164,13 +165,13 @@ def Bstack(ph,te):
                 if min(xs)>=50: break
             sizes=[s*0.9 for s in sizes]
         for j,(w,t) in enumerate(zip(g,texts)):
-            out.append({"text":t,"t_in":max(w["s"]-0.04,g[0]["s"]-0.04),"t_out":tend,"x":xs[j],"y":470+(spec[j][3]-470)*sizes[0]/95,"font":spec[j][0],"size":sizes[j],"color":WH,"fade":0.12 if j else 0.10})
+            out.append({"text":t,"t_in":w["s"]+LAG,"t_out":tend,"x":xs[j],"y":470+(spec[j][3]-470)*sizes[0]/95,"font":spec[j][0],"size":sizes[j],"color":WH,"fade":0.12 if j else 0.10})
     return cam,out
 def Csingle(wl,te,c):
     out=[]
     for j,w in enumerate(wl):
         nx=wl[j+1]["s"] if j+1<len(wl) else te
-        a_,b_=w["s"]-0.04,min(nx-0.04,w["s"]+1.0)
+        a_,b_=w["s"]+LAG,min(nx+LAG-0.02,w["s"]+1.0)
         fo=face_out(a_,b_,c); y=max(905,fo["B"]+95); t=disp(w["w"],cap=True)
         if y<=1045:
             out.append({"text":t,"t_in":a_,"t_out":b_,"x":960,"y":y,"font":"B","size":fit("B",92,t,900),"color":[255,255,255],"anchor":"c","fade":0,"follow":"face","shadow":[2,4,8,0.5]})
