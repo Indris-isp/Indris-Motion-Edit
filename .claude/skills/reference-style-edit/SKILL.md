@@ -42,6 +42,11 @@ All scripts take paths as arguments. `K=.claude/skills/reference-style-edit/scri
    - Keep punctuation at phrase ends ("panneenga,", "theriyum.") - it drives phrase grouping.
    - Remove whisper hallucinations/loops; every spoken word once, timings from the raw file.
    - Show the user the transcript (a .md file) if they asked for it, and flag uncertain words.
+   - **Timing must come from the audio, never spread evenly across a phrase** (captions would show
+     before the word is spoken). Easiest: write `phrases.txt` (`start end | Tanglish phrase` per line)
+     and run `python3 $K/align.py phrases.txt words_raw.txt words.json source.mp4` - it places each
+     Tanglish word on the recognizer's word times and snaps it to the voice onset (max 0.15 s).
+     `gen_edl.py` then shows every caption 0.02 s after its word starts.
 3. **Pick keywords** -> `keys.txt`, one per line, lower-case as spelled in words.json, optional
    display name after a TAB (`contract-padi<TAB>CONTRACT`). Two-word keys allowed (`video editing`).
    Choose the topic words of the talk: the nouns a viewer should remember (agency, client,
@@ -97,6 +102,7 @@ All scripts take paths as arguments. `K=.claude/skills/reference-style-edit/scri
 ## Files
 
 - `scripts/transcribe.py` raw word timings  - `scripts/facetrack.py` face boxes
+- `scripts/align.py` Tanglish phrases -> word timings on the spoken words
 - `scripts/gen_edl.py` layout + checker     - `scripts/render.py` frame renderer (grade, blur, cameras, captions)
 - `scripts/burns.py` film burns + sound     - `scripts/setup.sh` dependencies
 - `assets/grade.cube`, `assets/Anton-Regular.ttf` (OFL); `assets/multiclass.tflite` is downloaded by setup.
