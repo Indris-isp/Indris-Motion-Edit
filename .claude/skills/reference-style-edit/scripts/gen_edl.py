@@ -56,7 +56,11 @@ def disp(w,cap=False):
 # ---------- cameras (fractions of the source frame; crop = (BW/z) x (BH/z)) ----------
 CWF=lambda z: BW/z/SW; CHF=lambda z: BH/z/SH
 def face_src(t0,t1,pad=0.3):     # layout keeps clear of the face from pad s before to pad s after
-    v=np.array([r for r in FACE if t0-pad<=r[0]<=t1+pad and r[1] is not None] or [[0,0.45,0.4,0.34,0.06,0.56,0.70]])
+    v=[r for r in FACE if t0-pad<=r[0]<=t1+pad and r[1] is not None]
+    if not v:      # gap in the face track (e.g. past its last sample): use the nearest tracked face
+        g=[r for r in FACE if r[1] is not None]
+        v=[min(g,key=lambda r:abs(r[0]-(t0+t1)/2))] if g else [[0,0.45,0.4,0.34,0.06,0.56,0.70]]
+    v=np.array(v)
     return dict(cx=float(np.median(v[:,1])),cy=float(np.median(v[:,2])),x0=float(v[:,3].min()),y0=float(v[:,4].min()),x1=float(v[:,5].max()),y1=float(v[:,6].max()))
 def mkcam(z,fx_out,fy_out,t0,t1,**kw):
     f=face_src(t0,t1); cw,ch=CWF(z),CHF(z)
