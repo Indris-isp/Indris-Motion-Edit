@@ -58,6 +58,13 @@ All scripts take paths as arguments. `K=.claude/skills/reference-style-edit/scri
    `caption on face`, `overlap` or `off-frame` line is a bug to fix before rendering - the user
    rejected a version for exactly these (chin covered, words on top of each other).
    `--start/--end` limit the range (e.g. `--end 10.5` for the preview).
+   Options the user has asked for on some videos (only use when asked or clearly needed):
+   - `--black-text`: black captions (red keywords stay red) with a soft light glow. In side-on shots the
+     captions that normally sit under the chin move into the bright open side next to the head,
+     because black is unreadable on dark car doors/shirts. Approved on the driving video.
+   - `--strong-shadow`: darker shadow under white captions on bright backgrounds (sky, windows).
+   Side-on shots (head near one edge of the frame) are handled automatically: small words only
+   on the open side, the big red word placed on the open side with its end tucked behind the head.
 6. **Render** (1080p preview: width 1920; 4K: width 3840):
    `python3 $K/render.py edl.json out.mp4 T0 DUR WIDTH`
    - Split long renders into chunks (durations multiples of 0.02 s), run them with
