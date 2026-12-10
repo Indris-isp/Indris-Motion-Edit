@@ -18,6 +18,8 @@ def opt(n,d):
 START=opt("--start",0.0); END_O=opt("--end",None)
 STRONG="--strong-shadow" in a      # darker text shadow for bright backgrounds (sky, windows)
 if STRONG: a.remove("--strong-shadow")
+BLACK="--black-text" in a          # black captions with a soft light glow instead of white ones
+if BLACK: a.remove("--black-text")
 SRC,WJ,FJ,KJ,OUT=a[:5]
 W=json.load(open(WJ)); FACE=json.load(open(FJ))
 KEYS={};
@@ -142,21 +144,27 @@ def A1(ph,te,c):
     return out
 def A2(ph,te,c):
     fo=face_out(ph[0]["s"],te,c); rowy=max(690,fo["B"]+75)
+    X0,X1=80,1840
+    if BLACK:      # black text needs the bright part of the frame: beside the head on its open side, not below the chin
+        lo,ro=fo["L"]-45-60,1860-(fo["R"]+45)
+        if max(lo,ro)>=700 and min(lo,ro)<260:
+            X0,X1=(80,fo["L"]-60) if lo>ro else (fo["R"]+60,1840); rowy=330
+    CX,RW=(X0+X1)/2,X1-X0
     k=keyidx(ph); out=[]; small=list(enumerate(ph))
     if k is not None:
         t,n=bigtext(ph,k); skip={k+j for j in range(n)}; small=[(i,w) for i,w in small if i not in skip]
-        cap=min(210,1060-(rowy+38)); size=fit("A",240*cap/210,t,1500); capr=size*210/240
+        cap=min(210,1060-(rowy+38)); size=fit("A",240*cap/210,t,min(1500,RW-40)); capr=size*210/240
         ts=ph[k]["s"]+LAG
-        out.append({"text":t,"t_in":ts,"t_out":te,"x":960,"y":rowy+38+capr,"font":"A","size":size,"color":RED,"anchor":"c","fade":0,"shadow":[6,6,6,0.6],
+        out.append({"text":t,"t_in":ts,"t_out":te,"x":CX,"y":rowy+38+capr,"font":"A","size":size,"color":RED,"anchor":"c","fade":0,"shadow":[6,6,6,0.6],
                     "flash":[[ts,"box"],[ts+0.02,"text"],[ts+0.04,"box"],[ts+0.06,"text"]]})
-    rowsets=[small[i:i+4] for i in range(0,len(small),4)]
+    nr=4 if RW>1500 else 3; rowsets=[small[i:i+nr] for i in range(0,len(small),nr)]
     jit=[0,12,18,-14] if rowy<=700 else [0,6,10,-6]
     for ri,rs in enumerate(rowsets):
         texts=[disp(w["w"],cap=(i==0)) for i,w in rs]; fs=62; widths=[wid("M",fs,t) for t in texts]
-        gap=(1480-sum(widths))/max(len(rs)-1,1) if len(rs)>1 else 0
-        gap=max(60,min(gap,260)); total=sum(widths)+gap*(len(rs)-1)
-        if total>1720: sc=1720/total; fs=62*sc; widths=[wid("M",fs,t) for t in texts]; gap=60*sc; total=sum(widths)+gap*(len(rs)-1)
-        x=960-total/2
+        gap=(min(1480,RW-60)-sum(widths))/max(len(rs)-1,1) if len(rs)>1 else 0
+        gap=max(60 if RW>1500 else 40,min(gap,260)); total=sum(widths)+gap*(len(rs)-1)
+        if total>RW-40: sc=(RW-40)/total; fs=62*sc; widths=[wid("M",fs,t) for t in texts]; gap=gap*sc; total=sum(widths)+gap*(len(rs)-1)
+        x=CX-total/2
         tend=rowsets[ri+1][0][1]["s"]+LAG-0.02 if ri+1<len(rowsets) else te
         for j,((i,w),t) in enumerate(zip(rs,texts)):
             out.append(sm(t,w["s"]+LAG,tend,x,rowy+jit[j],size=fs)); x+=widths[j]+gap
@@ -189,7 +197,7 @@ def Csingle(wl,te,c):
         nx=wl[j+1]["s"] if j+1<len(wl) else te
         a_,b_=w["s"]+LAG,min(nx+LAG-0.02,w["s"]+1.0)
         fo=face_out(a_,b_,c); y=max(905,fo["B"]+95); t=disp(w["w"],cap=True)
-        if y<=1045:
+        if y<=1045 and not BLACK:
             out.append({"text":t,"t_in":a_,"t_out":b_,"x":960,"y":y,"font":"B","size":fit("B",92,t,900),"color":[255,255,255],"anchor":"c","fade":0,"follow":"face","shadow":[2,4,8,0.5]})
         else:
             r=fo["R"]+60<1500
@@ -221,6 +229,9 @@ for pi,(m,ph) in enumerate(plan):
 if STRONG:
     for it in items:
         if it["color"]!=RED and not it.get("flash"): it["shadow"]=[2,3,10,0.85]
+if BLACK:
+    for it in items:
+        if it["color"]!=RED and not it.get("flash"): it["color"]=[14,14,14]; it["shadow"]=[0,0,9,0.9,[255,255,255]]
 EDL={"src":os.path.abspath(SRC),"cams":cams,"items":items}
 json.dump(EDL,open(OUT,"w"),indent=1)
 print(f"{len(plan)} blocks, {len(cams)} cameras, {len(items)} captions")

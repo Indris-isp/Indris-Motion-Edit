@@ -49,9 +49,10 @@ def sprite(it):
     col=np.zeros((HH,WW,3),np.float32)+np.array(it.get("color",[250,246,238]),np.float32)
     sh=it.get("shadow",[3,4,5,0.45]); A=a*it.get("opacity",1.0)
     if sh:
-        dx,dy,bl,op=sh; s=cv2.GaussianBlur(a,(0,0),max(bl*K,0.5)); s=np.roll(np.roll(s,int(dy*K),0),int(dx*K),1)*op
+        dx,dy,bl,op=sh[:4]; sc=np.array(sh[4] if len(sh)>4 else [0,0,0],np.float32)   # optional 5th value: shadow/glow colour
+        s=cv2.GaussianBlur(a,(0,0),max(bl*K,0.5)); s=np.roll(np.roll(s,int(dy*K),0),int(dx*K),1)*op
         # merge: shadow under text
-        Aout=A+s*(1-A); col=(col*A[...,None])/np.maximum(Aout[...,None],1e-4); A=Aout
+        Aout=A+s*(1-A); col=(col*A[...,None]+sc*(s*(1-A))[...,None])/np.maximum(Aout[...,None],1e-4); A=Aout
     box=(int(xl+b[0]),int(yb+b[1]),int(xl+b[2]),int(yb+b[3]))
     return col,A,X0,Y0,box
 SPR=[sprite(it) for it in E["items"]]
