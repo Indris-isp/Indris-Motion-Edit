@@ -16,6 +16,8 @@ def opt(n,d):
     if n in a: i=a.index(n); v=float(a[i+1]); del a[i:i+2]; return v
     return d
 START=opt("--start",0.0); END_O=opt("--end",None)
+STRONG="--strong-shadow" in a      # darker text shadow for bright backgrounds (sky, windows)
+if STRONG: a.remove("--strong-shadow")
 SRC,WJ,FJ,KJ,OUT=a[:5]
 W=json.load(open(WJ)); FACE=json.load(open(FJ))
 KEYS={};
@@ -81,7 +83,10 @@ cams=[]; items=[]
 def add_cam(t,c):
     if cams: cams[-1]["t1"]=t
     c=dict(c); c["t0"]=t if cams else 0.0; c["t1"]=999; cams.append(c)
-def sm(t,ti,to,x,y,anchor="l",size=62): return {"text":t,"t_in":ti,"t_out":to,"x":x,"y":y,"font":"M","size":size,"color":WH,"anchor":anchor,"fade":0.16,"opacity":0.96}
+def sm(t,ti,to,x,y,anchor="l",size=62):
+    d={"text":t,"t_in":ti,"t_out":to,"x":x,"y":y,"font":"M","size":size,"color":WH,"anchor":anchor,"fade":0.16,"opacity":0.96}
+    if STRONG: d["shadow"]=[2,3,10,0.85]
+    return d
 def keyidx(ph):
     for i,w in enumerate(ph):
         if clean(w["w"]).lower() in KEYS: return i
@@ -103,9 +108,20 @@ def A1(ph,te,c):
         t,n=bigtext(ph,k); skip={k+j for j in range(n)}
         size=min(540,540*1505/wid("A",540,t)); wn=wid("A",size,t)
         trk=max(0,(1380-wn)/max(len(t)-1,1)) if len(t)>1 else 0
-        out.append({"text":t,"t_in":ph[k]["s"]+LAG,"t_out":te,"x":fo["cx"],"y":727,"font":"A","size":size,"color":RED,"anchor":"c","fade":0.06,"opacity":0.9,"behind":1,"shadow":None,"trk":trk})
+        side=min(Lx-50,1870-Rx)<260 and max(Lx-50,1870-Rx)>=520     # head near an edge (e.g. side-on shot)
+        if side:      # no extra tracking: put the word in the open side, tucked a little behind the head
+            trk=0; left=(Lx-50)>(1870-Rx)
+            bx=(fo["L"]+170-wn/2) if left else (fo["R"]-170+wn/2)
+        else: bx=fo["cx"]
+        tot=wn+trk*(len(t)-1); half=max(0,(FW-tot)/2-40)      # keep the whole word on screen
+        bx=min(max(bx,FW/2-half),FW/2+half)
+        out.append({"text":t,"t_in":ph[k]["s"]+LAG,"t_out":te,"x":bx,"y":727,"font":"A","size":size,"color":RED,"anchor":"c","fade":0.06,"opacity":0.9,"behind":1,"shadow":None,"trk":trk})
         kin=ph[k]["s"]+LAG; rows_pre=[566]; rows_post=[150]
     else: rows_pre=[566,150,360]; rows_post=[]
+    sides=[sd for sd,rm in ((True,Lx-50),(False,1870-Rx)) if rm>=260] or [Lx-50>=1870-Rx]
+    if len(sides)==1:                     # head near one edge: use only the open side, one word per row
+        rows_pre=[y for r in rows_pre for y in (r,r-100)]; rows_post=[y for r in rows_post for y in (r,r+100)]
+    ns=len(sides)
     pend=[]; slot=0; post=False
     for i,w in enumerate(ph):
         if i in skip: continue
@@ -113,11 +129,11 @@ def A1(ph,te,c):
             for it in pend: it["t_out"]=min(it["t_out"],kin-0.02)
             pend=[]; slot=0; post=True
         rows=rows_post if post else rows_pre
-        if slot>=2*len(rows):
+        if slot>=ns*len(rows):
             nxt=w["s"]-0.02
             for it in pend: it["t_out"]=nxt
             pend=[]; slot=0
-        r=rows[slot//2]; left=slot%2==0; slot+=1
+        r=rows[slot//ns]; left=sides[slot%ns]; slot+=1
         t=disp(w["w"],cap=(i==0)); room=(Lx-50) if left else (1870-Rx)
         it=sm(t,w["s"]+LAG,te,(Lx if left else Rx),r+(0 if left else -10),"r" if left else "l",fit("M",62,t,max(room,180)))
         out.append(it); pend.append(it)
@@ -202,6 +218,9 @@ for pi,(m,ph) in enumerate(plan):
         cam=mkcam(1.12,0.455,0.425,t0,span_end); add_cam(t0,cam); items+=A1(ph,te,cam)
     elif m=="A2": items+=A2(ph,te,cams[-1])
     else: cam,its=Bstack(ph,te); add_cam(t0,cam); items+=its
+if STRONG:
+    for it in items:
+        if it["color"]!=RED and not it.get("flash"): it["shadow"]=[2,3,10,0.85]
 EDL={"src":os.path.abspath(SRC),"cams":cams,"items":items}
 json.dump(EDL,open(OUT,"w"),indent=1)
 print(f"{len(plan)} blocks, {len(cams)} cameras, {len(items)} captions")
