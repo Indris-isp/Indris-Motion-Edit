@@ -122,7 +122,7 @@ def A1(ph,te,c):
     else: rows_pre=[566,150,360]; rows_post=[]
     sides=[sd for sd,rm in ((True,Lx-50),(False,1870-Rx)) if rm>=260] or [Lx-50>=1870-Rx]
     if len(sides)==1:                     # head near one edge: use only the open side, one word per row
-        rows_pre=[y for r in rows_pre for y in (r,r-100)]; rows_post=[y for r in rows_post for y in (r,r+100)]
+        rows_pre=[y for r in rows_pre for y in (r,r-100)]; rows_post=[y for r in rows_post for y in (r-10,r+70)]
     ns=len(sides)
     pend=[]; slot=0; post=False
     for i,w in enumerate(ph):
