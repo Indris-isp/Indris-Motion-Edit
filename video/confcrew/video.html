@@ -136,7 +136,7 @@ const SHOTS={
  `<div class="note" style="color:rgba(255,255,255,.7)">Logo pops · line types on · button rises in</div>`
 };
 // ---- motion: every frame is a pure function of t (seconds) ----
-const START=[0,4,8,12,17,22,26], END=30, XF=0.35;
+const START=[0,3.3,6.6,10.1,14.1,17.9,21.1], END=25, XF=0.5, SP=1.2;  // XF: transition length centred on each cut; SP: motion speed-up
 const stage=document.getElementById('stage');
 const scenes=START.map((s,i)=>{const d=document.createElement('div');d.className='scene';d.innerHTML=SHOTS[i+1]();stage.appendChild(d);return d;});
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -189,12 +189,17 @@ const ANIM=[
   const b=prog(lt,1.9,.5);set(c[3],{y:(1-eo(b))*60,o:clamp(b*2),s:1+Math.max(0,Math.sin((lt-2.6)*4))*.03*(lt>2.6&&lt<3.4)});}
 ];
 window.renderAt=t=>{
-  scenes.forEach((sc,i)=>{const a=START[i],b=i<6?START[i+1]:END;const vis=t>=a-XF&&t<b+ (i<6?0.001:1);
-    sc.style.display=vis?'block':'none';if(!vis)return;
-    const lt=t-a; const fin=i===0?1:eo(clamp((t-(a-XF))/XF));
-    sc.style.opacity=fin; sc.style.transform=`scale(${1.06-.06*fin})`;
-    ANIM[i](sc,Math.max(lt,0));});
-  const f=document.getElementById('fade');f.style.opacity=clamp((t-29.5)/.5)*0;};
+  // zoom-through transition: outgoing pushes in + blurs out, incoming settles from slightly small + sharpens; centred on each cut
+  scenes.forEach((sc,i)=>{const a=START[i],b=i<6?START[i+1]:END+1;
+    const inA=i===0?-1:a-XF/2, outB=i<6?b+XF/2:END+1;
+    const vis=t>=inA&&t<outB; sc.style.display=vis?'block':'none'; if(!vis)return;
+    const pin=i===0?1:eio(clamp((t-inA)/XF)), pout=i<6?eio(clamp((t-(b-XF/2))/XF)):0;
+    // incoming sits underneath, fully opaque, settling from a slight zoom; outgoing on top zooms past the camera and dissolves
+    const s=(1.10-0.10*pin)*(1+0.22*pout), o=i<6?1-eio(clamp((t-(b-XF/2))/(XF*.6))):1, bl=(1-pin)*10+pout*16;
+    sc.style.opacity=o; sc.style.transform=`scale(${s})`; sc.style.filter=bl>0.4?`blur(${bl}px)`:'';
+    sc.style.zIndex=100-i;
+    ANIM[i](sc,Math.max(0,(t-(i===0?0:inA))*SP));});
+};
 Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r))]).then(()=>{if(location.search.includes('t=')){renderAt(+new URLSearchParams(location.search).get('t'))}window.READY=true;});
 
 </script></body></html>

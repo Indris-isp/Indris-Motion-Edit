@@ -1,7 +1,10 @@
 """Soundtrack from the user's own Drive assets only (audio_src/): music bed + SFX + VO, music ducked under VO.
 -> out/audio.wav (48 kHz stereo)"""
 import numpy as np, soundfile as sf, subprocess, json
-SR=48000; DUR=30.0; N=int(SR*DUR)
+SR=48000; DUR=25.0
+START=[0,3.3,6.6,10.1,14.1,17.9,21.1]; XF=0.5; SP=1.2
+T=lambda i,L:(0 if i==0 else START[i]-XF/2)+L/SP   # scene-local motion time -> absolute
+N=int(SR*DUR)
 def load(f, ss=0, t=None, mono=False):
     cmd=['ffmpeg','-v','error','-ss',str(ss)]+(['-t',str(t)] if t else [])+['-i',f'audio_src/{f}','-ac','2','-ar',str(SR),'-f','f32le','-']
     x=np.frombuffer(subprocess.run(cmd,capture_output=True).stdout,np.float32).reshape(-1,2).copy()
@@ -19,15 +22,15 @@ def place(f,at,g=1.0,align_peak=False,ss=0,dur=None):
     if a<0: x=x[-a:]; a=0
     n=min(len(x),N-a); sfx[a:a+n]+=x[:n]
 # transitions: whoosh peak on each cut
-for i,s in enumerate((4,8,12,17,22,26)): place('s_whoosh_deep.mp3' if i%2 else 's_whoosh.mp3',s-0.05,0.55,True)
-EV=[('s_notify.mp3',1.0,.5),('s_pop.mp3',2.4,.6),('s_pop.mp3',4.9,.6),('s_notif2.mp3',6.3,.5),
-    ('s_shine.mp3',8.05,.45),('s_tap.mp3',8.75,.8),('s_tap.mp3',10.5,.8),('s_riser.mp3',11.0,.5),
-    ('s_click.mp3',14.0,.7),('s_pop.mp3',14.45,.6),('s_tap.mp3',17.9,.8),('s_notif2.mp3',20.5,.5),
-    ('s_pop.mp3',24.2,.55),('s_pop.mp3',24.35,.55),('s_pop.mp3',24.8,.6),('s_levelup.mp3',26.05,.45),('s_click.mp3',27.9,.7)]
-for f,at,g in EV: place(f,at,g)
-place('s_typing.mp3',18.6,0.35,ss=1.0,dur=1.55)
+for i,s in enumerate(START[1:]): place('s_whoosh_deep.mp3' if i%2 else 's_whoosh.mp3',s,0.55,True)
+EV=[('s_notify.mp3',0,1.0,.5),('s_pop.mp3',0,2.4,.6),('s_pop.mp3',1,0.9,.6),('s_notif2.mp3',1,2.3,.5),
+    ('s_shine.mp3',2,0.05,.45),('s_tap.mp3',2,0.75,.8),('s_tap.mp3',2,2.5,.8),('s_riser.mp3',2,2.9,.5),
+    ('s_click.mp3',3,2.0,.7),('s_pop.mp3',3,2.45,.6),('s_tap.mp3',4,0.9,.8),('s_notif2.mp3',4,3.5,.5),
+    ('s_pop.mp3',5,2.2,.55),('s_pop.mp3',5,2.35,.55),('s_pop.mp3',5,2.8,.6),('s_levelup.mp3',6,0.05,.45),('s_click.mp3',6,1.9,.7)]
+for f,i,L,g in EV: place(f,T(i,L),g)
+place('s_typing.mp3',T(4,1.6),0.35,ss=1.0,dur=1.5/SP)
 # VO
-vo=np.zeros(N); VO_AT=[0.25,4.25,8.35,12.25,17.25,22.25,26.35]
+vo=np.zeros(N); VO_AT=[0.2]+[x+0.05 for x in START[1:]]
 for i,at in enumerate(VO_AT,1):
     x,sr=sf.read(f'out/vo/{i}.wav',dtype='float32'); x=np.interp(np.arange(int(len(x)*SR/sr))*sr/SR,np.arange(len(x)),x)
     a=int(at*SR); n=min(len(x),N-a); vo[a:a+n]+=x[:n]
