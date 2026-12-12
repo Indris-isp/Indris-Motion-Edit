@@ -7,10 +7,10 @@ SH=[("1 The ticket","0–4s","You've got your CES ticket..."),("2 The empty chat
 ("5 Send a message","17–22s","Send a message and make a plan."),("6 Meet in real life","22–26s","Then meet up in real life."),("7 CTA","26–30s","ConfCrew. Never go solo again.")]
 TW,TH,G,COLS=432,768,40,4; CAP=150
 W=COLS*TW+(COLS+1)*G; H=170+2*(TH+CAP+G)+G
-s=Image.new('RGB',(W,H),'#FCFCFD'); d=ImageDraw.Draw(s)
+s=Image.new('RGB',(W,H),'#0B0C10'); d=ImageDraw.Draw(s)
 f=lambda w,z: ImageFont.truetype(os.path.join(F,f'Inter-{w}.ttf'),z)
-d.text((G,50),"ConfCrew · 30s launch video · storyboard — placeholder UI and logo",font=f(700,44),fill='#111')
-d.text((G,112),"1080×1920 · 9:16 · VO lines under each frame",font=f(500,26),fill='#6E6C67')
+d.text((G,50),"ConfCrew · 30s launch video · storyboard — real app UI",font=f(700,44),fill='#fff')
+d.text((G,112),"1080×1920 · 9:16 · VO lines under each frame",font=f(500,26),fill='#8C90A0')
 def wrap(t,font,w):
   out,line=[], ''
   for word in t.split():
@@ -21,6 +21,6 @@ def wrap(t,font,w):
 for i,(t,tm,vo) in enumerate(SH):
   x=G+(i%COLS)*(TW+G); y=170+(i//COLS)*(TH+CAP+G)
   s.paste(Image.open(os.path.join(D,'out',f'shot_{i+1}.png')).resize((TW,TH),Image.LANCZOS),(x,y))
-  d.text((x,y+TH+16),f"Shot {t}",font=f(700,28),fill='#111')
-  for j,l in enumerate(wrap(tm+' · VO: “'+vo+'”',f(500,23),TW)): d.text((x,y+TH+58+j*30),l,font=f(500,23),fill='#6E6C67')
+  d.text((x,y+TH+16),f"Shot {t}",font=f(700,28),fill='#fff')
+  for j,l in enumerate(wrap(tm+' · VO: “'+vo+'”',f(500,23),TW)): d.text((x,y+TH+58+j*30),l,font=f(500,23),fill='#8C90A0')
 s.save(os.path.join(D,'out','contact_sheet.png'))
