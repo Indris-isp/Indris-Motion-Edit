@@ -4,3 +4,6 @@ video/out/sheet*.png
 video/out/render.log
 video/out/video_silent.mp4
 node_modules/
+video/confcrew/out/frames/
+video/confcrew/out/v_*.png
+video/confcrew/out/confcrew_silent.mp4
