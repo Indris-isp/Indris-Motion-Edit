@@ -1,0 +1,72 @@
+
+@font-face{font-family:Inter;src:url(../fonts/Inter-400.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(../fonts/Inter-500.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(../fonts/Inter-600.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(../fonts/Inter-700.ttf);font-weight:700}
+@font-face{font-family:Inter;src:url(../fonts/Inter-800.ttf);font-weight:800}
+:root{
+  --brand:#2F6BFF; --blue:#1861FB; --bubble:#2658DF; --pink:#F9A7EF; --mag:#D43BF8; --ink:#0B0C12; --grey:#8A8FA0;
+  --bg:#111217; --card:#181A21; --line:rgba(255,255,255,.07); --mut:#9A9CA5; --solo-bg:#34133E; --solo-tx:#EBA9F6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+body{font-family:Inter,'Noto Color Emoji',sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+
+/* soft colour blobs, like the reference */
+.blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.b-blue{background:rgba(47,107,255,.30)}.b-pink{background:rgba(249,167,239,.55)}.b-lav{background:rgba(140,160,255,.35)}
+
+/* headlines: bold black line + accent line, typewriter caret */
+.h{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:96px;line-height:1.02;letter-spacing:-.045em;z-index:30}
+.h .a{color:var(--brand)} .h .m{color:var(--mag)} .h .g{color:#9AA0B2}
+.caret{display:inline-block;width:6px;height:.9em;background:var(--brand);margin-left:6px;margin-right:-12px;vertical-align:-.06em;border-radius:2px}
+.kick{position:absolute;left:0;right:0;text-align:center;font-size:26px;font-weight:600;letter-spacing:.22em;color:#9AA0B2;z-index:30}
+
+/* phone (dark app inside) */
+.pw{position:absolute;z-index:10;transform-origin:0 0}
+.phone{position:relative;width:700px;height:1473px;border-radius:110px;padding:18px;
+  background:linear-gradient(145deg,#3A3D46,#15161B 40%,#2A2C33 70%,#0E0F12);
+  box-shadow:0 0 0 2px #4A4D57 inset,0 70px 120px rgba(30,40,90,.35),0 20px 40px rgba(30,40,90,.25)}
+.screen{position:relative;width:664px;height:1437px;border-radius:94px;overflow:hidden;background:var(--bg);color:#fff}
+.ui{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(1.7026);transform-origin:0 0;font-size:15px}
+.island{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#000;z-index:50}
+.sb{position:absolute;left:0;right:0;top:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 44px;font-weight:600;font-size:16px;z-index:40;color:#fff}
+.sb i{display:inline-block;vertical-align:middle}
+.bars{width:18px;height:11px;background:linear-gradient(90deg,#fff 0 3px,transparent 3px 5px,#fff 5px 8px,transparent 8px 10px,#fff 10px 13px,transparent 13px 15px,#fff 15px);clip-path:polygon(0 75%,100% 0,100% 100%,0 100%)}
+.batt{width:25px;height:12px;border:1.5px solid rgba(255,255,255,.5);border-radius:4px;margin-left:6px;position:relative}
+.batt::before{content:'';position:absolute;inset:1.5px;width:70%;background:#fff;border-radius:1.5px}
+.home-ind{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgba(255,255,255,.85);z-index:40}
+.av{border-radius:50%;background-size:cover;background-position:center;flex:none}
+.ini{display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+.solo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--solo-tx);background:var(--solo-bg);padding:3px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.msgbtn{border:1px solid rgba(255,255,255,.12);background:#1E2028;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px;margin-bottom:8px}
+.row .nm{font-weight:600;font-size:15.5px}
+.row .rl{color:var(--mut);font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13.5px;border:1px solid rgba(255,255,255,.14);background:#1A1C23;white-space:nowrap}
+
+/* light UI cards (reference style) */
+.card{position:absolute;background:#fff;border-radius:36px;box-shadow:0 40px 80px rgba(40,50,110,.14),0 8px 20px rgba(40,50,110,.08);border:1px solid rgba(20,30,80,.06)}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.dm{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:10px 22px 10px 10px;font-size:26px;font-weight:600;box-shadow:0 14px 30px rgba(40,50,110,.12)}
+.dm i{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px;font-weight:700;color:#fff}
+
+/* tap + cursor */
+.tap{position:absolute;border-radius:50%;transform:translate(-50%,-50%);z-index:60;pointer-events:none}
+.tap.core{width:46px;height:46px;background:rgba(255,255,255,.35);box-shadow:0 0 0 2px rgba(255,255,255,.65)}
+.tap.ring{width:90px;height:90px;border:2px solid rgba(255,255,255,.5)}
+.tap.ring2{width:130px;height:130px;border:2px solid rgba(255,255,255,.2)}
+.tapb.core{background:rgba(47,107,255,.25);box-shadow:0 0 0 3px rgba(47,107,255,.6)}
+.tapb.ring{border-color:rgba(47,107,255,.45)}.tapb.ring2{border-color:rgba(47,107,255,.2)}
+.cursor{position:absolute;width:92px;height:110px;z-index:70;filter:drop-shadow(0 10px 14px rgba(20,40,120,.35))}
+
+html,body{overflow:hidden}
+#viewport{position:absolute;left:50%;top:0;transform-origin:0 0}
+body.render #viewport{left:0}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F8F9FD}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;visibility:hidden}
+.ch{display:inline}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:900}
+#dark{position:absolute;inset:0;background:#050714;opacity:0;pointer-events:none;z-index:800}
+#ui{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;background:rgba(0,0,0,.6);color:#eee;font:13px Inter,sans-serif;display:flex;gap:12px;align-items:center;z-index:999}
+#ui input{flex:1} body.render #ui{display:none}
