@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(../fonts/Inter-500.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(../fonts/Inter-600.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(../fonts/Inter-700.ttf);font-weight:700}
+@font-face{font-family:Inter;src:url(../fonts/Inter-800.ttf);font-weight:800}
+*{box-sizing:border-box}body{margin:0;background:#EEF0F6;color:#0B0C12;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased;width:2600px;padding:80px}
+h1{margin:0;font-size:60px;letter-spacing:-.03em}h1 span{color:#2F6BFF}.sub{color:#7A8092;font-size:26px;margin:8px 0 50px}
+.g{display:grid;grid-template-columns:repeat(5,1fr);gap:40px 32px}
+.c{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 40px rgba(40,50,110,.08)}
+.c img{display:block;width:100%;aspect-ratio:9/16}
+.m{padding:20px 22px 24px}.t{display:flex;justify-content:space-between;align-items:center}.t b{font-size:26px;letter-spacing:-.02em}.t span{background:#2F6BFF;color:#fff;font-weight:700;font-size:18px;border-radius:999px;padding:5px 12px}
+.d{font-size:18px;line-height:1.4;color:#4A5063;margin-top:10px}.r{font-size:16px;color:#9AA0B2;margin-top:8px}
+</style></head><body>
+<h1>ConfCrew — 30s launch (9:16) · <span>style frames for approval</span></h1>
+<div class="sub">Client's storyboard, in the look of the Stan reference: light scenes with soft glows, bold two-tone type with a typing cursor, dark logo reveal, avatar wall, end card</div>
+<div class="g" id="g"></div>
+<script>
+const F=[
+['1 · The ticket','0–4s','Notification drops in; the CES badge swings in on its lanyard. “Got your CES ticket?” types on.','Ref: opening notification + typed headline'],
+['2 · The empty chat','4–7s','Group chat, 1 member, “Seen by no one”. A “0 replies” pill pops; colour drains, then the scene fades to dark.','Ref: “87 DMs / 0 sales” + fade to dark'],
+['3 · Logo reveal','7–9s','In the dark, a spark draws the two C arcs of the ConfCrew logo, then a flash to white.','Ref: spark → ring → app icon'],
+['3 · Open ConfCrew','9–10.5s','The icon lands, “Open ConfCrew” types on, and a tap ripples on the icon (the thumb tap).','Ref: logo + typed wordmark + chips'],
+['3 · Pick your conference','10.5–12s','The icon opens into the app. Discover screen; tap the CES card, which zooms into the event page.','Ref: UI card + tap'],
+['4 · See who’s going','12–14s','CES attendee list scrolls with motion blur.','Ref: device + motion-blur whip'],
+['4 · …who’s going solo','14–17s','Wall of grey attendees. The “Going solo” toggle flips on and the solo people light up in colour; “17 going solo” counts up.','Ref: “Followers become customers” avatar wall + toggle'],
+['5 · Message. Make a plan.','17–22s','Profile → Message → the text types out → send → “Yes! 10am?” pops → the plan card flips out.','Ref: “Tap. Pay. Done.” + hand cursor'],
+['6 · Meet up IRL','22–26s','Zoom through the phone into the show floor. Maya and John spot each other (“!”), wave, and walk together.','Ref: colour scene with flanking words'],
+['7 · End card','26–30s','Flash to white. Icon + “ConfCrew” types on, “Never go solo again.”, “Join the waitlist →”, and the conference names. Waveform at the bottom.','Ref: end card (logo, tagline, 2 buttons, waveform)'],
+];
+document.getElementById('g').innerHTML=F.map(([t,tm,d,r],i)=>`<div class="c"><img src="frames/frame_${String(i+1).padStart(2,'0')}.png"><div class="m"><div class="t"><b>${t}</b><span>${tm}</span></div><div class="d">${d}</div><div class="r">${r}</div></div></div>`).join('');
+Promise.all([...document.images].map(i=>i.decode())).then(()=>document.fonts.ready).then(()=>window.READY=true);
+</script></body></html>
