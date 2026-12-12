@@ -4,142 +4,151 @@
 /* One family, two weights: Inter Medium (500) and Bold (700). */
 @font-face{font-family:Inter;src:url(../fonts/Inter-500.ttf);font-weight:500}
 @font-face{font-family:Inter;src:url(../fonts/Inter-700.ttf);font-weight:700}
-/* ---- PLACEHOLDER BRAND TOKENS: swap for the real ConfCrew palette ---- */
-:root{--ink:#111111;--paper:#F2F0EB;--acc:#FF4D2E;--blue:#2F5BFF;--sand:#E3DED4;--gray:#6E6C67;--line:#E6E3DC}
+/* Style follows the user's reference edit: white space, soft lavender light, one violet accent,
+   floating white UI cards, a dark-navy logo moment and a violet gradient beat.
+   ---- PLACEHOLDER BRAND TOKENS: swap for the real ConfCrew palette ---- */
+:root{--acc:#5B4CF0;--acc2:#7B6DFF;--lav:#EEEBFF;--ink:#0A0A0F;--mut:#8B8B99;--navy:#04081A;--line:#EEEEF3}
 *{box-sizing:border-box}
 html,body{margin:0;background:#000}
-#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;font-weight:500;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
-#stage.dark{background:var(--ink);color:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;font-weight:500;color:var(--ink);-webkit-font-smoothing:antialiased;background:#FCFCFD}
 .abs{position:absolute}
-.tag{position:absolute;top:56px;left:80px;font:500 26px Inter;color:var(--gray)}
-.tag b{font-weight:700;color:var(--ink);margin-right:14px}
-.dark .tag b{color:#fff}.dark .tag{color:#8E8C87}
-.ph{position:absolute;top:48px;right:80px;font:700 20px Inter;letter-spacing:.06em;background:#FFE14D;color:#111;padding:9px 14px;border-radius:6px}
-.cap{position:absolute;left:80px;right:80px;top:170px;font:700 92px/1.02 Inter;letter-spacing:-.035em}
-.cap span{display:block;font-weight:500;color:var(--gray)}
-.dark .cap span{color:#8E8C87}
-.phone{position:absolute;left:230px;top:600px;width:620px;height:1240px;border-radius:88px;background:#111;padding:16px;box-shadow:0 40px 80px rgba(17,17,17,.14)}
-.scr{position:relative;width:100%;height:100%;border-radius:74px;overflow:hidden;background:#fff;color:var(--ink)}
-.notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:170px;height:48px;border-radius:30px;background:#111;z-index:9}
-.sb{position:absolute;top:28px;left:60px;right:60px;display:flex;justify-content:space-between;font:700 25px Inter;z-index:8}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);background:#B9B0FF;opacity:.55}
+.tag{position:absolute;top:56px;left:72px;font:500 24px Inter;color:#A3A3B2}
+.tag b{font-weight:700;color:#55556A;margin-right:12px}
+.ph{position:absolute;top:50px;right:72px;font:700 19px Inter;letter-spacing:.06em;color:var(--acc);background:var(--lav);padding:9px 16px;border-radius:30px}
+.dk .tag{color:#5F6280}.dk .tag b{color:#A9ACC9}.dk .ph{background:rgba(255,255,255,.08);color:#B9B0FF}
+.hl{position:absolute;left:0;right:0;text-align:center;font:700 108px/1.02 Inter;letter-spacing:-.045em}
+.hl span{display:block;color:var(--acc)}
+.note{position:absolute;left:0;right:0;bottom:44px;text-align:center;font:500 23px Inter;color:#A3A3B2}
+.phone{position:absolute;width:600px;height:1220px;border-radius:84px;background:#0D0D12;padding:14px;box-shadow:0 60px 120px rgba(70,55,190,.22),0 10px 30px rgba(0,0,0,.12)}
+.scr{position:relative;width:100%;height:100%;border-radius:72px;overflow:hidden;background:#fff;color:var(--ink)}
+.notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:160px;height:46px;border-radius:30px;background:#0D0D12;z-index:9}
+.sb{position:absolute;top:28px;left:58px;right:58px;display:flex;justify-content:space-between;font:700 24px Inter;z-index:8}
 .row{display:flex;align-items:center}
 .av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex:none}
-.chip{display:inline-block;padding:14px 24px;border-radius:12px;font:700 25px Inter;background:#F2F0EB;color:var(--ink);margin-right:10px}
-.chip.on{background:var(--ink);color:#fff}
-.bub{max-width:440px;padding:22px 28px;border-radius:28px;font:500 29px/1.32 Inter}
-.me{background:var(--ink);color:#fff;margin-left:auto;border-bottom-right-radius:8px}
-.them{background:#F2F0EB;color:var(--ink);border-bottom-left-radius:8px}
-.tap{position:absolute;border-radius:50%;border:4px solid var(--acc)}
-.tap:after{content:"";position:absolute;inset:-18px;border-radius:50%;border:3px solid rgba(255,77,46,.35)}
-.thumb{position:absolute;width:150px;height:220px;border-radius:75px 75px 56px 56px;background:#E6B595;z-index:20}
-.thumb:after{content:"";position:absolute;top:16px;left:32px;width:86px;height:66px;border-radius:38px 38px 26px 26px;background:#F3D2BB}
-.note{position:absolute;font:500 24px Inter;color:var(--gray)}
-.note:before{content:"";display:inline-block;width:28px;height:3px;background:var(--acc);vertical-align:middle;margin-right:12px}
-.logo{position:relative;flex:none;background:var(--acc)}
-.logo i{position:absolute;width:40%;height:40%;border-radius:50%;border-style:solid;border-color:#fff;top:30%}
+.card{background:#fff;border-radius:26px;box-shadow:0 24px 60px rgba(60,50,140,.12),0 2px 6px rgba(0,0,0,.04)}
+.pill{display:inline-flex;align-items:center;background:#fff;border-radius:40px;padding:12px 22px 12px 12px;box-shadow:0 14px 34px rgba(60,50,140,.14);font:700 24px Inter}
+.bub{max-width:430px;padding:22px 28px;border-radius:30px;font:500 28px/1.32 Inter}
+.me{background:var(--acc);color:#fff;margin-left:auto;border-bottom-right-radius:8px}
+.them{background:#F1F0F6;color:var(--ink);border-bottom-left-radius:8px}
+.cursor{display:inline-block;width:6px;height:.9em;background:var(--acc);vertical-align:-.08em;margin-left:6px}
+.tap{position:absolute;border-radius:50%;background:rgba(91,76,240,.18);border:3px solid rgba(91,76,240,.6)}
+.hand{position:absolute;width:64px;height:150px;border-radius:32px;background:#fff;border:3px solid #1A1A22;z-index:30}
+.logo{position:relative;flex:none;background:linear-gradient(160deg,#7B6DFF,#5B4CF0)}
+.logo i{position:absolute;width:38%;height:38%;border-radius:50%;border-style:solid;border-color:#fff;top:31%}
 .logo i:first-child{left:15%}.logo i:last-child{right:15%}
 </style></head>
 <body><div id="stage"></div>
 <script>
-const LOGO=(s=96)=>`<div class="logo" style="width:${s}px;height:${s}px;border-radius:${s*.24}px"><i style="border-width:${s*.075}px"></i><i style="border-width:${s*.075}px"></i></div>`;
-const SB=(dark)=>`<div class="notch"></div><div class="sb" style="color:${dark?'#fff':'#111'}"><span>9:41</span><span>100%</span></div>`;
-const AVC=['#2F5BFF','#FF4D2E','#111111','#8A7F6E','#2F5BFF','#FF4D2E','#111111','#8A7F6E'];
-const av=(t,i,s=84)=>`<div class="av" style="width:${s}px;height:${s}px;background:${AVC[i%8]};font-size:${s*.34}px">${t}</div>`;
+const LOGO=(s=96)=>`<div class="logo" style="width:${s}px;height:${s}px;border-radius:${s*.26}px"><i style="border-width:${s*.07}px"></i><i style="border-width:${s*.07}px"></i></div>`;
+const SB=(c='#0A0A0F')=>`<div class="notch"></div><div class="sb" style="color:${c}"><span>9:41</span><span>100%</span></div>`;
+const AVC=['#F2994A','#5B4CF0','#27AE60','#EB5757','#2D9CDB','#9B51E0','#F2C94C','#1ABC9C'];
+const av=(t,i,s=80)=>`<div class="av" style="width:${s}px;height:${s}px;background:${AVC[i%8]};font-size:${s*.34}px">${t}</div>`;
 const head=(n,t,ph='PLACEHOLDER UI')=>`<div class="tag"><b>Shot ${n}</b>${t}</div><div class="ph">${ph}</div>`;
-const cap=(a,b)=>`<div class="cap">${a}${b?`<span>${b}</span>`:''}</div>`;
-const phone=(inner,style='')=>`<div class="phone" style="${style}"><div class="scr">${inner}</div></div>`;
-const chatHead=(avatar,name,sub,subc)=>`<div class="abs" style="top:96px;left:0;right:0;padding:26px 40px;border-bottom:2px solid var(--line)"><div class="row">
-  <div style="font:700 36px Inter">‹</div><div style="margin-left:22px">${avatar}</div>
-  <div style="margin-left:20px"><div style="font:700 31px Inter">${name}</div><div style="font:500 23px Inter;color:${subc};margin-top:2px">${sub}</div></div></div></div>`;
-const input=(cursor)=>`<div class="abs" style="bottom:0;left:0;right:0;height:150px;border-top:2px solid var(--line);padding:30px 36px;background:#fff"><div style="height:80px;border-radius:20px;background:#F2F0EB;padding:0 28px;display:flex;align-items:center">
-  ${cursor?'<div style="width:4px;height:40px;background:var(--acc)"></div>':''}<span style="font:500 27px Inter;color:#9C9993;margin-left:${cursor?14:0}px">Message</span></div></div>`;
+const hl=(a,b,top=230,style='')=>`<div class="hl" style="top:${top}px;${style}">${a}${b?`<span>${b}</span>`:''}</div>`;
+const phone=(x,y,inner,extra='')=>`<div class="phone" style="left:${x}px;top:${y}px;${extra}"><div class="scr">${inner}</div></div>`;
+const blobs=(...b)=>b.map(([x,y,s,o=.55,c='#B9B0FF'])=>`<div class="blob" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;opacity:${o};background:${c}"></div>`).join('');
+const note=t=>`<div class="note">${t}</div>`;
+const chatHead=(avatar,name,sub,subc='#8B8B99')=>`<div class="abs" style="top:96px;left:0;right:0;padding:24px 36px;border-bottom:2px solid var(--line)"><div class="row">
+  <div style="font:700 34px Inter;color:var(--acc)">‹</div><div style="margin-left:20px">${avatar}</div>
+  <div style="margin-left:18px"><div style="font:700 30px Inter">${name}</div><div style="font:500 22px Inter;color:${subc};margin-top:2px">${sub}</div></div></div></div>`;
+const input=(cur)=>`<div class="abs" style="bottom:0;left:0;right:0;height:140px;border-top:2px solid var(--line);padding:28px 32px;background:#fff"><div style="height:80px;border-radius:40px;background:#F4F3F8;padding:0 28px;display:flex;align-items:center">${cur?'<div style="width:4px;height:40px;background:var(--acc)"></div>':''}<span style="font:500 26px Inter;color:#A9A9B6;margin-left:${cur?14:0}px">Message</span></div></div>`;
 
 const SHOTS={
-1:()=>head(1,'0:00–0:04','PLACEHOLDER TICKET')+cap('Got your CES ticket?')+
- phone(SB()+`<div class="abs" style="top:116px;left:44px;font:700 46px Inter">Wallet</div>
- <div class="abs" style="top:200px;left:36px;right:36px;height:500px;border-radius:32px;background:var(--ink);color:#fff;padding:40px">
-  <div class="row" style="justify-content:space-between;font:700 22px Inter;letter-spacing:.08em;color:#8E8C87"><span>ADMISSION</span><span style="color:var(--acc)">CONFIRMED</span></div>
-  <div style="font:700 110px Inter;letter-spacing:-.04em;margin-top:22px">CES</div>
-  <div style="font:500 30px Inter;color:#C9C6BF">Las Vegas · January 2027</div>
-  <div style="margin-top:44px;display:flex;justify-content:space-between;font:500 24px Inter;color:#8E8C87"><span>Attendee</span><span>All access</span></div>
-  <div style="margin-top:28px;height:100px;border-radius:10px;background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 11px,#fff 11px 14px,transparent 14px 22px)"></div></div>
- <div class="abs" style="top:740px;left:36px;right:36px;padding:28px 32px;border-radius:24px;background:#fff;border:2px solid var(--line);transform:translateX(-30px)">
-  <div class="row"><div style="width:60px;height:60px;border-radius:50%;background:var(--acc);color:#fff;font:700 32px Inter;display:flex;align-items:center;justify-content:center">✓</div>
-  <div style="margin-left:22px"><div style="font:700 29px Inter">Ticket confirmed</div><div style="font:500 23px Inter;color:var(--gray);margin-top:4px">Your CES badge is ready</div></div></div></div>`)+
- `<div class="abs" style="left:1000px;top:520px;width:26px;height:700px;background:var(--blue);transform:rotate(14deg);transform-origin:top;z-index:15"></div>
- <div class="abs" style="left:1080px;top:520px;width:26px;height:700px;background:var(--blue);transform:rotate(26deg);transform-origin:top;z-index:15"></div>
- <div class="abs" style="left:690px;top:1170px;width:300px;height:410px;border-radius:22px;background:#fff;z-index:16;transform:rotate(6deg);box-shadow:0 24px 48px rgba(17,17,17,.18);overflow:hidden">
-  <div style="height:110px;background:var(--blue);color:#fff;font:700 52px Inter;letter-spacing:-.03em;display:flex;align-items:center;padding-left:30px">CES</div>
-  <div style="margin:30px 0 0 30px;width:110px;height:110px;border-radius:50%;background:var(--sand)"></div>
-  <div style="margin:26px 30px 0;font:700 30px Inter">Attendee</div>
-  <div style="margin:6px 30px 0;font:500 22px Inter;color:var(--gray)">2027 · Las Vegas</div></div>
- <div class="abs" style="left:930px;top:1430px;width:170px;height:300px;border-radius:80px 40px 40px 80px;background:#E6B595;z-index:17;transform:rotate(6deg)"></div>
- <div class="note" style="left:80px;top:1870px;top:auto;bottom:40px">Ticket card slides in from the left</div>`,
+1:()=>blobs([-200,-160,640,.45],[700,1300,620,.4],[-150,1500,520,.3])+head(1,'0:00–0:04','PLACEHOLDER TICKET')+hl('Got your','CES ticket?')+
+ phone(240,620,SB()+`<div class="abs" style="inset:0;background:#F7F6FB"></div>
+ <div class="abs" style="top:118px;left:40px;font:700 44px Inter;letter-spacing:-.03em">Wallet</div>
+ <div class="abs card" style="top:200px;left:32px;right:32px;height:520px;padding:38px;border-radius:32px">
+  <div class="row" style="justify-content:space-between"><div class="row">${LOGO(0).replace('width:0px','width:0')}<span style="font:700 22px Inter;color:#8B8B99;letter-spacing:.06em">ADMISSION</span></div><span style="font:700 20px Inter;color:var(--acc);background:var(--lav);padding:8px 14px;border-radius:20px">Confirmed</span></div>
+  <div style="font:700 112px Inter;letter-spacing:-.05em;margin-top:24px">CES</div>
+  <div style="font:500 28px Inter;color:#8B8B99">Las Vegas · January 2027</div>
+  <div class="row" style="justify-content:space-between;margin-top:40px;font:500 23px Inter;color:#8B8B99"><span>Attendee</span><span>All access</span></div>
+  <div style="margin-top:26px;height:96px;border-radius:10px;background:repeating-linear-gradient(90deg,#0A0A0F 0 6px,transparent 6px 11px,#0A0A0F 11px 14px,transparent 14px 22px)"></div></div>`)+
+ `<div class="abs pill" style="left:200px;top:1450px;padding:22px 30px 22px 22px;z-index:20;filter:blur(7px);opacity:.35;transform:translateX(-120px);width:420px;height:108px"></div>
+ <div class="abs pill" style="left:190px;top:1450px;padding:22px 34px 22px 22px;z-index:21">
+  <div style="width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;font:700 32px Inter;display:flex;align-items:center;justify-content:center">✓</div>
+  <div style="margin-left:20px"><div style="font:700 29px Inter">Ticket confirmed</div><div style="font:500 22px Inter;color:#8B8B99;margin-top:4px">Your CES badge is ready</div></div></div>
+  <div class="abs card" style="left:740px;top:1300px;width:250px;height:340px;z-index:23;transform:rotate(7deg);overflow:hidden;border-radius:24px">
+  <div style="height:90px;background:linear-gradient(160deg,#7B6DFF,#5B4CF0);color:#fff;font:700 42px Inter;letter-spacing:-.03em;display:flex;align-items:center;padding-left:26px">CES</div>
+  <div style="margin:26px 0 0 26px;width:90px;height:90px;border-radius:50%;background:#EEEBFF"></div>
+  <div style="margin:22px 26px 0;font:700 28px Inter">Attendee</div><div style="margin:6px 26px 0;font:500 20px Inter;color:#8B8B99">2027 · Las Vegas</div></div>`+
+ note('Confirmation slides in · badge swings into frame'),
 
-2:()=>head(2,'0:04–0:08')+cap('…but no one','to go with?')+
- phone(SB()+chatHead(`<div class="av" style="width:72px;height:72px;background:var(--sand);color:var(--gray);font-size:26px">CC</div>`,'CES crew','1 member','var(--gray)')+`
- <div class="abs" style="top:500px;left:40px;right:40px;text-align:center;font:500 23px Inter;color:#9C9993">You created this group</div>
- <div class="abs" style="top:760px;left:40px;right:40px"><div class="bub me">Anyone else heading to CES?</div>
-  <div style="text-align:right;font:500 23px Inter;color:#9C9993;margin-top:12px">Seen by no one</div></div>`+input(true))+
- `<div class="note" style="left:80px;bottom:40px">Cursor blinks in the empty box</div>`,
+2:()=>blobs([600,-200,600,.4],[-250,900,600,.35])+head(2,'0:04–0:08')+hl('…but no one','to go with?')+
+ phone(240,620,SB()+chatHead(`<div class="av" style="width:70px;height:70px;background:#E4E2EE;color:#8B8B99;font-size:24px">CC</div>`,'CES crew','1 member')+`
+ <div class="abs" style="top:220px;bottom:140px;left:0;right:0;background:#FAFAFC"></div>
+ <div class="abs" style="top:520px;left:0;right:0;text-align:center;font:500 22px Inter;color:#B4B4C0">You created this group</div>
+ <div class="abs" style="top:740px;left:36px;right:36px"><div class="bub me">Anyone else heading to CES?</div>
+  <div style="text-align:right;font:500 22px Inter;color:#A9A9B6;margin-top:12px">Seen by no one</div></div>`+input(true))+
+ `<div class="abs" style="left:610px;top:1580px;transform:rotate(-7deg);background:#EB5757;color:#fff;font:700 34px Inter;padding:14px 28px;border-radius:40px;box-shadow:0 16px 36px rgba(235,87,87,.35);z-index:20">Seen by 0</div>`+
+ note('Cursor blinks in the empty box · nobody answers'),
 
-3:()=>head(3,'0:08–0:12','PLACEHOLDER UI + ICON')+cap('Open ConfCrew')+
- phone(SB()+`<div class="abs" style="inset:0;background:#E3DED4"></div>
- <div class="abs" style="top:150px;left:50px;right:50px;display:grid;grid-template-columns:repeat(4,1fr);gap:46px 30px">
- ${Array.from({length:20},(_,i)=>i==9?`<div style="text-align:center"><div style="width:110px;height:110px;margin:auto">${LOGO(110)}</div><div style="font:700 20px Inter;margin-top:10px">ConfCrew</div></div>`
-  :`<div style="text-align:center"><div style="width:110px;height:110px;margin:auto;border-radius:26px;background:${['#CFC9BD','#BDB6A8','#D8D2C7'][i%3]}"></div><div style="width:64px;height:10px;border-radius:5px;background:#C6C0B4;margin:14px auto 0"></div></div>`).join('')}</div>
- <div class="abs" style="left:292px;top:700px;width:520px;height:760px;transform:translate(-50%,0) scale(.68);transform-origin:50% 0;border-radius:40px;background:#fff;overflow:hidden;box-shadow:0 24px 60px rgba(17,17,17,.25)">
-  <div style="height:300px;background:var(--ink);padding:36px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end">
-   <div style="font:700 22px Inter;letter-spacing:.08em;color:var(--acc)">CONFERENCE</div><div style="font:700 76px Inter;letter-spacing:-.04em">CES 2027</div><div style="font:500 26px Inter;color:#C9C6BF">Las Vegas · Jan 6–9</div></div>
-  <div style="padding:30px 36px"><div class="row">${[0,1,2,3].map(i=>`<div style="margin-left:${i?-20:0}px;border:4px solid #fff;border-radius:50%">${av(['AL','JK','MR','TS'][i],i,64)}</div>`).join('')}<span style="margin-left:18px;font:700 26px Inter">2,481 going</span></div>
-   <div style="margin-top:34px;height:84px;border-radius:18px;background:var(--acc);color:#fff;font:700 30px Inter;display:flex;align-items:center;justify-content:center">See who's going</div>
-   <div style="margin-top:24px;height:18px;border-radius:9px;background:#EEE;width:80%"></div><div style="margin-top:16px;height:18px;border-radius:9px;background:#EEE;width:60%"></div></div></div>`)+
- `<div class="tap" style="left:422px;top:1100px;width:134px;height:134px"></div>
-  <div class="thumb" style="left:470px;top:1175px;transform:rotate(-24deg)"></div>
-  <div class="note" style="left:80px;bottom:40px">Thumb taps icon, event page zooms open</div>`,
+3:()=>`<div class="abs dk" style="inset:0;background:radial-gradient(circle at 50% 46%,#2A2380 0%,#0E0F38 32%,#04081A 62%)"></div>
+ ${Array.from({length:40},(_,i)=>`<div class="abs" style="left:${(i*263)%1080}px;top:${(i*479)%1920}px;width:3px;height:3px;border-radius:50%;background:#fff;opacity:${.15+(i%4)*.1}"></div>`).join('')}
+ <div class="dk">${head(3,'0:08–0:12','PLACEHOLDER ICON + UI')}</div>
+ <div class="abs" style="left:240px;top:400px;width:600px;height:2px;background:linear-gradient(90deg,transparent,rgba(185,176,255,.8),transparent)"></div>
+ <div class="abs" style="left:539px;top:160px;width:2px;height:480px;background:linear-gradient(180deg,transparent,rgba(185,176,255,.6),transparent)"></div>
+ <div class="abs" style="left:420px;top:280px;width:240px;height:240px;border-radius:66px;box-shadow:0 0 120px rgba(123,109,255,.8)">${LOGO(240)}</div>
+ <div class="tap" style="left:560px;top:420px;width:110px;height:110px;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.7)"></div>
+ 
+ ${hl('Open','ConfCrew',650,'color:#fff')}`.replace('<span>ConfCrew','<span style="color:#9C91FF">ConfCrew')+
+ phone(240,1000,SB()+`<div class="abs" style="top:0;left:0;right:0;height:470px;background:linear-gradient(160deg,#7B6DFF,#5B4CF0);padding:40px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end">
+   <div style="font:700 22px Inter;letter-spacing:.08em;opacity:.75">CONFERENCE</div><div style="font:700 88px Inter;letter-spacing:-.045em">CES 2027</div><div style="font:500 27px Inter;opacity:.85">Las Vegas · Jan 6–9</div></div>
+  <div class="abs" style="top:500px;left:40px;right:40px"><div class="row">${[0,1,2,3].map(i=>`<div style="margin-left:${i?-18:0}px;border:4px solid #fff;border-radius:50%">${av(['AL','JK','MR','TS'][i],i,64)}</div>`).join('')}<span style="margin-left:18px;font:700 27px Inter">2,481 going</span></div>
+   <div style="margin-top:34px;height:88px;border-radius:44px;background:var(--acc);color:#fff;font:700 30px Inter;display:flex;align-items:center;justify-content:center">See who's going</div></div>`,'box-shadow:0 0 0 2px rgba(255,255,255,.08),0 -30px 120px rgba(123,109,255,.35)')+
+ `<div class="note" style="bottom:30px;left:250px;right:250px;padding:12px;border-radius:30px;background:rgba(4,8,26,.75);color:#A9ACC9;z-index:40">Icon lights up · tap · zoom into the CES page</div>`,
 
-4:()=>head(4,'0:12–0:17')+cap('See who’s going','and who’s going solo')+
- phone(SB()+`<div class="abs" style="top:110px;left:44px;right:44px"><div style="font:500 24px Inter;color:var(--gray)">CES 2027</div><div style="font:700 50px Inter;letter-spacing:-.03em;margin-top:2px">Attendees</div>
-  <div style="margin-top:28px;white-space:nowrap"><span class="chip">All</span><span class="chip on" style="position:relative">Going solo<span class="tap" style="left:88%;top:110%;width:56px;height:56px;transform:translate(-50%,-50%)"></span></span><span class="chip">Founders</span></div>
-  <div style="margin-top:22px;font:700 24px Inter;color:var(--acc)">312 going solo</div></div>
- <div class="abs" style="top:420px;left:0;right:0">${[['Maya R.','Product designer · Austin'],['Jon K.','Hardware founder · SF'],['Priya S.','VC associate · NYC'],['Leo M.','Robotics engineer · Berlin'],['Ana T.','Journalist · Toronto'],['Sam W.','Startup PM · Seattle']].map((p,i)=>`
-  <div class="row" style="padding:22px 44px;border-bottom:2px solid var(--line)">${av(p[0].split(' ').map(w=>w[0]).join(''),i)}<div style="margin-left:24px;flex:1"><div style="font:700 29px Inter">${p[0]}</div><div style="font:500 23px Inter;color:var(--gray);margin-top:4px">${p[1]}</div></div>
-  <span style="font:700 19px Inter;color:var(--ink);border:2px solid var(--ink);padding:6px 12px;border-radius:8px">SOLO</span></div>`).join('')}</div>`)+
- `<div class="note" style="left:80px;bottom:40px">List scrolls, “Going solo” tapped, list narrows</div>`,
+4:()=>{const ini=['KS','LB','RT','JH','VD','MA'];let g='';for(let r=0;r<17;r++)for(let c=0;c<10;c++){const i=(r*10+c);const hi=[23,36,58,71,84,97,112,125,138,151].includes(i);g+=`<div class="av" style="position:absolute;left:${c*116+(r%2?-20:38)}px;top:${r*116+150}px;width:88px;height:88px;font-size:28px;background:${hi?AVC[i%8]:'#C9C9D3'};opacity:${hi?1:.55}">${ini[i%6]}</div>`}
+ return g+`<div class="abs" style="inset:0;background:radial-gradient(ellipse 60% 42% at 50% 56%,#fff 55%,rgba(255,255,255,0) 100%)"></div>
+ <div class="abs" style="left:0;right:0;top:0;height:520px;background:linear-gradient(180deg,#fff 70%,rgba(255,255,255,0))"></div>`+
+ head(4,'0:12–0:17')+hl('See who’s going,','and who’s solo.',200,'font-size:100px')+
+ phone(240,600,SB()+`<div class="abs" style="top:110px;left:40px;right:40px"><div style="font:500 23px Inter;color:#8B8B99">CES 2027</div><div style="font:700 48px Inter;letter-spacing:-.035em;margin-top:2px">Attendees</div>
+  <div class="row" style="margin-top:26px;justify-content:space-between;padding:18px 22px;border-radius:22px;background:#F4F3F8"><span style="font:700 26px Inter">Going solo</span>
+  <div style="position:relative;width:76px;height:44px;border-radius:22px;background:var(--acc)"><div style="position:absolute;right:5px;top:5px;width:34px;height:34px;border-radius:50%;background:#fff"></div><div class="tap" style="left:20px;top:-14px;width:72px;height:72px"></div></div></div>
+  <div style="margin-top:20px;font:700 23px Inter;color:var(--acc)">312 going solo</div></div>
+ <div class="abs" style="top:400px;left:0;right:0">${[['Maya R.','Product designer · Austin'],['Jon K.','Hardware founder · SF'],['Priya S.','VC associate · NYC'],['Leo M.','Robotics engineer · Berlin'],['Ana T.','Journalist · Toronto'],['Sam W.','Startup PM · Seattle']].map((p,i)=>`
+  <div class="row" style="padding:20px 40px;border-bottom:2px solid var(--line)">${av(p[0].split(' ').map(w=>w[0]).join(''),i,78)}<div style="margin-left:22px;flex:1"><div style="font:700 28px Inter">${p[0]}</div><div style="font:500 22px Inter;color:#8B8B99;margin-top:4px">${p[1]}</div></div>
+  <span style="font:700 19px Inter;color:var(--acc);background:var(--lav);padding:8px 14px;border-radius:20px">Solo</span></div>`).join('')}</div>`)+
+ note('Faces fill the screen · “Going solo” on · list narrows')},
 
-5:()=>head(5,'0:17–0:22')+cap('Message.','Make a plan.')+
- phone(SB()+chatHead(av('MR',0,72),'Maya R.','Going solo to CES','var(--acc)')+`
- <div class="abs" style="top:420px;left:40px;right:40px;text-align:center;font:500 23px Inter;color:#9C9993">You both joined CES 2027</div>
- <div class="abs" style="top:520px;left:40px;right:40px"><div class="bub me">Hey! Going solo to CES too — want to meet at the entrance?</div>
-  <div style="text-align:right;font:500 22px Inter;color:#9C9993;margin:10px 0 36px">Read 9:42</div>
-  <div class="bub them" style="font-weight:700">Yes! 10am?</div></div>`+input(false))+
- `<div class="note" style="left:80px;bottom:40px">Message types out, reply pops in</div>`,
+5:()=>`<div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 55% at 50% 55%,#6A4FE0 0%,#3E3592 55%,#1A1640 100%)"></div>
+ <div class="dk">${head(5,'0:17–0:22')}</div>`+hl('Message.','Make a plan.',200,'color:#fff').replace('<span>','<span style="color:#C3BBFF">')+
+ phone(240,600,SB()+chatHead(av('MR',1,70),'Maya R.','Going solo to CES','#5B4CF0')+`
+ <div class="abs" style="top:216px;bottom:140px;left:0;right:0;background:#FAFAFC"></div>
+ <div class="abs" style="top:420px;left:0;right:0;text-align:center;font:500 22px Inter;color:#B4B4C0">You’re both going to CES 2027</div>
+ <div class="abs" style="top:510px;left:36px;right:36px"><div class="bub me">Hey! Going solo to CES too — want to meet at the entrance?</div>
+  <div style="text-align:right;font:500 21px Inter;color:#A9A9B6;margin:10px 0 34px">Read 9:42</div>
+  <div class="bub them" style="font-weight:700">Yes! 10am?</div></div>`+input(false),'box-shadow:0 60px 140px rgba(0,0,0,.45)')+
+ `<div class="abs pill" style="left:640px;top:1530px;z-index:20;transform:rotate(-4deg)"><div style="width:48px;height:48px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;color:#fff;font:700 24px Inter">10</div><span style="margin-left:14px">Entrance · 10:00</span></div>`+
+ `<div class="note" style="color:#B5AEE8">Message types out · reply pops in</div>`,
 
-6:()=>{const booth=(x,w,h,c,t,tc='#fff')=>`<div class="abs" style="left:${x}px;top:${1200-h}px;width:${w}px;height:${h}px;background:${c}"><div style="margin:26px;font:700 34px Inter;color:${tc}">${t}</div></div>`;
- const person=(x,shirt,skin,flip)=>`<div class="abs" style="left:${x}px;top:1010px;width:260px;height:640px;transform:scaleX(${flip?-1:1})">
-  <div class="abs" style="left:70px;top:0;width:120px;height:120px;border-radius:50%;background:${skin}"></div>
-  <div class="abs" style="left:40px;top:135px;width:180px;height:270px;border-radius:70px 70px 24px 24px;background:${shirt}"></div>
-  <div class="abs" style="left:95px;top:160px;width:70px;height:92px;border-radius:8px;background:#fff"></div>
-  <div class="abs" style="left:175px;top:30px;width:42px;height:190px;border-radius:21px;background:${shirt};transform:rotate(28deg);transform-origin:bottom"></div>
-  <div class="abs" style="left:205px;top:-10px;width:56px;height:56px;border-radius:50%;background:${skin}"></div>
-  <div class="abs" style="left:70px;top:400px;width:50px;height:220px;border-radius:18px;background:#111"></div>
-  <div class="abs" style="left:140px;top:400px;width:50px;height:220px;border-radius:18px;background:#111"></div></div>`;
- return booth(0,300,300,'#D8D2C7','AUTO','#111')+booth(300,260,400,'#111','AI')+booth(560,250,330,'#2F5BFF','XR')+booth(810,270,430,'#D8D2C7','ROBOTICS','#111')+
- `<div class="abs" style="left:0;right:0;top:1200px;bottom:0;background:#E3DED4"></div>
- ${person(150,'#2F5BFF','#E6B595',false)}${person(670,'#FF4D2E','#9C6B4E',true)}
- <div class="abs" style="left:478px;top:960px;width:14px;height:70px;background:#111;transform:rotate(-14deg)"></div><div class="abs" style="left:578px;top:960px;width:14px;height:70px;background:#111;transform:rotate(14deg)"></div>
- `+cap('Meet up IRL')+head(6,'0:22–0:26','PLACEHOLDER ILLUSTRATION')+`<div class="note" style="left:80px;bottom:40px">Phone screen dissolves into the show floor</div>`},
+6:()=>{const person=(x,shirt,skin,flip,hair)=>`<div class="abs" style="left:${x}px;top:960px;width:240px;height:600px;transform:scaleX(${flip?-1:1})">
+  <div class="abs" style="left:66px;top:0;width:112px;height:112px;border-radius:50%;background:${skin}"></div>
+  <div class="abs" style="left:60px;top:-8px;width:124px;height:58px;border-radius:62px 62px 10px 10px;background:${hair}"></div>
+  <div class="abs" style="left:36px;top:126px;width:172px;height:260px;border-radius:64px 64px 22px 22px;background:${shirt}"></div>
+  <div class="abs" style="left:88px;top:150px;width:66px;height:86px;border-radius:10px;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.1)"><div style="height:22px;border-radius:10px 10px 0 0;background:#5B4CF0"></div></div>
+  <div class="abs" style="left:166px;top:26px;width:40px;height:180px;border-radius:20px;background:${shirt};transform:rotate(26deg);transform-origin:bottom"></div>
+  <div class="abs" style="left:194px;top:-12px;width:52px;height:52px;border-radius:50%;background:${skin}"></div>
+  <div class="abs" style="left:64px;top:380px;width:48px;height:210px;border-radius:18px;background:#22213A"></div>
+  <div class="abs" style="left:132px;top:380px;width:48px;height:210px;border-radius:18px;background:#22213A"></div></div>`;
+ return blobs([-200,-200,600,.35],[650,200,520,.3])+head(6,'0:22–0:26','PLACEHOLDER ILLUSTRATION')+hl('Then meet up','in real life.')+
+ [['AUTO',60,700,220],['AI',300,640,280],['XR',600,690,230],['ROBOTICS',850,650,270]].map(([t,x,y,w])=>`<div class="abs card" style="left:${x-40}px;top:${y}px;width:${w}px;height:200px;padding:22px 26px;font:700 26px Inter;color:#8B8B99;opacity:.9">${t}<div style="margin-top:18px;height:12px;width:60%;border-radius:6px;background:#EEEBFF"></div><div style="margin-top:12px;height:12px;width:40%;border-radius:6px;background:#EEEBFF"></div></div>`).join('')+
+ `<div class="abs" style="left:-240px;right:-240px;top:1440px;height:1100px;border-radius:50%;background:radial-gradient(ellipse at 50% 20%,#7B6DFF,#5B4CF0 55%,#4A3BD8)"></div>`+
+ person(190,'#5B4CF0','#E9B998',false,'#2B2238')+person(650,'#F2994A','#9A6A4C',true,'#1A1420')+
+ `<div class="abs pill" style="left:175px;top:900px">${av('MR',1,48)}<span style="margin-left:12px">Maya</span></div>
+ <div class="abs pill" style="left:690px;top:900px">${av('JK',0,48)}<span style="margin-left:12px">You</span></div>
+ <div class="abs" style="left:395px;top:1080px;width:290px;text-align:center"><div class="pill" style="padding:14px 24px;color:var(--acc)">Entrance · 10:00</div></div>`+
+ `<div class="note" style="color:#D6D1FF">Phone dissolves into the show floor · they spot each other and wave</div>`},
 
-7:()=>head(7,'0:26–0:30','PLACEHOLDER LOGO')+`
- <div class="abs" style="left:80px;right:80px;top:560px">
-  <div class="row">${LOGO(130)}<div style="font:700 96px Inter;letter-spacing:-.04em;margin-left:34px">ConfCrew</div></div>
-  <div style="font:500 40px Inter;color:#8E8C87;margin-top:40px">Works for any conference.</div>
-  <div style="font:700 128px/1 Inter;letter-spacing:-.045em;margin-top:200px">Never go<br>solo again.</div>
-  <div style="display:inline-block;margin-top:90px;padding:36px 60px;border-radius:20px;background:var(--acc);font:700 44px Inter;color:#fff">Join the waitlist</div>
- </div>`
+7:()=>blobs([140,1640,800,.5],[-100,-300,500,.25])+head(7,'0:26–0:30','PLACEHOLDER LOGO')+`
+ <div class="abs" style="left:0;right:0;top:640px;display:flex;flex-direction:column;align-items:center">
+  <div class="row">${LOGO(150)}<div style="font:700 132px Inter;letter-spacing:-.05em;margin-left:34px">ConfCrew</div></div>
+  <div style="font:700 66px/1.1 Inter;letter-spacing:-.035em;margin-top:56px;text-align:center">Never go solo again.<br><span style="color:var(--acc)">Works for any conference.</span></div>
+  <div class="row" style="margin-top:70px"><div style="padding:30px 50px;border-radius:50px;background:var(--acc);color:#fff;font:700 36px Inter;box-shadow:0 16px 40px rgba(91,76,240,.35)">Join the waitlist →</div>
+   <div style="margin-left:22px;padding:30px 44px;border-radius:50px;background:#fff;font:700 36px Inter;box-shadow:0 12px 30px rgba(60,50,140,.12)">See how it works</div></div>
+  <div style="margin-top:44px;font:500 28px Inter;color:#A3A3B2">confcrew.app</div></div>`+note('Logo types on · buttons rise in')
 };
 const n=+(new URLSearchParams(location.search).get('shot')||1);
-const st=document.getElementById('stage'); if(n===7) st.classList.add('dark');
-st.innerHTML=SHOTS[n]();
+document.getElementById('stage').innerHTML=SHOTS[n]();
 document.fonts.ready.then(()=>window.READY=true);
 </script></body></html>
