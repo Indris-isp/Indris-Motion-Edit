@@ -7,3 +7,4 @@ node_modules/
 video/confcrew/out/frames/
 video/confcrew/out/v_*.png
 video/confcrew/out/confcrew_silent.mp4
+video/confcrew/audio_src/

@@ -1,71 +1,39 @@
-"""Synthesized music bed + UI SFX + VO, ducked under the voice -> out/audio.wav (48 kHz stereo)."""
-import numpy as np, soundfile as sf, json
-SR=48000; DUR=30.0; N=int(SR*DUR); t=np.arange(N)/SR
-rng=np.random.default_rng(7)
-def lp(x,fc):  # one-pole lowpass
-    a=np.exp(-2*np.pi*fc/SR); y=np.empty_like(x); s=0.0
-    for i in range(len(x)): s=(1-a)*x[i]+a*s; y[i]=s
-    return y
-def env(n,a,d): e=np.ones(n); A=int(a*SR); e[:A]=np.linspace(0,1,A); e*=np.exp(-np.arange(n)/(d*SR)); return e
-BPM=112; beat=60/BPM; bar=4*beat
-f=lambda m:440*2**((m-69)/12)
-CH=[[53,57,60,64],[57,60,64,67],[50,53,57,60],[46,50,53,57]]  # Fmaj7 Am7 Dm7 Bbmaj7
-L=np.zeros(N); Rr=np.zeros(N)
-# pad
-pad=np.zeros(N)
-for k in range(int(DUR/bar)+1):
-    c=CH[k%4]; a=int(k*bar*SR); b=min(N,int((k+1)*bar*SR)+SR//4)
-    if a>=N: break
-    tt=np.arange(b-a)/SR; seg=np.zeros(b-a)
-    for m in c:
-        for dt in (-0.08,0.08): seg+=np.sign(np.sin(2*np.pi*f(m)*(1+dt/100)*tt))*0.5+np.sin(2*np.pi*f(m)*tt)
-    w=np.minimum(1,np.minimum(tt/.25,(tt[::-1])/.25)); pad[a:b]+=seg*w
-pad=lp(pad,900)*0.05
-# arp plucks (8ths) from 4s
-arp=np.zeros(N); n8=int(DUR/(beat/2))
-for k in range(n8):
-    st=k*beat/2
-    if st<4 or st>29: continue
-    c=CH[int(st/bar)%4]; m=c[[0,2,1,3,2,1,3,2][k%8]]+12
-    a=int(st*SR); n=min(int(.45*SR),N-a); tt=np.arange(n)/SR
-    arp[a:a+n]+=np.sin(2*np.pi*f(m)*tt)*env(n,.004,.16)*(0.6+0.4*np.sin(2*np.pi*f(m)*2*tt))
-arp*=0.09
-# kick from 8s, hats from 12s, sub bass
-drum=np.zeros(N); bass=np.zeros(N)
-for k in range(int(DUR/beat)):
-    st=k*beat
-    if 8<=st<29.4:
-        a=int(st*SR); n=min(int(.35*SR),N-a); tt=np.arange(n)/SR
-        drum[a:a+n]+=np.sin(2*np.pi*(45+90*np.exp(-tt*30))*tt)*np.exp(-tt*9)*0.55
-        c=CH[int(st/bar)%4]; nb=min(int(beat*SR),N-a); tb=np.arange(nb)/SR
-        bass[a:a+nb]+=np.sin(2*np.pi*f(c[0]-12)*tb)*env(nb,.01,.35)*0.16
-    if 12<=st<29.4:
-        a=int((st+beat/2)*SR); n=min(int(.06*SR),N-a)
-        if n>0: drum[a:a+n]+=np.diff(rng.standard_normal(n+1))*np.exp(-np.arange(n)/(0.012*SR))*0.05
-music=pad+arp+drum+bass
-# end: let the last chord ring, fade out the bed from 29.2
-music*=np.clip((30-t)/0.8,0,1)
-# SFX
-sfx=np.zeros(N)
-def whoosh(at,d=.45,g=.12):
-    a=int((at-d)*SR); n=int(d*SR); x=rng.standard_normal(n); e=np.sin(np.linspace(0,np.pi,n))**2
-    sfx[a:a+n]+=lp(x,2500)*e*g*3
-def popi(at,g=.25,fr=900):
-    a=int(at*SR); n=int(.09*SR); tt=np.arange(n)/SR
-    sfx[a:a+n]+=np.sin(2*np.pi*fr*(1+2*np.exp(-tt*60))*tt)*np.exp(-tt*45)*g
-for s in (4,8,12,17,22,26): whoosh(s)
-for at,fr in [(1.0,700),(1.6,500),(4.9,1100),(6.3,800),(8.8,1000),(10.5,1000),(14.0,1000),(14.45,800),(17.9,1000),(21.5,1200),(24.2,900),(24.35,1000),(24.8,1100),(26.1,600),(27.9,1000)]: popi(at,fr=fr)
+"""Soundtrack from the user's own Drive assets only (audio_src/): music bed + SFX + VO, music ducked under VO.
+-> out/audio.wav (48 kHz stereo)"""
+import numpy as np, soundfile as sf, subprocess, json
+SR=48000; DUR=30.0; N=int(SR*DUR)
+def load(f, ss=0, t=None, mono=False):
+    cmd=['ffmpeg','-v','error','-ss',str(ss)]+(['-t',str(t)] if t else [])+['-i',f'audio_src/{f}','-ac','2','-ar',str(SR),'-f','f32le','-']
+    x=np.frombuffer(subprocess.run(cmd,capture_output=True).stdout,np.float32).reshape(-1,2).copy()
+    return x
+def peak_t(x): e=np.abs(x).mean(1); return int(np.argmax(e))
+out=np.zeros((N,2)); sfx=np.zeros((N,2))
+# music: Pixabay "fashion lounge" (the_mountain), from 12 s so the fuller section lands at ~8 s
+MUSIC_OFF=12.0
+m=load('m_lounge.mp3',MUSIC_OFF,DUR+0.5)[:N]; m=np.pad(m,((0,N-len(m)),(0,0)))
+t=np.arange(N)/SR; m*=np.clip(t/0.4,0,1)[:,None]*np.clip((DUR-t)/1.6,0,1)[:,None]
+def place(f,at,g=1.0,align_peak=False,ss=0,dur=None):
+    x=load(f,ss,dur)*g
+    if dur: n=len(x); fade=np.minimum(1,np.minimum(np.arange(n),np.arange(n)[::-1])/(0.03*SR)); x*=fade[:,None]
+    a=int(at*SR)-(peak_t(x) if align_peak else 0)
+    if a<0: x=x[-a:]; a=0
+    n=min(len(x),N-a); sfx[a:a+n]+=x[:n]
+# transitions: whoosh peak on each cut
+for i,s in enumerate((4,8,12,17,22,26)): place('s_whoosh_deep.mp3' if i%2 else 's_whoosh.mp3',s-0.05,0.55,True)
+EV=[('s_notify.mp3',1.0,.5),('s_pop.mp3',2.4,.6),('s_pop.mp3',4.9,.6),('s_notif2.mp3',6.3,.5),
+    ('s_shine.mp3',8.05,.45),('s_tap.mp3',8.75,.8),('s_tap.mp3',10.5,.8),('s_riser.mp3',11.0,.5),
+    ('s_click.mp3',14.0,.7),('s_pop.mp3',14.45,.6),('s_tap.mp3',17.9,.8),('s_notif2.mp3',20.5,.5),
+    ('s_pop.mp3',24.2,.55),('s_pop.mp3',24.35,.55),('s_pop.mp3',24.8,.6),('s_levelup.mp3',26.05,.45),('s_click.mp3',27.9,.7)]
+for f,at,g in EV: place(f,at,g)
+place('s_typing.mp3',18.6,0.35,ss=1.0,dur=1.55)
 # VO
 vo=np.zeros(N); VO_AT=[0.25,4.25,8.35,12.25,17.25,22.25,26.35]
 for i,at in enumerate(VO_AT,1):
     x,sr=sf.read(f'out/vo/{i}.wav',dtype='float32'); x=np.interp(np.arange(int(len(x)*SR/sr))*sr/SR,np.arange(len(x)),x)
     a=int(at*SR); n=min(len(x),N-a); vo[a:a+n]+=x[:n]
-vo=vo/np.abs(vo).max()*0.85
-# duck music under voice
-venv=lp(np.abs(vo),6); duck=1-0.55*np.clip(venv/0.08,0,1)
-mix_m=music*duck
-L=mix_m+sfx*0.9+vo; R=mix_m+sfx*0.9+vo
-# tiny stereo width on arp
-L+=arp*0.15*duck; R-=arp*0.15*duck
-st=np.stack([L,R],1); st=np.tanh(st*1.1)/np.tanh(1.1); st*=0.92/np.abs(st).max()
-sf.write('out/audio.wav',st,SR,subtype='PCM_16'); print('ok')
+vo=vo/np.abs(vo).max()*0.9
+# duck music under the voice (smoothed envelope, ~-8 dB)
+e=np.abs(vo); k=int(0.12*SR); env=np.convolve(e,np.ones(k)/k,'same'); duck=1-0.6*np.clip(env/0.05,0,1)
+mix=m*0.42*duck[:,None]+sfx*0.8+vo[:,None]
+mix=np.tanh(mix*1.05)/np.tanh(1.05); mix*=0.93/np.abs(mix).max()
+sf.write('out/audio.wav',mix,SR,subtype='PCM_16'); print('ok')
