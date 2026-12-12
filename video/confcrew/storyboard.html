@@ -52,6 +52,7 @@ html,body{margin:0;background:#000}
 .flare:after{content:"";position:absolute;left:50%;top:50%;width:120px;height:120px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(140,170,255,.35) 30%,transparent 70%)}
 .dust{position:absolute;border-radius:50%;background:#fff;pointer-events:none}
 .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 45%,transparent 60%,rgba(0,0,0,.45) 100%);z-index:50}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex:none}
 .card3{background:var(--card);border:1.5px solid var(--line);border-radius:24px}
 </style></head>
 <body><div id="stage"></div>
@@ -61,6 +62,8 @@ const LOGO=(s)=>`<div class="logo" style="width:${s}px;height:${s}px"><img src="
 const head=(n,t,ph='APP SCREENSHOT',warn=false)=>`<div class="tag"><b>Shot ${n}</b>${t}</div><div class="ph${warn?' warn':''}">${ph}</div>`;
 const hl=(a,b,top=230,style='')=>`<div class="hl" style="top:${top}px;${style}">${a}${b?`<span>${b}</span>`:''}</div>`;
 const phone=(x,y,inner,extra='')=>`<div class="phone" style="left:${x}px;top:${y}px;${extra}"><div class="scr">${inner}<div class="island"></div></div><div class="sheen"><i></i></div></div>`;
+const crop=(f,x,y,w,k,extra='')=>`<div class="abs" data-k="crop" style="left:${x}px;top:${y}px;width:${w}px;z-index:25;${extra}"><img src="${A}${f}" style="width:100%;display:block;border-radius:${22*k}px;box-shadow:0 0 0 2px rgba(249,167,239,.35),0 0 60px rgba(47,107,255,.55),0 30px 60px rgba(0,0,0,.55)"></div>`;
+const TILT=(y,x=0,z=0)=>`transform:perspective(2200px) rotateY(${y}deg) rotateX(${x}deg) rotateZ(${z}deg);`;
 const shot=f=>`<img class="shot" src="${A}${f}">`;
 const glows=(...g)=>g.map(([x,y,s,c,o])=>`<div class="glow" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:${c};opacity:${o}"></div>`).join('');
 const dust=(n=26,seed=1,c='#fff')=>Array.from({length:n},(_,i)=>{const r=(k)=>((Math.sin((i+1)*12.9898*(k+seed))*43758.5453)%1+1)%1;const z=r(3);return `<div class="dust" data-k="dust" style="left:${r(1)*1080}px;top:${r(2)*1920}px;width:${3+z*9}px;height:${3+z*9}px;opacity:${.12+z*.35};filter:blur(${z>.6?3:0}px);background:${c}"></div>`}).join('');
@@ -73,7 +76,7 @@ const chat=(name,sub,body,input='Message')=>`<div class="cs">${sbar}<div class="
 
 const SHOTS={
 r:()=>glows([-250,300,700,'#D63AF9',.22],[600,1200,640,'#2F6BFF',.3])+dust(24,3)+head(5,'','APP SCREENSHOT')+hl('Jump into rooms','with your people.',200,'font-size:100px')+
- phone(240,600,shot('rooms.jpg'))+flare(590,.8)+
+ phone(300,600,shot('rooms.jpg'),TILT(-16,4,2))+flare(590,.8)+
  `<div data-k="room" class="abs card3 row" style="left:110px;top:1040px;width:620px;padding:26px 28px;z-index:20;transform:rotate(-3deg);box-shadow:0 0 60px rgba(214,58,249,.45),0 30px 60px rgba(0,0,0,.5);border-color:rgba(249,167,239,.5)">
    <div style="width:80px;height:80px;border-radius:20px;background:#262A35;display:flex;align-items:center;justify-content:center;font:700 34px Inter;color:var(--pink)">S</div>
    <div style="margin-left:22px"><div style="font:700 32px Inter">Solo Dolo &amp; First Timer Club</div><div style="font:500 23px Inter;color:var(--mut);margin-top:6px">12 people chatting now</div></div></div>
@@ -88,14 +91,14 @@ f:()=>`<div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 55
  `<div class="note" style="color:rgba(255,255,255,.7)">Three screens fan out · conference chips float in</div>`,
 
 1:()=>glows([-200,-150,700,'#2F6BFF',.35],[650,1350,600,'#F9A7EF',.18])+dust(22,1)+flare(608,.7)+head(1,'0:00–0:04','PLACEHOLDER TICKET',true)+hl('Got your','CES ticket?')+
- phone(240,620,`<div class="cs">${sbar}</div>
+ phone(250,620,`<div class="cs">${sbar}</div>
  <div class="abs" style="top:110px;left:36px;font:700 44px Inter;letter-spacing:-.03em">Wallet</div>
  <div class="abs" style="top:190px;left:28px;right:28px;height:520px;padding:38px;border-radius:30px;background:var(--card);border:1.5px solid var(--line)">
   <div class="row" style="justify-content:space-between"><span style="font:700 21px Inter;color:var(--mut);letter-spacing:.08em">ADMISSION</span><span style="font:700 19px Inter;color:#fff;background:var(--btn);padding:8px 14px;border-radius:20px">Confirmed</span></div>
   <div style="font:700 112px Inter;letter-spacing:-.05em;margin-top:24px">CES</div>
   <div style="font:500 28px Inter;color:var(--mut)">Las Vegas · Jan 6–9, 2027</div>
   <div class="row" style="justify-content:space-between;margin-top:40px;font:500 23px Inter;color:var(--mut)"><span>Attendee</span><span>All access</span></div>
-  <div style="margin-top:26px;height:96px;border-radius:10px;background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 11px,#fff 11px 14px,transparent 14px 22px)"></div></div>`)+
+  <div style="margin-top:26px;height:96px;border-radius:10px;background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 11px,#fff 11px 14px,transparent 14px 22px)"></div></div>`,TILT(16,6,-4))+
  `<div class="abs" style="left:190px;top:1450px;width:470px;height:108px;border-radius:54px;background:#fff;opacity:.25;filter:blur(8px);transform:translateX(-120px)"></div>
  <div class="abs row" style="left:190px;top:1450px;padding:22px 34px 22px 22px;border-radius:60px;background:#fff;color:#111217;z-index:21;box-shadow:0 20px 50px rgba(0,0,0,.45)">
   <div style="width:64px;height:64px;border-radius:50%;background:var(--btn);color:#fff;font:700 32px Inter;display:flex;align-items:center;justify-content:center">✓</div>
@@ -110,7 +113,7 @@ f:()=>`<div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 55
  phone(240,620,chat('CES crew','Group · 1 member',`
   <div style="height:330px"></div><div style="text-align:center;font:500 19px Inter;color:var(--mut2);margin-bottom:60px">You created this group</div>
   <div class="bo" style="max-width:380px">Anyone else heading to CES?<div class="bt">9:41 PM</div></div>
-  <div style="text-align:right;font:500 19px Inter;color:var(--mut);margin-top:12px">Seen by no one</div>`,'<span style="display:inline-block;width:3px;height:30px;background:var(--btn);margin-right:12px"></span>Message'))+
+  <div style="text-align:right;font:500 19px Inter;color:var(--mut);margin-top:12px">Seen by no one</div>`,'<span style="display:inline-block;width:3px;height:30px;background:var(--btn);margin-right:12px"></span>Message'),TILT(-18,4,3)+'left:330px;')+`<div data-k="big" class="abs" style="left:60px;top:1130px;z-index:22;transform:rotate(-4deg)"><div class="bo" style="max-width:none;font-size:42px;padding:26px 34px 16px;box-shadow:0 0 70px rgba(26,97,252,.75),0 30px 60px rgba(0,0,0,.5)">Anyone else heading to CES?<div class="bt" style="font-size:20px">9:41 PM · Seen by no one</div></div></div>`+
  `<div class="abs" style="left:600px;top:1580px;transform:rotate(-7deg);background:var(--pink);color:#111217;font:700 34px Inter;padding:14px 28px;border-radius:40px;box-shadow:0 16px 36px rgba(0,0,0,.4);z-index:20">Seen by 0</div>`+
  note('Cursor blinks in the empty box · nobody answers'),
 
@@ -118,14 +121,14 @@ f:()=>`<div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 55
  `<div class="abs" style="left:420px;top:190px;width:240px;height:240px;border-radius:58px;box-shadow:0 30px 80px rgba(10,20,90,.45),0 0 0 3px rgba(255,255,255,.35)">${LOGO(240)}</div>
  <div class="tap" style="left:560px;top:330px;width:110px;height:110px"></div>`+
  hl('Open','ConfCrew',490,'color:#fff').replace('<span>','<span style="color:#FBD3F5">')+
- phone(240,780,shot('discover.jpg'),'box-shadow:0 0 0 3px rgba(255,255,255,.25),0 60px 140px rgba(5,15,70,.6)')+
+ phone(240,780,shot('discover.jpg'),TILT(0,16,0)+'box-shadow:0 0 0 3px rgba(255,255,255,.25),0 60px 140px rgba(5,15,70,.6)')+
  `<div class="tap" style="left:470px;top:1260px;width:120px;height:120px"></div>`+
  `<div class="note" style="color:rgba(255,255,255,.7);z-index:40;left:250px;right:250px;padding:12px;border-radius:30px;background:rgba(10,20,80,.7)">Tap icon · Discover opens · tap CES 2027</div>`,
 
 4:()=>glows([-250,500,700,'#2F6BFF',.28],[600,1300,600,'#D63AF9',.16])+dust(22,4)+flare(548,.7)+head(4,'0:12–0:17')+hl('See who’s going,','and who’s solo.',200,'font-size:100px')+
- phone(240,560,shot('event.jpg'))+
- `<div class="tap" style="left:676px;top:1147px;width:110px;height:110px"></div>
- <div class="callout" style="left:640px;top:1430px;transform:rotate(-4deg);background:var(--pink)">17 going solo</div>`+
+ phone(110,600,shot('event.jpg'),TILT(20,4,-2))+crop('crop_toggle.png',430,1150,600,1)+crop('crop_john.png',380,1400,660,1.1,'transform:rotate(-2deg)')+
+ `<div class="tap" style="left:890px;top:1170px;width:110px;height:110px"></div>
+ <div class="callout" style="left:660px;top:1600px;transform:rotate(-4deg);background:var(--pink)">17 going solo</div>`+
  note('Scroll “Who’s going” · flip “Going solo” · list narrows to solo attendees'),
 
 5:()=>`<div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 55% at 50% 58%,#3D78FF 0%,#2257E6 50%,#0F2E8F 100%)"></div>`+dust(24,8)+head(5,'0:17–0:22','APP SCREENSHOT + RECREATED CHAT')+
@@ -136,7 +139,7 @@ f:()=>`<div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 55
   <div style="height:300px"></div>
   <div class="bo">Hey! Going solo to CES too — want to meet at the entrance?<div class="bt">9:42 PM</div></div>
   <div style="height:40px"></div>
-  <div class="bi" style="font-weight:700">Yes! 10am?<div class="bt" style="color:var(--mut)">9:43 PM</div></div>`),'box-shadow:0 0 0 3px rgba(255,255,255,.2),0 60px 140px rgba(0,0,0,.5)')+
+  <div class="bi" style="font-weight:700">Yes! 10am?<div class="bt" style="color:var(--mut)">9:43 PM</div></div>`),TILT(-16,4,2))+`<div data-k="bigOut" class="abs" style="left:150px;top:1290px;width:620px;z-index:22;transform:rotate(-3deg)"><div class="bo" style="max-width:none;font-size:36px;padding:24px 30px 14px;box-shadow:0 0 70px rgba(26,97,252,.8),0 30px 60px rgba(0,0,0,.5)">Hey! Going solo to CES too — want to meet at the entrance?<div class="bt" style="font-size:19px">9:42 PM</div></div></div><div data-k="bigIn" class="abs" style="left:560px;top:1580px;z-index:23;transform:rotate(3deg)"><div class="bi" style="font-size:44px;font-weight:700;padding:22px 34px 14px;box-shadow:0 0 60px rgba(249,167,239,.6),0 30px 60px rgba(0,0,0,.5);border:2px solid rgba(249,167,239,.5)">Yes! 10am?<div class="bt" style="font-size:19px;color:var(--mut)">9:43 PM</div></div></div>`+
  `<div class="note" style="color:rgba(255,255,255,.7)">Tap Message on John’s profile · message types out · reply pops in</div>`,
 
 6:()=>{const _d=dust(20,6);const person=(x,shirt,skin,flip,hair)=>`<div class="abs" style="left:${x}px;top:960px;width:240px;height:600px;transform:scaleX(${flip?-1:1})">
@@ -157,7 +160,7 @@ f:()=>`<div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 55
  <div class="abs" style="left:395px;top:1080px;width:290px;text-align:center"><span style="display:inline-block;background:var(--card);border:1.5px solid var(--line);color:#fff;border-radius:40px;padding:14px 24px;font:700 24px Inter">Entrance · 10:00</span></div>`+
  `<div class="note" style="color:rgba(255,255,255,.75)">Phone dissolves into the show floor · they spot each other and wave</div>`},
 
-7:()=>`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 38%,#5C8BFF 0%,#2F6BFF 40%,#1E4FD6 100%)"></div>`+dust(26,9)+`<div class="abs" style="left:290px;top:270px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.45),rgba(249,167,239,.18) 40%,transparent 70%);filter:blur(10px)"></div>`+head(7,'0:26–0:30','REAL LOGO')+`
+7:()=>`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 38%,#5C8BFF 0%,#2F6BFF 40%,#1E4FD6 100%)"></div>`+dust(26,9)+`<div data-k="ring" class="abs" style="left:190px;top:260px;width:700px;height:700px;border-radius:50%;border:2px solid rgba(255,255,255,.22);box-shadow:0 0 40px rgba(255,255,255,.15) inset">${['MJ','JJ','RJ','MC','DB','AL','TS','KS'].map((t,i)=>{const a=Math.PI*(1.05+i/7*0.9);return `<div class="av" style="position:absolute;left:${350+350*Math.cos(a)-40}px;top:${350+350*Math.sin(a)-40}px;width:80px;height:80px;font-size:28px;background:${['#F9A7EF','#1A61FC','#D63AF9','#111217','#fff','#F9A7EF','#1A61FC','#111217'][i]};color:${i==4||i==0||i==5?'#111217':'#fff'};box-shadow:0 0 30px rgba(255,255,255,.5);border:3px solid rgba(255,255,255,.8)">${t}</div>`}).join('')}</div><div data-k="peekL" class="abs" style="left:-110px;top:1440px;transform:rotate(24deg) scale(.7);transform-origin:50% 0;opacity:.9">${phone(0,0,shot('event.jpg'))}</div><div data-k="peekR" class="abs" style="left:690px;top:1460px;transform:rotate(-24deg) scale(.7);transform-origin:50% 0;opacity:.9">${phone(0,0,shot('rooms.jpg'))}</div>`+`<div class="abs" style="left:290px;top:270px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.45),rgba(249,167,239,.18) 40%,transparent 70%);filter:blur(10px)"></div>`+head(7,'0:26–0:30','REAL LOGO')+`
  <div class="abs" style="left:0;right:0;top:420px;display:flex;flex-direction:column;align-items:center">
   ${LOGO(380)}
   <div style="font:700 132px Inter;letter-spacing:-.05em;margin-top:30px">ConfCrew</div>
