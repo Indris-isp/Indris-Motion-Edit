@@ -11,9 +11,9 @@ def load(f, ss=0, t=None, mono=False):
     return x
 def peak_t(x): e=np.abs(x).mean(1); return int(np.argmax(e))
 out=np.zeros((N,2)); sfx=np.zeros((N,2))
-# music: Pixabay "happy" (nastelbom), from 6 s where the full groove is already running
-MUSIC_OFF=6.0
-m=load('m_happy.mp3',MUSIC_OFF,DUR+0.5)[:N]; m=np.pad(m,((0,N-len(m)),(0,0)))
+# music: Pixabay "intro" (nastelbom), high-energy; drop (~10.45 s in track) lands on the first cut at 2.8 s
+MUSIC_OFF=7.65
+m=load('m_intro.mp3',MUSIC_OFF,DUR+0.5)[:N]; m=np.pad(m,((0,N-len(m)),(0,0)))
 t=np.arange(N)/SR; m*=np.clip(t/0.4,0,1)[:,None]*np.clip((DUR-t)/1.6,0,1)[:,None]
 def place(f,at,g=1.0,align_peak=False,ss=0,dur=None):
     x=load(f,ss,dur)*g
@@ -40,7 +40,7 @@ for i,at in enumerate(VO_AT,1):
     a=int(at*SR); n=min(len(x),N-a); vo[a:a+n]+=x[:n]
 vo=vo/np.abs(vo).max()*0.9
 # duck music under the voice (smoothed envelope, ~-8 dB)
-e=np.abs(vo); k=int(0.12*SR); env=np.convolve(e,np.ones(k)/k,'same'); duck=1-0.6*np.clip(env/0.05,0,1)
-mix=m*0.42*duck[:,None]+sfx*0.8+vo[:,None]
+e=np.abs(vo); k=int(0.12*SR); env=np.convolve(e,np.ones(k)/k,'same'); duck=1-0.65*np.clip(env/0.05,0,1)
+mix=m*0.24*duck[:,None]+sfx*0.8+vo[:,None]
 mix=np.tanh(mix*1.05)/np.tanh(1.05); mix*=0.93/np.abs(mix).max()
 sf.write('out/audio.wav',mix,SR,subtype='PCM_16'); print('ok')
