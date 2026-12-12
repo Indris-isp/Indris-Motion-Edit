@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ConfCrew storyboard stills</title>
+<style>
+@font-face{font-family:Inter;src:url(../fonts/Inter-400.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(../fonts/Inter-500.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(../fonts/Inter-600.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(../fonts/Inter-700.ttf);font-weight:700}
+@font-face{font-family:Inter;src:url(../fonts/Inter-800.ttf);font-weight:800}
+:root{
+  --brand:#2F6BFF; --blue:#1861FB; --bubble:#2658DF; --pink:#F9A7EF; --mag:#D43BF8;
+  --bg:#111217; --card:#181A21; --line:rgba(255,255,255,.07); --mut:#9A9CA5; --solo-bg:#34133E; --solo-tx:#EBA9F6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+body{font-family:Inter,'Noto Color Emoji',sans-serif;-webkit-font-smoothing:antialiased;color:#fff}
+.frame{position:relative;width:1080px;height:1920px;overflow:hidden;display:none;
+  background:radial-gradient(ellipse 80% 45% at 15% 18%,rgba(47,107,255,.38),transparent 70%),
+             radial-gradient(ellipse 70% 40% at 95% 85%,rgba(212,59,248,.22),transparent 70%),
+             linear-gradient(180deg,#0B1022 0%,#0A0C14 55%,#07080D 100%)}
+.frame.on{display:block}
+.grain{position:absolute;inset:0;opacity:.05;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+
+/* headline (on-screen text) */
+.head{position:absolute;left:0;right:0;top:150px;text-align:center;font-weight:800;font-size:76px;line-height:1.05;letter-spacing:-.035em;z-index:20;
+  text-shadow:0 8px 30px rgba(0,0,0,.45)}
+.head .b{color:#6E9BFF}.head .p{color:var(--pink)}
+.kick{position:absolute;left:0;right:0;top:96px;text-align:center;font-size:26px;font-weight:600;letter-spacing:.24em;color:rgba(255,255,255,.55);z-index:20}
+
+/* phone */
+.phone{position:absolute;left:190px;top:430px;width:700px;height:1473px;border-radius:110px;padding:18px;z-index:5;
+  background:linear-gradient(145deg,#3A3D46,#15161B 40%,#2A2C33 70%,#0E0F12);
+  box-shadow:0 0 0 2px #4A4D57 inset,0 60px 120px rgba(0,0,0,.6),0 0 140px rgba(47,107,255,.25)}
+.phone::after{content:'';position:absolute;inset:6px;border-radius:104px;border:2px solid rgba(255,255,255,.06);pointer-events:none}
+.screen{position:relative;width:664px;height:1437px;border-radius:94px;overflow:hidden;background:var(--bg)}
+.ui{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(1.7026);transform-origin:0 0;font-size:15px}
+.island{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#000;z-index:50}
+.sb{position:absolute;left:0;right:0;top:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 44px;font-weight:600;font-size:16px;z-index:40}
+.sb i{display:inline-block;vertical-align:middle}
+.bars{width:18px;height:11px;background:linear-gradient(90deg,#fff 0 3px,transparent 3px 5px,#fff 5px 8px,transparent 8px 10px,#fff 10px 13px,transparent 13px 15px,#fff 15px);clip-path:polygon(0 75%,100% 0,100% 100%,0 100%)}
+.batt{width:25px;height:12px;border:1.5px solid rgba(255,255,255,.5);border-radius:4px;margin-left:6px;position:relative}
+.batt::before{content:'';position:absolute;inset:1.5px;width:70%;background:#fff;border-radius:1.5px}
+.home-ind{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgba(255,255,255,.85);z-index:40}
+
+/* app bits */
+.av{border-radius:50%;background-size:cover;background-position:center;flex:none}
+.ini{display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+.solo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--solo-tx);background:var(--solo-bg);padding:3px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.msgbtn{border:1px solid rgba(255,255,255,.12);background:#1E2028;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px;margin-bottom:8px}
+.row .nm{font-weight:600;font-size:15.5px}
+.row .rl{color:var(--mut);font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13.5px;border:1px solid rgba(255,255,255,.14);background:#1A1C23}
+
+/* tap indicator */
+.tap{position:absolute;border-radius:50%;transform:translate(-50%,-50%);z-index:60;pointer-events:none}
+.tap.core{width:46px;height:46px;background:rgba(255,255,255,.35);box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.tap.ring{width:90px;height:90px;border:2px solid rgba(255,255,255,.45)}
+.tap.ring2{width:130px;height:130px;border:2px solid rgba(255,255,255,.18)}
+</style>
+</head>
+<body>
+
+<!-- ============ SHOT 1 · THE TICKET ============ -->
+<section class="frame" id="s1">
+  <div class="kick">CES 2027 · JAN 6–9 · LAS VEGAS</div>
+  <div class="head">Got your <span class="b">CES</span> ticket?</div>
+  <div class="phone" style="transform:rotate(-4deg) translateX(-60px)"><div class="screen">
+    <div class="ui" style="background:radial-gradient(ellipse 120% 60% at 50% 0%,#3B5BDB 0%,#1C2554 45%,#0C0F1E 100%)">
+      <div class="island"></div>
+      <div class="sb"><span></span><span><i class="bars"></i> <i class="batt"></i></span></div>
+      <div style="text-align:center;margin-top:70px;font-size:19px;font-weight:600;color:rgba(255,255,255,.85)">Saturday, December 12</div>
+      <div style="text-align:center;font-size:92px;font-weight:700;letter-spacing:-.03em;line-height:1;color:rgba(255,255,255,.95)">9:41</div>
+      <!-- notification sliding in -->
+      <div style="position:absolute;left:14px;right:14px;top:268px;border-radius:24px;padding:14px;background:rgba(40,46,70,.72);backdrop-filter:blur(20px);box-shadow:0 20px 40px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);display:flex;gap:12px">
+        <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#FFB547,#FF6A3D);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none">🎟️</div>
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;font-size:14px"><b>Tickets</b><span style="color:rgba(255,255,255,.6)">now</span></div>
+          <div style="font-weight:600;font-size:15px;margin-top:2px">You're registered for CES 2027 ✅</div>
+          <div style="font-size:14px;color:rgba(255,255,255,.75);margin-top:2px;line-height:1.3">Badge confirmed · Jan 6–9 · Las Vegas</div>
+        </div>
+      </div>
+      <!-- ghost of slide-in motion -->
+      <div style="position:absolute;left:14px;right:14px;top:228px;height:84px;border-radius:24px;background:rgba(255,255,255,.05);filter:blur(4px)"></div>
+      <div style="position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:space-between;padding:0 46px">
+        <div style="width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:20px">🔦</div>
+        <div style="width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:20px">📷</div>
+      </div>
+      <div class="home-ind"></div>
+    </div>
+  </div></div>
+  <!-- lanyard + badge + hand -->
+  <svg style="position:absolute;left:0;top:0;z-index:8" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs>
+      <linearGradient id="strap" x1="0" x2="1"><stop offset="0" stop-color="#1F4FD8"/><stop offset=".5" stop-color="#3B78FF"/><stop offset="1" stop-color="#1A44BC"/></linearGradient>
+      <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2A783"/><stop offset="1" stop-color="#B9765A"/></linearGradient>
+      <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="30" stdDeviation="30" flood-opacity=".5"/></filter>
+    </defs>
+    <!-- strap -->
+    <path d="M1000 -20 C 960 400, 790 760, 745 1035" stroke="url(#strap)" stroke-width="44" fill="none"/>
+    <path d="M1130 -20 C 1080 400, 900 760, 840 1035" stroke="url(#strap)" stroke-width="44" fill="none"/>
+    <text font-family="Inter" font-weight="800" font-size="20" fill="#fff" letter-spacing="3" transform="translate(1012 330) rotate(106)">CES 2027 · CES 2027 · CES 2027</text>
+    <!-- clip -->
+    <rect x="760" y="1010" width="60" height="70" rx="12" fill="#C9CED8" stroke="#8E95A3" stroke-width="3"/>
+    <g filter="url(#sh)">
+      <path d="M1120 1960 L 1120 1720 C 1090 1650, 1040 1600, 990 1580 C 950 1566, 920 1590, 930 1620 C 950 1680, 1000 1760, 1010 1960 Z" fill="url(#skin)"/>
+      <path d="M990 1580 C 1010 1560, 1040 1560, 1060 1590 L 1040 1620 Z" fill="#C98A69"/>
+    </g>
+    <g transform="rotate(7 790 1300)" filter="url(#sh)">
+      <!-- badge -->
+      <rect x="610" y="1060" width="360" height="520" rx="26" fill="#FFFFFF"/>
+      <rect x="760" y="1074" width="60" height="14" rx="7" fill="#D7DAE1"/>
+      <path d="M610 1112 h360 v150 h-360z" fill="#2F6BFF"/>
+      <rect x="640" y="1128" width="118" height="118" rx="14" fill="#fff"/>
+      <image href="../assets/ces.jpg" x="642" y="1130" width="114" height="114"/>
+      <text x="776" y="1182" font-family="Inter" font-weight="800" font-size="34" fill="#fff">CES 2027</text>
+      <text x="780" y="1222" font-family="Inter" font-weight="600" font-size="20" fill="rgba(255,255,255,.85)" letter-spacing="2">ATTENDEE</text>
+      <text x="640" y="1325" font-family="Inter" font-weight="800" font-size="40" fill="#0D1020">MAYA</text>
+      <text x="640" y="1370" font-family="Inter" font-weight="800" font-size="40" fill="#0D1020">JOHNSON</text>
+      <text x="640" y="1405" font-family="Inter" font-weight="500" font-size="20" fill="#5B6070">Software Engineer · Chicago</text>
+      <g transform="translate(640 1430)" fill="#0D1020">
+        <rect width="110" height="110" fill="#fff" stroke="#0D1020" stroke-width="6"/>
+        <rect x="14" y="14" width="30" height="30"/><rect x="66" y="14" width="30" height="30"/><rect x="14" y="66" width="30" height="30"/>
+        <rect x="60" y="60" width="12" height="12"/><rect x="80" y="74" width="16" height="12"/><rect x="62" y="86" width="12" height="12"/><rect x="50" y="20" width="8" height="40"/>
+      </g>
+      <text x="772" y="1468" font-family="Inter" font-weight="800" font-size="26" fill="#2F6BFF" letter-spacing="2">JAN 6–9</text>
+      <text x="772" y="1500" font-family="Inter" font-weight="600" font-size="18" fill="#5B6070" letter-spacing="1.5">LAS VEGAS, NV</text>
+    </g>
+    <!-- thumb in front of the badge corner (palm is drawn behind the badge) -->
+    <g filter="url(#sh)">
+      <path d="M1000 1700 C 960 1660, 930 1610, 915 1570 C 905 1540, 935 1520, 958 1540 C 985 1565, 1020 1610, 1050 1660 Z" fill="url(#skin)"/>
+      <ellipse cx="930" cy="1552" rx="20" ry="16" fill="#F4CDB4" transform="rotate(-40 930 1552)"/>
+    </g>
+  </svg>
+  <div class="grain"></div>
+</section>
+
+<!-- ============ SHOT 2 · THE EMPTY CHAT ============ -->
+<section class="frame" id="s2" style="background:radial-gradient(ellipse 70% 40% at 50% 20%,rgba(120,130,160,.18),transparent 70%),linear-gradient(180deg,#0D0F15,#07080B)">
+  <div class="kick" style="color:rgba(255,255,255,.4)">MEANWHILE…</div>
+  <div class="head" style="color:#D9DCE4">…but no one<br>to go with?</div>
+  <div class="phone" style="top:470px;filter:saturate(.55)"><div class="screen">
+    <div class="ui" style="background:#14151A">
+      <div class="island"></div>
+      <div class="sb"><span>9:43</span><span><i class="bars"></i> <i class="batt"></i></span></div>
+      <div style="position:absolute;top:50px;left:0;right:0;height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px;background:#191A20">
+        <span style="color:#8FA2C8;font-size:26px">‹</span>
+        <div class="av ini" style="width:38px;height:38px;background:#2B2E38;font-size:18px">🎟️</div>
+        <div><div style="font-weight:600;font-size:16px">CES crew</div><div style="color:var(--mut);font-size:12.5px">1 member · you</div></div>
+      </div>
+      <div style="position:absolute;top:140px;left:0;right:0;text-align:center;color:#6B6E78;font-size:12.5px">You created the group “CES crew”</div>
+      <div style="position:absolute;top:175px;left:0;right:0;text-align:center;color:#6B6E78;font-size:12.5px">Today 9:12 AM</div>
+      <div style="position:absolute;right:16px;top:205px;max-width:250px;background:#3A3F4C;border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:15.5px">Who's coming to CES?? 👀</div>
+      <div style="position:absolute;right:16px;top:258px;max-width:250px;background:#3A3F4C;border-radius:18px 4px 18px 18px;padding:10px 14px;font-size:15.5px">anyone??</div>
+      <div style="position:absolute;right:18px;top:303px;color:#7C808C;font-size:12.5px;font-weight:500">Seen by no one</div>
+      <!-- emptiness -->
+      <div style="position:absolute;top:420px;left:0;right:0;text-align:center;color:#3E414B;font-size:13px">· · ·</div>
+      <div style="position:absolute;bottom:28px;left:14px;right:14px;display:flex;gap:10px;align-items:center">
+        <div style="width:38px;height:38px;border-radius:50%;background:#22242B;display:flex;align-items:center;justify-content:center;color:#888;font-size:22px">+</div>
+        <div style="flex:1;height:42px;border-radius:21px;background:#1C1D23;border:1px solid #2A2C34;display:flex;align-items:center;padding-left:16px">
+          <span style="display:inline-block;width:2px;height:22px;background:#5D8BFF;box-shadow:0 0 8px #5D8BFF"></span>
+          <span style="color:#5A5D67;margin-left:6px">Message</span>
+        </div>
+      </div>
+      <div class="home-ind" style="opacity:.6"></div>
+    </div>
+  </div></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 60%,transparent 40%,rgba(0,0,0,.55) 100%);z-index:9"></div>
+  <div class="grain"></div>
+</section>
+
+<!-- ============ SHOT 3 · OPEN CONFCREW ============ -->
+<section class="frame" id="s3">
+  <div class="kick">STEP 1</div>
+  <div class="head">Open <span class="b">ConfCrew</span></div>
+  <div class="phone"><div class="screen">
+    <div class="ui" id="home" style="background:radial-gradient(ellipse 120% 70% at 30% 10%,#3651C9 0%,#1B1F45 50%,#0B0D1C 100%)">
+      <div class="island"></div>
+      <div class="sb"><span>9:44</span><span><i class="bars"></i> <i class="batt"></i></span></div>
+      <div id="grid" style="position:absolute;top:78px;left:24px;right:24px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:26px;column-gap:20px"></div>
+      <div style="position:absolute;bottom:26px;left:14px;right:14px;height:86px;border-radius:32px;background:rgba(255,255,255,.14);display:flex;justify-content:space-around;align-items:center">
+        <div style="width:62px;height:62px;border-radius:15px;background:linear-gradient(#4CD964,#2AA84A);display:flex;align-items:center;justify-content:center;font-size:30px">📞</div>
+        <div style="width:62px;height:62px;border-radius:15px;background:linear-gradient(#5AC8FA,#1E88E5);display:flex;align-items:center;justify-content:center;font-size:30px">🧭</div>
+        <div style="width:62px;height:62px;border-radius:15px;background:linear-gradient(#34D17A,#1FA35C);display:flex;align-items:center;justify-content:center;font-size:30px">💬</div>
+        <div style="width:62px;height:62px;border-radius:15px;background:linear-gradient(#FF8E6E,#F0525A);display:flex;align-items:center;justify-content:center;font-size:30px">🎵</div>
+      </div>
+      <div class="home-ind"></div>
+    </div>
+  </div></div>
+  <div class="grain"></div>
+</section>
+
+<!-- ============ SHOT 4 · SEE WHO'S ATTENDING ============ -->
+<section class="frame" id="s4">
+  <div class="kick">STEP 2</div>
+  <div class="head" style="font-size:66px">See who's going —<br>and who's going <span class="p">solo</span></div>
+  <div class="phone" style="top:460px"><div class="screen">
+    <div class="ui" style="background:var(--bg)">
+      <div class="island"></div>
+      <div class="sb"><span>9:44</span><span><i class="bars"></i> <i class="batt"></i></span></div>
+      <div style="position:absolute;top:0;left:0;right:0;height:150px;background:linear-gradient(180deg,#24489F,#181F32)">
+        <div style="position:absolute;left:18px;top:62px;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center">‹</div>
+        <div style="position:absolute;left:62px;top:58px;width:72px;height:72px;border-radius:10px;background:url(../assets/ces.jpg) center/cover"></div>
+        <div style="position:absolute;left:148px;top:66px;font-weight:800;font-size:24px">CES 2027</div>
+        <div style="position:absolute;left:148px;top:100px;color:rgba(255,255,255,.8);font-size:14px">Jan 6–9 · Las Vegas, NV</div>
+      </div>
+      <div style="position:absolute;top:166px;left:18px;right:18px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-weight:700;font-size:21px">Who's going</div><div style="font-size:13.5px;color:#C8CAD2">33 going · <span style="color:var(--mag)">17 solo</span></div></div>
+        <div style="display:flex;gap:8px;margin:14px 0 14px">
+          <div class="chip" style="color:#C8CAD2;white-space:nowrap">Everyone 33</div>
+          <div class="chip" style="background:var(--mag);border-color:var(--mag);color:#fff;box-shadow:0 0 22px rgba(212,59,248,.6);white-space:nowrap">✓ Going solo 17</div>
+          <div class="chip" style="color:#C8CAD2;white-space:nowrap">Nearby</div>
+        </div>
+        <div id="list4"></div>
+      </div>
+      <div class="home-ind"></div>
+    </div>
+    <div class="tap ring2" style="left:330px;top:363px"></div><div class="tap ring" style="left:330px;top:363px"></div><div class="tap core" style="left:330px;top:363px"></div>
+  </div></div>
+  <div class="grain"></div>
+</section>
+
+<!-- ============ SHOT 5 · SEND A MESSAGE ============ -->
+<section class="frame" id="s5">
+  <div class="kick">STEP 3</div>
+  <div class="head">Message.<br><span class="b">Make a plan.</span></div>
+  <div class="phone" style="top:470px"><div class="screen">
+    <div class="ui" style="background:#101116">
+      <div class="island"></div>
+      <div class="sb"><span>9:45</span><span><i class="bars"></i> <i class="batt"></i></span></div>
+      <div style="position:absolute;top:50px;left:0;right:0;height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 14px;background:#171A21">
+        <span style="color:#6E9BFF;font-size:26px">‹</span>
+        <div class="av" style="width:38px;height:38px;background-image:url(../assets/john.jpg)"></div>
+        <div><div style="font-weight:600;font-size:17px">John Jones <span class="solo" style="font-size:9.5px">SOLO</span></div><div style="color:var(--mut);font-size:12.5px">Program Manager · Data & Analytics</div></div>
+      </div>
+      <div style="position:absolute;top:132px;left:0;right:0;text-align:center;color:#6B6E78;font-size:12px">Both going solo to <b style="color:#C8CAD2">CES 2027</b></div>
+      <div style="position:absolute;right:14px;top:168px;width:262px;background:var(--bubble);border-radius:20px 20px 6px 20px;padding:12px 15px 8px;font-size:16px;line-height:1.35">Hey! Going solo to CES too — want to meet at the entrance?<div style="text-align:right;font-size:11.5px;color:rgba(255,255,255,.7);margin-top:4px">9:45 AM</div></div>
+      <div style="position:absolute;left:14px;top:290px;background:#1C1D23;border:1px solid var(--line);border-radius:20px 20px 20px 6px;padding:12px 15px 8px;font-size:16px">Yes! 10am?<div style="text-align:right;font-size:11.5px;color:var(--mut);margin-top:4px">9:46 AM</div></div>
+      <div style="position:absolute;left:96px;top:352px;background:#1E2028;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:13px">🙌 1</div>
+      <div style="position:absolute;right:14px;top:380px;color:var(--mut);font-size:12px">Seen</div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:92px;border-top:1px solid var(--line);background:#0E1016;display:flex;gap:10px;align-items:flex-start;padding:12px 12px">
+        <div style="width:44px;height:44px;border-radius:50%;background:#1A1C23;border:1px solid #2A2C34;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;color:#C8CAD2">GIF</div>
+        <div style="flex:1;height:44px;border-radius:22px;background:#13151B;border:1px solid #2A2C34;display:flex;align-items:center;padding-left:16px;color:#6B6E78">Message</div>
+        <div style="width:44px;height:44px;border-radius:50%;background:#2A2C34;display:flex;align-items:center;justify-content:center;font-size:19px">↑</div>
+      </div>
+      <div class="home-ind"></div>
+    </div>
+  </div></div>
+  <!-- floating "plan" card -->
+  <div style="position:absolute;right:46px;top:1300px;z-index:12;transform:rotate(5deg);background:#fff;color:#0D1020;border-radius:28px;padding:22px 28px;box-shadow:0 30px 60px rgba(0,0,0,.45);display:flex;gap:18px;align-items:center">
+    <div style="width:70px;height:70px;border-radius:18px;background:var(--brand);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1"><span style="font-size:15px;font-weight:700">JAN</span><span style="font-size:32px;font-weight:800">6</span></div>
+    <div><div style="font-weight:800;font-size:28px">10:00 AM</div><div style="font-size:21px;color:#5B6070;font-weight:500">Meet at the entrance</div></div>
+  </div>
+  <div class="grain"></div>
+</section>
+
+<!-- ============ SHOT 6 · MEET IRL ============ -->
+<section class="frame" id="s6" style="background:#0A0D1A">
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1030"/><stop offset=".55" stop-color="#1B2A6B"/><stop offset="1" stop-color="#2A3C8C"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20264A"/><stop offset="1" stop-color="#0C0F22"/></linearGradient>
+      <radialGradient id="spot" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#9DB8FF" stop-opacity=".35"/><stop offset="1" stop-color="#9DB8FF" stop-opacity="0"/></radialGradient>
+      <radialGradient id="pinkglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F9A7EF" stop-opacity=".55"/><stop offset="1" stop-color="#F9A7EF" stop-opacity="0"/></radialGradient>
+      <linearGradient id="scr1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#7A3CF0"/></linearGradient>
+      <linearGradient id="scr2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D43BF8"/><stop offset="1" stop-color="#FF7AB8"/></linearGradient>
+      <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="blur2"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <filter id="psh"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-opacity=".45"/></filter>
+    </defs>
+    <rect width="1080" height="1180" fill="url(#wall)"/>
+    <!-- truss + lights -->
+    <rect x="0" y="250" width="1080" height="26" fill="#2A3366"/>
+    <path d="M0 250 L40 276 L80 250 L120 276 L160 250 L200 276 L240 250 L280 276 L320 250 L360 276 L400 250 L440 276 L480 250 L520 276 L560 250 L600 276 L640 250 L680 276 L720 250 L760 276 L800 250 L840 276 L880 250 L920 276 L960 250 L1000 276 L1040 250 L1080 276" stroke="#46518F" stroke-width="3" fill="none"/>
+    <g fill="url(#spot)"><path d="M150 276 L-60 1200 L360 1200 Z"/><path d="M540 276 L330 1200 L750 1200 Z"/><path d="M930 276 L720 1200 L1140 1200 Z"/></g>
+    <g fill="#DCE6FF"><circle cx="150" cy="284" r="9"/><circle cx="540" cy="284" r="9"/><circle cx="930" cy="284" r="9"/></g>
+    <!-- hanging banners -->
+    <g>
+      <rect x="120" y="330" width="250" height="120" rx="8" fill="#2F6BFF"/><text x="245" y="402" text-anchor="middle" font-family="Inter" font-weight="800" font-size="40" fill="#fff">CES 2027</text>
+      <rect x="720" y="320" width="230" height="110" rx="8" fill="#fff"/><text x="835" y="388" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#1B2A6B">HALL A</text>
+      <line x1="140" y1="276" x2="140" y2="330" stroke="#7C88C2" stroke-width="2"/><line x1="350" y1="276" x2="350" y2="330" stroke="#7C88C2" stroke-width="2"/>
+      <line x1="740" y1="276" x2="740" y2="320" stroke="#7C88C2" stroke-width="2"/><line x1="930" y1="276" x2="930" y2="320" stroke="#7C88C2" stroke-width="2"/>
+    </g>
+    <!-- booths (back) -->
+    <g filter="url(#blur2)">
+      <rect x="-20" y="700" width="330" height="420" fill="#141B44"/><rect x="20" y="740" width="250" height="150" rx="6" fill="url(#scr1)"/>
+      <rect x="390" y="760" width="300" height="360" fill="#121842"/><rect x="420" y="790" width="240" height="130" rx="6" fill="url(#scr2)"/>
+      <rect x="770" y="700" width="330" height="420" fill="#141B44"/><rect x="810" y="740" width="240" height="150" rx="6" fill="url(#scr1)"/>
+      <rect x="0" y="1060" width="1080" height="20" fill="#2B356E"/>
+    </g>
+    <!-- floor -->
+    <rect y="1120" width="1080" height="800" fill="url(#floor)"/>
+    <g stroke="#2E3770" stroke-width="2" opacity=".7">
+      <line x1="540" y1="1120" x2="-400" y2="1920"/><line x1="540" y1="1120" x2="100" y2="1920"/><line x1="540" y1="1120" x2="540" y2="1920"/><line x1="540" y1="1120" x2="980" y2="1920"/><line x1="540" y1="1120" x2="1480" y2="1920"/>
+      <line x1="0" y1="1250" x2="1080" y2="1250"/><line x1="0" y1="1430" x2="1080" y2="1430"/><line x1="0" y1="1680" x2="1080" y2="1680"/>
+    </g>
+    <!-- crowd silhouettes (soft) -->
+    <g fill="#0A0E28" filter="url(#blur6)" opacity=".95">
+      <g transform="translate(60 980)"><circle cx="40" cy="0" r="30"/><rect x="0" y="34" width="80" height="190" rx="36"/></g>
+      <g transform="translate(200 1000)"><circle cx="36" cy="0" r="27"/><rect x="0" y="30" width="72" height="170" rx="32"/></g>
+      <g transform="translate(470 990)"><circle cx="38" cy="0" r="28"/><rect x="0" y="32" width="76" height="180" rx="34"/></g>
+      <g transform="translate(560 1010)"><circle cx="34" cy="0" r="25"/><rect x="0" y="28" width="68" height="160" rx="30"/></g>
+      <g transform="translate(830 985)"><circle cx="40" cy="0" r="30"/><rect x="0" y="34" width="80" height="190" rx="36"/></g>
+      <g transform="translate(960 1000)"><circle cx="36" cy="0" r="27"/><rect x="0" y="30" width="72" height="170" rx="32"/></g>
+    </g>
+    <!-- glow between the two -->
+    <ellipse cx="540" cy="1250" rx="460" ry="300" fill="url(#pinkglow)" opacity=".55"/>
+    <ellipse cx="540" cy="1755" rx="430" ry="40" fill="#000" opacity=".45" filter="url(#blur6)"/>
+
+    <!-- MAYA (left, waving) -->
+    <g transform="translate(250 1110)" filter="url(#psh)">
+      <!-- legs -->
+      <path d="M58 380 L48 640" stroke="#1C1F3A" stroke-width="44" stroke-linecap="round"/>
+      <path d="M118 380 L138 640" stroke="#1C1F3A" stroke-width="44" stroke-linecap="round"/>
+      <ellipse cx="40" cy="650" rx="38" ry="16" fill="#F5F5F7"/><ellipse cx="148" cy="650" rx="38" ry="16" fill="#F5F5F7"/>
+      <!-- back arm -->
+      <path d="M170 210 C 200 280, 205 330, 196 380" stroke="#E8A1E8" stroke-width="40" stroke-linecap="round" fill="none"/>
+      <circle cx="196" cy="390" r="20" fill="#B27654"/>
+      <!-- body -->
+      <path d="M20 200 C 20 160, 60 140, 90 140 C 120 140, 168 160, 168 200 L 175 400 L 10 400 Z" fill="#F9A7EF"/>
+      <path d="M60 145 L 88 230 L 118 145" stroke="#2F6BFF" stroke-width="8" fill="none"/>
+      <rect x="66" y="228" width="46" height="62" rx="6" fill="#fff"/><rect x="66" y="228" width="46" height="18" rx="6" fill="#2F6BFF"/>
+      <!-- waving arm -->
+      <path d="M30 200 C -10 160, -30 100, -20 30" stroke="#F9A7EF" stroke-width="40" stroke-linecap="round" fill="none"/>
+      <g transform="translate(-22 0) rotate(-12)">
+        <rect x="-24" y="-46" width="48" height="56" rx="22" fill="#B27654"/>
+        <rect x="-28" y="-76" width="12" height="38" rx="6" fill="#B27654"/><rect x="-14" y="-86" width="12" height="44" rx="6" fill="#B27654"/>
+        <rect x="0" y="-84" width="12" height="42" rx="6" fill="#B27654"/><rect x="14" y="-74" width="11" height="34" rx="5.5" fill="#B27654"/>
+        <rect x="18" y="-36" width="26" height="12" rx="6" fill="#B27654" transform="rotate(-30 18 -36)"/>
+      </g>
+      <g stroke="#F9A7EF" stroke-width="7" stroke-linecap="round" fill="none" opacity=".9"><path d="M-80 -70 q -16 30 0 60"/><path d="M-104 -84 q -24 44 0 88"/><path d="M40 -100 q 16 26 6 56"/></g>
+      <!-- head -->
+      <rect x="74" y="110" width="30" height="40" fill="#A86C4C"/>
+      <circle cx="90" cy="80" r="56" fill="#B27654"/>
+      <path d="M32 84 C 24 20, 70 8, 96 14 C 140 18, 160 50, 150 96 C 146 70, 130 50, 104 46 C 80 44, 56 52, 40 100 Z" fill="#1E1418"/>
+      <g fill="#1E1418"><circle cx="34" cy="70" r="14"/><circle cx="30" cy="96" r="13"/><circle cx="150" cy="76" r="13"/><circle cx="46" cy="40" r="15"/><circle cx="128" cy="30" r="15"/></g>
+      <circle cx="74" cy="86" r="5" fill="#1E1418"/><circle cx="110" cy="86" r="5" fill="#1E1418"/>
+      <path d="M76 106 Q 92 122 108 106" stroke="#5A2E22" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <!-- JOHN (right, waving back) -->
+    <g transform="translate(640 1090)" filter="url(#psh)">
+      <path d="M62 400 L50 660" stroke="#2A2F4A" stroke-width="46" stroke-linecap="round"/>
+      <path d="M128 400 L146 660" stroke="#2A2F4A" stroke-width="46" stroke-linecap="round"/>
+      <ellipse cx="42" cy="670" rx="40" ry="16" fill="#E9ECF2"/><ellipse cx="156" cy="670" rx="40" ry="16" fill="#E9ECF2"/>
+      <path d="M20 220 C 0 290, -6 340, 2 400" stroke="#2F6BFF" stroke-width="42" stroke-linecap="round" fill="none"/>
+      <circle cx="2" cy="410" r="21" fill="#E2A783"/>
+      <path d="M16 210 C 16 168, 60 150, 95 150 C 130 150, 176 168, 176 210 L 184 420 L 8 420 Z" fill="#2F6BFF"/>
+      <path d="M64 155 L 94 240 L 124 155" stroke="#F9A7EF" stroke-width="8" fill="none"/>
+      <rect x="72" y="238" width="46" height="62" rx="6" fill="#fff"/><rect x="72" y="238" width="46" height="18" rx="6" fill="#D43BF8"/>
+      <path d="M168 210 C 210 170, 228 110, 218 40" stroke="#2F6BFF" stroke-width="42" stroke-linecap="round" fill="none"/>
+      <g transform="translate(220 8) rotate(14)">
+        <rect x="-24" y="-46" width="48" height="56" rx="22" fill="#E2A783"/>
+        <rect x="-25" y="-74" width="11" height="34" rx="5.5" fill="#E2A783"/><rect x="-12" y="-84" width="12" height="42" rx="6" fill="#E2A783"/>
+        <rect x="2" y="-86" width="12" height="44" rx="6" fill="#E2A783"/><rect x="16" y="-76" width="12" height="38" rx="6" fill="#E2A783"/>
+        <rect x="-44" y="-36" width="26" height="12" rx="6" fill="#E2A783" transform="rotate(30 -18 -30)"/>
+      </g>
+      <g stroke="#9FC0FF" stroke-width="7" stroke-linecap="round" fill="none" opacity=".9"><path d="M290 -60 q 16 30 0 60"/><path d="M314 -74 q 24 44 0 88"/></g>
+      <rect x="80" y="118" width="30" height="40" fill="#C98A69"/>
+      <circle cx="95" cy="88" r="56" fill="#E2A783"/>
+      <!-- cap -->
+      <path d="M38 76 C 40 30, 70 18, 96 18 C 126 18, 152 32, 154 76 Z" fill="#8A7A5E"/>
+      <path d="M40 74 L 178 72 C 178 84, 160 88, 150 86 L 40 86 Z" fill="#6E614A"/>
+      <circle cx="80" cy="98" r="5" fill="#2A1C14"/><circle cx="116" cy="98" r="5" fill="#2A1C14"/>
+      <path d="M78 116 Q 98 134 118 116" stroke="#6A3A28" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </g>
+    <!-- spotted! -->
+    <g transform="translate(540 1010)">
+      <circle r="44" fill="#fff"/><text y="20" text-anchor="middle" font-family="Inter" font-weight="800" font-size="58" fill="#2F6BFF">!</text>
+      <g stroke="#fff" stroke-width="6" stroke-linecap="round"><line x1="-70" y1="-50" x2="-92" y2="-70"/><line x1="70" y1="-50" x2="92" y2="-70"/><line x1="0" y1="-66" x2="0" y2="-94"/></g>
+    </g>
+  </svg>
+  <!-- the chat that brought them here, floating out of the phone -->
+  <div style="position:absolute;left:70px;top:520px;z-index:6;transform:rotate(-4deg);background:var(--bubble);border-radius:26px 26px 8px 26px;padding:18px 24px;font-size:28px;font-weight:500;box-shadow:0 20px 40px rgba(0,0,0,.4);max-width:520px">Going solo to CES too — meet at the entrance?</div>
+  <div style="position:absolute;right:70px;top:660px;z-index:6;transform:rotate(3deg);background:#1C1D23;border:1px solid rgba(255,255,255,.1);border-radius:26px 26px 26px 8px;padding:18px 24px;font-size:28px;font-weight:500;box-shadow:0 20px 40px rgba(0,0,0,.4)">Yes! 10am? 🙌</div>
+  <div class="kick">JAN 6 · 10:00 AM · ENTRANCE</div>
+  <div class="head">Meet up <span class="p">IRL</span></div>
+  <div class="grain"></div>
+</section>
+
+<!-- ============ SHOT 7 · CTA ============ -->
+<section class="frame" id="s7" style="background:radial-gradient(ellipse 80% 50% at 50% 30%,#4A80FF 0%,#2F6BFF 45%,#1F4FD8 100%)">
+  <svg width="1080" height="1920" style="position:absolute;inset:0;opacity:.18">
+    <circle cx="540" cy="640" r="430" fill="none" stroke="#fff" stroke-width="2"/>
+    <circle cx="540" cy="640" r="560" fill="none" stroke="#fff" stroke-width="1.5"/>
+    <circle cx="540" cy="640" r="700" fill="none" stroke="#fff" stroke-width="1"/>
+  </svg>
+  <svg width="380" height="380" viewBox="180 130 700 760" style="position:absolute;left:350px;top:440px;filter:drop-shadow(0 30px 40px rgba(10,20,80,.35))">
+    <path d="M784.2 289.8 A313.5 313.5 0 1 0 784.2 733.2" stroke="#fff" stroke-width="94" stroke-linecap="round" fill="none"/>
+    <path d="M665.7 408.3 A146 146 0 1 0 665.7 614.7" stroke="#F9A7EF" stroke-width="93" stroke-linecap="round" fill="none"/>
+  </svg>
+  <div style="position:absolute;top:880px;left:0;right:0;text-align:center;font-weight:800;font-size:110px;letter-spacing:-.04em">ConfCrew</div>
+  <div style="position:absolute;top:1030px;left:0;right:0;text-align:center;font-weight:700;font-size:66px;letter-spacing:-.03em">Never go <span style="color:var(--pink)">solo</span> again.</div>
+  <div style="position:absolute;top:1170px;left:0;right:0;text-align:center;font-weight:500;font-size:34px;color:rgba(255,255,255,.8)">Works for any conference.</div>
+  <div style="position:absolute;top:1250px;left:60px;right:60px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px">
+    <span style="padding:12px 24px;border-radius:999px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.3);font-size:26px;font-weight:600">CES 2027</span>
+    <span style="padding:12px 24px;border-radius:999px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.3);font-size:26px;font-weight:600">Google I/O 2027</span>
+    <span style="padding:12px 24px;border-radius:999px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.3);font-size:26px;font-weight:600">AWS re:Invent</span>
+    <span style="padding:12px 24px;border-radius:999px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.3);font-size:26px;font-weight:600">Invest Fest 2027</span>
+    <span style="padding:12px 24px;border-radius:999px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.3);font-size:26px;font-weight:600">Creator Economy Live</span>
+  </div>
+  <div style="position:absolute;top:1500px;left:190px;width:700px;height:140px;border-radius:999px;background:#fff;color:#1F4FD8;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px;letter-spacing:-.02em;box-shadow:0 30px 60px rgba(10,20,80,.35),0 0 0 14px rgba(255,255,255,.18)">Join the waitlist →</div>
+  <div style="position:absolute;top:1700px;left:0;right:0;text-align:center;font-size:26px;color:rgba(255,255,255,.7);font-weight:500">Find your crew before you land.</div>
+  <div class="grain"></div>
+</section>
+
+<script>
+/* home-screen grid (generic, unbranded icons) with ConfCrew in the middle */
+const icons = [['#FF9F43','#F06A3D','📅','Calendar'],['#7B8CFF','#4B5BE0','🗺️','Maps'],['#FFD166','#F4A93B','🖼️','Photos'],['#56CCF2','#2F80ED','☁️','Weather'],
+  ['#9B8CFF','#6A4CE0','🎧','Podcasts'],['#2EC4B6','#1A9C90','✈️','Travel'],['CC','','','ConfCrew'],['#FF6B9D','#E0457B','📸','Camera'],
+  ['#4ADE80','#22A55A','💳','Wallet'],['#94A3B8','#64748B','⚙️','Settings'],['#F87171','#DC2626','📰','News'],['#FBBF24','#D97706','📝','Notes'],
+  ['#60A5FA','#2563EB','✉️','Mail'],['#A78BFA','#7C3AED','🎟️','Tickets'],['#34D399','#059669','🧾','Expenses'],['#F472B6','#DB2777','🎬','Video']];
+const g = document.getElementById('grid');
+const LOGO = `<svg viewBox="180 130 700 760" width="50" height="50"><path d="M784.2 289.8 A313.5 313.5 0 1 0 784.2 733.2" stroke="#fff" stroke-width="94" stroke-linecap="round" fill="none"/><path d="M665.7 408.3 A146 146 0 1 0 665.7 614.7" stroke="#F9A7EF" stroke-width="93" stroke-linecap="round" fill="none"/></svg>`;
+icons.forEach(([a, b, e, n]) => {
+  const cc = a === 'CC';
+  g.insertAdjacentHTML('beforeend', `<div style="text-align:center;position:relative">
+    <div style="width:62px;height:62px;margin:0 auto;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:30px;
+      background:${cc ? '#2F6BFF' : `linear-gradient(${a},${b})`};${cc ? 'transform:scale(.92);box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 30px rgba(249,167,239,.8)' : ''}">${cc ? LOGO : e}</div>
+    <div style="font-size:11.5px;margin-top:6px;color:rgba(255,255,255,.92);font-weight:${cc ? 700 : 500}">${n}</div>
+    ${cc ? '<div class="tap ring2" style="left:50%;top:31px"></div><div class="tap ring" style="left:50%;top:31px"></div><div class="tap core" style="left:50%;top:31px"></div>' : ''}
+  </div>`);
+});
+/* faded "next screen" hint on the home screen: the zoom into the CES page */
+/* solo-filtered attendee list */
+const people = [
+  ['john.jpg', 'John Jones', 'Program Manager · Data & Analytics', 1, 1],
+  [['#F59E0B', '#EF4444', 'PS'], 'Priya Shah', 'UX Researcher · Fintech', 1, 1],
+  ['reginald.jpg', 'Reginald Jones', 'Founder of ConfCrew · Technology', 0, .28],
+  [['#22D3EE', '#3B82F6', 'ML'], 'Marcus Lee', 'Hardware Engineer · Wearables', 1, 1],
+  [['#A78BFA', '#EC4899', 'SA'], 'Sofia Alvarez', 'Content Creator · Smart Home', 1, 1],
+  [['#34D399', '#0EA5E9', 'JK'], 'Jordan Kim', 'Data Scientist · Mobility', 1, 1],
+];
+const L = document.getElementById('list4');
+people.forEach(([img, n, r, solo, op]) => {
+  const av = typeof img === 'string' ? `<div class="av" style="width:46px;height:46px;background-image:url(../assets/${img})"></div>`
+    : `<div class="av ini" style="width:46px;height:46px;background:linear-gradient(135deg,${img[0]},${img[1]});font-size:16px">${img[2]}</div>`;
+  const ghost = op < 1 ? `opacity:${op};transform:scale(.94) translateX(40px);filter:blur(1px);margin-bottom:-22px;` : '';
+  L.insertAdjacentHTML('beforeend', `<div class="row" style="${ghost}${solo ? 'border-color:rgba(212,59,248,.28)' : ''}">${av}
+    <div style="flex:1;min-width:0"><div class="nm">${n}${solo ? '<span class="solo">SOLO</span>' : ''}</div><div class="rl">${r}</div></div>
+    <div class="msgbtn">Message</div></div>`);
+});
+const shot = new URLSearchParams(location.search).get('shot') || '1';
+document.getElementById('s' + shot).classList.add('on');
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body>
+</html>

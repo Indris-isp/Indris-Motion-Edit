@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(../fonts/Inter-400.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(../fonts/Inter-500.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(../fonts/Inter-600.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(../fonts/Inter-700.ttf);font-weight:700}
+@font-face{font-family:Inter;src:url(../fonts/Inter-800.ttf);font-weight:800}
+*{box-sizing:border-box}body{margin:0;background:#0B0D14;color:#fff;font-family:Inter,'Noto Color Emoji',sans-serif;-webkit-font-smoothing:antialiased;width:2400px;padding:80px 80px 70px}
+.top{display:flex;align-items:center;gap:28px;margin-bottom:56px}
+.top svg{width:96px;height:96px;border-radius:22px;background:#2F6BFF;padding:12px}
+h1{margin:0;font-size:62px;font-weight:800;letter-spacing:-.03em}h1 span{color:#F9A7EF}
+.sub{color:#9A9CA5;font-size:26px;margin-top:6px}
+.sw{margin-left:auto;display:flex;gap:14px}.sw div{width:120px;font-size:17px;color:#9A9CA5;text-align:center}.sw i{display:block;height:64px;border-radius:14px;margin-bottom:8px;border:1px solid rgba(255,255,255,.12)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 36px}
+.card{background:#12141C;border:1px solid rgba(255,255,255,.07);border-radius:28px;overflow:hidden}
+.card img{display:block;width:100%;aspect-ratio:9/16}
+.meta{padding:24px 26px 28px}
+.n{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.n b{font-size:30px;font-weight:800;letter-spacing:-.02em}.n span{font-size:20px;font-weight:700;color:#fff;background:#2F6BFF;border-radius:999px;padding:6px 14px}
+.k{font-size:15px;font-weight:700;letter-spacing:.14em;color:#6E9BFF;margin-top:14px}
+.v{font-size:19px;line-height:1.4;color:#D6D8DF;margin-top:4px}.v.q{color:#F9A7EF;font-weight:600}
+.legend{display:flex;flex-direction:column;justify-content:center;padding:40px;background:linear-gradient(160deg,#1A2350,#12141C);border-radius:28px;border:1px solid rgba(255,255,255,.07)}
+.legend h2{margin:0 0 20px;font-size:38px;letter-spacing:-.02em}.legend p{font-size:21px;line-height:1.5;color:#C9CBD3;margin:0 0 14px}
+</style></head><body>
+<div class="top">
+  <svg viewBox="180 130 700 760"><path d="M784.2 289.8 A313.5 313.5 0 1 0 784.2 733.2" stroke="#fff" stroke-width="94" stroke-linecap="round" fill="none"/><path d="M665.7 408.3 A146 146 0 1 0 665.7 614.7" stroke="#F9A7EF" stroke-width="93" stroke-linecap="round" fill="none"/></svg>
+  <div><h1>ConfCrew — 30s Launch Video <span>Storyboard</span></h1><div class="sub">9:16 · 1080×1920 · 7 shots · key frames</div></div>
+  <div class="sw"><div><i style="background:#2F6BFF"></i>#2F6BFF</div><div><i style="background:#1861FB"></i>#1861FB</div><div><i style="background:#F9A7EF"></i>#F9A7EF</div><div><i style="background:#D43BF8"></i>#D43BF8</div><div><i style="background:#111217"></i>#111217</div></div>
+</div>
+<div class="grid" id="g"></div>
+<script>
+const S=[
+['The ticket','0–4s','Close-up phone. A CES registration notification slides down the lock screen; a hand brings the CES badge on its lanyard into frame.','Got your CES ticket?','“You’ve got your CES ticket…”','Notification drops in with a soft bounce; badge swings in on the lanyard and settles.'],
+['The empty chat','4–8s','Group chat “CES crew”, 1 member. Two unanswered messages, “Seen by no one”, a blinking cursor in an empty box. Desaturated and vignetted.','…but no one to go with?','“…but nobody to walk the floor with.”','Slow push-in; cursor blinks twice; colour drains slightly.'],
+['Open ConfCrew','8–12s','Home screen. A thumb taps the ConfCrew icon; the app opens and zooms into the CES 2027 event page.','Open ConfCrew','“Open ConfCrew and pick your conference.”','Tap ripple → icon-to-app zoom → Discover → tap the CES card → event page.'],
+['See who’s attending','12–17s','“Who’s going” list scrolls. The “Going solo” chip is tapped; non-solo attendees slide out and the list narrows to SOLO profiles.','See who’s going — and who’s going solo','“See who’s attending, and who’s going solo like you.”','List scroll → chip tap (magenta glow) → cards collapse and re-stack.'],
+['Send a message','17–22s','Tap John Jones → profile sheet → Message. Typed: “Hey! Going solo to CES too — want to meet at the entrance?” Reply: “Yes! 10am?”','Message. Make a plan.','“Send a message and make a plan.”','Typing on → send swoosh → typing dots → reply pops; the plan card flips out.'],
+['Meet in real life','22–26s','The phone screen opens into the illustrated CES show floor. Maya and John spot each other (“!”), wave, then walk the floor together.','Meet up IRL','“Then meet up in real life.”','Chat bubbles float out of the phone; camera drifts; waves loop; walk-off to the right.'],
+['CTA','26–30s','ConfCrew logo on brand blue. Conference names cycle under “Works for any conference”. “Join the waitlist” button.','Never go solo again. Join the waitlist.','“ConfCrew. Never go solo again.”','Logo arcs draw on (white C, then pink C); button pulses at the end.'],
+];
+const g=document.getElementById('g');
+S.forEach(([t,tm,vis,os,vo,mo],i)=>g.insertAdjacentHTML('beforeend',`<div class="card"><img src="stills/shot_${i+1}.png"><div class="meta">
+<div class="n"><b>${i+1} · ${t}</b><span>${tm}</span></div>
+<div class="k">VISUAL</div><div class="v">${vis}</div>
+<div class="k">ON-SCREEN TEXT</div><div class="v q">${os}</div>
+<div class="k">VO</div><div class="v">${vo}</div>
+<div class="k">MOTION</div><div class="v">${mo}</div></div></div>`));
+g.insertAdjacentHTML('beforeend',`<div class="legend"><h2>Notes</h2>
+<p>UI is rebuilt from the app screenshots (dark theme, blue buttons, magenta SOLO tags) and uses the real avatars and the CES card.</p>
+<p>Main characters: Maya Johnson (the user) and John Jones (solo attendee) from the screenshots. Extra attendees in shot 4 are placeholders.</p>
+<p>The “Going solo” filter chip isn't in the current app. It was added for shot 4, as the storyboard asks.</p>
+<p>The logo is redrawn as vector art from the app icon.</p></div>`);
+Promise.all([...document.images].map(i=>i.decode())).then(()=>document.fonts.ready).then(()=>window.READY=true);
+</script></body></html>
