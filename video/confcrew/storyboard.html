@@ -38,6 +38,21 @@ html,body{margin:0;background:#000}
 .fld{flex:1;margin:0 14px;height:62px;border-radius:31px;background:var(--card2);padding:0 24px;display:flex;align-items:center;font:500 23px Inter;color:var(--mut2)}
 .snd{width:62px;height:62px;border-radius:50%;background:#2B2E38;font:700 26px Inter;color:#C9CCD6;display:flex;align-items:center;justify-content:center}
 .logo{border-radius:24%;overflow:hidden;flex:none}.logo img{width:100%;height:100%;display:block}
+
+/* ---- premium glow layer ---- */
+.phone{box-shadow:0 0 0 2px rgba(255,255,255,.10),0 0 0 3px #2A2D36,0 0 90px rgba(47,107,255,.45),0 0 220px rgba(47,107,255,.22),0 60px 120px rgba(0,0,0,.55)}
+.phone:before{content:"";position:absolute;inset:-2px;border-radius:86px;padding:2px;background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(249,167,239,.55) 22%,rgba(47,107,255,.15) 50%,rgba(249,167,239,.45) 85%,rgba(255,255,255,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2}
+.phone .sheen{position:absolute;inset:14px;border-radius:72px;overflow:hidden;pointer-events:none;z-index:12}
+.phone .sheen i{position:absolute;top:-20%;left:var(--sx,-60%);width:38%;height:140%;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.10),rgba(255,255,255,0))}
+.hl{text-shadow:0 0 34px rgba(255,255,255,.28),0 0 80px rgba(120,150,255,.25)}
+.hl span{text-shadow:0 0 30px rgba(249,167,239,.65),0 0 90px rgba(249,167,239,.35)}
+.tap{box-shadow:0 0 0 16px rgba(249,167,239,.12),0 0 40px rgba(249,167,239,.8)}
+.callout{box-shadow:0 0 50px rgba(249,167,239,.7),0 18px 40px rgba(0,0,0,.4)}
+.flare{position:absolute;left:-10%;right:-10%;height:3px;background:linear-gradient(90deg,transparent,rgba(160,190,255,.0) 15%,rgba(200,215,255,.9) 50%,rgba(160,190,255,0) 85%,transparent);filter:drop-shadow(0 0 10px rgba(120,160,255,.9)) drop-shadow(0 0 30px rgba(120,160,255,.6));pointer-events:none}
+.flare:after{content:"";position:absolute;left:50%;top:50%;width:120px;height:120px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(140,170,255,.35) 30%,transparent 70%)}
+.dust{position:absolute;border-radius:50%;background:#fff;pointer-events:none}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 45%,transparent 60%,rgba(0,0,0,.45) 100%);z-index:50}
+.card3{background:var(--card);border:1.5px solid var(--line);border-radius:24px}
 </style></head>
 <body><div id="stage"></div>
 <script>
@@ -45,9 +60,11 @@ const A='assets/';
 const LOGO=(s)=>`<div class="logo" style="width:${s}px;height:${s}px"><img src="${A}logo.png"></div>`;
 const head=(n,t,ph='APP SCREENSHOT',warn=false)=>`<div class="tag"><b>Shot ${n}</b>${t}</div><div class="ph${warn?' warn':''}">${ph}</div>`;
 const hl=(a,b,top=230,style='')=>`<div class="hl" style="top:${top}px;${style}">${a}${b?`<span>${b}</span>`:''}</div>`;
-const phone=(x,y,inner,extra='')=>`<div class="phone" style="left:${x}px;top:${y}px;${extra}"><div class="scr">${inner}<div class="island"></div></div></div>`;
+const phone=(x,y,inner,extra='')=>`<div class="phone" style="left:${x}px;top:${y}px;${extra}"><div class="scr">${inner}<div class="island"></div></div><div class="sheen"><i></i></div></div>`;
 const shot=f=>`<img class="shot" src="${A}${f}">`;
 const glows=(...g)=>g.map(([x,y,s,c,o])=>`<div class="glow" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:${c};opacity:${o}"></div>`).join('');
+const dust=(n=26,seed=1,c='#fff')=>Array.from({length:n},(_,i)=>{const r=(k)=>((Math.sin((i+1)*12.9898*(k+seed))*43758.5453)%1+1)%1;const z=r(3);return `<div class="dust" data-k="dust" style="left:${r(1)*1080}px;top:${r(2)*1920}px;width:${3+z*9}px;height:${3+z*9}px;opacity:${.12+z*.35};filter:blur(${z>.6?3:0}px);background:${c}"></div>`}).join('');
+const flare=(y,o=1)=>`<div class="flare" data-k="flare" style="top:${y}px;opacity:${o}"></div>`;
 const note=t=>`<div class="note">${t}</div>`;
 const sbar=`<div class="abs row" style="top:30px;left:52px;right:52px;justify-content:space-between;font:700 22px Inter;z-index:8"><span>9:41</span><span>5G+</span></div>`;
 const chat=(name,sub,body,input='Message')=>`<div class="cs">${sbar}<div class="ch"><div class="back">‹</div><div class="n">${name}</div><div class="s">${sub}</div></div>
@@ -55,7 +72,22 @@ const chat=(name,sub,body,input='Message')=>`<div class="cs">${sbar}<div class="
  <div class="cin"><div class="gif">GIF</div><div class="fld">${input}</div><div class="snd">↑</div></div></div>`;
 
 const SHOTS={
-1:()=>glows([-200,-150,700,'#2F6BFF',.35],[650,1350,600,'#F9A7EF',.18])+head(1,'0:00–0:04','PLACEHOLDER TICKET',true)+hl('Got your','CES ticket?')+
+r:()=>glows([-250,300,700,'#D63AF9',.22],[600,1200,640,'#2F6BFF',.3])+dust(24,3)+head(5,'','APP SCREENSHOT')+hl('Jump into rooms','with your people.',200,'font-size:100px')+
+ phone(240,600,shot('rooms.jpg'))+flare(590,.8)+
+ `<div data-k="room" class="abs card3 row" style="left:110px;top:1040px;width:620px;padding:26px 28px;z-index:20;transform:rotate(-3deg);box-shadow:0 0 60px rgba(214,58,249,.45),0 30px 60px rgba(0,0,0,.5);border-color:rgba(249,167,239,.5)">
+   <div style="width:80px;height:80px;border-radius:20px;background:#262A35;display:flex;align-items:center;justify-content:center;font:700 34px Inter;color:var(--pink)">S</div>
+   <div style="margin-left:22px"><div style="font:700 32px Inter">Solo Dolo &amp; First Timer Club</div><div style="font:500 23px Inter;color:var(--mut);margin-top:6px">12 people chatting now</div></div></div>
+ <div data-k="tap" class="tap" style="left:118px;top:1050px;width:96px;height:96px"></div>`+
+ note('Rooms list scrolls · "Solo Dolo & First Timer Club" lifts out of the screen'),
+f:()=>`<div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 55% at 50% 60%,#3D78FF 0%,#2257E6 48%,#0F2E8F 100%)"></div>`+dust(30,7)+head(8,'','APP SCREENSHOTS')+
+ hl('Works for','any conference.',200,'color:#fff').replace('<span>','<span style="color:#FBD3F5">')+
+ `<div data-k="fanL" class="abs" style="left:-150px;top:760px;transform:rotate(-14deg) scale(.78);transform-origin:50% 100%">${phone(0,0,shot('inbox.jpg'))}</div>
+ <div data-k="fanR" class="abs" style="left:630px;top:760px;transform:rotate(14deg) scale(.78);transform-origin:50% 100%">${phone(0,0,shot('my_profile.jpg'))}</div>
+ <div data-k="fanC" class="abs" style="left:240px;top:600px">${phone(0,0,shot('discover.jpg'))}</div>`+flare(585,.9)+
+ [['CES 2027',70,560],['Google I/O 2027',650,520],['AWS re:Invent',40,1540],['Invest Fest 2027',640,1600]].map(([t,x,y],i)=>`<div data-k="chip" class="abs" style="left:${x}px;top:${y}px;z-index:30;background:rgba(255,255,255,.96);color:#111217;font:700 28px Inter;padding:16px 26px;border-radius:40px;box-shadow:0 0 40px rgba(255,255,255,.45),0 16px 36px rgba(5,15,70,.4)">${t}</div>`).join('')+
+ `<div class="note" style="color:rgba(255,255,255,.7)">Three screens fan out · conference chips float in</div>`,
+
+1:()=>glows([-200,-150,700,'#2F6BFF',.35],[650,1350,600,'#F9A7EF',.18])+dust(22,1)+flare(608,.7)+head(1,'0:00–0:04','PLACEHOLDER TICKET',true)+hl('Got your','CES ticket?')+
  phone(240,620,`<div class="cs">${sbar}</div>
  <div class="abs" style="top:110px;left:36px;font:700 44px Inter;letter-spacing:-.03em">Wallet</div>
  <div class="abs" style="top:190px;left:28px;right:28px;height:520px;padding:38px;border-radius:30px;background:var(--card);border:1.5px solid var(--line)">
@@ -74,7 +106,7 @@ const SHOTS={
   <div style="margin:22px 26px 0;font:700 28px Inter">Attendee</div><div style="margin:6px 26px 0;font:500 20px Inter;color:#6B6F7E">2027 · Las Vegas</div></div>`+
  note('Confirmation slides in · badge swings into frame'),
 
-2:()=>glows([600,-200,640,'#2F6BFF',.25])+head(2,'0:04–0:08','APP UI · RECREATED')+hl('…but no one','to go with?')+
+2:()=>glows([600,-200,640,'#2F6BFF',.25],[-300,1300,600,'#F9A7EF',.12])+dust(18,2)+flare(608,.6)+head(2,'0:04–0:08','APP UI · RECREATED')+hl('…but no one','to go with?')+
  phone(240,620,chat('CES crew','Group · 1 member',`
   <div style="height:330px"></div><div style="text-align:center;font:500 19px Inter;color:var(--mut2);margin-bottom:60px">You created this group</div>
   <div class="bo" style="max-width:380px">Anyone else heading to CES?<div class="bt">9:41 PM</div></div>
@@ -82,7 +114,7 @@ const SHOTS={
  `<div class="abs" style="left:600px;top:1580px;transform:rotate(-7deg);background:var(--pink);color:#111217;font:700 34px Inter;padding:14px 28px;border-radius:40px;box-shadow:0 16px 36px rgba(0,0,0,.4);z-index:20">Seen by 0</div>`+
  note('Cursor blinks in the empty box · nobody answers'),
 
-3:()=>`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 22%,#5C8BFF 0%,#2F6BFF 30%,#1E4FD6 70%,#163FB0)"></div>`+head(3,'0:08–0:12','REAL LOGO + APP SCREENSHOT')+
+3:()=>`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 22%,#5C8BFF 0%,#2F6BFF 30%,#1E4FD6 70%,#163FB0)"></div>`+dust(24,5)+`<div class="abs" style="left:300px;top:70px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(249,167,239,.2) 40%,transparent 70%);filter:blur(8px)"></div>`+head(3,'0:08–0:12','REAL LOGO + APP SCREENSHOT')+
  `<div class="abs" style="left:420px;top:190px;width:240px;height:240px;border-radius:58px;box-shadow:0 30px 80px rgba(10,20,90,.45),0 0 0 3px rgba(255,255,255,.35)">${LOGO(240)}</div>
  <div class="tap" style="left:560px;top:330px;width:110px;height:110px"></div>`+
  hl('Open','ConfCrew',490,'color:#fff').replace('<span>','<span style="color:#FBD3F5">')+
@@ -90,13 +122,13 @@ const SHOTS={
  `<div class="tap" style="left:470px;top:1260px;width:120px;height:120px"></div>`+
  `<div class="note" style="color:rgba(255,255,255,.7);z-index:40;left:250px;right:250px;padding:12px;border-radius:30px;background:rgba(10,20,80,.7)">Tap icon · Discover opens · tap CES 2027</div>`,
 
-4:()=>glows([-250,500,700,'#2F6BFF',.28],[600,1300,600,'#D63AF9',.16])+head(4,'0:12–0:17')+hl('See who’s going,','and who’s solo.',200,'font-size:100px')+
+4:()=>glows([-250,500,700,'#2F6BFF',.28],[600,1300,600,'#D63AF9',.16])+dust(22,4)+flare(548,.7)+head(4,'0:12–0:17')+hl('See who’s going,','and who’s solo.',200,'font-size:100px')+
  phone(240,560,shot('event.jpg'))+
  `<div class="tap" style="left:676px;top:1147px;width:110px;height:110px"></div>
  <div class="callout" style="left:640px;top:1430px;transform:rotate(-4deg);background:var(--pink)">17 going solo</div>`+
  note('Scroll “Who’s going” · flip “Going solo” · list narrows to solo attendees'),
 
-5:()=>`<div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 55% at 50% 58%,#3D78FF 0%,#2257E6 50%,#0F2E8F 100%)"></div>`+head(5,'0:17–0:22','APP SCREENSHOT + RECREATED CHAT')+
+5:()=>`<div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 55% at 50% 58%,#3D78FF 0%,#2257E6 50%,#0F2E8F 100%)"></div>`+dust(24,8)+head(5,'0:17–0:22','APP SCREENSHOT + RECREATED CHAT')+
  hl('Message.','Make a plan.',200,'color:#fff').replace('<span>','<span style="color:#FBD3F5">')+
  `<div class="abs" style="left:-150px;top:660px;transform:rotate(-8deg) scale(.78);transform-origin:top left;opacity:.9">${phone(0,0,shot('profile_sheet.jpg'))}</div>
  <div class="tap" style="left:15px;top:1270px;width:100px;height:100px"></div>`+
@@ -107,7 +139,7 @@ const SHOTS={
   <div class="bi" style="font-weight:700">Yes! 10am?<div class="bt" style="color:var(--mut)">9:43 PM</div></div>`),'box-shadow:0 0 0 3px rgba(255,255,255,.2),0 60px 140px rgba(0,0,0,.5)')+
  `<div class="note" style="color:rgba(255,255,255,.7)">Tap Message on John’s profile · message types out · reply pops in</div>`,
 
-6:()=>{const person=(x,shirt,skin,flip,hair)=>`<div class="abs" style="left:${x}px;top:960px;width:240px;height:600px;transform:scaleX(${flip?-1:1})">
+6:()=>{const _d=dust(20,6);const person=(x,shirt,skin,flip,hair)=>`<div class="abs" style="left:${x}px;top:960px;width:240px;height:600px;transform:scaleX(${flip?-1:1})">
   <div class="abs" style="left:66px;top:0;width:112px;height:112px;border-radius:50%;background:${skin}"></div>
   <div class="abs" style="left:60px;top:-8px;width:124px;height:58px;border-radius:62px 62px 10px 10px;background:${hair}"></div>
   <div class="abs" style="left:36px;top:126px;width:172px;height:260px;border-radius:64px 64px 22px 22px;background:${shirt}"></div>
@@ -116,7 +148,7 @@ const SHOTS={
   <div class="abs" style="left:194px;top:-12px;width:52px;height:52px;border-radius:50%;background:${skin}"></div>
   <div class="abs" style="left:64px;top:380px;width:48px;height:210px;border-radius:18px;background:#0B0C10"></div>
   <div class="abs" style="left:132px;top:380px;width:48px;height:210px;border-radius:18px;background:#0B0C10"></div></div>`;
- return glows([-200,-200,640,'#2F6BFF',.3])+head(6,'0:22–0:26','PLACEHOLDER ILLUSTRATION',true)+hl('Then meet up','in real life.')+
+ return glows([-200,-200,640,'#2F6BFF',.3])+_d+head(6,'0:22–0:26','PLACEHOLDER ILLUSTRATION',true)+hl('Then meet up','in real life.')+
  [['AUTO',60,700,220],['AI',300,640,280],['XR',600,690,230],['ROBOTICS',850,650,270]].map(([t,x,y,w])=>`<div class="abs" style="left:${x-40}px;top:${y}px;width:${w}px;height:200px;padding:22px 26px;font:700 26px Inter;color:var(--mut);background:var(--card);border:1.5px solid var(--line);border-radius:24px">${t}<div style="margin-top:18px;height:12px;width:60%;border-radius:6px;background:var(--line)"></div><div style="margin-top:12px;height:12px;width:40%;border-radius:6px;background:var(--line)"></div></div>`).join('')+
  `<div class="abs" style="left:-240px;right:-240px;top:1440px;height:1100px;border-radius:50%;background:radial-gradient(ellipse at 50% 20%,#4F84FF,#2F6BFF 55%,#1E4FD6)"></div>`+
  person(190,'#2F6BFF','#E9B998',false,'#2B2238')+person(650,'#F9A7EF','#9A6A4C',true,'#1A1420')+
@@ -125,15 +157,18 @@ const SHOTS={
  <div class="abs" style="left:395px;top:1080px;width:290px;text-align:center"><span style="display:inline-block;background:var(--card);border:1.5px solid var(--line);color:#fff;border-radius:40px;padding:14px 24px;font:700 24px Inter">Entrance · 10:00</span></div>`+
  `<div class="note" style="color:rgba(255,255,255,.75)">Phone dissolves into the show floor · they spot each other and wave</div>`},
 
-7:()=>`<div class="abs" style="inset:0;background:var(--blue)"></div>`+head(7,'0:26–0:30','REAL LOGO')+`
+7:()=>`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 38%,#5C8BFF 0%,#2F6BFF 40%,#1E4FD6 100%)"></div>`+dust(26,9)+`<div class="abs" style="left:290px;top:270px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.45),rgba(249,167,239,.18) 40%,transparent 70%);filter:blur(10px)"></div>`+head(7,'0:26–0:30','REAL LOGO')+`
  <div class="abs" style="left:0;right:0;top:420px;display:flex;flex-direction:column;align-items:center">
   ${LOGO(380)}
   <div style="font:700 132px Inter;letter-spacing:-.05em;margin-top:30px">ConfCrew</div>
-  <div style="font:700 66px/1.1 Inter;letter-spacing:-.035em;margin-top:40px;text-align:center">Never go solo again.<br><span style="color:var(--pink)">Works for any conference.</span></div>
+  <div style="font:700 66px/1.1 Inter;letter-spacing:-.035em;margin-top:40px;text-align:center">Never go solo again.<br><span style="color:var(--pink)">Your crew is waiting.</span></div>
   <div style="margin-top:80px;padding:34px 64px;border-radius:60px;background:#fff;color:var(--btn);font:700 40px Inter;box-shadow:0 20px 50px rgba(5,20,90,.35)">Join the waitlist →</div></div>`+
  `<div class="note" style="color:rgba(255,255,255,.7)">Logo pops · line types on · button rises in</div>`
 };
+const ORDER=[1,2,3,4,'r',5,6,'f',7], ST=[0,3.3,6.6,10.1,14.1,17.5,21.3,24.5,27.5,31.4];
+const fmt=x=>`0:${String(Math.floor(x)).padStart(2,'0')}.${Math.round((x%1)*10)}`;
 const n=+(new URLSearchParams(location.search).get('shot')||1);
-document.getElementById('stage').innerHTML=SHOTS[n]();
+if(document.getElementById('stage')&&!window.NO_MAIN){document.getElementById('stage').innerHTML=SHOTS[ORDER[n-1]]()+'<div class="vig"></div>';
+ const tg=document.querySelector('.tag');if(tg)tg.innerHTML=`<b>Shot ${n}</b>${fmt(ST[n-1])}–${fmt(ST[n])}`;}
 Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r))]).then(()=>window.READY=true);
 </script></body></html>

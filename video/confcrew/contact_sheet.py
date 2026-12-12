@@ -2,14 +2,15 @@
 from PIL import Image, ImageDraw, ImageFont
 import os
 D=os.path.dirname(os.path.abspath(__file__)); F=os.path.join(D,'..','fonts')
-SH=[("1 The ticket","0–4s","You've got your CES ticket..."),("2 The empty chat","4–8s","...but nobody to walk the floor with."),
-("3 Open ConfCrew","8–12s","Open ConfCrew and pick your conference."),("4 See who's attending","12–17s","See who's attending, and who's going solo like you."),
-("5 Send a message","17–22s","Send a message and make a plan."),("6 Meet in real life","22–26s","Then meet up in real life."),("7 CTA","26–30s","ConfCrew. Never go solo again.")]
-TW,TH,G,COLS=432,768,40,4; CAP=150
+SH=[("1 The ticket","0:00–0:03","You've got your CES ticket..."),("2 The empty chat","0:03–0:07","...but nobody to walk the floor with."),
+("3 Open ConfCrew","0:07–0:10","Open ConfCrew and pick your conference."),("4 See who's attending","0:10–0:14","See who's attending, and who's going solo like you."),
+("5 Rooms (new)","0:14–0:17","Jump into rooms with people just like you."),("6 Send a message","0:17–0:21","Send a message and make a plan."),
+("7 Meet in real life","0:21–0:24","Then meet up in real life."),("8 Any conf. (new)","0:24–0:27","Works for any conference."),("9 CTA","0:27–0:31","ConfCrew. Never go solo again.")]
+TW,TH,G,COLS=360,640,36,5; CAP=150
 W=COLS*TW+(COLS+1)*G; H=170+2*(TH+CAP+G)+G
 s=Image.new('RGB',(W,H),'#0B0C10'); d=ImageDraw.Draw(s)
 f=lambda w,z: ImageFont.truetype(os.path.join(F,f'Inter-{w}.ttf'),z)
-d.text((G,50),"ConfCrew · 30s launch video · storyboard — real app UI",font=f(700,44),fill='#fff')
+d.text((G,50),"ConfCrew · 31s launch video · storyboard — premium glow, extended",font=f(700,44),fill='#fff')
 d.text((G,112),"1080×1920 · 9:16 · VO lines under each frame",font=f(500,26),fill='#8C90A0')
 def wrap(t,font,w):
   out,line=[], ''
