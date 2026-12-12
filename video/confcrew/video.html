@@ -168,7 +168,7 @@ if(document.getElementById('stage')&&!window.NO_MAIN){document.getElementById('s
 
 // ---- motion for the approved 9-shot storyboard: every frame is a pure function of t ----
 const ORDER_V=[1,2,3,4,'r',5,6,'f',7];
-const START=[0,3.2,6.4,9.9,13.8,17.0,20.6,23.6,26.4], END=30.2, XF=0.55, SP=1.1;
+const START=[0, 2.8, 5.6, 8.6, 12.0, 14.8, 17.9, 20.5, 22.9], END=26.3, XF=0.5, SP=1.28;
 const stage=document.getElementById('stage');
 const scenes=ORDER_V.map(k=>{const d=document.createElement('div');d.className='scene';d.innerHTML=SHOTS[k]()+'<div class="vig"></div>';stage.appendChild(d);return d;});
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
