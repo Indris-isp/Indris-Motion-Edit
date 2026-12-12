@@ -1,6 +1,6 @@
 // Renders video.html to out/frames and encodes out/confcrew_silent.mp4. --still t1,t2 for previews.
 const { chromium } = require('playwright'); const path=require('path'), fs=require('fs'); const {execFileSync}=require('child_process');
-const FPS=30, DUR=25, W=4; const out=path.join(__dirname,'out'), fr=path.join(out,'frames'); fs.mkdirSync(fr,{recursive:true});
+const FPS=30, DUR=30.2, W=4; const out=path.join(__dirname,'out'), fr=path.join(out,'frames'); fs.mkdirSync(fr,{recursive:true});
 const args=process.argv.slice(2); const st=args.indexOf('--still');
 (async()=>{const b=await chromium.launch();
  const open=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.error('PAGE ERROR',e.message));await p.goto('file://'+path.join(__dirname,'video.html'));await p.waitForFunction('window.READY===true');return p;};

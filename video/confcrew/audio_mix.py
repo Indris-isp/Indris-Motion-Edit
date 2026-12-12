@@ -1,8 +1,8 @@
 """Soundtrack from the user's own Drive assets only (audio_src/): music bed + SFX + VO, music ducked under VO.
 -> out/audio.wav (48 kHz stereo)"""
 import numpy as np, soundfile as sf, subprocess, json
-SR=48000; DUR=25.0
-START=[0,3.3,6.6,10.1,14.1,17.9,21.1]; XF=0.5; SP=1.2
+SR=48000; DUR=30.2
+START=[0,3.2,6.4,9.9,13.8,17.0,20.6,23.6,26.4]; XF=0.55; SP=1.1
 T=lambda i,L:(0 if i==0 else START[i]-XF/2)+L/SP   # scene-local motion time -> absolute
 N=int(SR*DUR)
 def load(f, ss=0, t=None, mono=False):
@@ -23,12 +23,16 @@ def place(f,at,g=1.0,align_peak=False,ss=0,dur=None):
     n=min(len(x),N-a); sfx[a:a+n]+=x[:n]
 # transitions: whoosh peak on each cut
 for i,s in enumerate(START[1:]): place('s_whoosh_deep.mp3' if i%2 else 's_whoosh.mp3',s,0.55,True)
-EV=[('s_notify.mp3',0,1.0,.5),('s_pop.mp3',0,2.4,.6),('s_pop.mp3',1,0.9,.6),('s_notif2.mp3',1,2.3,.5),
-    ('s_shine.mp3',2,0.05,.45),('s_tap.mp3',2,0.75,.8),('s_tap.mp3',2,2.5,.8),('s_riser.mp3',2,2.9,.5),
-    ('s_click.mp3',3,2.0,.7),('s_pop.mp3',3,2.45,.6),('s_tap.mp3',4,0.9,.8),('s_notif2.mp3',4,3.5,.5),
-    ('s_pop.mp3',5,2.2,.55),('s_pop.mp3',5,2.35,.55),('s_pop.mp3',5,2.8,.6),('s_levelup.mp3',6,0.05,.45),('s_click.mp3',6,1.9,.7)]
+EV=[('s_whoosh.mp3',0,0.0,.35),('s_notify.mp3',0,1.0,.5),('s_pop.mp3',1,0.55,.6),('s_notif2.mp3',1,1.2,.35),
+    ('s_shine.mp3',2,0.0,.45),('s_tap.mp3',2,0.6,.8),('s_tap.mp3',2,2.1,.8),('s_riser.mp3',2,2.6,.5),
+    ('s_tap.mp3',3,1.6,.8),('s_levelup.mp3',3,1.75,.35),('s_pop.mp3',3,0.9,.45),('s_pop.mp3',3,1.15,.45),
+    ('s_pop.mp3',4,1.0,.6),('s_tap.mp3',4,1.7,.8),
+    ('s_tap.mp3',5,0.6,.8),('s_notif2.mp3',5,2.75,.5),
+    ('s_pop.mp3',6,1.5,.6),('s_click.mp3',6,0.9,.5),
+    ('s_pop.mp3',7,1.0,.5),('s_pop.mp3',7,1.14,.5),('s_pop.mp3',7,1.28,.5),('s_pop.mp3',7,1.42,.5),
+    ('s_shine.mp3',8,0.0,.4),('s_click.mp3',8,1.4,.7)]
 for f,i,L,g in EV: place(f,T(i,L),g)
-place('s_typing.mp3',T(4,1.6),0.35,ss=1.0,dur=1.5/SP)
+place('s_typing.mp3',T(5,1.2),0.35,ss=1.0,dur=1.3/SP)
 # VO
 vo=np.zeros(N); VO_AT=[0.2]+[x+0.05 for x in START[1:]]
 for i,at in enumerate(VO_AT,1):
