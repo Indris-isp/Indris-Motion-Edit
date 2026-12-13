@@ -16,8 +16,10 @@ LINES = [
     ('nobody', "but nobody to walk the floor with."),
     ('open', 'Open ConfCrew, and pick your conference.'),
     ('see', "See who's attending, and who's going solo, like you."),
+    ('rooms', 'Jump into rooms, with people just like you.'),
     ('msg', 'Send a message, and make a plan.'),
     ('meet', 'Then meet up in real life.'),
+    ('works', 'Works for any conference.'),
     ('cta', 'ConfCrew. Never go solo again.'),
 ]
 

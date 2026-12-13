@@ -9,3 +9,8 @@ confcrew/video/out/still_*.png
 confcrew/video/out/video_silent.mp4
 confcrew/video/out/audio_*.wav
 confcrew/video/out/render.log
+confcrew/colorblock/out/frames/
+confcrew/colorblock/out/still_*.png
+confcrew/colorblock/out/video_silent.mp4
+confcrew/colorblock/out/audio_*.wav
+confcrew/colorblock/out/render.log
