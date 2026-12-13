@@ -58,6 +58,7 @@ html,body{margin:0;background:#000}
 .card3{background:var(--card);border:1.5px solid var(--line);border-radius:24px}
 </style></head>
 <body><div id="stage"></div>
+<script src="themes.js"></script>
 <script>
 const A='assets/';
 const LOGO=(s)=>`<div class="logo" style="width:${s}px;height:${s}px"><img src="${A}logo.png"></div>`;
@@ -161,7 +162,7 @@ f:()=>`<div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 55
 const ORDER=[1,2,3,4,'r',5,6,'f',7], ST=[0,3.3,6.6,10.1,14.1,17.5,21.3,24.5,27.5,31.4];
 const fmt=x=>`0:${String(Math.floor(x)).padStart(2,'0')}.${Math.round((x%1)*10)}`;
 const n=+(new URLSearchParams(location.search).get('shot')||1);
-if(document.getElementById('stage')&&!window.NO_MAIN){document.getElementById('stage').innerHTML=SHOTS[ORDER[n-1]]()+'<div class="vig"></div>';
+if(document.getElementById('stage')&&!window.NO_MAIN){let H=SHOTS[ORDER[n-1]]()+'<div class="vig"></div>';if(window.themeHTML)H=themeHTML(H,n);const S=document.getElementById('stage');S.innerHTML=H;if(window.themeDOM)themeDOM(S,n);
  const tg=document.querySelector('.tag');if(tg)tg.innerHTML=`<b>Shot ${n}</b>${fmt(ST[n-1])}–${fmt(ST[n])}`;}
 Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r))]).then(()=>window.READY=true);
 </script></body></html>
