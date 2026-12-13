@@ -18,13 +18,20 @@ The app screens are rebuilt from the real ConfCrew UI screenshots.
 | 9 | 27–30 s | pink | ConfCrew · Never go solo again. | logo draws, avatars orbit, tagline types, "Join the waitlist →" press |
 
 ## Outputs
-- `out/ConfCrew_OptionD_9x16_VO.mp4` — music + SFX + voiceover
-- `out/ConfCrew_OptionD_9x16_music_only.mp4` — music + SFX only
+- `out/ConfCrew_OptionD_9x16_VO.mp4` — reference soundtrack + voiceover (music ducked under the voice)
+- `out/ConfCrew_OptionD_9x16_music_only.mp4` — reference soundtrack only
+
+## Sound
+No synthesized music or SFX. The soundtrack is the client's reference video audio (`stan_launch.mp4`, saved as
+`../assets/ref_soundtrack.m4a`), beat-edited by `soundtrack.py`: intro trimmed on kicks so the downlifter/impact lands
+as the "0" settles in shot 2, the drone + riser stretched to build to the drop on 7.0 s (Open ConfCrew), 3 groove bars
+repeated and the groove tightened 3 % (pitch preserved) so the outro hit lands on the end card at 27.0 s.
+The reference's SFX are baked into its mix, so they sit where they were in the reference.
 
 ## Rebuild
 ```bash
 python3 timeline.py      # cue sheet -> timeline.js + out/timeline.json
-python3 audio.py         # needs ../out/vo/*.wav (python3 ../vo.py)
+python3 soundtrack.py    # reference audio edit + VO mix (needs ../out/vo/*.wav from python3 ../vo.py)
 node render.cjs          # 900 frames -> out/video_silent.mp4
 ```
 Preview in a browser: open `index.html` (scrubber at the bottom). `node render.cjs --still 4.5,12.6` writes single stills.
