@@ -18,20 +18,23 @@ The app screens are rebuilt from the real ConfCrew UI screenshots.
 | 9 | 27–30 s | pink | ConfCrew · Never go solo again. | logo draws, avatars orbit, tagline types, "Join the waitlist →" press |
 
 ## Outputs
-- `out/ConfCrew_OptionD_9x16_VO.mp4` — reference soundtrack + voiceover (music ducked under the voice)
-- `out/ConfCrew_OptionD_9x16_music_only.mp4` — reference soundtrack only
+- `out/ConfCrew_OptionD_9x16_VO.mp4` — music + SFX + voiceover (music ducked under the voice)
+- `out/ConfCrew_OptionD_9x16_music_only.mp4` — music + SFX only
 
 ## Sound
-No synthesized music or SFX. The soundtrack is the client's reference video audio (`stan_launch.mp4`, saved as
-`../assets/ref_soundtrack.m4a`), beat-edited by `soundtrack.py`: intro trimmed on kicks so the downlifter/impact lands
-as the "0" settles in shot 2, the drone + riser stretched to build to the drop on 7.0 s (Open ConfCrew), 3 groove bars
-repeated and the groove tightened 3 % (pitch preserved) so the outro hit lands on the end card at 27.0 s.
-The reference's SFX are baked into its mix, so they sit where they were in the reference.
+Only the agency's Drive assets ("Editing Assests"), copied to `../assets/audio/`:
+- **Music:** Premium bg song / *0517. Megacity — AShamaluevMusic* (145 BPM), cut on kicks by `soundtrack.py`:
+  2-bar groove teaser (0–2.9 s) → drop-out to the track's atmospheric intro and riser under "…BUT NO ONE" →
+  the track's drop on 7.0 s ("OPEN CONFCREW") → groove → the track's real final bars, which stop dead on the CTA tap (29.4 s).
+- **SFX:** Audio FX (mixkit pack + UI sounds), 84 placements, each on its picture cue: swooshes on every panel change,
+  digital-text sound under each typed headline, real keyboard typing for the chat message, UI clicks on taps,
+  notification / message pops, switch tap on the toggle, bass hits on the "0" and the "17", sparkle on the room lift,
+  deep impact on the logo. The full cue list is written to `out/sfx_cues.json`.
 
 ## Rebuild
 ```bash
 python3 timeline.py      # cue sheet -> timeline.js + out/timeline.json
-python3 soundtrack.py    # reference audio edit + VO mix (needs ../out/vo/*.wav from python3 ../vo.py)
+python3 soundtrack.py    # music edit + SFX + VO mix (needs ../out/vo/*.wav from python3 ../vo.py)
 node render.cjs          # 900 frames -> out/video_silent.mp4
 ```
 Preview in a browser: open `index.html` (scrubber at the bottom). `node render.cjs --still 4.5,12.6` writes single stills.

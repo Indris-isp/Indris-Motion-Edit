@@ -1,53 +1,149 @@
-"""Soundtrack from the client's reference video (stan_launch.mp4, Drive) — no synthesized music or SFX.
-The reference track (128 BPM, music + its SFX already mixed in) is beat-edited to the 30 s picture:
-  ref 0.00–0.93 | ref 2.81–6.00          -> 0.00–4.12   intro (4 beats cut on kicks); downlifter lands on the cut to shot 2
-  ref 6.00–7.78 stretched x1.61           -> 4.12–6.99   drone + riser build under the empty chat
-  ref 7.78 drop … 22.78 outro hit (+3 bars repeated), x1.031 -> 6.99–30.0  drop on 7.0 (Open ConfCrew), outro hit on 27.0 (end card)
-Run:  python3 soundtrack.py   ->  out/audio_music.wav, out/audio_vo.wav
+"""Soundtrack for the Color Block cut, built only from the agency's Drive assets ("Editing Assests"):
+music  = Premium bg song / "0517. Megacity - AShamaluevMusic"  (145 BPM)
+SFX    = Audio FX (mixkit pack + UI sounds), each placed on its picture cue from out/timeline.json.
+
+Music edit (all cuts on kicks):
+  0.00–2.88   2-bar groove teaser (track 17.26)            shot 1
+  2.88–7.00   drop-out to the track's atmospheric intro + its riser   shot 2 ("…but no one")
+  7.00–26.88  the drop (track 13.92) and groove             shots 3–8
+  26.88–30.0  the track's real final bars; it stops dead on the CTA tap (29.4)
+Run:  python3 soundtrack.py  ->  out/audio_music.wav (music + SFX), out/audio_vo.wav (+ voiceover, music ducked)
 """
-import os, subprocess, json, wave
+import os, json, wave, subprocess
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SR, DUR = 48000, 30.0
-SRC = '../assets/ref_soundtrack.m4a'
-TMP = 'out/_st'; os.makedirs(TMP, exist_ok=True)
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', SRC, '-ac', '2', '-ar', str(SR), f'{TMP}/ref.wav'], check=True)
-ref, _ = sf.read(f'{TMP}/ref.wav', dtype='float64')
-S = lambda a, b: ref[int(round(a * SR)):int(round(b * SR))].copy()
-XF = int(.008 * SR)
-
-def join(parts):
-    out = parts[0]
-    for p in parts[1:]:
-        r = np.linspace(0, 1, XF)[:, None]
-        out = np.concatenate([out[:-XF], out[-XF:] * (1 - r) + p[:XF] * r, p[XF:]])
-    return out
-
-def stretch(x, factor, name):            # factor > 1 = longer; pitch preserved (Rubber Band)
-    sf.write(f'{TMP}/{name}_in.wav', x, SR)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{TMP}/{name}_in.wav', '-af',
-                    f'rubberband=tempo={1 / factor:.6f}:transients=crisp:detector=percussive:window=standard',
-                    f'{TMP}/{name}_out.wav'], check=True)
-    y, _ = sf.read(f'{TMP}/{name}_out.wav', dtype='float64')
-    n = int(round(len(x) * factor))
-    return y[:n] if len(y) >= n else np.concatenate([y, np.zeros((n - len(y), 2))])
-
-k = lambda t: t - .015                 # splice just before a kick transient
-intro = join([S(0, k(.93)), S(k(2.81), 6.0)])
-build = stretch(S(6.0, k(7.79)), (k(7.0) - len(intro) / SR) / (k(7.79) - 6.0), 'build')
-groove_src = join([S(k(7.79), k(20.915)), S(k(15.29), k(20.915)), S(k(20.915), 25.81)])
-groove = stretch(groove_src, 1 / 1.03125, 'groove')
-mus = join([intro, build, groove])
 N = int(DUR * SR)
-mus = mus[:N] if len(mus) >= N else np.concatenate([mus, np.zeros((N - len(mus), 2))])
-fade = np.clip((DUR - np.arange(N) / SR) / .25, 0, 1)[:, None]
-mus *= fade
-print(f'intro {len(intro)/SR:.3f}s  build ends {(len(intro)+len(build))/SR:.3f}s  total {len(mus)/SR:.2f}s')
-
-# ---- voiceover (placed from the timeline), music ducked under it
+AUD = '../assets/audio'
 TL = json.load(open('out/timeline.json'))
+C, HEAD = TL['c'], TL['head']
+
+def load(path):
+    y = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'],
+                       capture_output=True, check=True).stdout
+    return np.frombuffer(y, '<f4').reshape(-1, 2).astype(np.float64)
+
+# ---------------------------------------------------------------- music edit
+trk = load(f'{AUD}/music/ashamaluev-megacity.mp3')
+S = lambda a, b: trk[int(round(a * SR)):int(round(b * SR))].copy()
+k = lambda t: t - .012                          # cut just before the kick transient
+def join(parts, xf=.008):
+    out = parts[0]
+    for p, x in parts[1:]:
+        n = int(x * SR); r = np.linspace(0, 1, n)[:, None]
+        out = np.concatenate([out[:-n], out[-n:] * (1 - r) + p[:n] * r, p[n:]])
+    return out
+A = S(k(17.26), k(20.135))                       # teaser: 7 beats, ends right before beat 8
+lenA = len(A) / SR
+B = S(k(13.92) - (k(7.0) - lenA), k(13.92))      # atmospheric intro + riser, drop kick lands on 7.0
+Cg = S(k(13.92), k(33.815))                      # drop + groove
+D = S(k(144.67), 153.8)                          # final bars, hard stop, tail
+mus = join([A, (B, .03), (Cg, .008), (D, .008)])
+mus = mus[:N] if len(mus) >= N else np.concatenate([mus, np.zeros((N - len(mus), 2))])
+mus[:int(.004 * SR)] *= np.linspace(0, 1, int(.004 * SR))[:, None]
+mus /= np.abs(mus).max()
+print(f'music: teaser {lenA:.3f}s, drop at {lenA + len(B) / SR:.3f}s, ending splice at {(len(A) + len(B) + len(Cg)) / SR:.3f}s')
+
+# ---------------------------------------------------------------- SFX
+cache = {}
+def smp(name):
+    if name not in cache:
+        f = [x for x in os.listdir(f'{AUD}/sfx') if os.path.splitext(x)[0] == name][0]
+        y = load(f'{AUD}/sfx/{f}'); cache[name] = y / (np.abs(y).max() + 1e-9)
+    return cache[name]
+def env_info(y):
+    m = np.abs(y).max(1); hop = SR // 200
+    e = np.array([m[i:i + hop].max() for i in range(0, len(m), hop)])
+    return np.argmax(e > .03) / 200, np.argmax(e) / 200      # onset, peak
+sfx = np.zeros((N, 2))
+log = []
+def put(name, t, db=0, align='onset', dur=None, fade=.06):
+    """place a sample so its onset (or loudness peak, for whooshes/risers) hits t"""
+    y = smp(name).copy(); on, pk = env_info(y)
+    if dur:                                   # trim long samples (typing beds) with a short fade
+        n = int((on + dur) * SR); y = y[:n]; f = min(int(fade * SR), len(y)); y[-f:] *= np.linspace(1, 0, f)[:, None]
+    at = t - (pk if align == 'peak' else on)
+    i = int(round(at * SR))
+    if i < 0: y, i = y[-i:], 0
+    n = min(len(y), N - i)
+    if n > 0: sfx[i:i + n] += y[:n] * 10 ** (db / 20)
+    log.append((round(t, 2), name, db))
+
+# headlines: line 1 slides up (soft swish), line 2 types on (digital text sound, trimmed to the typing time)
+for key, (l1, l2, t1, t2, per) in HEAD.items():
+    put('quick-swoosh-accent', t1, -15)
+    put('text-digital-interface', t2, -11 if key != 'h9' else -14, dur=per * len(l2) + .05)
+
+# 1 · ticket
+put('quick-swoosh', C['ticket'] + .12, -8, 'peak')
+put('electric-pop', C['ticket'] + .3, -12)
+put('pop-up-notify-smooth', C['notif'] + .12, -7)
+put('shine-1', C['sheen'][0], -4)
+# 2 · empty chat  (music drops out on the cut)
+put('whoosh-deep-light', 2.92, -7, 'peak')
+put('undertone-bass-item', 3.0, -6)
+for i, t in enumerate(np.cumsum([0] + [.04 + .012 * j for j in range(9)]) + C['roll'][0]):
+    if t < C['roll'][1] - .02: put('click-sound', t, -19 + i * .4)
+put('short-bass-hit', C['roll'][1], -7)
+put('message-pop-alert', C['bubble'] + .1, -9)
+# 3 · open ConfCrew  (track riser + drop on 7.0)
+put('riser-metallic-transition', 6.98, -14, 'peak')
+put('boom-swoosh-impact', 7.0, -9, 'peak')
+put('ui-sound', C['icon3'] + .2, -11)
+put('select-click', C['tapIcon'], -9)
+put('quick-swoosh', C['phone3'][0] + .25, -14, 'peak')
+put('ui-click-soft', C['tapCes'], -4)
+put('riser-swoosh-transition', C['push'][1] - .1, -10, 'peak')
+# 4 · who's attending
+put('electric-pop', C['togCard'] + .12, -13)
+put('light-switch-tap', C['toggle'], -9)
+put('sparkle-hybrid-transition', C['faces'] + .05, -6)
+# one tick per number 1..17, following the counter's ease-out
+ts = [C['count'][0] + (C['count'][1] - C['count'][0]) * (1 - (1 - i / 17) ** (1 / 4)) for i in range(1, 18)]
+for i, t in enumerate(ts):
+    if i == 0 or t - ts[i - 1] > .03: put('click-sound', t, -20 + i * .3)
+put('hard-pop-click', C['attCard'] + .1, -14)
+put('short-bass-hit', C['count'][1], -10)
+put('quick-air-woosh', 13.95, -8, 'peak')
+# 5 · rooms
+put('multi-pop-5', C['rooms'] + .1, -16)
+put('quick-swoosh', C['lift'][0] + .2, -11, 'peak')
+put('shine-1', C['lift'][0] + .15, -5)
+put('short-wind-swoosh', 16.92, -8, 'peak')
+# 6 · message
+put('select-click', C['tapMsg'], -9)
+put('quick-swoosh', C['chat6'][0] + .25, -12, 'peak')
+msg, m0, mper = TL['extra']['msg']
+put('hard-typing', m0, -13, dur=min(C['send'] - m0 - .05, mper * len(msg)), fade=.08)
+put('ui-sound-2', C['send'] + .03, -9)
+put('new-notification-010', C['reply'], -8)
+put('cartoon-wink-sparkle', C['heart'] + .05, 0)
+# 7 · meet IRL
+put('WOOSH', 20.98, -8, 'peak')
+put('quick-swoosh-accent', C['meetCard'], -12)
+put('short-bass-hit', C['meetCard'] + .3, -9)
+put('quick-swoosh', C['cardsIn'][0] + .2, -12, 'peak')
+put('laptop-touchpad-click', C['line7'][0], -6)
+put('level-up-05', C['burst'], -10, 'peak')
+put('electric-pop', C['burst'], -13)
+put('quick-air-woosh', 23.95, -8, 'peak')
+# 8 · any conference
+put('SWOOSH', C['fan'][0] + .3, -10, 'peak')
+for i, t in enumerate(C['chips']):
+    put(['hard-pop-click', 'electric-pop', 'explainer-pops-whoosh-light-pop'][i % 3], t + .08, -14)
+put('whoosh-deep-light', 26.93, -8, 'peak')
+# 9 · end card  (logo hit, CTA tap stops the music, sparkle tail)
+put('drum-deep-impact', C['logo9'], -8)
+put('shine-1', C['logo9'] + .15, -4)
+put('quick-swoosh-accent', C['btn9'], -12)
+put('select-click', C['tapCta'], -6)
+put('sweeping-sparkle-intro', C['tapCta'] + .45, -9, 'peak')
+sfx[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR))[:, None]
+print(f'{len(log)} SFX placed from {len(cache)} Drive samples')
+
+# ---------------------------------------------------------------- voiceover + mix
 vo = np.zeros(N)
 for key, at in TL['vo']:
     x, sr = sf.read(f'../out/vo/{key}.wav', dtype='float64')
@@ -57,14 +153,14 @@ for key, at in TL['vo']:
 vo = np.tanh(vo / (np.abs(vo).max() + 1e-9) * 1.6) / np.tanh(1.6)
 gate = (np.abs(vo) > .02).astype(float)
 env = np.clip(np.convolve(gate, np.ones(int(.25 * SR)) / int(.25 * SR), 'same') * 4, 0, 1)
-env = sosfilt(butter(1, 6, 'low', fs=SR, output='sos'), env)
-duck = (1 - .5 * env)[:, None]
+duck = (1 - .5 * sosfilt(butter(1, 6, 'low', fs=SR, output='sos'), env))[:, None]
 
 def write(x, name):
+    x = np.tanh(x * 1.1) / np.tanh(1.1)           # gentle soft-clip so stacked hits never overshoot
     x = x / (np.abs(x).max() + 1e-9) * .93
     with wave.open(f'out/{name}', 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype('<i2').tobytes())
     print('wrote out/' + name)
-
-write(mus, 'audio_music.wav')
-write(mus * duck * .8 + vo[:, None] * .95, 'audio_vo.wav')
+write(mus * .62 + sfx * .75, 'audio_music.wav')
+write(mus * .62 * duck * .8 + sfx * .6 + vo[:, None] * .9, 'audio_vo.wav')
+json.dump(log, open('out/sfx_cues.json', 'w'), indent=0)
