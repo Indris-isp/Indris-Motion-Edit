@@ -1,0 +1,1238 @@
+{
+ "duration": 45460,
+ "fps": 50,
+ "groups": [
+  {
+   "id": "H1",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "before",
+     "t": 0,
+     "role": "small",
+     "word_t": [
+      0
+     ],
+     "key": "H1_0",
+     "align": "left"
+    },
+    {
+     "text": "identifying it,",
+     "t": 360,
+     "role": "big",
+     "word_t": [
+      360,
+      1100
+     ],
+     "key": "H1_1",
+     "align": "left"
+    }
+   ],
+   "t0": 0,
+   "t1": 1552
+  },
+  {
+   "id": "H2",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "passion just",
+     "t": 1552,
+     "role": "small",
+     "word_t": [
+      1552,
+      1800
+     ],
+     "key": "H2_0",
+     "align": "left"
+    },
+    {
+     "text": "looks like",
+     "t": 2088,
+     "role": "big",
+     "word_t": [
+      2088,
+      2320
+     ],
+     "key": "H2_1",
+     "align": "left"
+    }
+   ],
+   "t0": 1552,
+   "t1": 2520
+  },
+  {
+   "id": "H3",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "a",
+     "t": 2520,
+     "role": "small",
+     "word_t": [
+      2520
+     ],
+     "key": "H3_0",
+     "align": "left"
+    },
+    {
+     "text": "hobby,",
+     "t": 2660,
+     "role": "big",
+     "word_t": [
+      2660
+     ],
+     "key": "H3_1",
+     "align": "left"
+    }
+   ],
+   "t0": 2520,
+   "t1": 3110
+  },
+  {
+   "id": "H4",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "something",
+     "t": 3110,
+     "role": "small",
+     "word_t": [
+      3110
+     ],
+     "key": "H4_0",
+     "align": "left"
+    },
+    {
+     "text": "you do anytime,",
+     "t": 3480,
+     "role": "big",
+     "word_t": [
+      3480,
+      3680,
+      3900
+     ],
+     "key": "H4_1",
+     "align": "left"
+    }
+   ],
+   "t0": 3110,
+   "t1": 4680
+  },
+  {
+   "id": "H5",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "something that",
+     "t": 4680,
+     "role": "small",
+     "word_t": [
+      4680,
+      5120
+     ],
+     "key": "H5_0",
+     "align": "left"
+    },
+    {
+     "text": "makes you happy,",
+     "t": 5340,
+     "role": "big",
+     "word_t": [
+      5340,
+      5580,
+      5760
+     ],
+     "key": "H5_1",
+     "align": "left"
+    }
+   ],
+   "t0": 4680,
+   "t1": 6270
+  },
+  {
+   "id": "H6",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "something you do",
+     "t": 6270,
+     "role": "small",
+     "word_t": [
+      6270,
+      6600,
+      6820
+     ],
+     "key": "H6_0",
+     "align": "left"
+    },
+    {
+     "text": "even when",
+     "t": 7060,
+     "role": "big",
+     "word_t": [
+      7060,
+      7360
+     ],
+     "key": "H6_1",
+     "align": "left"
+    }
+   ],
+   "t0": 6270,
+   "t1": 7560
+  },
+  {
+   "id": "H7",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "you get",
+     "t": 7560,
+     "role": "small",
+     "word_t": [
+      7560,
+      7660
+     ],
+     "key": "H7_0",
+     "align": "left"
+    },
+    {
+     "text": "absolutely nothing",
+     "t": 7860,
+     "role": "big",
+     "word_t": [
+      7860,
+      8400
+     ],
+     "key": "H7_1",
+     "align": "left"
+    }
+   ],
+   "t0": 7560,
+   "t1": 8900
+  },
+  {
+   "id": "H8",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "in",
+     "t": 8900,
+     "role": "small",
+     "word_t": [
+      8900
+     ],
+     "key": "H8_0",
+     "align": "left"
+    },
+    {
+     "text": "return.",
+     "t": 9280,
+     "role": "big",
+     "word_t": [
+      9280
+     ],
+     "key": "H8_1",
+     "align": "left"
+    }
+   ],
+   "t0": 8900,
+   "t1": 9710
+  },
+  {
+   "id": "H9",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "it just",
+     "t": 9710,
+     "role": "small",
+     "word_t": [
+      9710,
+      9920
+     ],
+     "key": "H9_0",
+     "align": "left"
+    },
+    {
+     "text": "starts like that,",
+     "t": 10100,
+     "role": "big",
+     "word_t": [
+      10100,
+      10460,
+      10680
+     ],
+     "key": "H9_1",
+     "align": "left"
+    }
+   ],
+   "t0": 9710,
+   "t1": 11017
+  },
+  {
+   "id": "H10",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "quite",
+     "t": 11017,
+     "role": "small",
+     "word_t": [
+      11017
+     ],
+     "key": "H10_0",
+     "align": "left"
+    },
+    {
+     "text": "unannounced,",
+     "t": 11380,
+     "role": "big",
+     "word_t": [
+      11380
+     ],
+     "key": "H10_1",
+     "align": "left"
+    }
+   ],
+   "t0": 11017,
+   "t1": 12199
+  },
+  {
+   "id": "H11",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and something",
+     "t": 12199,
+     "role": "small",
+     "word_t": [
+      12199,
+      12580
+     ],
+     "key": "H11_0",
+     "align": "left"
+    },
+    {
+     "text": "you keep",
+     "t": 12940,
+     "role": "big",
+     "word_t": [
+      12940,
+      13140
+     ],
+     "key": "H11_1",
+     "align": "left"
+    }
+   ],
+   "t0": 12199,
+   "t1": 13340
+  },
+  {
+   "id": "H12",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "coming",
+     "t": 13340,
+     "role": "small",
+     "word_t": [
+      13340
+     ],
+     "key": "H12_0",
+     "align": "left"
+    },
+    {
+     "text": "back to.",
+     "t": 13660,
+     "role": "big",
+     "word_t": [
+      13660,
+      13980
+     ],
+     "key": "H12_1",
+     "align": "left"
+    }
+   ],
+   "t0": 13340,
+   "t1": 14320
+  },
+  {
+   "id": "H13",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "but",
+     "t": 14320,
+     "role": "small",
+     "word_t": [
+      14320
+     ],
+     "key": "H13_0",
+     "align": "left"
+    },
+    {
+     "text": "what after",
+     "t": 14580,
+     "role": "big",
+     "word_t": [
+      14580,
+      15089
+     ],
+     "key": "H13_1",
+     "align": "left"
+    }
+   ],
+   "t0": 14320,
+   "t1": 15480
+  },
+  {
+   "id": "H14",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "you",
+     "t": 15480,
+     "role": "small",
+     "word_t": [
+      15480
+     ],
+     "key": "H14_0",
+     "align": "left"
+    },
+    {
+     "text": "identify it,",
+     "t": 15780,
+     "role": "big",
+     "word_t": [
+      15780,
+      16300
+     ],
+     "key": "H14_1",
+     "align": "left"
+    }
+   ],
+   "t0": 15480,
+   "t1": 16800
+  },
+  {
+   "id": "H15",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "is it becomes",
+     "t": 16800,
+     "role": "small",
+     "word_t": [
+      16800,
+      17140,
+      17440
+     ],
+     "key": "H15_0",
+     "align": "left"
+    },
+    {
+     "text": "your purpose.",
+     "t": 17780,
+     "role": "big",
+     "word_t": [
+      17780,
+      17980
+     ],
+     "key": "H15_1",
+     "align": "left"
+    }
+   ],
+   "t0": 16800,
+   "t1": 18866
+  },
+  {
+   "id": "H16",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "no, I'm not",
+     "t": 18866,
+     "role": "small",
+     "word_t": [
+      18866,
+      19489,
+      19840
+     ],
+     "key": "H16_0",
+     "align": "left"
+    },
+    {
+     "text": "kidding.",
+     "t": 20000,
+     "role": "big",
+     "word_t": [
+      20000
+     ],
+     "key": "H16_1",
+     "align": "left"
+    }
+   ],
+   "t0": 18866,
+   "t1": 20450
+  },
+  {
+   "id": "H17",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "your passion",
+     "t": 20450,
+     "role": "small",
+     "word_t": [
+      20450,
+      20780
+     ],
+     "key": "H17_0",
+     "align": "left"
+    },
+    {
+     "text": "will lead you",
+     "t": 21300,
+     "role": "big",
+     "word_t": [
+      21300,
+      21780,
+      22000
+     ],
+     "key": "H17_1",
+     "align": "left"
+    }
+   ],
+   "t0": 20450,
+   "t1": 22260
+  },
+  {
+   "id": "H18",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "to the",
+     "t": 22260,
+     "role": "small",
+     "word_t": [
+      22260,
+      22560
+     ],
+     "key": "H18_0",
+     "align": "left"
+    },
+    {
+     "text": "purpose",
+     "t": 22800,
+     "role": "big",
+     "word_t": [
+      22800
+     ],
+     "key": "H18_1",
+     "align": "left"
+    }
+   ],
+   "t0": 22260,
+   "t1": 23020
+  },
+  {
+   "id": "H19",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "of",
+     "t": 23020,
+     "role": "small",
+     "word_t": [
+      23020
+     ],
+     "key": "H19_0",
+     "align": "left"
+    },
+    {
+     "text": "your life.",
+     "t": 23280,
+     "role": "big",
+     "word_t": [
+      23280,
+      23400
+     ],
+     "key": "H19_1",
+     "align": "left"
+    }
+   ],
+   "t0": 23020,
+   "t1": 23780
+  },
+  {
+   "id": "H20",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "when you have",
+     "t": 23780,
+     "role": "small",
+     "word_t": [
+      23780,
+      24040,
+      24160
+     ],
+     "key": "H20_0",
+     "align": "left"
+    },
+    {
+     "text": "passion,",
+     "t": 24400,
+     "role": "big",
+     "word_t": [
+      24400
+     ],
+     "key": "H20_1",
+     "align": "left"
+    }
+   ],
+   "t0": 23780,
+   "t1": 24908
+  },
+  {
+   "id": "H21",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "you automatically have",
+     "t": 24908,
+     "role": "small",
+     "word_t": [
+      24908,
+      25240,
+      25760
+     ],
+     "key": "H21_0",
+     "align": "left"
+    },
+    {
+     "text": "goals",
+     "t": 26120,
+     "role": "big",
+     "word_t": [
+      26120
+     ],
+     "key": "H21_1",
+     "align": "left"
+    }
+   ],
+   "t0": 24908,
+   "t1": 26520
+  },
+  {
+   "id": "H22",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "with",
+     "t": 26520,
+     "role": "small",
+     "word_t": [
+      26520
+     ],
+     "key": "H22_0",
+     "align": "left"
+    },
+    {
+     "text": "it.",
+     "t": 26740,
+     "role": "big",
+     "word_t": [
+      26740
+     ],
+     "key": "H22_1",
+     "align": "left"
+    }
+   ],
+   "t0": 26520,
+   "t1": 27219
+  },
+  {
+   "id": "H23",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and these",
+     "t": 27219,
+     "role": "small",
+     "word_t": [
+      27219,
+      27400
+     ],
+     "key": "H23_0",
+     "align": "left"
+    },
+    {
+     "text": "goals",
+     "t": 27700,
+     "role": "big",
+     "word_t": [
+      27700
+     ],
+     "key": "H23_1",
+     "align": "left"
+    }
+   ],
+   "t0": 27219,
+   "t1": 28120
+  },
+  {
+   "id": "H24",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "will definitely",
+     "t": 28120,
+     "role": "small",
+     "word_t": [
+      28120,
+      28640
+     ],
+     "key": "H24_0",
+     "align": "left"
+    },
+    {
+     "text": "teach you",
+     "t": 29100,
+     "role": "big",
+     "word_t": [
+      29100,
+      29460
+     ],
+     "key": "H24_1",
+     "align": "left"
+    }
+   ],
+   "t0": 28120,
+   "t1": 29640
+  },
+  {
+   "id": "H25",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "something",
+     "t": 29640,
+     "role": "small",
+     "word_t": [
+      29640
+     ],
+     "key": "H25_0",
+     "align": "left"
+    },
+    {
+     "text": "when you chase them,",
+     "t": 29980,
+     "role": "big",
+     "word_t": [
+      29980,
+      30380,
+      30562,
+      30820
+     ],
+     "key": "H25_1",
+     "align": "left"
+    }
+   ],
+   "t0": 29640,
+   "t1": 31217
+  },
+  {
+   "id": "H26",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "about",
+     "t": 31217,
+     "role": "small",
+     "word_t": [
+      31217
+     ],
+     "key": "H26_0",
+     "align": "left"
+    },
+    {
+     "text": "you, yourself,",
+     "t": 31680,
+     "role": "big",
+     "word_t": [
+      31680,
+      32270
+     ],
+     "key": "H26_1",
+     "align": "left"
+    }
+   ],
+   "t0": 31217,
+   "t1": 33080
+  },
+  {
+   "id": "H27",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "your",
+     "t": 33080,
+     "role": "small",
+     "word_t": [
+      33080
+     ],
+     "key": "H27_0",
+     "align": "left"
+    },
+    {
+     "text": "family.",
+     "t": 33380,
+     "role": "big",
+     "word_t": [
+      33380
+     ],
+     "key": "H27_1",
+     "align": "left"
+    }
+   ],
+   "t0": 33080,
+   "t1": 34120
+  },
+  {
+   "id": "H28",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and these",
+     "t": 34120,
+     "role": "small",
+     "word_t": [
+      34120,
+      34560
+     ],
+     "key": "H28_0",
+     "align": "left"
+    },
+    {
+     "text": "goals,",
+     "t": 35040,
+     "role": "big",
+     "word_t": [
+      35040
+     ],
+     "key": "H28_1",
+     "align": "left"
+    }
+   ],
+   "t0": 34120,
+   "t1": 35540
+  },
+  {
+   "id": "H29",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "after",
+     "t": 35540,
+     "role": "small",
+     "word_t": [
+      35540
+     ],
+     "key": "H29_0",
+     "align": "left"
+    },
+    {
+     "text": "the lessons",
+     "t": 36040,
+     "role": "big",
+     "word_t": [
+      36040,
+      36260
+     ],
+     "key": "H29_1",
+     "align": "left"
+    }
+   ],
+   "t0": 35540,
+   "t1": 36520
+  },
+  {
+   "id": "H30",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "you",
+     "t": 36520,
+     "role": "small",
+     "word_t": [
+      36520
+     ],
+     "key": "H30_0",
+     "align": "left"
+    },
+    {
+     "text": "learned,",
+     "t": 36780,
+     "role": "big",
+     "word_t": [
+      36780
+     ],
+     "key": "H30_1",
+     "align": "left"
+    }
+   ],
+   "t0": 36520,
+   "t1": 37285
+  },
+  {
+   "id": "H31",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "the impact",
+     "t": 37285,
+     "role": "small",
+     "word_t": [
+      37285,
+      37860
+     ],
+     "key": "H31_0",
+     "align": "left"
+    },
+    {
+     "text": "you create",
+     "t": 38220,
+     "role": "big",
+     "word_t": [
+      38220,
+      38440
+     ],
+     "key": "H31_1",
+     "align": "left"
+    }
+   ],
+   "t0": 37285,
+   "t1": 38780
+  },
+  {
+   "id": "H32",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "through",
+     "t": 38780,
+     "role": "small",
+     "word_t": [
+      38780
+     ],
+     "key": "H32_0",
+     "align": "left"
+    },
+    {
+     "text": "it,",
+     "t": 39000,
+     "role": "big",
+     "word_t": [
+      39000
+     ],
+     "key": "H32_1",
+     "align": "left"
+    }
+   ],
+   "t0": 38780,
+   "t1": 39474
+  },
+  {
+   "id": "H33",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "be it",
+     "t": 39474,
+     "role": "small",
+     "word_t": [
+      39474,
+      39680
+     ],
+     "key": "H33_0",
+     "align": "left"
+    },
+    {
+     "text": "for yourself,",
+     "t": 39820,
+     "role": "big",
+     "word_t": [
+      39820,
+      39960
+     ],
+     "key": "H33_1",
+     "align": "left"
+    }
+   ],
+   "t0": 39474,
+   "t1": 40600
+  },
+  {
+   "id": "H34",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "your",
+     "t": 40600,
+     "role": "small",
+     "word_t": [
+      40600
+     ],
+     "key": "H34_0",
+     "align": "left"
+    },
+    {
+     "text": "family,",
+     "t": 40880,
+     "role": "big",
+     "word_t": [
+      40880
+     ],
+     "key": "H34_1",
+     "align": "left"
+    }
+   ],
+   "t0": 40600,
+   "t1": 41430
+  },
+  {
+   "id": "H35",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "or for",
+     "t": 41430,
+     "role": "small",
+     "word_t": [
+      41430,
+      41740
+     ],
+     "key": "H35_0",
+     "align": "left"
+    },
+    {
+     "text": "someone",
+     "t": 41920,
+     "role": "big",
+     "word_t": [
+      41920
+     ],
+     "key": "H35_1",
+     "align": "left"
+    }
+   ],
+   "t0": 41430,
+   "t1": 42180
+  },
+  {
+   "id": "H36",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "you don't",
+     "t": 42180,
+     "role": "small",
+     "word_t": [
+      42180,
+      42320
+     ],
+     "key": "H36_0",
+     "align": "left"
+    },
+    {
+     "text": "even know,",
+     "t": 42600,
+     "role": "big",
+     "word_t": [
+      42600,
+      42800
+     ],
+     "key": "H36_1",
+     "align": "left"
+    }
+   ],
+   "t0": 42180,
+   "t1": 43360
+  },
+  {
+   "id": "H37",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "that becomes",
+     "t": 43360,
+     "role": "small",
+     "word_t": [
+      43360,
+      43600
+     ],
+     "key": "H37_0",
+     "align": "left"
+    },
+    {
+     "text": "the purpose",
+     "t": 44100,
+     "role": "big",
+     "word_t": [
+      44100,
+      44421
+     ],
+     "key": "H37_1",
+     "align": "left"
+    }
+   ],
+   "t0": 43360,
+   "t1": 44680
+  },
+  {
+   "id": "H38",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "of",
+     "t": 44680,
+     "role": "small",
+     "word_t": [
+      44680
+     ],
+     "key": "H38_0",
+     "align": "left"
+    },
+    {
+     "text": "your life.",
+     "t": 44920,
+     "role": "big",
+     "word_t": [
+      44920,
+      45040
+     ],
+     "key": "H38_1",
+     "align": "left"
+    }
+   ],
+   "t0": 44680,
+   "t1": 45460
+  }
+ ]
+}

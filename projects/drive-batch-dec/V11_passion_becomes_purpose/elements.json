@@ -1,0 +1,1858 @@
+{
+ "elements": [
+  {
+   "words": [
+    [
+     0,
+     100000
+    ]
+   ],
+   "key": "H1_0_t",
+   "x": 360,
+   "y": 1270,
+   "t_in": 0,
+   "t_out": 1552,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 109,
+   "h": 31,
+   "group": "H1",
+   "text": "before",
+   "dthr": 0.62
+  },
+  {
+   "words": [
+    [
+     360,
+     412
+    ],
+    [
+     1100,
+     100000
+    ]
+   ],
+   "key": "H1_1_t",
+   "x": 360,
+   "y": 1304,
+   "t_in": 360,
+   "t_out": 1552,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 492,
+   "h": 92,
+   "group": "H1",
+   "text": "identifying it,",
+   "dthr": 0.62
+  },
+  {
+   "words": [
+    [
+     1552,
+     175
+    ],
+    [
+     1800,
+     100000
+    ]
+   ],
+   "key": "H2_0_t",
+   "x": 362,
+   "y": 1240,
+   "t_in": 1552,
+   "t_out": 2520,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 265,
+   "h": 52,
+   "group": "H2",
+   "text": "passion just",
+   "dthr": 0.62
+  },
+  {
+   "words": [
+    [
+     2088,
+     283
+    ],
+    [
+     2320,
+     100000
+    ]
+   ],
+   "key": "H2_1_t",
+   "x": 362,
+   "y": 1296,
+   "t_in": 2088,
+   "t_out": 2520,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 483,
+   "h": 97,
+   "group": "H2",
+   "text": "looks like",
+   "dthr": 0.62
+  },
+  {
+   "words": [
+    [
+     2520,
+     100000
+    ]
+   ],
+   "key": "H3_0_t",
+   "x": 300,
+   "y": 1190,
+   "t_in": 2520,
+   "t_out": 3110,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 26,
+   "h": 31,
+   "group": "H3",
+   "text": "a",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     2660,
+     100000
+    ]
+   ],
+   "key": "H3_1_t",
+   "x": 300,
+   "y": 1227,
+   "t_in": 2660,
+   "t_out": 3110,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 467,
+   "h": 166,
+   "group": "H3",
+   "text": "hobby,",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     3110,
+     100000
+    ]
+   ],
+   "key": "H4_0_t",
+   "x": 220,
+   "y": 980,
+   "t_in": 3110,
+   "t_out": 4680,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 180,
+   "h": 40,
+   "group": "H4",
+   "text": "something",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     3480,
+     138
+    ],
+    [
+     3680,
+     254
+    ],
+    [
+     3900,
+     100000
+    ]
+   ],
+   "key": "H4_1_t",
+   "x": 220,
+   "y": 1008,
+   "t_in": 3480,
+   "t_out": 4680,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 577,
+   "h": 86,
+   "group": "H4",
+   "text": "you do anytime,",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     4680,
+     184
+    ],
+    [
+     5120,
+     100000
+    ]
+   ],
+   "key": "H5_0_t",
+   "x": 232,
+   "y": 1290,
+   "t_in": 4680,
+   "t_out": 6270,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 259,
+   "h": 40,
+   "group": "H5",
+   "text": "something that",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     5340,
+     211
+    ],
+    [
+     5580,
+     347
+    ],
+    [
+     5760,
+     100000
+    ]
+   ],
+   "key": "H5_1_t",
+   "x": 232,
+   "y": 1323,
+   "t_in": 5340,
+   "t_out": 6270,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 575,
+   "h": 77,
+   "group": "H5",
+   "text": "makes you happy,",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     6270,
+     240
+    ],
+    [
+     6600,
+     334
+    ],
+    [
+     6820,
+     100000
+    ]
+   ],
+   "key": "H6_0_t",
+   "x": 257,
+   "y": 1260,
+   "t_in": 6270,
+   "t_out": 7560,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 403,
+   "h": 51,
+   "group": "H6",
+   "text": "something you do",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     7060,
+     253
+    ],
+    [
+     7360,
+     100000
+    ]
+   ],
+   "key": "H6_1_t",
+   "x": 257,
+   "y": 1303,
+   "t_in": 7060,
+   "t_out": 7560,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 565,
+   "h": 95,
+   "group": "H6",
+   "text": "even when",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     7560,
+     64
+    ],
+    [
+     7660,
+     100000
+    ]
+   ],
+   "key": "H7_0_t",
+   "x": 250,
+   "y": 1290,
+   "t_in": 7560,
+   "t_out": 8900,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 129,
+   "h": 36,
+   "group": "H7",
+   "text": "you get",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     7860,
+     323
+    ],
+    [
+     8400,
+     100000
+    ]
+   ],
+   "key": "H7_1_t",
+   "x": 250,
+   "y": 1320,
+   "t_in": 7860,
+   "t_out": 8900,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 578,
+   "h": 75,
+   "group": "H7",
+   "text": "absolutely nothing",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     8900,
+     100000
+    ]
+   ],
+   "key": "H8_0_t",
+   "x": 400,
+   "y": 1240,
+   "t_in": 8900,
+   "t_out": 9710,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 39,
+   "h": 43,
+   "group": "H8",
+   "text": "in",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     9280,
+     100000
+    ]
+   ],
+   "key": "H8_1_t",
+   "x": 400,
+   "y": 1294,
+   "t_in": 9280,
+   "t_out": 9710,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 410,
+   "h": 100,
+   "group": "H8",
+   "text": "return.",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     9710,
+     22
+    ],
+    [
+     9920,
+     100000
+    ]
+   ],
+   "key": "H9_0_t",
+   "x": 246,
+   "y": 898,
+   "t_in": 9710,
+   "t_out": 11017,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 90,
+   "h": 40,
+   "group": "H9",
+   "text": "it just",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     10100,
+     225
+    ],
+    [
+     10460,
+     381
+    ],
+    [
+     10680,
+     100000
+    ]
+   ],
+   "key": "H9_1_t",
+   "x": 246,
+   "y": 939,
+   "t_in": 10100,
+   "t_out": 11017,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 574,
+   "h": 83,
+   "group": "H9",
+   "text": "starts like that,",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     11017,
+     100000
+    ]
+   ],
+   "key": "H10_0_t",
+   "x": 242,
+   "y": 900,
+   "t_in": 11017,
+   "t_out": 12199,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 85,
+   "h": 39,
+   "group": "H10",
+   "text": "quite",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     11380,
+     100000
+    ]
+   ],
+   "key": "H10_1_t",
+   "x": 242,
+   "y": 939,
+   "t_in": 11380,
+   "t_out": 12199,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 571,
+   "h": 81,
+   "group": "H10",
+   "text": "unannounced,",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     12199,
+     97
+    ],
+    [
+     12580,
+     100000
+    ]
+   ],
+   "key": "H11_0_t",
+   "x": 294,
+   "y": 863,
+   "t_in": 12199,
+   "t_out": 13340,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 369,
+   "h": 57,
+   "group": "H11",
+   "text": "and something",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     12940,
+     235
+    ],
+    [
+     13140,
+     100000
+    ]
+   ],
+   "key": "H11_1_t",
+   "x": 294,
+   "y": 911,
+   "t_in": 12940,
+   "t_out": 13340,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 566,
+   "h": 146,
+   "group": "H11",
+   "text": "you keep",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     13340,
+     100000
+    ]
+   ],
+   "key": "H12_0_t",
+   "x": 316,
+   "y": 1230,
+   "t_in": 13340,
+   "t_out": 14320,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 185,
+   "h": 57,
+   "group": "H12",
+   "text": "coming",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     13660,
+     311
+    ],
+    [
+     13980,
+     100000
+    ]
+   ],
+   "key": "H12_1_t",
+   "x": 316,
+   "y": 1280,
+   "t_in": 13660,
+   "t_out": 14320,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 492,
+   "h": 114,
+   "group": "H12",
+   "text": "back to.",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     14320,
+     100000
+    ]
+   ],
+   "key": "H13_0_t",
+   "x": 294,
+   "y": 1338,
+   "t_in": 14320,
+   "t_out": 15480,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 76,
+   "h": 43,
+   "group": "H13",
+   "text": "but",
+   "dthr": 2.0
+  },
+  {
+   "words": [
+    [
+     14580,
+     285
+    ],
+    [
+     15089,
+     100000
+    ]
+   ],
+   "key": "H13_1_t",
+   "x": 294,
+   "y": 1379,
+   "t_in": 14580,
+   "t_out": 15480,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 571,
+   "h": 101,
+   "group": "H13",
+   "text": "what after",
+   "dthr": 2.0
+  },
+  {
+   "words": [
+    [
+     15480,
+     100000
+    ]
+   ],
+   "key": "H14_0_t",
+   "x": 328,
+   "y": 1296,
+   "t_in": 15480,
+   "t_out": 16800,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 88,
+   "h": 43,
+   "group": "H14",
+   "text": "you",
+   "dthr": 2.0
+  },
+  {
+   "words": [
+    [
+     15780,
+     437
+    ],
+    [
+     16300,
+     100000
+    ]
+   ],
+   "key": "H14_1_t",
+   "x": 328,
+   "y": 1342,
+   "t_in": 15780,
+   "t_out": 16800,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 558,
+   "h": 138,
+   "group": "H14",
+   "text": "identify it,",
+   "dthr": 2.0
+  },
+  {
+   "words": [
+    [
+     16800,
+     27
+    ],
+    [
+     17140,
+     59
+    ],
+    [
+     17440,
+     100000
+    ]
+   ],
+   "key": "H15_0_t",
+   "x": 314,
+   "y": 1110,
+   "t_in": 16800,
+   "t_out": 18866,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 231,
+   "h": 32,
+   "group": "H15",
+   "text": "is it becomes",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     17780,
+     192
+    ],
+    [
+     17980,
+     100000
+    ]
+   ],
+   "key": "H15_1_t",
+   "x": 314,
+   "y": 1161,
+   "t_in": 17780,
+   "t_out": 18866,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 574,
+   "h": 75,
+   "group": "H15",
+   "text": "your purpose.",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     18866,
+     78
+    ],
+    [
+     19489,
+     167
+    ],
+    [
+     19840,
+     100000
+    ]
+   ],
+   "key": "H16_0_t",
+   "x": 292,
+   "y": 956,
+   "t_in": 18866,
+   "t_out": 20450,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 261,
+   "h": 48,
+   "group": "H16",
+   "text": "no, I'm not",
+   "dthr": 0.62
+  },
+  {
+   "words": [
+    [
+     20000,
+     100000
+    ]
+   ],
+   "key": "H16_1_t",
+   "x": 292,
+   "y": 1003,
+   "t_in": 20000,
+   "t_out": 20450,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 499,
+   "h": 149,
+   "group": "H16",
+   "text": "kidding.",
+   "dthr": 0.62
+  },
+  {
+   "words": [
+    [
+     20450,
+     92
+    ],
+    [
+     20780,
+     100000
+    ]
+   ],
+   "key": "H17_0_t",
+   "x": 280,
+   "y": 961,
+   "t_in": 20450,
+   "t_out": 22260,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 253,
+   "h": 45,
+   "group": "H17",
+   "text": "your passion",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     21300,
+     158
+    ],
+    [
+     21780,
+     383
+    ],
+    [
+     22000,
+     100000
+    ]
+   ],
+   "key": "H17_1_t",
+   "x": 280,
+   "y": 1003,
+   "t_in": 21300,
+   "t_out": 22260,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 571,
+   "h": 110,
+   "group": "H17",
+   "text": "will lead you",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     22260,
+     53
+    ],
+    [
+     22560,
+     100000
+    ]
+   ],
+   "key": "H18_0_t",
+   "x": 304,
+   "y": 925,
+   "t_in": 22260,
+   "t_out": 23020,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 144,
+   "h": 44,
+   "group": "H18",
+   "text": "to the",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     22800,
+     100000
+    ]
+   ],
+   "key": "H18_1_t",
+   "x": 304,
+   "y": 999,
+   "t_in": 22800,
+   "t_out": 23020,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 519,
+   "h": 112,
+   "group": "H18",
+   "text": "purpose",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     23020,
+     100000
+    ]
+   ],
+   "key": "H19_0_t",
+   "x": 330,
+   "y": 914,
+   "t_in": 23020,
+   "t_out": 23780,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 48,
+   "h": 44,
+   "group": "H19",
+   "text": "of",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     23280,
+     291
+    ],
+    [
+     23400,
+     100000
+    ]
+   ],
+   "key": "H19_1_t",
+   "x": 330,
+   "y": 952,
+   "t_in": 23280,
+   "t_out": 23780,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 526,
+   "h": 148,
+   "group": "H19",
+   "text": "your life.",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     23780,
+     141
+    ],
+    [
+     24040,
+     246
+    ],
+    [
+     24160,
+     100000
+    ]
+   ],
+   "key": "H20_0_t",
+   "x": 390,
+   "y": 862,
+   "t_in": 23780,
+   "t_out": 24908,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 375,
+   "h": 57,
+   "group": "H20",
+   "text": "when you have",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     24400,
+     100000
+    ]
+   ],
+   "key": "H20_1_t",
+   "x": 390,
+   "y": 912,
+   "t_in": 24400,
+   "t_out": 24908,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 507,
+   "h": 146,
+   "group": "H20",
+   "text": "passion,",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     24908,
+     55
+    ],
+    [
+     25240,
+     258
+    ],
+    [
+     25760,
+     100000
+    ]
+   ],
+   "key": "H21_0_t",
+   "x": 280,
+   "y": 1210,
+   "t_in": 24908,
+   "t_out": 26520,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 333,
+   "h": 33,
+   "group": "H21",
+   "text": "you automatically have",
+   "dthr": 0.3
+  },
+  {
+   "words": [
+    [
+     26120,
+     100000
+    ]
+   ],
+   "key": "H21_1_t",
+   "x": 280,
+   "y": 1244,
+   "t_in": 26120,
+   "t_out": 26520,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 335,
+   "h": 149,
+   "group": "H21",
+   "text": "goals",
+   "dthr": 0.3
+  },
+  {
+   "words": [
+    [
+     26520,
+     100000
+    ]
+   ],
+   "key": "H22_0_t",
+   "x": 384,
+   "y": 880,
+   "t_in": 26520,
+   "t_out": 27219,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 101,
+   "h": 42,
+   "group": "H22",
+   "text": "with",
+   "dthr": 0.3
+  },
+  {
+   "words": [
+    [
+     26740,
+     100000
+    ]
+   ],
+   "key": "H22_1_t",
+   "x": 384,
+   "y": 927,
+   "t_in": 26740,
+   "t_out": 27219,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 98,
+   "h": 113,
+   "group": "H22",
+   "text": "it.",
+   "dthr": 0.3
+  },
+  {
+   "words": [
+    [
+     27219,
+     97
+    ],
+    [
+     27400,
+     100000
+    ]
+   ],
+   "key": "H23_0_t",
+   "x": 372,
+   "y": 1210,
+   "t_in": 27219,
+   "t_out": 28000,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 243,
+   "h": 44,
+   "group": "H23",
+   "text": "and these",
+   "dthr": 0.3
+  },
+  {
+   "words": [
+    [
+     28000,
+     100000
+    ]
+   ],
+   "key": "H23_0_t",
+   "x": 372,
+   "y": 1294,
+   "t_in": 28000,
+   "t_out": 28120,
+   "blend": "normal",
+   "behind": false,
+   "fade": 0,
+   "w": 243,
+   "h": 44,
+   "group": "H23",
+   "text": "and these",
+   "dthr": 2.0
+  },
+  {
+   "words": [
+    [
+     27700,
+     100000
+    ]
+   ],
+   "key": "H23_1_t",
+   "x": 372,
+   "y": 1247,
+   "t_in": 27700,
+   "t_out": 28000,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 335,
+   "h": 149,
+   "group": "H23",
+   "text": "goals",
+   "dthr": 0.3
+  },
+  {
+   "words": [
+    [
+     28000,
+     100000
+    ]
+   ],
+   "key": "H23_1_t",
+   "x": 372,
+   "y": 1331,
+   "t_in": 28000,
+   "t_out": 28120,
+   "blend": "normal",
+   "behind": false,
+   "fade": 0,
+   "w": 335,
+   "h": 149,
+   "group": "H23",
+   "text": "goals",
+   "dthr": 2.0
+  },
+  {
+   "words": [
+    [
+     28120,
+     84
+    ],
+    [
+     28640,
+     100000
+    ]
+   ],
+   "key": "H24_0_t",
+   "x": 282,
+   "y": 1296,
+   "t_in": 28120,
+   "t_out": 29640,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 320,
+   "h": 57,
+   "group": "H24",
+   "text": "will definitely",
+   "dthr": 2.0
+  },
+  {
+   "words": [
+    [
+     29100,
+     330
+    ],
+    [
+     29460,
+     100000
+    ]
+   ],
+   "key": "H24_1_t",
+   "x": 282,
+   "y": 1344,
+   "t_in": 29100,
+   "t_out": 29640,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 563,
+   "h": 136,
+   "group": "H24",
+   "text": "teach you",
+   "dthr": 2.0
+  },
+  {
+   "words": [
+    [
+     29640,
+     100000
+    ]
+   ],
+   "key": "H25_0_t",
+   "x": 276,
+   "y": 1386,
+   "t_in": 29640,
+   "t_out": 31217,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 180,
+   "h": 40,
+   "group": "H25",
+   "text": "something",
+   "dthr": 2.0
+  },
+  {
+   "words": [
+    [
+     29980,
+     148
+    ],
+    [
+     30380,
+     257
+    ],
+    [
+     30562,
+     424
+    ],
+    [
+     30820,
+     100000
+    ]
+   ],
+   "key": "H25_1_t",
+   "x": 276,
+   "y": 1419,
+   "t_in": 29980,
+   "t_out": 31217,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 584,
+   "h": 61,
+   "group": "H25",
+   "text": "when you chase them,",
+   "dthr": 2.0
+  },
+  {
+   "words": [
+    [
+     31217,
+     100000
+    ]
+   ],
+   "key": "H26_0_t",
+   "x": 264,
+   "y": 260,
+   "t_in": 31217,
+   "t_out": 33080,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 108,
+   "h": 34,
+   "group": "H26",
+   "text": "about",
+   "dthr": 0.62
+  },
+  {
+   "words": [
+    [
+     31680,
+     192
+    ],
+    [
+     32270,
+     100000
+    ]
+   ],
+   "key": "H26_1_t",
+   "x": 264,
+   "y": 291,
+   "t_in": 31680,
+   "t_out": 33080,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 573,
+   "h": 103,
+   "group": "H26",
+   "text": "you, yourself,",
+   "dthr": 0.62
+  },
+  {
+   "words": [
+    [
+     33080,
+     100000
+    ]
+   ],
+   "key": "H27_0_t",
+   "x": 336,
+   "y": 920,
+   "t_in": 33080,
+   "t_out": 34120,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 111,
+   "h": 43,
+   "group": "H27",
+   "text": "your",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     33380,
+     100000
+    ]
+   ],
+   "key": "H27_1_t",
+   "x": 336,
+   "y": 956,
+   "t_in": 33380,
+   "t_out": 34120,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 396,
+   "h": 148,
+   "group": "H27",
+   "text": "family.",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     34120,
+     97
+    ],
+    [
+     34560,
+     100000
+    ]
+   ],
+   "key": "H28_0_t",
+   "x": 358,
+   "y": 1210,
+   "t_in": 34120,
+   "t_out": 35540,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 243,
+   "h": 44,
+   "group": "H28",
+   "text": "and these",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     35040,
+     100000
+    ]
+   ],
+   "key": "H28_1_t",
+   "x": 358,
+   "y": 1247,
+   "t_in": 35040,
+   "t_out": 35540,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 366,
+   "h": 149,
+   "group": "H28",
+   "text": "goals,",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     35540,
+     100000
+    ]
+   ],
+   "key": "H29_0_t",
+   "x": 193,
+   "y": 840,
+   "t_in": 35540,
+   "t_out": 36520,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 101,
+   "h": 39,
+   "group": "H29",
+   "text": "after",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     36040,
+     172
+    ],
+    [
+     36260,
+     100000
+    ]
+   ],
+   "key": "H29_1_t",
+   "x": 193,
+   "y": 882,
+   "t_in": 36040,
+   "t_out": 36520,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 571,
+   "h": 94,
+   "group": "H29",
+   "text": "the lessons",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     36520,
+     100000
+    ]
+   ],
+   "key": "H30_0_t",
+   "x": 288,
+   "y": 920,
+   "t_in": 36520,
+   "t_out": 37285,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 88,
+   "h": 43,
+   "group": "H30",
+   "text": "you",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     36780,
+     100000
+    ]
+   ],
+   "key": "H30_1_t",
+   "x": 288,
+   "y": 968,
+   "t_in": 36780,
+   "t_out": 37285,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 504,
+   "h": 130,
+   "group": "H30",
+   "text": "learned,",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     37285,
+     77
+    ],
+    [
+     37860,
+     100000
+    ]
+   ],
+   "key": "H31_0_t",
+   "x": 319,
+   "y": 1150,
+   "t_in": 37285,
+   "t_out": 38780,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 249,
+   "h": 52,
+   "group": "H31",
+   "text": "the impact",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     38220,
+     206
+    ],
+    [
+     38440,
+     100000
+    ]
+   ],
+   "key": "H31_1_t",
+   "x": 319,
+   "y": 1199,
+   "t_in": 38220,
+   "t_out": 38780,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 571,
+   "h": 115,
+   "group": "H31",
+   "text": "you create",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     38780,
+     100000
+    ]
+   ],
+   "key": "H32_0_t",
+   "x": 482,
+   "y": 876,
+   "t_in": 38780,
+   "t_out": 39474,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 115,
+   "h": 33,
+   "group": "H32",
+   "text": "through",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     39000,
+     100000
+    ]
+   ],
+   "key": "H32_1_t",
+   "x": 482,
+   "y": 915,
+   "t_in": 39000,
+   "t_out": 39474,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 98,
+   "h": 129,
+   "group": "H32",
+   "text": "it,",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     39474,
+     54
+    ],
+    [
+     39680,
+     100000
+    ]
+   ],
+   "key": "H33_0_t",
+   "x": 312,
+   "y": 700,
+   "t_in": 39474,
+   "t_out": 40600,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 89,
+   "h": 37,
+   "group": "H33",
+   "text": "be it",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     39820,
+     143
+    ],
+    [
+     39960,
+     100000
+    ]
+   ],
+   "key": "H33_1_t",
+   "x": 312,
+   "y": 741,
+   "t_in": 39820,
+   "t_out": 40600,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 569,
+   "h": 115,
+   "group": "H33",
+   "text": "for yourself,",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     40600,
+     100000
+    ]
+   ],
+   "key": "H34_0_t",
+   "x": 342,
+   "y": 790,
+   "t_in": 40600,
+   "t_out": 41430,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 111,
+   "h": 43,
+   "group": "H34",
+   "text": "your",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     40880,
+     100000
+    ]
+   ],
+   "key": "H34_1_t",
+   "x": 342,
+   "y": 826,
+   "t_in": 40880,
+   "t_out": 41430,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 396,
+   "h": 148,
+   "group": "H34",
+   "text": "family,",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     41430,
+     54
+    ],
+    [
+     41740,
+     100000
+    ]
+   ],
+   "key": "H35_0_t",
+   "x": 213,
+   "y": 885,
+   "t_in": 41430,
+   "t_out": 42180,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 135,
+   "h": 44,
+   "group": "H35",
+   "text": "or for",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     41920,
+     100000
+    ]
+   ],
+   "key": "H35_1_t",
+   "x": 213,
+   "y": 959,
+   "t_in": 41920,
+   "t_out": 42180,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 565,
+   "h": 76,
+   "group": "H35",
+   "text": "someone",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     42180,
+     82
+    ],
+    [
+     42320,
+     100000
+    ]
+   ],
+   "key": "H36_0_t",
+   "x": 216,
+   "y": 883,
+   "t_in": 42180,
+   "t_out": 43360,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 203,
+   "h": 50,
+   "group": "H36",
+   "text": "you don't",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     42600,
+     247
+    ],
+    [
+     42800,
+     100000
+    ]
+   ],
+   "key": "H36_1_t",
+   "x": 216,
+   "y": 933,
+   "t_in": 42600,
+   "t_out": 43360,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 565,
+   "h": 104,
+   "group": "H36",
+   "text": "even know,",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     43360,
+     81
+    ],
+    [
+     43600,
+     100000
+    ]
+   ],
+   "key": "H37_0_t",
+   "x": 309,
+   "y": 885,
+   "t_in": 43360,
+   "t_out": 44680,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 278,
+   "h": 36,
+   "group": "H37",
+   "text": "that becomes",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     44100,
+     158
+    ],
+    [
+     44421,
+     100000
+    ]
+   ],
+   "key": "H37_1_t",
+   "x": 309,
+   "y": 925,
+   "t_in": 44100,
+   "t_out": 44680,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 573,
+   "h": 110,
+   "group": "H37",
+   "text": "the purpose",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     44680,
+     100000
+    ]
+   ],
+   "key": "H38_0_t",
+   "x": 371,
+   "y": 867,
+   "t_in": 44680,
+   "t_out": 45460,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 48,
+   "h": 44,
+   "group": "H38",
+   "text": "of",
+   "dthr": 0.9
+  },
+  {
+   "words": [
+    [
+     44920,
+     291
+    ],
+    [
+     45040,
+     100000
+    ]
+   ],
+   "key": "H38_1_t",
+   "x": 371,
+   "y": 905,
+   "t_in": 44920,
+   "t_out": 45460,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 526,
+   "h": 148,
+   "group": "H38",
+   "text": "your life.",
+   "dthr": 0.9
+  }
+ ]
+}

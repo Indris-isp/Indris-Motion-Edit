@@ -10,7 +10,7 @@ for k,lines in enumerate(P):
         a,b=i,i+n-1; i+=n
         role={"s":"small","r":"small","b":"big","c":"caps"}[r]; tx=" ".join(W[x]["word"] for x in range(a,b+1))
         if role=="caps": tx=tx.upper()
-        elif W[a]["word"]!="I" and tx[:1].isupper(): tx=tx[0].lower()+tx[1:]
+        elif W[a]["word"].rstrip(",.?!") not in ("I","I'm","I've","I'll","I'd") and tx[:1].isupper() and not tx[1:2].isupper() and (a==0 or W[a-1]["word"][-1:] in ".?!"): tx=tx[0].lower()+tx[1:]
         gl.append(dict(text=tx,t=T(a),role=role,word_t=[T(x) for x in range(a,b+1)],key=f"H{k+1}_{j}",**({"align":"right"} if r=="r" else {})))
     if k==0: gl[0]["t"]=0; gl[0]["word_t"][0]=0
     fb=next((j for j,l in enumerate(gl) if l["role"]=="big"),None)
