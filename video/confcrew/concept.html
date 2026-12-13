@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ConfCrew concept storyboard</title>
+<!-- Client-approval concept storyboard: rough wireframe frames (no real screenshots / final art), one sheet per look.
+     concept.html?theme=ink|electric|daylight|block  -->
+<style>
+@font-face{font-family:Inter;src:url(../fonts/Inter-500.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(../fonts/Inter-700.ttf);font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:Inter,sans-serif;font-weight:500;color:#0E1020;-webkit-font-smoothing:antialiased}
+#sheet{width:1600px;padding:64px 72px 72px;background:#fff}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0E1020;padding-bottom:28px}
+.top .k{font:700 18px Inter;letter-spacing:.14em;color:#6B6F7E}
+.top h1{font:700 54px/1.05 Inter;letter-spacing:-.035em;margin:12px 0 10px}
+.top p{margin:0;font:500 20px/1.45 Inter;color:#4A4E5C;max-width:760px}
+.spec{text-align:right}.sw{display:flex;gap:10px;justify-content:flex-end;margin-bottom:14px}
+.sw div{width:120px;font:500 14px Inter;color:#4A4E5C;text-align:left}.sw i{display:block;height:56px;border-radius:10px;border:1.5px solid rgba(14,16,32,.15);margin-bottom:6px}
+.stamp{display:inline-block;margin-top:14px;font:700 15px Inter;letter-spacing:.12em;color:#fff;background:#0E1020;padding:8px 14px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(3,432px);gap:56px 64px;margin-top:44px;justify-content:space-between}
+.cell .no{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font:700 22px Inter}
+.cell .no span{font:500 18px Inter;color:#6B6F7E}
+.frame{width:432px;height:768px;border:2.5px solid #0E1020;border-radius:6px;overflow:hidden;position:relative}
+.fr{position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale(.4);transform-origin:0 0;overflow:hidden}
+dl{margin:14px 0 0;display:grid;grid-template-columns:92px 1fr;gap:6px 10px;font:500 16px/1.38 Inter}
+dt{font:700 13px/1.7 Inter;letter-spacing:.08em;color:#6B6F7E;text-transform:uppercase}dd{margin:0}
+.foot{margin-top:48px;padding-top:20px;border-top:1.5px solid rgba(14,16,32,.15);display:flex;justify-content:space-between;font:500 16px Inter;color:#6B6F7E}
+/* frame contents (1080x1920 space) */
+.a{position:absolute}
+.ed{position:absolute;left:72px;right:60px;font:700 124px/0.98 Inter;letter-spacing:-.055em;z-index:40}
+.ed em{font-style:normal}
+.hl{position:absolute;left:0;right:0;text-align:center;font:700 108px/1.02 Inter;letter-spacing:-.045em;z-index:40}
+.hl em{font-style:normal;display:block}
+.ph{position:absolute;border-radius:80px;overflow:hidden}
+.ph .nt{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:150px;height:40px;border-radius:30px;background:rgba(255,255,255,.25)}
+.lab{position:absolute;left:0;right:0;text-align:center;font:700 34px Inter;letter-spacing:.12em;color:rgba(255,255,255,.75);text-transform:uppercase}
+.ann{position:absolute;z-index:60;font:700 30px Inter;letter-spacing:.06em;color:#fff;background:#FF4D2E;padding:10px 18px;border-radius:10px;text-transform:uppercase;white-space:nowrap}
+svg.ov{position:absolute;left:0;top:0;z-index:55;overflow:visible}
+</style></head><body><div id="sheet"></div>
+<script>
+const Q=new URLSearchParams(location.search), T=Q.get('theme')||'ink', FR=Q.get('frame');
+const BG={dark:'#0A0A0B',blue:'#2F6BFF',light:'#F2F3F7',pink:'#F9A8EE'};
+const TH={
+ ink:{name:'Option A · Ink & Signal',look:'Black, flat and editorial. Quiet type with lots of air, a hairline grid and frame index. Pink is the single signal colour; no glow.',modes:Array(9).fill('dark'),sw:[['#0A0A0B','Black'],['#F9A8EE','Signal pink'],['#FFFFFF','White'],['#2F6BFF','Logo blue']]},
+ electric:{name:'Option B · Electric Blue',look:'Every frame sits on solid ConfCrew blue. Line two of each headline gets a pink marker highlight. Loud, ownable, on-brand.',modes:Array(9).fill('blue'),sw:[['#2F6BFF','ConfCrew blue'],['#F9A8EE','Marker pink'],['#0A1640','Deep navy'],['#FFFFFF','White']]},
+ daylight:{name:'Option C · Daylight',look:'Light editorial pages so the dark app screens pop. Ink headlines, blue second line with a pink underline. Blue only on the brand beat.',modes:['light','light','light','light','light','light','light','blue','light'],sw:[['#F2F3F7','Paper'],['#0E1020','Ink'],['#2F6BFF','Blue'],['#F9A8EE','Pink underline']]},
+ block:{name:'Option D · Color Block',look:'Frames cut between pink, black and blue panels. Uppercase headlines and hard offset shadows on phones and cards. Graphic and social-first.',modes:['pink','dark','blue','dark','pink','blue','pink','dark','pink'],sw:[['#F9A8EE','Pink'],['#0B0C10','Black'],['#2F6BFF','Blue'],['#FFFFFF','White']]}}[T];
+
+const SHOTS=[
+ {t:'The ticket',tm:'0:00–0:03',vis:'CES ticket floats on a slow 3D drift. A "Ticket confirmed" notification drops in.',os:'Got your / CES ticket?',vo:'You\'ve got your CES ticket...',mo:'Ticket drifts in, notification drops'},
+ {t:'The empty chat',tm:'0:03–0:07',vis:'Huge outlined "0" behind one lonely message bubble. Empty group chat at the bottom.',os:'...but no one / to go with?',vo:'...but nobody to walk the floor with.',mo:'Zero settles, cursor blinks'},
+ {t:'Open ConfCrew',tm:'0:07–0:10',vis:'Tap the app icon. The Discover screen opens; tap CES 2027.',os:'Open / ConfCrew',vo:'Open ConfCrew and pick your conference.',mo:'Tap icon, push into the app'},
+ {t:'See who\'s attending',tm:'0:10–0:14',vis:'CES event page, tilted. Giant "17 going solo". "Going solo" toggle and an attendee card break out of the screen.',os:'See who\'s going. / And who\'s solo.',vo:'See who\'s attending, and who\'s going solo like you.',mo:'Toggle flips, faces light up'},
+ {t:'Rooms',tm:'0:14–0:17',vis:'Room cards on a tilted 3D plane. "Solo Dolo & First Timer Club" lifts toward camera.',os:'Jump into rooms / with your people.',vo:'Jump into rooms with people just like you.',mo:'Plane drifts, one card lifts'},
+ {t:'Send a message',tm:'0:17–0:21',vis:'Profile sheet in the corner; camera pushes into a chat with John. Message types, reply pops.',os:'Message. / Make a plan.',vo:'Send a message and make a plan.',mo:'Push in, typing, reply pops'},
+ {t:'Meet in real life',tm:'0:21–0:24',vis:'Two profile cards slide together. A dotted line links them to a meet-up card: 10:00 AM, Central Hall.',os:'Then meet up / in real life.',vo:'Then meet up in real life.',mo:'Cards slide in, line draws'},
+ {t:'Any conference',tm:'0:24–0:27',vis:'Three app screens fan out. Conference name chips float around them.',os:'Works for / any conference.',vo:'Works for any conference.',mo:'Phones fan out, chips float in'},
+ {t:'End card',tm:'0:27–0:30',vis:'Logo, wordmark, two-line tagline and waitlist button. Attendee avatars orbit the logo.',os:'ConfCrew / Never go solo again. / Your crew is waiting. / Join the waitlist',vo:'ConfCrew. Never go solo again.',mo:'Logo pops, line types on, button rises'}];
+
+function frame(n){
+ const m=TH.modes[n-1], bg=BG[m], lite=(m==='light'||m==='pink');
+ const L=lite?'rgba(14,16,32,.8)':'rgba(255,255,255,.8)', F=lite?'rgba(14,16,32,.14)':'rgba(255,255,255,.16)', INK=lite?'#0E1020':'#fff';
+ const EM=lite?'#2F6BFF':(T==='electric'?'#0A1640':'#F9A8EE');
+ const PF={ink:'#17181D',electric:'#0A1640',daylight:'#1A1C22',block:'#0B0C10'}[T];
+ const hard=T==='block'?`box-shadow:22px 22px 0 ${m==='dark'?'#2F6BFF':'#0B0C10'};`:'';
+ const hard2=T==='block'?`box-shadow:14px 14px 0 ${m==='dark'?'#2F6BFF':'#0B0C10'};`:'';
+ const bar=(x,y,w,h,o=.18,r=10)=>`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px;background:rgba(255,255,255,${o})"></div>`;
+ const inner={
+  cards:()=>bar(50,110,240,40,.35)+bar(50,180,500,60,.12,30)+[0,1,2].map(i=>bar(50+i*170,270,150,44,.2,22)).join('')+[0,1].map(i=>bar(50,350+i*400,500,360,.12,30)+bar(80,560+i*400,300,30,.3)+bar(80,610+i*400,200,24,.18)).join(''),
+  event:()=>bar(0,0,600,440,.14,0)+bar(50,300,280,50,.4)+bar(50,370,220,28,.25)+bar(50,480,500,26,.15)+bar(50,560,500,90,.12,45)+[0,1,2,3].map(i=>`<div class="a" style="left:50px;top:${700+i*110}px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.22)"></div>`+bar(140,712+i*110,240,24,.28)+bar(140,748+i*110,180,18,.15)+bar(430,716+i*110,120,44,.15,22)).join(''),
+  chat:()=>bar(0,0,600,190,.08,0)+bar(80,110,260,32,.3)+bar(240,330,320,120,.45,26)+bar(40,500,280,90,.2,26)+bar(200,640,360,90,.45,26)+bar(30,1080,540,70,.12,35),
+  list:()=>bar(50,120,240,40,.35)+[0,1,2,3,4,5].map(i=>bar(40,210+i*150,520,120,.12,22)+`<div class="a" style="left:70px;top:${240+i*150}px;width:60px;height:60px;border-radius:14px;background:rgba(255,255,255,.22)"></div>`+bar(150,248+i*150,300,24,.28)).join(''),
+  profile:()=>`<div class="a" style="left:230px;top:180px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.25)"></div>`+bar(170,350,260,36,.35)+bar(130,410,340,24,.18)+bar(60,490,480,160,.12,24)+bar(60,1040,480,80,.45,40)};
+ const ph=(x,y,kind,label,rot=0,s=1,extra='')=>`<div class="ph" style="left:${x}px;top:${y}px;width:600px;height:1220px;background:${PF};border:6px solid ${L};transform:rotate(${rot}deg) scale(${s});transform-origin:50% 50%;${hard}${extra}"><div class="nt"></div>${inner[kind]()}<div class="lab" style="top:${kind==='event'?190:560}px">${label}</div></div>`;
+ const box=(x,y,w,h,r,fill,inner='',st='',rot=0)=>`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px;background:${fill};transform:rotate(${rot}deg);${st}">${inner}</div>`;
+ const tx=(x,y,t,size,col,w=700,st='')=>`<div class="a" style="left:${x}px;top:${y}px;font:${w} ${size}px/1.05 Inter;color:${col};letter-spacing:-.03em;${st}">${t}</div>`;
+ const tap=(x,y,d=110)=>`<div class="a" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;border:6px solid #FF4D2E;z-index:58"></div>`;
+ const arrows=[];const arr=(d)=>arrows.push(d);
+ const ann=(x,y,t)=>`<div class="ann" style="left:${x}px;top:${y}px">${t}</div>`;
+ const ed=(a,b,top,size=124)=>`<div class="ed" style="top:${top}px;font-size:${size}px;color:${INK}">${a}<br><em style="color:${EM}">${b}</em></div>`;
+ const logo=(x,y,s)=>box(x,y,s,s,s*.24,'#2F6BFF',`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 ${s*.16}px Inter;letter-spacing:.1em;color:#fff">LOGO</div>`,`border:5px solid ${m==='blue'?'#fff':'transparent'};${hard2}`);
+ let h='';
+ switch(n){
+ case 1: h=box(150,430,780,500,36,m==='blue'?'#0A1640':'#2F6BFF',`<div style="position:absolute;left:56px;top:60px;font:700 24px Inter;letter-spacing:.2em;color:rgba(255,255,255,.7)">ADMIT ONE</div><div style="position:absolute;left:52px;top:110px;font:700 190px/1 Inter;letter-spacing:-.06em;color:#fff">CES</div><div style="position:absolute;left:58px;top:330px;font:500 32px Inter;color:rgba(255,255,255,.8)">Ticket · Las Vegas</div><div style="position:absolute;right:0;top:0;bottom:0;width:180px;border-left:4px dashed rgba(255,255,255,.5)"></div>`,`border:5px solid ${L};${hard}`,-8)
+   +box(110,1080,760,140,34,PF,`<div style="position:absolute;left:24px;top:30px;width:80px;height:80px;border-radius:18px;background:#2F6BFF"></div><div style="position:absolute;left:130px;top:34px;font:700 32px Inter;color:#fff">Ticket confirmed</div><div style="position:absolute;left:130px;top:80px;font:500 24px Inter;color:rgba(255,255,255,.55)">Your CES badge is ready</div>`,`border:4px solid ${L};${hard2}`)
+   +ed('Got your','CES ticket?',1380,150)+ann(560,330,'Slow 3D drift')+ann(560,1250,'Drops in');
+   arr('M120 300 C 200 250, 300 260, 380 360');arr('M500 990 L 500 1060');break;
+ case 2: h=`<div class="a" style="left:0;right:0;top:360px;text-align:center;font:700 1100px/1 Inter;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:5px ${F}">0</div>`
+   +tx(0,1290,'REPLIES',40,F.replace(/[\d.]+\)$/,'.5)'),700,'left:0;right:0;text-align:center;letter-spacing:.3em')
+   +box(150,770,800,150,30,m==='blue'?'#0A1640':'#1A61FC',`<div style="padding:34px 36px;font:500 46px Inter;color:#fff">Anyone else heading to CES?</div>`,`border:4px solid ${L};${hard2}`,-4)
+   +tx(660,950,'Seen by no one',28,L,500)+ph(250,1440,'chat','Empty group chat',0)+ed('…but no one','to go with?',150)+ann(120,1110,'Zero settles');break;
+ case 3: h=logo(420,190,240)+tap(570,330)+`<div class="hl" style="top:490px;color:${INK}">Open<em style="color:${EM}">ConfCrew</em></div>`+ph(240,780,'cards','Discover screen',0)+tap(470,1180,120)+ann(640,260,'Tap')+ann(620,1150,'Tap CES 2027');
+   arr('M700 440 C 800 560, 760 700, 640 790');break;
+ case 4: {let g='';for(let r=0;r<16;r++)for(let c=0;c<9;c++){const i=r*9+c,hi=[12,30,41,57,66,80,95,103,118,131].includes(i);g+=`<div class="a" style="left:${c*124+(r%2?-30:32)}px;top:${r*124+40}px;width:92px;height:92px;border-radius:50%;${hi?'background:#D63AF9':'border:3px solid '+F}"></div>`}
+   h=g+box(0,0,1080,470,0,bg)+`<div class="a" style="right:40px;top:470px;font:700 420px/1 Inter;letter-spacing:-.07em;color:${lite&&T!=='block'?'#2F6BFF':'#F9A8EE'};z-index:5">17</div>`+tx(700,900,'GOING SOLO',34,INK,700,'letter-spacing:.2em;z-index:5')
+   +ph(70,640,'event','CES event page',-4)+box(440,1080,600,130,24,PF,`<div style="position:absolute;left:30px;top:44px;font:700 32px Inter;color:#fff">Going solo</div><div style="position:absolute;right:30px;top:38px;width:110px;height:56px;border-radius:28px;background:#D63AF9"></div>`,`border:4px solid ${L};z-index:20;${hard2}`)
+   +box(380,1330,660,150,24,PF,`<div style="position:absolute;left:30px;top:35px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.3)"></div><div style="position:absolute;left:135px;top:40px;font:700 34px Inter;color:#fff">Attendee · SOLO</div><div style="position:absolute;right:30px;top:48px;font:700 26px Inter;color:#fff;border:3px solid rgba(255,255,255,.5);border-radius:30px;padding:8px 20px">Message</div>`,`border:4px solid ${L};z-index:20;${hard2}`,-2)
+   +tap(900,1090)+ed('See who’s going.','And who’s solo.',150,112)+ann(560,1540,'Toggle flips on')+ann(60,520,'Faces light up');}break;
+ case 5: h=`<div class="a" style="left:150px;top:520px;width:640px;transform:perspective(1800px) rotateX(48deg) rotateZ(-28deg);transform-origin:50% 0">${[0,1,2,3,4,5,6].map(i=>`<div style="height:120px;margin-bottom:26px;border-radius:24px;background:${PF};border:4px solid ${L};opacity:${i===2?0:1}"></div>`).join('')}</div>`
+   +box(150,900,780,160,30,PF,`<div style="position:absolute;left:30px;top:40px;width:80px;height:80px;border-radius:18px;background:#D63AF9"></div><div style="position:absolute;left:135px;top:44px;font:700 36px Inter;color:#fff">Solo Dolo &amp; First Timer Club</div><div style="position:absolute;left:135px;top:92px;font:500 24px Inter;color:rgba(255,255,255,.55)">Room</div>`,`border:5px solid #D63AF9;z-index:20;${hard2}`,-6)
+   +ed('Jump into rooms','with your people.',170)+ann(560,1180,'Card lifts to camera')+ann(80,1660,'Plane drifts');arr('M540 1170 C 520 1120, 500 1100, 480 1070');break;
+ case 6: h=ph(-60,760,'profile','Profile',-10,.62)+tap(80,1340,90)+ph(380,330,'chat','Chat',4,1.15)+box(0,1280,1080,640,0,`linear-gradient(0deg,${bg} 45%,transparent)`,'','z-index:35')
+   +ed('Message.','Make a plan.',1500,140)+ann(130,200,'Push in')+ann(560,760,'Message types')+ann(220,1060,'Tap Message');arr('M300 270 C 380 300, 420 340, 460 420');break;
+ case 7: {const card=(x,r,lbl)=>box(x,1160,470,300,34,PF,`<div style="position:absolute;left:34px;top:34px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.28)"></div><div style="position:absolute;left:34px;top:184px;font:700 38px Inter;color:#fff">${lbl}</div><div style="position:absolute;left:34px;top:236px;width:300px;height:22px;border-radius:8px;background:rgba(255,255,255,.18)"></div>`,`border:4px solid ${L};${hard2}`,r);
+   h=card(40,-6,'Attendee · SOLO')+card(570,6,'You · SOLO')+`<svg class="ov" width="1080" height="1920" style="z-index:10"><path d="M300 1180 C 420 860, 660 860, 780 1180" fill="none" stroke="${L}" stroke-width="6" stroke-dasharray="16 16"/></svg>`
+   +box(290,700,500,230,30,'#fff',`<div style="text-align:center;padding-top:34px;font:700 22px Inter;letter-spacing:.2em;color:#6B6F7E">CENTRAL HALL</div><div style="text-align:center;font:700 72px Inter;color:#111217;margin-top:6px">10:00 AM</div><div style="text-align:center;font:500 26px Inter;color:#6B6F7E">Meet at the entrance</div>`,`border:4px solid ${lite?'#0E1020':'transparent'};${hard2}`)
+   +ed('Then meet up','in real life.',150)+ann(70,1520,'Slide together')+ann(650,600,'Card lands');arr('M150 1600 L 260 1600');arr('M930 1600 L 820 1600');}break;
+ case 8: h=ph(-150,760,'list','Inbox',-14,.78)+ph(630,760,'profile','Profile',14,.78)+ph(240,600,'cards','Discover',0)
+   +[['CES 2027',70,560],['Google I/O 2027',650,520],['AWS re:Invent',40,1540],['Invest Fest 2027',640,1600]].map(([t,x,y])=>`<div class="a" style="left:${x}px;top:${y}px;z-index:30;background:#fff;color:#111217;font:700 28px Inter;padding:16px 26px;border-radius:40px;border:3px solid ${lite?'#0E1020':'transparent'};${hard2}">${t}</div>`).join('')
+   +ed('Works for','any conference.',150)+ann(380,1800,'Phones fan out');arr('M330 1700 C 250 1650, 200 1580, 180 1500');arr('M750 1700 C 830 1650, 880 1580, 900 1500');break;
+ case 9: h=`<div class="a" style="left:190px;top:260px;width:700px;height:700px;border-radius:50%;border:4px dashed ${F}">${[0,1,2,3,4,5,6,7].map(i=>{const a=Math.PI*(1.05+i/7*.9);return `<div class="a" style="left:${350+350*Math.cos(a)-40}px;top:${350+350*Math.sin(a)-40}px;width:80px;height:80px;border-radius:50%;background:${['#F9A8EE','#1A61FC','#D63AF9','#111217','#fff','#F9A8EE','#1A61FC','#111217'][i]};border:4px solid ${L}"></div>`}).join('')}</div>`
+   +logo(350,420,380)+tx(0,840,'ConfCrew',132,INK,700,'left:0;right:0;text-align:center;letter-spacing:-.05em')
+   +`<div class="a" style="left:0;right:0;top:1040px;text-align:center;font:700 66px/1.1 Inter;letter-spacing:-.035em;color:${INK}">Never go solo again.<br><span style="color:${EM}">Your crew is waiting.</span></div>`
+   +`<div class="a" style="left:0;right:0;top:1300px;text-align:center"><span style="display:inline-block;padding:34px 64px;border-radius:60px;background:${lite?(T==='daylight'?'#2F6BFF':'#0E1020'):'#fff'};color:${lite?'#fff':'#1A61FC'};font:700 40px Inter;${hard2}">Join the waitlist →</span></div>`
+   +ann(80,330,'Logo pops')+ann(640,1200,'Line types on')+ann(380,1520,'Button rises');arr('M540 1500 L 540 1420');break;}
+ const svg=`<svg class="ov" width="1080" height="1920"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FF4D2E"/></marker></defs>${arrows.map(d=>`<path d="${d}" fill="none" stroke="#FF4D2E" stroke-width="8" stroke-linecap="round" marker-end="url(#ah)"/>`).join('')}</svg>`;
+ let ex='';
+ if(T==='ink'){const d=lite?'rgba(14,16,32,':'rgba(255,255,255,';ex=`<div class="a" style="left:72px;width:2px;top:0;bottom:0;background:${d}.08)"></div><div class="a" style="right:72px;width:2px;top:0;bottom:0;background:${d}.08)"></div><div class="a" style="left:72px;right:72px;top:118px;height:2px;background:${d}.25);z-index:41"></div><div class="a" style="left:72px;right:72px;bottom:80px;display:flex;justify-content:space-between;font:700 26px Inter;letter-spacing:.18em;color:${d}.55);z-index:41"><span>${String(n).padStart(2,'0')} / 09</span><span>CONFCREW</span></div>`}
+ if(T==='block'&&n<9)ex=`<div class="a" style="left:0;right:0;bottom:0;height:26px;background:${BG[TH.modes[n]]};z-index:60"></div>`;
+ return `<div class="fr" style="background:${bg}" data-m="${m}">${h}${ex}${svg}</div>`;
+}
+const css={ink:`.ed{transform:scale(.74);transform-origin:0 0;right:-273px}`,
+ electric:`.ed{transform:scale(.88);transform-origin:0 0;right:-69px;line-height:1.06}.ed em,.hl em{background:#F9A8EE;padding:0 .12em;margin-left:-.12em}.hl em{display:table;margin:10px auto 0}`,
+ daylight:`[data-m=light] .ed em{box-shadow:inset 0 -.16em 0 #F9A8EE}`,
+ block:`.ed,.hl{text-transform:uppercase;letter-spacing:-.04em}.ed{transform:scale(.78);transform-origin:0 0;right:-207px;line-height:.94}`}[T];
+document.head.insertAdjacentHTML('beforeend',`<style>${css}</style>`);
+const S=document.getElementById('sheet');
+if(FR){document.body.style.margin=0;S.style.cssText='width:1080px;height:1920px;padding:0;position:relative';S.innerHTML=frame(+FR).replace('class="fr" style="','class="fr" style="transform:none;');}
+else S.innerHTML=`<div class="top"><div><div class="k">CONFCREW · CES LAUNCH VIDEO · 30s · 9:16 · CONCEPT STORYBOARD</div><h1>${TH.name}</h1><p>${TH.look}</p></div>
+ <div class="spec"><div class="sw">${TH.sw.map(([c,l])=>`<div><i style="background:${c}"></i>${l}</div>`).join('')}</div><div style="font:500 18px Inter;color:#4A4E5C">Type: Inter Bold + Inter Medium</div><div class="stamp">CONCEPT FOR APPROVAL · NOT FINAL ARTWORK</div></div></div>
+ <div class="grid">${SHOTS.map((s,i)=>`<div class="cell"><div class="no">Shot ${i+1} · ${s.t}<span>${s.tm}</span></div><div class="frame">${frame(i+1)}</div>
+ <dl><dt>Visual</dt><dd>${s.vis}</dd><dt>On screen</dt><dd>${s.os}</dd><dt>VO</dt><dd>“${s.vo}”</dd><dt>Motion</dt><dd>${s.mo}</dd></dl></div>`).join('')}</div>
+ <div class="foot"><span>Same 9 shots and voice-over in all four options. App screens are drawn as wireframes; final video uses the real ConfCrew app UI.</span><span>Red notes = motion</span></div>`;
+document.fonts.ready.then(()=>window.READY=true);
+</script></body></html>
