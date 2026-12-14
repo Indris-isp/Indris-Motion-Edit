@@ -107,13 +107,13 @@ const SHOTS=[
   <div data-k="reply" class="bi" style="font-weight:700;font-size:34px">Yes! 10am?<div class="bt" style="color:var(--mut)">9:43 PM</div></div>`))}</div>`+
  `<div class="abs" style="left:0;right:0;bottom:0;height:620px;background:linear-gradient(0deg,var(--blue) 48%,rgba(47,107,255,0));z-index:35"></div>`+H('Message.','Make a plan.',1500,140)],
 // 7 · Meet in real life (pink)
-['sP',()=>{const card=(x,y,r,av,bg,name,sub)=>`<div data-k="pcard" class="abs" style="left:${x}px;top:${y}px;width:470px;padding:34px;border-radius:34px;background:var(--blk);transform:rotate(${r}deg);box-shadow:16px 16px 0 var(--blue);z-index:20">
+['sP',()=>{const card=(x,y,r,av,bg,name,sub)=>`<div data-k="pcard" class="abs" style="left:${x}px;top:${y}px;width:420px;padding:34px;border-radius:34px;background:var(--blk);transform:rotate(${r}deg);box-shadow:16px 16px 0 var(--blue);z-index:20">
    <div class="av" style="width:120px;height:120px;font-size:42px;background:${bg}">${av}</div>
    <div style="margin-top:26px;font:700 40px Inter">${name} <span style="font:700 20px Inter;color:var(--blk);background:var(--pink);padding:6px 12px;border-radius:10px;vertical-align:middle;letter-spacing:.1em">SOLO</span></div>
    <div style="margin-top:8px;font:500 26px Inter;color:#A2A6B4">${sub}</div></div>`;
  return `<svg class="abs" style="left:0;top:0;z-index:10" width="1080" height="1920"><path data-k="arc" d="M300 1200 C 420 860, 660 860, 780 1200" fill="none" stroke="#0B0B0D" stroke-width="7" stroke-linecap="round" stroke-dasharray="16 16"/></svg>`+
- card(40,1180,-6,'JJ','#1A61FC','John Jones','Program Manager · Chicago')+card(570,1180,6,'MJ','var(--mag)','You','Software Engineer · Chicago')+
- `<div data-k="meet" class="abs" style="left:290px;top:690px;width:500px;text-align:center;z-index:25"><div style="display:inline-block;padding:30px 46px;border-radius:30px;background:#fff;color:var(--blk);border:5px solid var(--blk);box-shadow:16px 16px 0 var(--blk)">
+ card(80,1190,-6,'JJ','#1A61FC','John Jones','Program Manager · Chicago')+card(580,1190,6,'MJ','var(--mag)','You','Software Engineer · Chicago')+
+ `<div data-k="ping" class="abs" style="left:340px;top:600px;width:400px;height:400px;border-radius:50%;border:6px solid #fff;box-shadow:0 0 50px 14px rgba(255,255,255,.8),0 0 120px 30px rgba(47,107,255,.5);z-index:24;opacity:0"></div><div data-k="meet" class="abs" style="left:290px;top:690px;width:500px;text-align:center;z-index:25"><div style="display:inline-block;padding:30px 46px;border-radius:30px;background:#fff;color:var(--blk);border:5px solid var(--blk);box-shadow:16px 16px 0 var(--blk)">
    <div style="font:700 22px Inter;letter-spacing:.2em;color:#6B6F7E">CES · CENTRAL HALL</div><div style="font:700 76px Inter;letter-spacing:-.04em;margin-top:6px">10:00 AM</div><div style="font:500 26px Inter;color:#6B6F7E;margin-top:4px">Meet at the entrance</div></div></div>`+
  H('Then meet up','in real life.',150)}],
 // 8 · Any conference (black)
