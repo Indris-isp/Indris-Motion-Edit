@@ -1,15 +1,16 @@
 """Color Block cut soundtrack. Music + SFX only from the client's Drive (audio_src/), VO = client's ElevenLabs read (out/vo/1-9.wav).
-Music: AShamaluev "Megacity" with its drop at 0.3 s; cuts sit on its beat grid (see cb_anim.js). -> out/cb_audio.wav"""
+Music: AShamaluev "Uprising" (Megacity before), its drop at 0.3 s; cuts sit on its beat grid (see cb_anim.js). -> out/cb_audio.wav"""
 import numpy as np, soundfile as sf, subprocess
 SR=48000; BEAT=0.4155; T0=0.3; BI=[0,5,11,17,25,33,38,42,47]; ENDB=56; XF=0.36
 START=[0]+[T0+b*BEAT for b in BI[1:]]; DUR=round(T0+ENDB*BEAT,3)
 T=lambda i,L:(0 if i==0 else START[i]-XF/2)+L          # scene-local time -> absolute
 N=int(SR*DUR)
-def load(f,ss=0,t=None):
-    cmd=['ffmpeg','-v','error','-ss',str(ss)]+(['-t',str(t)] if t else [])+['-i',f'audio_src/{f}','-ac','2','-ar',str(SR),'-f','f32le','-']
+def load(f,ss=0,t=None,af=None):
+    cmd=['ffmpeg','-v','error','-ss',str(ss)]+(['-t',str(t)] if t else [])+['-i',f'audio_src/{f}']+(['-af',af] if af else [])+['-ac','2','-ar',str(SR),'-f','f32le','-']
     return np.frombuffer(subprocess.run(cmd,capture_output=True).stdout,np.float32).reshape(-1,2).copy()
 peak_t=lambda x:int(np.argmax(np.abs(x).mean(1)))
-DROP=14.09; m=load('m_megacity.mp3',DROP-T0,DUR+0.5)[:N]; m=np.pad(m,((0,N-len(m)),(0,0)))
+# AShamaluev "Uprising": beat 0.418 s, final-chorus drop at 110.752 s; stretched 0.6% so its beat matches the cut grid
+DROP=110.752; m=load('m_uprising.mp3',DROP-T0,DUR+1,af='atempo=1.006')[:N]; m=np.pad(m,((0,N-len(m)),(0,0)))
 t=np.arange(N)/SR; m*=np.clip(t/0.05,0,1)[:,None]*np.clip((DUR-t)/0.9,0,1)[:,None]
 sfx=np.zeros((N,2))
 def place(f,at,g=1.0,align_peak=False,ss=0,dur=None):
