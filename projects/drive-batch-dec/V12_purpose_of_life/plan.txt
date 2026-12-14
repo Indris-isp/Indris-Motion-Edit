@@ -1,0 +1,33 @@
+s:Now I can|b:see
+s:a lot|b:of you
+s:be|b:like,
+s:who is|b:this
+s:18 year old|b:kid
+s:talking about|b:the purpose
+s:of|b:life, right?
+s:You wonder|b:how
+s:I|b:know it.
+s:I know it|b:because
+s:I'm|b:living it.
+s:I know it|b:because
+s:I|b:found it.
+s:And I didn't|b:find it
+s:by|b:reading it
+s:in any|b:book,
+s:hearing it|b:in a lecture,
+s:not even|b:a podcast
+s:or not|b:in a speech
+s:like|b:this.
+s:I found it|b:by ignoring
+s:every voice|b:I heard,
+s:every piece|b:of advice
+s:I|b:got
+s:and every|b:myth
+s:I was|b:told.
+s:I found it|b:just
+s:by|b:doing
+s:what I felt|b:like doing,
+s:what I|b:loved doing
+s:and what|b:I knew
+s:I could|b:live
+s:my whole|b:life doing.
