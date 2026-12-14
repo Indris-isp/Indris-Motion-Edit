@@ -3,7 +3,7 @@
 # the RVM matting model and the YuNet face model into styles/kkcaption/.cache (git-ignored).
 set -e
 K=$(cd "$(dirname "$0")/.." && pwd); C=$K/.cache; mkdir -p "$C/fonts" "$C/models"
-python3 -c "import faster_whisper, onnxruntime, cv2, numpy, PIL" 2>/dev/null || pip install -q faster-whisper onnxruntime opencv-python-headless numpy pillow
+python3 -c "import faster_whisper, onnxruntime, cv2, numpy, PIL; cv2.CascadeClassifier" 2>/dev/null || pip install -q faster-whisper onnxruntime "opencv-python-headless<5" numpy pillow  # OpenCV 5 dropped CascadeClassifier (faces2.py)
 node -e "require('playwright')" 2>/dev/null || { echo "Node playwright + chromium are required (npm i playwright && npx playwright install chromium)"; exit 1; }
 command -v ffmpeg >/dev/null || { echo "ffmpeg is required"; exit 1; }
 if [ ! -s "$C/fonts/Satoshi-Black.ttf" ]; then

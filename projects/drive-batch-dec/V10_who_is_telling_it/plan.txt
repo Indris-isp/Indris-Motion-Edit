@@ -2,7 +2,7 @@ s:So before I|b:tell you
 s:what the|b:story is,
 s:let me tell you|b:who
 s:is|b:telling it.
-s:I am|b:Karthika Kannan.
+s:I am|b:Karthikaa Kannan.
 s:People|b:call me KK,
 s:I'm|b:18 years old.
 s:I am a|b:student,
