@@ -42,6 +42,11 @@ html,body{margin:0;background:#000}
 .fld{flex:1;margin:0 14px;height:62px;border-radius:31px;background:var(--card2);padding:0 24px;display:flex;align-items:center;font:500 23px Inter;color:var(--mut2)}
 .snd{width:62px;height:62px;border-radius:50%;background:#2B2E38;font:700 26px Inter;color:#C9CCD6;display:flex;align-items:center;justify-content:center}
 .chip{background:#fff;color:var(--blk);font:700 30px Inter;padding:18px 28px;border-radius:40px;border:4px solid var(--blk)}
+/* 3D phone: extruded body (stacked slabs behind the screen), metal rim, glass glare */
+.p3d{transform-style:preserve-3d;box-shadow:0 0 0 5px var(--ol)}
+.p3d .slab{position:absolute;inset:-5px;border-radius:89px;background:linear-gradient(135deg,#6B7080,#23262E 30%,#4A4F5C 55%,#121318 80%,#3A3E48)}
+.p3d .slab.bk{background:#0B0B0D;box-shadow:24px 24px 0 5px var(--sh)}
+.glare{position:absolute;inset:0;z-index:10;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 28%,rgba(255,255,255,0) 42%,rgba(255,255,255,0) 78%,rgba(255,255,255,.07) 100%)}
 </style></head>
 <body><div id="stage"></div>
 <script>
@@ -51,6 +56,7 @@ const WD=l=>l.split(' ').map(w=>`<i data-k="w" style="display:inline-block;font-
 const HW=(l1,l2,top,fs=118,extra='')=>`<div class="H" style="top:${top}px;font-size:${fs}px;${extra}"><div class="l"><span>${WD(l1)}</span></div><div class="l"><span class="c2">${WD(l2)}</span></div></div>`;
 const H=(l1,l2,top,fs=118,extra='')=>`<div class="H" style="top:${top}px;font-size:${fs}px;${extra}"><div class="l"><span data-k="l">${l1}</span></div><div class="l"><span data-k="l" class="c2">${l2}</span></div></div>`;
 const phone=(x,y,inner,extra='')=>`<div class="phone" style="left:${x}px;top:${y}px;${extra}"><div class="scr">${inner}<div class="island"></div></div></div>`;
+const phone3=(x,y,inner,extra='',N=20,D=2.1)=>{let sl='';for(let k=N;k>=1;k--)sl+=`<div class="slab${k==N?' bk':''}" style="transform:translateZ(${-k*D}px)"></div>`;return `<div class="phone p3d" style="left:${x}px;top:${y}px;${extra}">${sl}<div class="scr">${inner}<div class="glare"></div><div class="island"></div></div></div>`};
 const crop=(f,x,y,w,extra='')=>`<div class="abs" data-k="crop" style="left:${x}px;top:${y}px;width:${w}px;z-index:25;${extra}"><img src="${A}${f}" style="width:100%;display:block;border-radius:24px;border:4px solid #fff;box-shadow:16px 16px 0 var(--sh)"></div>`;
 const TILT=(y,x=0,z=0)=>`transform:perspective(2200px) rotateY(${y}deg) rotateX(${x}deg) rotateZ(${z}deg);`;
 const shot=f=>`<img class="shot" src="${A}${f}">`;
@@ -85,14 +91,14 @@ const SHOTS=[
 ['sB',()=>`<div data-k="logo" class="abs" style="left:420px;top:150px;width:240px;height:240px;border-radius:58px;border:5px solid var(--blk);box-shadow:16px 16px 0 var(--blk);overflow:hidden">${LOGO(230)}</div>
  <div data-k="tap1" class="tap" style="left:560px;top:290px;width:110px;height:110px"></div>`+
  H('Open','ConfCrew',450,140,'left:0;right:0;text-align:center')+
- `<div data-k="zoom" class="abs" style="inset:0">`+phone(240,800,shot('discover.jpg'),TILT(0,14,0))+
+ `<div data-k="zoom" class="abs" style="inset:0">`+phone3(240,800,shot('discover.jpg'),TILT(-20,16,2))+
  `<div data-k="tap2" class="tap" style="left:470px;top:1270px;width:120px;height:120px"></div></div>`],
 // 4 · See who's attending (black)
 ['sK',()=>{const ini=['KS','LB','RT','JH','VD','MA','PS','AT'];let g='';for(let r=0;r<16;r++)for(let c=0;c<9;c++){const i=r*9+c;const hi=[12,30,41,57,66,80,95,103,118,131].includes(i);g+=`<div class="av" ${hi?'data-k="hi"':''} style="position:absolute;left:${c*124+(r%2?-30:32)}px;top:${r*124+40}px;width:92px;height:92px;font-size:30px;border:3px solid #2A2D36;color:#3A3E4A">${ini[i%8]}</div>`}
  return g+`<div class="abs" style="left:0;right:0;top:0;height:520px;background:linear-gradient(180deg,var(--blk) 62%,rgba(11,11,13,0))"></div>`+
  `<div data-k="seventeen" class="abs" style="right:40px;top:470px;font:700 420px/1 Inter;letter-spacing:-.07em;color:var(--pink);text-shadow:16px 16px 0 var(--blue)">17</div>
  <div data-k="solotxt" class="abs" style="right:70px;top:905px;font:700 34px Inter;letter-spacing:.2em;color:#fff">GOING SOLO</div>`+
- phone(70,640,shot('event.jpg'),TILT(18,4,-3))+crop('crop_toggle.png',430,1080,610)+crop('crop_john.png',370,1340,670,'transform:rotate(-2deg)')+
+ phone3(70,640,shot('event.jpg'),TILT(18,4,-3))+crop('crop_toggle.png',430,1080,610)+crop('crop_john.png',370,1340,670,'transform:rotate(-2deg)')+
  `<div class="tap" style="left:900px;top:1110px;width:110px;height:110px"></div>`+H('See who’s going.','And who’s solo.',150,108)}],
 // 5 · Rooms (pink)
 ['sP',()=>`<div data-k="plane" class="abs" style="left:150px;top:560px;width:640px;transform:perspective(1800px) rotateX(48deg) rotateZ(-28deg);transform-origin:50% 0">

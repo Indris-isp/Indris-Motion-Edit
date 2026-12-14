@@ -32,9 +32,9 @@ const ANIM=[
  (sc,t)=>{const lg=K(sc,'logo')[0];const p=prog(t,0,.42);set(lg,{s:.3+.7*back(p),r:(1-ex(p))*-25,o:clamp(p*4)});tap(K(sc,'tap1')[0],t,.38);heads(sc,t,.2);
   const ph=sc.querySelector('.phone');const pi=ex(prog(t,.45,.6));set(ph,{y:(1-pi)*700,o:clamp(pi*3)});tap(K(sc,'tap2')[0],t,1.15);
   if(ph){const d=eo(prog(t,1.0,2.5));const M=START[3]-(START[2]-XF/2),q=eio(prog(t,M-.5,.5));
-    ph.style.translate=`${-170*q}px ${-d*30-160*q}px`;ph.style.transform=`translate(0px,${(1-pi)*700}px) perspective(2200px) rotateY(${18*q}deg) rotateX(${14-10*q}deg) rotateZ(${-3*q}deg)`;
+    ph.style.translate=`${-170*q}px ${-d*30-160*q}px`;const sw=Math.sin(t*1.1)*3;ph.style.transform=`translate(0px,${(1-pi)*700}px) perspective(2200px) rotateY(${(-20-(1-pi)*18+sw)*(1-q)+18*q}deg) rotateX(${(16+(1-pi)*14)*(1-q)+4*q}deg) rotateZ(${2*(1-q)-3*q}deg)`;
     const off=eio(prog(t,M-.55,.45));[K(sc,'logo')[0],sc.querySelector('.H'),K(sc,'tap1')[0]].forEach(e=>{if(e){e.style.translate=`0 ${-420*off}px`;if(off>0)e.style.opacity=1-off;}});}},
- (sc,t)=>{heads(sc,t);const ph=sc.querySelector('.phone');const p=ex(prog(t,XF/2,.6));set(ph,{s:1.035-.035*p,o:1});
+ (sc,t)=>{heads(sc,t);const ph=sc.querySelector('.phone');const p=ex(prog(t,XF/2,.6));if(ph){ph.style.opacity=1;ph.style.transform=`perspective(2200px) rotateY(${18+Math.sin(t*.9)*4-t*1.2}deg) rotateX(${4+Math.sin(t*.7)*2}deg) rotateZ(-3deg) scale(${1.035-.035*p})`;}
   const cr=K(sc,'crop');slide(cr[0],t,.45,520,0,.55,6);slide(cr[1],t,.62,520,0,.55,-6);tap(sc.querySelector('.tap'),t,1.05);
   const on=prog(t,1.15,.8);K(sc,'hi').forEach((a,i)=>{const k=clamp((on*10-i*.6)/2);a.style.background=k>0?`rgba(249,167,239,${k})`:'transparent';a.style.borderColor=k>.2?'#F9A7EF':'#2A2D36';a.style.color=k>.3?'#0B0B0D':'#3A3E4A';a.style.transform=`scale(${1+.25*Math.sin(Math.PI*clamp(k))})`;});
   const sv=K(sc,'seventeen')[0];if(sv){sv.textContent=String(Math.round(17*ex(prog(t,1.15,.8))));pop(sv,t,1.1,.45);}
