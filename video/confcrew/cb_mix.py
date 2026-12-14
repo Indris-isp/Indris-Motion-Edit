@@ -13,6 +13,9 @@ peak_t=lambda x:int(np.argmax(np.abs(x).mean(1)))
 # override with env MUSIC / DROP / ATEMPO / OUT to try other beds from the client's Drive
 MUS=os.environ.get('MUSIC','m_uprising.mp3'); DROP=float(os.environ.get('DROP','110.752')); AT=os.environ.get('ATEMPO','1.006')
 m=load(MUS,DROP-T0*float(AT),DUR+1,af=f'atempo={AT}')[:N]; m=np.pad(m,((0,N-len(m)),(0,0)))
+# loudness-match every bed so options compare fairly (MGAIN raises the music against the VO)
+m*=0.2/max(1e-4,np.sqrt(np.mean(m**2)))
+MG=float(os.environ.get('MGAIN','0.30')); DK=float(os.environ.get('DUCK','0.55'))
 t=np.arange(N)/SR; m*=np.clip(t/0.05,0,1)[:,None]*np.clip((DUR-t)/0.9,0,1)[:,None]
 sfx=np.zeros((N,2))
 def place(f,at,g=1.0,align_peak=False,ss=0,dur=None):
@@ -39,7 +42,7 @@ for i,at in enumerate(VO_AT,1):
     x=np.interp(np.arange(int(len(x)*SR/sr))*sr/SR,np.arange(len(x)),x); a=int(at*SR); n=min(len(x),N-a); vo[a:a+n]+=x[:n]
     print(i,'vo %.2f-%.2f'%(at,at+len(x)/SR),'next cut',round(START[i],2) if i<9 else DUR)
 vo=vo/np.abs(vo).max()*0.9
-e=np.abs(vo); k=int(0.12*SR); env=np.convolve(e,np.ones(k)/k,'same'); duck=1-0.55*np.clip(env/0.05,0,1)
-mix=m*0.30*duck[:,None]+sfx*0.8+vo[:,None]
+e=np.abs(vo); k=int(0.12*SR); env=np.convolve(e,np.ones(k)/k,'same'); duck=1-DK*np.clip(env/0.05,0,1)
+mix=m*MG*duck[:,None]+sfx*0.8+vo[:,None]
 mix=np.tanh(mix*1.05)/np.tanh(1.05); mix*=0.93/np.abs(mix).max()
 sf.write(os.environ.get('OUT','out/cb_audio.wav'),mix,SR,subtype='PCM_16'); print('ok',DUR)

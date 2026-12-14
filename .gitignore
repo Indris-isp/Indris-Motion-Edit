@@ -13,3 +13,6 @@ video/confcrew/out/cb_frames/
 video/confcrew/out/cb_t*.png
 video/confcrew/out/cb_silent.mp4
 video/confcrew/out/cb_render.log
+video/confcrew/out/cb_audio_v8_*.wav
+video/confcrew/out/comp/
+video/confcrew/out/ConfCrew_v8_ALL_music_options.mp4

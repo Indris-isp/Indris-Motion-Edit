@@ -11,3 +11,8 @@ All music and SFX come from the client's Drive folder "Editing Assests" (Premium
 - s_notify.mp3 = pop-up-notify-smooth-modern-.mp3, s_notif2.mp3 = new-notification-010-352755.mp3
 - s_typing.mp3 = clicky keyboard typing.mp3, s_riser.mp3 = riser-swoosh-transition-390289.mp3
 - s_shine.mp3 = shine-1-268902.mp3, s_levelup.mp3 = universfield-level-up-05-326133.mp3
+
+## v8 music options (2026-12-14, "more energetic")
+MGAIN=0.5, DUCK=0.5, each track loudness-normalized, cut from its most energetic 23.6 s window (DROP = source time at first beat):
+1 Phonk m_phonk 100.25 · 2 Epic Beat m_epicbeat 100.35 · 3 Energy & Fire m_fire 18.45 · 4 Supersonic m_supersonic 25.80 · 5 Hip-Hop m_hiphop 77.15 · 6 Radiant Surge m_radiant 59.30 · 7 Higher m_higher 122.50.
+Titanium and Confidence dropped (least energetic). Compilation: out/ConfCrew_v8_ALL_music_options.mp4 (label card per option).
