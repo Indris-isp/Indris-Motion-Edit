@@ -1,6 +1,6 @@
 """Color Block cut soundtrack. Music + SFX only from the client's Drive (audio_src/), VO = client's ElevenLabs read (out/vo/1-9.wav).
 Music: AShamaluev "Uprising" (Megacity before), its drop at 0.3 s; cuts sit on its beat grid (see cb_anim.js). -> out/cb_audio.wav"""
-import numpy as np, soundfile as sf, subprocess, os
+import json,numpy as np, soundfile as sf, subprocess, os
 SR=48000; BEAT=0.4155; T0=0.3; BI=[0,5,11,17,25,33,38,42,47]; ENDB=56; XF=0.36
 START=[0]+[T0+b*BEAT for b in BI[1:]]; DUR=round(T0+ENDB*BEAT,3)
 T=lambda i,L:(0 if i==0 else START[i]-XF/2)+L          # scene-local time -> absolute
@@ -36,6 +36,7 @@ EV=[('s_notify.mp3',0,0.7,.45),('s_pop.mp3',1,0.3,.5),
 for f,i,L,g in EV: place(f,T(i,L),g)
 place('s_typing.mp3',T(5,0.65),0.3,ss=1.0,dur=0.7)
 vo=np.zeros(N); VO_AT=[0.15]+[x+0.05 for x in START[1:]]
+if os.path.exists('out/vo/at.json'): VO_AT=json.load(open('out/vo/at.json'))  # per-line VO starts (J-cuts where a line runs long)
 for i,at in enumerate(VO_AT,1):
     x,sr=sf.read(f'out/vo/{i}.wav',dtype='float32')
     if x.ndim>1: x=x.mean(1)
