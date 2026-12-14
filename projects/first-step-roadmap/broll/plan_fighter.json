@@ -1,0 +1,67 @@
+[
+ {
+  "id": "B1",
+  "t0": 4.26,
+  "t1": 6.34,
+  "dir": "clips2",
+  "clip": "40983",
+  "in": 2.0,
+  "cx": 0.5,
+  "line": "just to reach the ground level",
+  "why": "sitting exhausted on the ring floor, staring at her gloves"
+ },
+ {
+  "id": "B2",
+  "t0": 6.34,
+  "t1": 7.15,
+  "dir": "clips2",
+  "clip": "41001",
+  "in": 2.0,
+  "line": "so that I could finally begin.",
+  "why": "she gets up and starts warming up"
+ },
+ {
+  "id": "B3",
+  "t0": 9.34,
+  "t1": 12.38,
+  "dir": "clips2",
+  "clip": "40978",
+  "in": 0.0,
+  "cx": 0.52,
+  "line": "waiting for the perfect moment to come.",
+  "why": "lit in blue, looking away, waiting"
+ },
+ {
+  "id": "B4",
+  "t0": 17.81,
+  "t1": 20.5,
+  "dir": "clips2",
+  "clip": "40987",
+  "in": 1.0,
+  "cx": 0.5,
+  "line": "If I had waited for clarity, I would still be waiting.",
+  "why": "wrapping her hands, still preparing"
+ },
+ {
+  "id": "B5",
+  "t0": 22.9,
+  "t1": 25.55,
+  "dir": "clips2",
+  "clip": "40994",
+  "in": 4.0,
+  "cx": 0.55,
+  "line": "I would still have never moved.",
+  "why": "pulling on gloves, still not in the fight"
+ },
+ {
+  "id": "B6",
+  "t0": 26.19,
+  "t1": 28.09,
+  "dir": "clips2",
+  "clip": "40985",
+  "in": 15.0,
+  "cx": 0.42,
+  "line": "The first step doesn't require a roadmap,",
+  "why": "she attacks: the fight starts on the music hit"
+ }
+]

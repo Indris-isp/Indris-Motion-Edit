@@ -1,0 +1,1637 @@
+{
+ "duration": 52400,
+ "fps": 50,
+ "groups": [
+  {
+   "id": "H1",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "so before I",
+     "t": 0,
+     "role": "small",
+     "word_t": [
+      0,
+      260,
+      560
+     ],
+     "key": "H1_0",
+     "align": "left"
+    },
+    {
+     "text": "tell you",
+     "t": 780,
+     "role": "big",
+     "word_t": [
+      780,
+      1020
+     ],
+     "key": "H1_1",
+     "align": "left"
+    }
+   ],
+   "t0": 0,
+   "t1": 1200
+  },
+  {
+   "id": "H2",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "what the",
+     "t": 1200,
+     "role": "small",
+     "word_t": [
+      1200,
+      1400
+     ],
+     "key": "H2_0",
+     "align": "left"
+    },
+    {
+     "text": "story is,",
+     "t": 1620,
+     "role": "big",
+     "word_t": [
+      1620,
+      1920
+     ],
+     "key": "H2_1",
+     "align": "left"
+    }
+   ],
+   "t0": 1200,
+   "t1": 2473
+  },
+  {
+   "id": "H3",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "let me tell you",
+     "t": 2473,
+     "role": "small",
+     "word_t": [
+      2473,
+      2620,
+      2800,
+      2960
+     ],
+     "key": "H3_0",
+     "align": "left"
+    },
+    {
+     "text": "who",
+     "t": 3140,
+     "role": "big",
+     "word_t": [
+      3140
+     ],
+     "key": "H3_1",
+     "align": "left"
+    }
+   ],
+   "t0": 2473,
+   "t1": 3320
+  },
+  {
+   "id": "H4",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "is",
+     "t": 3320,
+     "role": "small",
+     "word_t": [
+      3320
+     ],
+     "key": "H4_0",
+     "align": "left"
+    },
+    {
+     "text": "telling it.",
+     "t": 3534,
+     "role": "big",
+     "word_t": [
+      3534,
+      3780
+     ],
+     "key": "H4_1",
+     "align": "left"
+    }
+   ],
+   "t0": 3320,
+   "t1": 4062
+  },
+  {
+   "id": "H5",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I am",
+     "t": 4062,
+     "role": "small",
+     "word_t": [
+      4062,
+      4220
+     ],
+     "key": "H5_0",
+     "align": "left"
+    },
+    {
+     "text": "Karthikaa Kannan.",
+     "t": 4520,
+     "role": "big",
+     "word_t": [
+      4520,
+      5020
+     ],
+     "key": "H5_1",
+     "align": "left"
+    }
+   ],
+   "t0": 4062,
+   "t1": 5500
+  },
+  {
+   "id": "H6",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "people",
+     "t": 5500,
+     "role": "small",
+     "word_t": [
+      5500
+     ],
+     "key": "H6_0",
+     "align": "left"
+    },
+    {
+     "text": "call me KK,",
+     "t": 5780,
+     "role": "big",
+     "word_t": [
+      5780,
+      6040,
+      6320
+     ],
+     "key": "H6_1",
+     "align": "left"
+    }
+   ],
+   "t0": 5500,
+   "t1": 6560
+  },
+  {
+   "id": "H7",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I'm",
+     "t": 6560,
+     "role": "small",
+     "word_t": [
+      6560
+     ],
+     "key": "H7_0",
+     "align": "left"
+    },
+    {
+     "text": "18 years old.",
+     "t": 6860,
+     "role": "big",
+     "word_t": [
+      6860,
+      7100,
+      7320
+     ],
+     "key": "H7_1",
+     "align": "left"
+    }
+   ],
+   "t0": 6560,
+   "t1": 7710
+  },
+  {
+   "id": "H8",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I am a",
+     "t": 7710,
+     "role": "small",
+     "word_t": [
+      7710,
+      8000,
+      8320
+     ],
+     "key": "H8_0",
+     "align": "left"
+    },
+    {
+     "text": "student,",
+     "t": 8500,
+     "role": "big",
+     "word_t": [
+      8500
+     ],
+     "key": "H8_1",
+     "align": "left"
+    }
+   ],
+   "t0": 7710,
+   "t1": 8940
+  },
+  {
+   "id": "H9",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "an",
+     "t": 8940,
+     "role": "small",
+     "word_t": [
+      8940
+     ],
+     "key": "H9_0",
+     "align": "left"
+    },
+    {
+     "text": "entrepreneur,",
+     "t": 9200,
+     "role": "big",
+     "word_t": [
+      9200
+     ],
+     "key": "H9_1",
+     "align": "left"
+    }
+   ],
+   "t0": 8940,
+   "t1": 9900
+  },
+  {
+   "id": "H10",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "a content",
+     "t": 9900,
+     "role": "small",
+     "word_t": [
+      9900,
+      10200
+     ],
+     "key": "H10_0",
+     "align": "left"
+    },
+    {
+     "text": "creator,",
+     "t": 10500,
+     "role": "big",
+     "word_t": [
+      10500
+     ],
+     "key": "H10_1",
+     "align": "left"
+    }
+   ],
+   "t0": 9900,
+   "t1": 11080
+  },
+  {
+   "id": "H11",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "a",
+     "t": 11080,
+     "role": "small",
+     "word_t": [
+      11080
+     ],
+     "key": "H11_0",
+     "align": "left"
+    },
+    {
+     "text": "mentor,",
+     "t": 11340,
+     "role": "big",
+     "word_t": [
+      11340
+     ],
+     "key": "H11_1",
+     "align": "left"
+    }
+   ],
+   "t0": 11080,
+   "t1": 11720
+  },
+  {
+   "id": "H12",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "a public",
+     "t": 11720,
+     "role": "small",
+     "word_t": [
+      11720,
+      11920
+     ],
+     "key": "H12_0",
+     "align": "left"
+    },
+    {
+     "text": "speaker,",
+     "t": 12160,
+     "role": "big",
+     "word_t": [
+      12160
+     ],
+     "key": "H12_1",
+     "align": "left"
+    }
+   ],
+   "t0": 11720,
+   "t1": 12710
+  },
+  {
+   "id": "H13",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "now a",
+     "t": 12710,
+     "role": "small",
+     "word_t": [
+      12710,
+      13000
+     ],
+     "key": "H13_0",
+     "align": "left"
+    },
+    {
+     "text": "TEDx speaker too.",
+     "t": 13220,
+     "role": "big",
+     "word_t": [
+      13220,
+      13460,
+      13720
+     ],
+     "key": "H13_1",
+     "align": "left"
+    }
+   ],
+   "t0": 12710,
+   "t1": 14210
+  },
+  {
+   "id": "H14",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "but I think",
+     "t": 14210,
+     "role": "small",
+     "word_t": [
+      14210,
+      14340,
+      14460
+     ],
+     "key": "H14_0",
+     "align": "left"
+    },
+    {
+     "text": "none",
+     "t": 14700,
+     "role": "big",
+     "word_t": [
+      14700
+     ],
+     "key": "H14_1",
+     "align": "left"
+    }
+   ],
+   "t0": 14210,
+   "t1": 15040
+  },
+  {
+   "id": "H15",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "of that is",
+     "t": 15040,
+     "role": "small",
+     "word_t": [
+      15040,
+      15260,
+      15487
+     ],
+     "key": "H15_0",
+     "align": "left"
+    },
+    {
+     "text": "truly",
+     "t": 15780,
+     "role": "big",
+     "word_t": [
+      15780
+     ],
+     "key": "H15_1",
+     "align": "left"
+    }
+   ],
+   "t0": 15040,
+   "t1": 16220
+  },
+  {
+   "id": "H16",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "who",
+     "t": 16220,
+     "role": "small",
+     "word_t": [
+      16220
+     ],
+     "key": "H16_0",
+     "align": "left"
+    },
+    {
+     "text": "I am.",
+     "t": 16500,
+     "role": "big",
+     "word_t": [
+      16500,
+      16760
+     ],
+     "key": "H16_1",
+     "align": "left"
+    }
+   ],
+   "t0": 16220,
+   "t1": 17100
+  },
+  {
+   "id": "H17",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I think",
+     "t": 17100,
+     "role": "small",
+     "word_t": [
+      17100,
+      17320
+     ],
+     "key": "H17_0",
+     "align": "left"
+    },
+    {
+     "text": "I am",
+     "t": 17580,
+     "role": "big",
+     "word_t": [
+      17580,
+      18000
+     ],
+     "key": "H17_1",
+     "align": "left"
+    }
+   ],
+   "t0": 17100,
+   "t1": 18140
+  },
+  {
+   "id": "H18",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "a girl who",
+     "t": 18140,
+     "role": "small",
+     "word_t": [
+      18140,
+      18300,
+      18440
+     ],
+     "key": "H18_0",
+     "align": "left"
+    },
+    {
+     "text": "fought",
+     "t": 18620,
+     "role": "big",
+     "word_t": [
+      18620
+     ],
+     "key": "H18_1",
+     "align": "left"
+    }
+   ],
+   "t0": 18140,
+   "t1": 18820
+  },
+  {
+   "id": "H19",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "against",
+     "t": 18820,
+     "role": "small",
+     "word_t": [
+      18820
+     ],
+     "key": "H19_0",
+     "align": "left"
+    },
+    {
+     "text": "every single force",
+     "t": 19209,
+     "role": "big",
+     "word_t": [
+      19209,
+      19620,
+      20000
+     ],
+     "key": "H19_1",
+     "align": "left"
+    }
+   ],
+   "t0": 18820,
+   "t1": 20380
+  },
+  {
+   "id": "H20",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "that tried",
+     "t": 20380,
+     "role": "small",
+     "word_t": [
+      20380,
+      20660
+     ],
+     "key": "H20_0",
+     "align": "left"
+    },
+    {
+     "text": "to tell her",
+     "t": 20880,
+     "role": "big",
+     "word_t": [
+      20880,
+      21060,
+      21220
+     ],
+     "key": "H20_1",
+     "align": "left"
+    }
+   ],
+   "t0": 20380,
+   "t1": 21400
+  },
+  {
+   "id": "H21",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "what she's",
+     "t": 21400,
+     "role": "small",
+     "word_t": [
+      21400,
+      21620
+     ],
+     "key": "H21_0",
+     "align": "left"
+    },
+    {
+     "text": "allowed",
+     "t": 22029,
+     "role": "big",
+     "word_t": [
+      22029
+     ],
+     "key": "H21_1",
+     "align": "left"
+    }
+   ],
+   "t0": 21400,
+   "t1": 22360
+  },
+  {
+   "id": "H22",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and not",
+     "t": 22360,
+     "role": "small",
+     "word_t": [
+      22360,
+      22700
+     ],
+     "key": "H22_0",
+     "align": "left"
+    },
+    {
+     "text": "allowed",
+     "t": 22940,
+     "role": "big",
+     "word_t": [
+      22940
+     ],
+     "key": "H22_1",
+     "align": "left"
+    }
+   ],
+   "t0": 22360,
+   "t1": 23200
+  },
+  {
+   "id": "H23",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "to",
+     "t": 23200,
+     "role": "small",
+     "word_t": [
+      23200
+     ],
+     "key": "H23_0",
+     "align": "left"
+    },
+    {
+     "text": "become.",
+     "t": 23460,
+     "role": "big",
+     "word_t": [
+      23460
+     ],
+     "key": "H23_1",
+     "align": "left"
+    }
+   ],
+   "t0": 23200,
+   "t1": 23770
+  },
+  {
+   "id": "H24",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I am",
+     "t": 23770,
+     "role": "small",
+     "word_t": [
+      23770,
+      23960
+     ],
+     "key": "H24_0",
+     "align": "left"
+    },
+    {
+     "text": "a girl",
+     "t": 24080,
+     "role": "big",
+     "word_t": [
+      24080,
+      24180
+     ],
+     "key": "H24_1",
+     "align": "left"
+    }
+   ],
+   "t0": 23770,
+   "t1": 24320
+  },
+  {
+   "id": "H25",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "who wanted",
+     "t": 24320,
+     "role": "small",
+     "word_t": [
+      24320,
+      24480
+     ],
+     "key": "H25_0",
+     "align": "left"
+    },
+    {
+     "text": "to try everything,",
+     "t": 24720,
+     "role": "big",
+     "word_t": [
+      24720,
+      24946,
+      25140
+     ],
+     "key": "H25_1",
+     "align": "left"
+    }
+   ],
+   "t0": 24320,
+   "t1": 25910
+  },
+  {
+   "id": "H26",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "be",
+     "t": 25910,
+     "role": "small",
+     "word_t": [
+      25910
+     ],
+     "key": "H26_0",
+     "align": "left"
+    },
+    {
+     "text": "everywhere,",
+     "t": 26220,
+     "role": "big",
+     "word_t": [
+      26220
+     ],
+     "key": "H26_1",
+     "align": "left"
+    }
+   ],
+   "t0": 25910,
+   "t1": 26848
+  },
+  {
+   "id": "H27",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and still",
+     "t": 26848,
+     "role": "small",
+     "word_t": [
+      26848,
+      27280
+     ],
+     "key": "H27_0",
+     "align": "left"
+    },
+    {
+     "text": "stand out",
+     "t": 27500,
+     "role": "big",
+     "word_t": [
+      27500,
+      27840
+     ],
+     "key": "H27_1",
+     "align": "left"
+    }
+   ],
+   "t0": 26848,
+   "t1": 28121
+  },
+  {
+   "id": "H28",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "in my",
+     "t": 28121,
+     "role": "small",
+     "word_t": [
+      28121,
+      28320
+     ],
+     "key": "H28_0",
+     "align": "left"
+    },
+    {
+     "text": "unique way.",
+     "t": 28580,
+     "role": "big",
+     "word_t": [
+      28580,
+      28960
+     ],
+     "key": "H28_1",
+     "align": "left"
+    }
+   ],
+   "t0": 28121,
+   "t1": 29571
+  },
+  {
+   "id": "H29",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I am",
+     "t": 29571,
+     "role": "small",
+     "word_t": [
+      29571,
+      30080
+     ],
+     "key": "H29_0",
+     "align": "left"
+    },
+    {
+     "text": "a girl",
+     "t": 30200,
+     "role": "big",
+     "word_t": [
+      30200,
+      30320
+     ],
+     "key": "H29_1",
+     "align": "left"
+    }
+   ],
+   "t0": 29571,
+   "t1": 30440
+  },
+  {
+   "id": "H30",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "you probably",
+     "t": 30440,
+     "role": "small",
+     "word_t": [
+      30440,
+      30580
+     ],
+     "key": "H30_0",
+     "align": "left"
+    },
+    {
+     "text": "know",
+     "t": 30980,
+     "role": "big",
+     "word_t": [
+      30980
+     ],
+     "key": "H30_1",
+     "align": "left"
+    }
+   ],
+   "t0": 30440,
+   "t1": 31280
+  },
+  {
+   "id": "H31",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "in your",
+     "t": 31280,
+     "role": "small",
+     "word_t": [
+      31280,
+      31600
+     ],
+     "key": "H31_0",
+     "align": "left"
+    },
+    {
+     "text": "friends,",
+     "t": 31760,
+     "role": "big",
+     "word_t": [
+      31760
+     ],
+     "key": "H31_1",
+     "align": "left"
+    }
+   ],
+   "t0": 31280,
+   "t1": 32190
+  },
+  {
+   "id": "H32",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "in your",
+     "t": 32190,
+     "role": "small",
+     "word_t": [
+      32190,
+      32360
+     ],
+     "key": "H32_0",
+     "align": "left"
+    },
+    {
+     "text": "family,",
+     "t": 32540,
+     "role": "big",
+     "word_t": [
+      32540
+     ],
+     "key": "H32_1",
+     "align": "left"
+    }
+   ],
+   "t0": 32190,
+   "t1": 33070
+  },
+  {
+   "id": "H33",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "the one who's",
+     "t": 33070,
+     "role": "small",
+     "word_t": [
+      33070,
+      33300,
+      33500
+     ],
+     "key": "H33_0",
+     "align": "left"
+    },
+    {
+     "text": "always asking",
+     "t": 33800,
+     "role": "big",
+     "word_t": [
+      33800,
+      34080
+     ],
+     "key": "H33_1",
+     "align": "left"
+    }
+   ],
+   "t0": 33070,
+   "t1": 34420
+  },
+  {
+   "id": "H34",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "too many",
+     "t": 34420,
+     "role": "small",
+     "word_t": [
+      34420,
+      34680
+     ],
+     "key": "H34_0",
+     "align": "left"
+    },
+    {
+     "text": "questions,",
+     "t": 34920,
+     "role": "big",
+     "word_t": [
+      34920
+     ],
+     "key": "H34_1",
+     "align": "left"
+    }
+   ],
+   "t0": 34420,
+   "t1": 35480
+  },
+  {
+   "id": "H35",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "always too",
+     "t": 35480,
+     "role": "small",
+     "word_t": [
+      35480,
+      35700
+     ],
+     "key": "H35_0",
+     "align": "left"
+    },
+    {
+     "text": "curious,",
+     "t": 36000,
+     "role": "big",
+     "word_t": [
+      36000
+     ],
+     "key": "H35_1",
+     "align": "left"
+    }
+   ],
+   "t0": 35480,
+   "t1": 36545
+  },
+  {
+   "id": "H36",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and always",
+     "t": 36545,
+     "role": "small",
+     "word_t": [
+      36545,
+      37020
+     ],
+     "key": "H36_0",
+     "align": "left"
+    },
+    {
+     "text": "a little",
+     "t": 37300,
+     "role": "big",
+     "word_t": [
+      37300,
+      37440
+     ],
+     "key": "H36_1",
+     "align": "left"
+    }
+   ],
+   "t0": 36545,
+   "t1": 37640
+  },
+  {
+   "id": "H37",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "too much",
+     "t": 37640,
+     "role": "small",
+     "word_t": [
+      37640,
+      37860
+     ],
+     "key": "H37_0",
+     "align": "left"
+    },
+    {
+     "text": "for the room",
+     "t": 38100,
+     "role": "big",
+     "word_t": [
+      38100,
+      38300,
+      38420
+     ],
+     "key": "H37_1",
+     "align": "left"
+    }
+   ],
+   "t0": 37640,
+   "t1": 38560
+  },
+  {
+   "id": "H38",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "she's",
+     "t": 38560,
+     "role": "small",
+     "word_t": [
+      38560
+     ],
+     "key": "H38_0",
+     "align": "left"
+    },
+    {
+     "text": "in.",
+     "t": 38920,
+     "role": "big",
+     "word_t": [
+      38920
+     ],
+     "key": "H38_1",
+     "align": "left"
+    }
+   ],
+   "t0": 38560,
+   "t1": 39100
+  },
+  {
+   "id": "H39",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "but I think",
+     "t": 39100,
+     "role": "small",
+     "word_t": [
+      39100,
+      39260,
+      39360
+     ],
+     "key": "H39_0",
+     "align": "left"
+    },
+    {
+     "text": "this phrase",
+     "t": 39540,
+     "role": "big",
+     "word_t": [
+      39540,
+      39860
+     ],
+     "key": "H39_1",
+     "align": "left"
+    }
+   ],
+   "t0": 39100,
+   "t1": 40240
+  },
+  {
+   "id": "H40",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "better",
+     "t": 40240,
+     "role": "small",
+     "word_t": [
+      40240
+     ],
+     "key": "H40_0",
+     "align": "left"
+    },
+    {
+     "text": "concludes",
+     "t": 40840,
+     "role": "big",
+     "word_t": [
+      40840
+     ],
+     "key": "H40_1",
+     "align": "left"
+    }
+   ],
+   "t0": 40240,
+   "t1": 41360
+  },
+  {
+   "id": "H41",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "who",
+     "t": 41360,
+     "role": "small",
+     "word_t": [
+      41360
+     ],
+     "key": "H41_0",
+     "align": "left"
+    },
+    {
+     "text": "I really am.",
+     "t": 41580,
+     "role": "big",
+     "word_t": [
+      41580,
+      41760,
+      42060
+     ],
+     "key": "H41_1",
+     "align": "left"
+    }
+   ],
+   "t0": 41360,
+   "t1": 42440
+  },
+  {
+   "id": "H42",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I am",
+     "t": 42440,
+     "role": "small",
+     "word_t": [
+      42440,
+      42720
+     ],
+     "key": "H42_0",
+     "align": "left"
+    },
+    {
+     "text": "a girl",
+     "t": 43040,
+     "role": "big",
+     "word_t": [
+      43040,
+      43220
+     ],
+     "key": "H42_1",
+     "align": "left"
+    }
+   ],
+   "t0": 42440,
+   "t1": 43440
+  },
+  {
+   "id": "H43",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "who figured",
+     "t": 43440,
+     "role": "small",
+     "word_t": [
+      43440,
+      43760
+     ],
+     "key": "H43_0",
+     "align": "left"
+    },
+    {
+     "text": "a way out",
+     "t": 44040,
+     "role": "big",
+     "word_t": [
+      44040,
+      44240,
+      44440
+     ],
+     "key": "H43_1",
+     "align": "left"
+    }
+   ],
+   "t0": 43440,
+   "t1": 44740
+  },
+  {
+   "id": "H44",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "of all",
+     "t": 44740,
+     "role": "small",
+     "word_t": [
+      44740,
+      45060
+     ],
+     "key": "H44_0",
+     "align": "left"
+    },
+    {
+     "text": "the things",
+     "t": 45540,
+     "role": "big",
+     "word_t": [
+      45540,
+      45808
+     ],
+     "key": "H44_1",
+     "align": "left"
+    }
+   ],
+   "t0": 44740,
+   "t1": 46000
+  },
+  {
+   "id": "H45",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "she",
+     "t": 46000,
+     "role": "small",
+     "word_t": [
+      46000
+     ],
+     "key": "H45_0",
+     "align": "left"
+    },
+    {
+     "text": "went through",
+     "t": 46220,
+     "role": "big",
+     "word_t": [
+      46220,
+      46440
+     ],
+     "key": "H45_1",
+     "align": "left"
+    }
+   ],
+   "t0": 46000,
+   "t1": 46720
+  },
+  {
+   "id": "H46",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and finally",
+     "t": 46720,
+     "role": "small",
+     "word_t": [
+      46720,
+      47040
+     ],
+     "key": "H46_0",
+     "align": "left"
+    },
+    {
+     "text": "found",
+     "t": 47520,
+     "role": "big",
+     "word_t": [
+      47520
+     ],
+     "key": "H46_1",
+     "align": "left"
+    }
+   ],
+   "t0": 46720,
+   "t1": 47920
+  },
+  {
+   "id": "H47",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "who she",
+     "t": 47920,
+     "role": "small",
+     "word_t": [
+      47920,
+      48400
+     ],
+     "key": "H47_0",
+     "align": "left"
+    },
+    {
+     "text": "really is.",
+     "t": 48620,
+     "role": "big",
+     "word_t": [
+      48620,
+      48940
+     ],
+     "key": "H47_1",
+     "align": "left"
+    }
+   ],
+   "t0": 47920,
+   "t1": 49440
+  },
+  {
+   "id": "H48",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and what",
+     "t": 49440,
+     "role": "small",
+     "word_t": [
+      49440,
+      49720
+     ],
+     "key": "H48_0",
+     "align": "left"
+    },
+    {
+     "text": "helped me",
+     "t": 49900,
+     "role": "big",
+     "word_t": [
+      49900,
+      50200
+     ],
+     "key": "H48_1",
+     "align": "left"
+    }
+   ],
+   "t0": 49440,
+   "t1": 50420
+  },
+  {
+   "id": "H49",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "find",
+     "t": 50420,
+     "role": "small",
+     "word_t": [
+      50420
+     ],
+     "key": "H49_0",
+     "align": "left"
+    },
+    {
+     "text": "myself",
+     "t": 50660,
+     "role": "big",
+     "word_t": [
+      50660
+     ],
+     "key": "H49_1",
+     "align": "left"
+    }
+   ],
+   "t0": 50420,
+   "t1": 51220
+  },
+  {
+   "id": "H50",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "was",
+     "t": 51220,
+     "role": "small",
+     "word_t": [
+      51220
+     ],
+     "key": "H50_0",
+     "align": "center"
+    },
+    {
+     "text": "MY PASSION.",
+     "t": 51720,
+     "role": "caps",
+     "word_t": [
+      51720,
+      51920
+     ],
+     "key": "H50_1",
+     "align": "center"
+    }
+   ],
+   "t0": 51220,
+   "t1": 52400
+  }
+ ]
+}

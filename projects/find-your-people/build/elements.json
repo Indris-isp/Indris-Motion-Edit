@@ -1,0 +1,1488 @@
+{
+ "elements": [
+  {
+   "words": [
+    [
+     0,
+     67
+    ],
+    [
+     300,
+     209
+    ],
+    [
+     700,
+     306
+    ],
+    [
+     900,
+     100000
+    ]
+   ],
+   "key": "G1_0_t",
+   "x": 242,
+   "y": 883,
+   "t_in": 0,
+   "t_out": 1644,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 388,
+   "h": 50,
+   "group": "G1",
+   "text": "my family was not"
+  },
+  {
+   "words": [
+    [
+     1152,
+     100000
+    ]
+   ],
+   "key": "G1_1_t",
+   "x": 242,
+   "y": 919,
+   "t_in": 1152,
+   "t_out": 1644,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 567,
+   "h": 118,
+   "group": "G1",
+   "text": "supportive,"
+  },
+  {
+   "words": [
+    [
+     1644,
+     100000
+    ]
+   ],
+   "key": "G2_0_t",
+   "x": 292,
+   "y": 872,
+   "t_in": 1644,
+   "t_out": 2375,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 74,
+   "h": 44,
+   "group": "G2",
+   "text": "my"
+  },
+  {
+   "words": [
+    [
+     1940,
+     100000
+    ]
+   ],
+   "key": "G2_1_t",
+   "x": 292,
+   "y": 918,
+   "t_in": 1940,
+   "t_out": 2375,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 466,
+   "h": 130,
+   "group": "G2",
+   "text": "friends,"
+  },
+  {
+   "words": [
+    [
+     2375,
+     79
+    ],
+    [
+     2593,
+     100000
+    ]
+   ],
+   "key": "G3_0_t",
+   "x": 424,
+   "y": 936,
+   "t_in": 2375,
+   "t_out": 2821,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 196,
+   "h": 48,
+   "group": "G3",
+   "text": "oh, well,"
+  },
+  {
+   "words": [
+    [
+     2821,
+     11
+    ],
+    [
+     2980,
+     134
+    ],
+    [
+     3120,
+     100000
+    ]
+   ],
+   "key": "G4_0_t",
+   "x": 422,
+   "y": 871,
+   "t_in": 2821,
+   "t_out": 3635,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 237,
+   "h": 36,
+   "group": "G4",
+   "text": "I didn't have"
+  },
+  {
+   "words": [
+    [
+     3380,
+     100000
+    ]
+   ],
+   "key": "G4_1_t",
+   "x": 422,
+   "y": 936,
+   "t_in": 3380,
+   "t_out": 3635,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 243,
+   "h": 113,
+   "group": "G4",
+   "text": "any."
+  },
+  {
+   "words": [
+    [
+     3635,
+     80
+    ],
+    [
+     3780,
+     230
+    ],
+    [
+     3940,
+     258
+    ],
+    [
+     4080,
+     100000
+    ]
+   ],
+   "key": "G5_0_t",
+   "x": 354,
+   "y": 862,
+   "t_in": 3635,
+   "t_out": 4680,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 467,
+   "h": 55,
+   "group": "G5",
+   "text": "but when I stopped"
+  },
+  {
+   "words": [
+    [
+     4302,
+     100000
+    ]
+   ],
+   "key": "G5_1_t",
+   "x": 354,
+   "y": 908,
+   "t_in": 4302,
+   "t_out": 4680,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 486,
+   "h": 149,
+   "group": "G5",
+   "text": "chasing"
+  },
+  {
+   "words": [
+    [
+     4680,
+     100000
+    ]
+   ],
+   "key": "G6_0_t",
+   "x": 206,
+   "y": 901,
+   "t_in": 4680,
+   "t_out": 5440,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 110,
+   "h": 36,
+   "group": "G6",
+   "text": "those"
+  },
+  {
+   "words": [
+    [
+     4965,
+     100000
+    ]
+   ],
+   "key": "G6_1_t",
+   "x": 206,
+   "y": 934,
+   "t_in": 4965,
+   "t_out": 5440,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 572,
+   "h": 85,
+   "group": "G6",
+   "text": "connections"
+  },
+  {
+   "words": [
+    [
+     5440,
+     97
+    ],
+    [
+     5720,
+     100000
+    ]
+   ],
+   "key": "G7_0_t",
+   "x": 150,
+   "y": 863,
+   "t_in": 5440,
+   "t_out": 6440,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 280,
+   "h": 44,
+   "group": "G7",
+   "text": "and started"
+  },
+  {
+   "words": [
+    [
+     6100,
+     100000
+    ]
+   ],
+   "key": "G7_1_t",
+   "x": 150,
+   "y": 911,
+   "t_in": 6100,
+   "t_out": 6440,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 561,
+   "h": 146,
+   "group": "G7",
+   "text": "following"
+  },
+  {
+   "words": [
+    [
+     6440,
+     106
+    ],
+    [
+     6860,
+     100000
+    ]
+   ],
+   "key": "G8_0_t",
+   "x": 176,
+   "y": 866,
+   "t_in": 6440,
+   "t_out": 7567,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 195,
+   "h": 57,
+   "group": "G8",
+   "text": "only my"
+  },
+  {
+   "words": [
+    [
+     7171,
+     100000
+    ]
+   ],
+   "key": "G8_1_t",
+   "x": 176,
+   "y": 908,
+   "t_in": 7171,
+   "t_out": 7567,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 507,
+   "h": 146,
+   "group": "G8",
+   "text": "passion,"
+  },
+  {
+   "words": [
+    [
+     7567,
+     97
+    ],
+    [
+     7820,
+     100000
+    ]
+   ],
+   "key": "G9_0_t",
+   "x": 317,
+   "y": 879,
+   "t_in": 7567,
+   "t_out": 8320,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 244,
+   "h": 44,
+   "group": "G9",
+   "text": "and when"
+  },
+  {
+   "words": [
+    [
+     7960,
+     34
+    ],
+    [
+     8120,
+     100000
+    ]
+   ],
+   "key": "G9_1_t",
+   "x": 317,
+   "y": 927,
+   "t_in": 7960,
+   "t_out": 8320,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 259,
+   "h": 114,
+   "group": "G9",
+   "text": "I did"
+  },
+  {
+   "words": [
+    [
+     8320,
+     126
+    ],
+    [
+     8609,
+     100000
+    ]
+   ],
+   "key": "G10_0_t",
+   "x": 305,
+   "y": 867,
+   "t_in": 8320,
+   "t_out": 9143,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 148,
+   "h": 44,
+   "group": "G10",
+   "text": "what I"
+  },
+  {
+   "words": [
+    [
+     8820,
+     100000
+    ]
+   ],
+   "key": "G10_1_t",
+   "x": 305,
+   "y": 923,
+   "t_in": 8820,
+   "t_out": 9143,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 368,
+   "h": 130,
+   "group": "G10",
+   "text": "loved,"
+  },
+  {
+   "words": [
+    [
+     9143,
+     63
+    ],
+    [
+     9280,
+     232
+    ],
+    [
+     9720,
+     344
+    ],
+    [
+     10040,
+     100000
+    ]
+   ],
+   "key": "G11_0_t",
+   "x": 274,
+   "y": 866,
+   "t_in": 9143,
+   "t_out": 10660,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 418,
+   "h": 47,
+   "group": "G11",
+   "text": "my passion gave me"
+  },
+  {
+   "words": [
+    [
+     10284,
+     100000
+    ]
+   ],
+   "key": "G11_1_t",
+   "x": 274,
+   "y": 906,
+   "t_in": 10284,
+   "t_out": 10660,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 432,
+   "h": 147,
+   "group": "G11",
+   "text": "people"
+  },
+  {
+   "words": [
+    [
+     10660,
+     112
+    ],
+    [
+     10920,
+     100000
+    ]
+   ],
+   "key": "G12_0_t",
+   "x": 432,
+   "y": 867,
+   "t_in": 10660,
+   "t_out": 11790,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 202,
+   "h": 44,
+   "group": "G12",
+   "text": "who are"
+  },
+  {
+   "words": [
+    [
+     11260,
+     100000
+    ]
+   ],
+   "key": "G12_1_t",
+   "x": 432,
+   "y": 905,
+   "t_in": 11260,
+   "t_out": 11790,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 347,
+   "h": 148,
+   "group": "G12",
+   "text": "really,"
+  },
+  {
+   "words": [
+    [
+     11790,
+     132
+    ],
+    [
+     12120,
+     100000
+    ]
+   ],
+   "key": "G13_0_t",
+   "x": 340,
+   "y": 866,
+   "t_in": 11790,
+   "t_out": 12660,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 273,
+   "h": 57,
+   "group": "G13",
+   "text": "really good"
+  },
+  {
+   "words": [
+    [
+     12381,
+     100000
+    ]
+   ],
+   "key": "G13_1_t",
+   "x": 340,
+   "y": 907,
+   "t_in": 12381,
+   "t_out": 12660,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 460,
+   "h": 147,
+   "group": "G13",
+   "text": "people."
+  },
+  {
+   "words": [
+    [
+     12660,
+     97
+    ],
+    [
+     12860,
+     180
+    ],
+    [
+     12980,
+     100000
+    ]
+   ],
+   "key": "G14_0_t",
+   "x": 376,
+   "y": 877,
+   "t_in": 12660,
+   "t_out": 13380,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 260,
+   "h": 50,
+   "group": "G14",
+   "text": "they are the"
+  },
+  {
+   "words": [
+    [
+     13159,
+     100000
+    ]
+   ],
+   "key": "G14_1_t",
+   "x": 376,
+   "y": 929,
+   "t_in": 13159,
+   "t_out": 13380,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 261,
+   "h": 114,
+   "group": "G14",
+   "text": "kind"
+  },
+  {
+   "words": [
+    [
+     13380,
+     100000
+    ]
+   ],
+   "key": "G15_0_t",
+   "x": 362,
+   "y": 867,
+   "t_in": 13380,
+   "t_out": 13860,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 48,
+   "h": 44,
+   "group": "G15",
+   "text": "of"
+  },
+  {
+   "words": [
+    [
+     13578,
+     100000
+    ]
+   ],
+   "key": "G15_1_t",
+   "x": 362,
+   "y": 906,
+   "t_in": 13578,
+   "t_out": 13860,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 432,
+   "h": 147,
+   "group": "G15",
+   "text": "people"
+  },
+  {
+   "words": [
+    [
+     13860,
+     100000
+    ]
+   ],
+   "key": "G16_0_t",
+   "x": 351,
+   "y": 871,
+   "t_in": 13860,
+   "t_out": 14717,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 108,
+   "h": 44,
+   "group": "G16",
+   "text": "who"
+  },
+  {
+   "words": [
+    [
+     14100,
+     320
+    ],
+    [
+     14460,
+     100000
+    ]
+   ],
+   "key": "G16_1_t",
+   "x": 351,
+   "y": 927,
+   "t_in": 14100,
+   "t_out": 14717,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 563,
+   "h": 122,
+   "group": "G16",
+   "text": "value me,"
+  },
+  {
+   "words": [
+    [
+     14717,
+     100000
+    ]
+   ],
+   "key": "G17_0_t",
+   "x": 209,
+   "y": 903,
+   "t_in": 14717,
+   "t_out": 15531,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 74,
+   "h": 31,
+   "group": "G17",
+   "text": "who"
+  },
+  {
+   "words": [
+    [
+     14820,
+     423
+    ],
+    [
+     15220,
+     100000
+    ]
+   ],
+   "key": "G17_1_t",
+   "x": 209,
+   "y": 942,
+   "t_in": 14820,
+   "t_out": 15531,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 573,
+   "h": 75,
+   "group": "G17",
+   "text": "understand me,"
+  },
+  {
+   "words": [
+    [
+     15531,
+     100000
+    ]
+   ],
+   "key": "G18_0_t",
+   "x": 248,
+   "y": 879,
+   "t_in": 15531,
+   "t_out": 16219,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 108,
+   "h": 44,
+   "group": "G18",
+   "text": "who"
+  },
+  {
+   "words": [
+    [
+     15640,
+     257
+    ],
+    [
+     15900,
+     100000
+    ]
+   ],
+   "key": "G18_1_t",
+   "x": 248,
+   "y": 927,
+   "t_in": 15640,
+   "t_out": 16219,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 514,
+   "h": 114,
+   "group": "G18",
+   "text": "love me."
+  },
+  {
+   "words": [
+    [
+     16219,
+     97
+    ],
+    [
+     16560,
+     100000
+    ]
+   ],
+   "key": "G19_0_t",
+   "x": 302,
+   "y": 867,
+   "t_in": 16219,
+   "t_out": 17280,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 243,
+   "h": 44,
+   "group": "G19",
+   "text": "and these"
+  },
+  {
+   "words": [
+    [
+     16860,
+     100000
+    ]
+   ],
+   "key": "G19_1_t",
+   "x": 302,
+   "y": 906,
+   "t_in": 16860,
+   "t_out": 17280,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 460,
+   "h": 147,
+   "group": "G19",
+   "text": "people,"
+  },
+  {
+   "words": [
+    [
+     17280,
+     78
+    ],
+    [
+     17540,
+     100000
+    ]
+   ],
+   "key": "G20_0_t",
+   "x": 207,
+   "y": 906,
+   "t_in": 17280,
+   "t_out": 18480,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 191,
+   "h": 41,
+   "group": "G20",
+   "text": "they would"
+  },
+  {
+   "words": [
+    [
+     17680,
+     230
+    ],
+    [
+     18020,
+     427
+    ],
+    [
+     18260,
+     100000
+    ]
+   ],
+   "key": "G20_1_t",
+   "x": 207,
+   "y": 940,
+   "t_in": 17680,
+   "t_out": 18480,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 576,
+   "h": 75,
+   "group": "G20",
+   "text": "stand with me"
+  },
+  {
+   "words": [
+    [
+     18480,
+     138
+    ],
+    [
+     18820,
+     100000
+    ]
+   ],
+   "key": "G21_0_t",
+   "x": 218,
+   "y": 901,
+   "t_in": 18480,
+   "t_out": 19480,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 207,
+   "h": 44,
+   "group": "G21",
+   "text": "against the"
+  },
+  {
+   "words": [
+    [
+     19000,
+     276
+    ],
+    [
+     19260,
+     100000
+    ]
+   ],
+   "key": "G21_1_t",
+   "x": 218,
+   "y": 938,
+   "t_in": 19000,
+   "t_out": 19480,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 572,
+   "h": 81,
+   "group": "G21",
+   "text": "whole world."
+  },
+  {
+   "words": [
+    [
+     19480,
+     12
+    ],
+    [
+     19640,
+     100000
+    ]
+   ],
+   "key": "G22_0_t",
+   "x": 246,
+   "y": 890,
+   "t_in": 19480,
+   "t_out": 20300,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 93,
+   "h": 40,
+   "group": "G22",
+   "text": "I am"
+  },
+  {
+   "words": [
+    [
+     19860,
+     316
+    ],
+    [
+     20040,
+     100000
+    ]
+   ],
+   "key": "G22_1_t",
+   "x": 246,
+   "y": 933,
+   "t_in": 19860,
+   "t_out": 20300,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 568,
+   "h": 97,
+   "group": "G22",
+   "text": "damn sure"
+  },
+  {
+   "words": [
+    [
+     20300,
+     90
+    ],
+    [
+     20480,
+     100000
+    ]
+   ],
+   "key": "G23_0_t",
+   "x": 318,
+   "y": 875,
+   "t_in": 20300,
+   "t_out": 21520,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 202,
+   "h": 55,
+   "group": "G23",
+   "text": "you only"
+  },
+  {
+   "words": [
+    [
+     20880,
+     186
+    ],
+    [
+     21160,
+     328
+    ],
+    [
+     21360,
+     100000
+    ]
+   ],
+   "key": "G23_1_t",
+   "x": 318,
+   "y": 913,
+   "t_in": 20880,
+   "t_out": 21520,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 562,
+   "h": 132,
+   "group": "G23",
+   "text": "get to find"
+  },
+  {
+   "words": [
+    [
+     21520,
+     100000
+    ]
+   ],
+   "key": "G24_0_t",
+   "x": 418,
+   "y": 863,
+   "t_in": 21520,
+   "t_out": 22360,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 432,
+   "h": 147,
+   "group": "G24",
+   "text": "people"
+  },
+  {
+   "words": [
+    [
+     21880,
+     82
+    ],
+    [
+     22100,
+     100000
+    ]
+   ],
+   "key": "G24_1_t",
+   "x": 660,
+   "y": 1013,
+   "t_in": 21880,
+   "t_out": 22360,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 190,
+   "h": 44,
+   "group": "G24",
+   "text": "like that"
+  },
+  {
+   "words": [
+    [
+     22360,
+     45
+    ],
+    [
+     22520,
+     100000
+    ]
+   ],
+   "key": "G25_0_t",
+   "x": 239,
+   "y": 862,
+   "t_in": 22360,
+   "t_out": 22980,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 135,
+   "h": 44,
+   "group": "G25",
+   "text": "in the"
+  },
+  {
+   "words": [
+    [
+     22700,
+     100000
+    ]
+   ],
+   "key": "G25_1_t",
+   "x": 239,
+   "y": 910,
+   "t_in": 22700,
+   "t_out": 22980,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 488,
+   "h": 148,
+   "group": "G25",
+   "text": "journey"
+  },
+  {
+   "words": [
+    [
+     22980,
+     51
+    ],
+    [
+     23240,
+     239
+    ],
+    [
+     23540,
+     100000
+    ]
+   ],
+   "key": "G26_0_t",
+   "x": 218,
+   "y": 862,
+   "t_in": 22980,
+   "t_out": 24148,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 361,
+   "h": 57,
+   "group": "G26",
+   "text": "of finding your"
+  },
+  {
+   "words": [
+    [
+     23740,
+     100000
+    ]
+   ],
+   "key": "G26_1_t",
+   "x": 218,
+   "y": 912,
+   "t_in": 23740,
+   "t_out": 24148,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 507,
+   "h": 146,
+   "group": "G26",
+   "text": "passion."
+  },
+  {
+   "words": [
+    [
+     24148,
+     85
+    ],
+    [
+     24220,
+     213
+    ],
+    [
+     24513,
+     312
+    ],
+    [
+     24760,
+     100000
+    ]
+   ],
+   "key": "G27_0_t",
+   "x": 397,
+   "y": 859,
+   "t_in": 24148,
+   "t_out": 25380,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 423,
+   "h": 51,
+   "group": "G27",
+   "text": "you don't find your"
+  },
+  {
+   "words": [
+    [
+     25044,
+     100000
+    ]
+   ],
+   "key": "G27_1_t",
+   "x": 397,
+   "y": 914,
+   "t_in": 25044,
+   "t_out": 25380,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 432,
+   "h": 147,
+   "group": "G27",
+   "text": "people"
+  },
+  {
+   "words": [
+    [
+     25380,
+     100000
+    ]
+   ],
+   "key": "G28_0_t",
+   "x": 168,
+   "y": 856,
+   "t_in": 25380,
+   "t_out": 26557,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 58,
+   "h": 57,
+   "group": "G28",
+   "text": "by"
+  },
+  {
+   "words": [
+    [
+     25720,
+     100000
+    ]
+   ],
+   "key": "G28_1_t",
+   "x": 168,
+   "y": 894,
+   "t_in": 25720,
+   "t_out": 26557,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 562,
+   "h": 137,
+   "group": "G28",
+   "text": "searching"
+  },
+  {
+   "words": [
+    [
+     26100,
+     72
+    ],
+    [
+     26360,
+     100000
+    ]
+   ],
+   "key": "G28_2_t",
+   "x": 507,
+   "y": 1020,
+   "t_in": 26100,
+   "t_out": 26557,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 223,
+   "h": 44,
+   "group": "G28",
+   "text": "for them."
+  },
+  {
+   "words": [
+    [
+     26557,
+     94
+    ],
+    [
+     26660,
+     204
+    ],
+    [
+     26980,
+     100000
+    ]
+   ],
+   "key": "G29_0_t",
+   "x": 298,
+   "y": 866,
+   "t_in": 26557,
+   "t_out": 27460,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 326,
+   "h": 57,
+   "group": "G29",
+   "text": "you find your"
+  },
+  {
+   "words": [
+    [
+     27168,
+     100000
+    ]
+   ],
+   "key": "G29_1_t",
+   "x": 298,
+   "y": 907,
+   "t_in": 27168,
+   "t_out": 27460,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 432,
+   "h": 147,
+   "group": "G29",
+   "text": "people"
+  },
+  {
+   "words": [
+    [
+     27460,
+     61
+    ],
+    [
+     27680,
+     100000
+    ]
+   ],
+   "key": "G30_0_t",
+   "x": 320,
+   "y": 866,
+   "t_in": 27460,
+   "t_out": 28768,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 243,
+   "h": 57,
+   "group": "G30",
+   "text": "by finding"
+  },
+  {
+   "words": [
+    [
+     28080,
+     100000
+    ]
+   ],
+   "key": "G30_1_t",
+   "x": 320,
+   "y": 906,
+   "t_in": 28080,
+   "t_out": 28768,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 521,
+   "h": 148,
+   "group": "G30",
+   "text": "yourself,"
+  },
+  {
+   "words": [
+    [
+     28768,
+     93
+    ],
+    [
+     29160,
+     211
+    ],
+    [
+     29340,
+     301
+    ],
+    [
+     29460,
+     398
+    ],
+    [
+     29642,
+     100000
+    ]
+   ],
+   "key": "G31_0_t",
+   "x": 357,
+   "y": 932,
+   "t_in": 28768,
+   "t_out": 29812,
+   "blend": "normal",
+   "behind": false,
+   "fade": 80,
+   "w": 485,
+   "h": 55,
+   "group": "G31",
+   "text": "and they are just the"
+  },
+  {
+   "words": [
+    [
+     29812,
+     100000
+    ]
+   ],
+   "key": "G32_0_t",
+   "x": 188,
+   "y": 828,
+   "t_in": 29812,
+   "t_out": 31420,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 646,
+   "h": 85,
+   "group": "G32",
+   "text": "BYPRODUCT"
+  },
+  {
+   "words": [
+    [
+     30620,
+     147
+    ],
+    [
+     30820,
+     100000
+    ]
+   ],
+   "key": "G32_1_t",
+   "x": 280,
+   "y": 918,
+   "t_in": 30620,
+   "t_out": 31420,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 461,
+   "h": 85,
+   "group": "G32",
+   "text": "OF YOUR"
+  },
+  {
+   "words": [
+    [
+     31000,
+     100000
+    ]
+   ],
+   "key": "G32_2_t",
+   "x": 208,
+   "y": 1007,
+   "t_in": 31000,
+   "t_out": 31420,
+   "blend": "normal",
+   "behind": false,
+   "fade": 160,
+   "w": 604,
+   "h": 85,
+   "group": "G32",
+   "text": "BECOMING."
+  }
+ ]
+}

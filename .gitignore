@@ -51,3 +51,5 @@ edits/isp-studio/analysis/ours30/
 edits/isp-studio/video/out/frames4k/
 edits/neuform/animatic/out/
 edits/neuform/animatic/audio/src/
+projects/*/*.mp4
+projects/**/*.mp4

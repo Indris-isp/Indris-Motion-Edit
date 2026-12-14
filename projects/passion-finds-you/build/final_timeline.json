@@ -1,0 +1,560 @@
+{
+ "duration": 26400,
+ "fps": 50,
+ "letterbox_ms": 0,
+ "captions": [
+  {
+   "t": 0,
+   "lines": [
+    {
+     "text": "Everything",
+     "tier": "hero"
+    }
+   ],
+   "capY": 0.55,
+   "scale": 0.85,
+   "beat": "b1",
+   "blend": "white",
+   "out": 440,
+   "id": "c00"
+  },
+  {
+   "t": 440,
+   "lines": [
+    {
+     "text": "I was searching for",
+     "tier": "standard"
+    }
+   ],
+   "capY": 0.55,
+   "scale": 0.85,
+   "beat": "b1",
+   "blend": "white",
+   "out": 1500,
+   "id": "c01"
+  },
+  {
+   "t": 1500,
+   "lines": [
+    {
+     "text": "was searching",
+     "tier": "standard",
+     "weight": 400
+    }
+   ],
+   "capY": 0.55,
+   "scale": 0.85,
+   "beat": "b1",
+   "blend": "white",
+   "out": 1980,
+   "id": "c02"
+  },
+  {
+   "t": 1980,
+   "lines": [
+    {
+     "text": "was searching",
+     "tier": "standard",
+     "weight": 400
+    },
+    {
+     "text": "for me,",
+     "tier": "standard",
+     "weight": 900
+    }
+   ],
+   "two": true,
+   "capY": 0.55,
+   "scale": 0.85,
+   "beat": "b1",
+   "blend": "white",
+   "out": 2420,
+   "id": "c03"
+  },
+  {
+   "t": 2420,
+   "lines": [
+    {
+     "text": "and I found my",
+     "tier": "standard"
+    }
+   ],
+   "beat": "b2",
+   "capY": 0.47,
+   "blend": "difference",
+   "out": 3460,
+   "id": "c04"
+  },
+  {
+   "t": 3460,
+   "lines": [
+    {
+     "text": "and I found my",
+     "tier": "standard"
+    },
+    {
+     "text": "passion,",
+     "tier": "hero"
+    }
+   ],
+   "stack": true,
+   "beat": "b2",
+   "capY": 0.47,
+   "blend": "difference",
+   "out": 3907,
+   "id": "c05"
+  },
+  {
+   "t": 3907,
+   "lines": [
+    {
+     "text": "okay?",
+     "tier": "standard"
+    }
+   ],
+   "beat": "b2",
+   "capY": 0.47,
+   "blend": "difference",
+   "out": 4400,
+   "id": "c06"
+  },
+  {
+   "t": 4400,
+   "lines": [
+    {
+     "text": "How do you think",
+     "tier": "standard",
+     "weight": 400
+    }
+   ],
+   "beat": "b3",
+   "capY": 0.47,
+   "blend": "difference",
+   "out": 5680,
+   "id": "c07"
+  },
+  {
+   "t": 5680,
+   "lines": [
+    {
+     "text": "How do you think",
+     "tier": "standard",
+     "weight": 400
+    },
+    {
+     "text": "I found it?",
+     "tier": "standard",
+     "weight": 900
+    }
+   ],
+   "two": true,
+   "beat": "b3",
+   "capY": 0.47,
+   "blend": "difference",
+   "out": 6366,
+   "id": "c08"
+  },
+  {
+   "t": 6366,
+   "lines": [
+    {
+     "text": "Did I find it",
+     "tier": "standard"
+    }
+   ],
+   "beat": "b3",
+   "capY": 0.47,
+   "blend": "difference",
+   "out": 7080,
+   "id": "c09"
+  },
+  {
+   "t": 7080,
+   "lines": [
+    {
+     "text": "by sitting still",
+     "tier": "italic"
+    }
+   ],
+   "beat": "b3",
+   "capY": 0.47,
+   "blend": "difference",
+   "out": 8080,
+   "id": "c10"
+  },
+  {
+   "t": 8080,
+   "lines": [
+    {
+     "text": "and thinking",
+     "tier": "italic"
+    }
+   ],
+   "beat": "b3",
+   "capY": 0.47,
+   "blend": "difference",
+   "out": 8680,
+   "id": "c11"
+  },
+  {
+   "t": 8680,
+   "lines": [
+    {
+     "text": "what my passion",
+     "tier": "italic"
+    }
+   ],
+   "beat": "b3",
+   "capY": 0.47,
+   "blend": "difference",
+   "out": 9440,
+   "id": "c12"
+  },
+  {
+   "t": 9440,
+   "lines": [
+    {
+     "text": "could be?",
+     "tier": "italic"
+    }
+   ],
+   "beat": "b3",
+   "capY": 0.47,
+   "blend": "difference",
+   "out": 9982,
+   "id": "c13"
+  },
+  {
+   "t": 9982,
+   "lines": [
+    {
+     "text": "No.",
+     "tier": "emphasis"
+    }
+   ],
+   "beat": "b4",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 10200,
+   "id": "c14"
+  },
+  {
+   "t": 10200,
+   "lines": [
+    {
+     "text": "I found it",
+     "tier": "standard"
+    }
+   ],
+   "beat": "b5",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 10965,
+   "id": "c15"
+  },
+  {
+   "t": 10965,
+   "lines": [
+    {
+     "text": "because I had been",
+     "tier": "standard"
+    }
+   ],
+   "beat": "b5",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 11680,
+   "id": "c16"
+  },
+  {
+   "t": 11680,
+   "lines": [
+    {
+     "text": "because I had been",
+     "tier": "standard"
+    },
+    {
+     "text": "moving",
+     "tier": "hero"
+    }
+   ],
+   "stack": true,
+   "beat": "b5",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 12040,
+   "id": "c17"
+  },
+  {
+   "t": 12040,
+   "lines": [
+    {
+     "text": "all along,",
+     "tier": "standard"
+    }
+   ],
+   "beat": "b5",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 12573,
+   "id": "c18"
+  },
+  {
+   "t": 12573,
+   "lines": [
+    {
+     "text": "doing something,",
+     "tier": "standard"
+    }
+   ],
+   "beat": "b6",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 13380,
+   "id": "c19"
+  },
+  {
+   "t": 13380,
+   "lines": [
+    {
+     "text": "doing something I love,",
+     "tier": "italic"
+    }
+   ],
+   "beat": "b6",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 14647,
+   "id": "c20"
+  },
+  {
+   "t": 14647,
+   "lines": [
+    {
+     "text": "watching,",
+     "tier": "italic"
+    }
+   ],
+   "beat": "b7",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 15220,
+   "id": "c21"
+  },
+  {
+   "t": 15220,
+   "lines": [
+    {
+     "text": "observing,",
+     "tier": "italic"
+    }
+   ],
+   "beat": "b7",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 15840,
+   "id": "c22"
+  },
+  {
+   "t": 15840,
+   "lines": [
+    {
+     "text": "and feeling.",
+     "tier": "italic"
+    }
+   ],
+   "beat": "b7",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 16551,
+   "id": "c23"
+  },
+  {
+   "t": 16551,
+   "lines": [
+    {
+     "text": "Clarity doesn't come",
+     "tier": "standard",
+     "weight": 400
+    }
+   ],
+   "scale": 0.9,
+   "capY": 0.5,
+   "beat": "b9",
+   "blend": "white",
+   "out": 17720,
+   "id": "c24"
+  },
+  {
+   "t": 17720,
+   "lines": [
+    {
+     "text": "Clarity doesn't come",
+     "tier": "standard",
+     "weight": 400
+    },
+    {
+     "text": "before action.",
+     "tier": "standard",
+     "weight": 900
+    }
+   ],
+   "two": true,
+   "scale": 0.9,
+   "capY": 0.5,
+   "beat": "b9",
+   "blend": "white",
+   "out": 18682,
+   "id": "c25"
+  },
+  {
+   "t": 18682,
+   "lines": [
+    {
+     "text": "Clarity comes through",
+     "tier": "standard"
+    }
+   ],
+   "scale": 0.9,
+   "beat": "b9",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 19780,
+   "id": "c26"
+  },
+  {
+   "t": 19780,
+   "lines": [
+    {
+     "text": "Clarity comes through",
+     "tier": "standard"
+    },
+    {
+     "text": "action.",
+     "tier": "hero",
+     "size": 0.2
+    }
+   ],
+   "stack": true,
+   "scale": 0.9,
+   "beat": "b9",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 20299,
+   "id": "c27"
+  },
+  {
+   "t": 20299,
+   "lines": [
+    {
+     "text": "Standing here,",
+     "tier": "italic"
+    }
+   ],
+   "beat": "b10",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 21030,
+   "id": "c28"
+  },
+  {
+   "t": 21030,
+   "lines": [
+    {
+     "text": "I can learn",
+     "tier": "standard"
+    }
+   ],
+   "beat": "b10",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 21584,
+   "id": "c29"
+  },
+  {
+   "t": 21584,
+   "lines": [
+    {
+     "text": "how much ever times",
+     "tier": "standard"
+    }
+   ],
+   "beat": "b10",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 22720,
+   "id": "c30"
+  },
+  {
+   "t": 22720,
+   "lines": [
+    {
+     "text": "how to swim,",
+     "tier": "standard"
+    }
+   ],
+   "beat": "b10",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 23441,
+   "id": "c31"
+  },
+  {
+   "t": 23441,
+   "lines": [
+    {
+     "text": "but I can only",
+     "tier": "standard"
+    }
+   ],
+   "beat": "b10",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 24160,
+   "id": "c32"
+  },
+  {
+   "t": 24160,
+   "lines": [
+    {
+     "text": "swim if I jump",
+     "tier": "standard"
+    }
+   ],
+   "beat": "b11",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 25200,
+   "id": "c33"
+  },
+  {
+   "t": 25200,
+   "lines": [
+    {
+     "text": "into the",
+     "tier": "standard"
+    }
+   ],
+   "beat": "b11",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 25760,
+   "id": "c34"
+  },
+  {
+   "t": 25760,
+   "lines": [
+    {
+     "text": "water.",
+     "tier": "heromax",
+     "italic": true
+    }
+   ],
+   "beat": "b11",
+   "capY": 0.47,
+   "blend": "white",
+   "out": 26400,
+   "id": "c35"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+[
+ {
+  "id": "B1",
+  "t0": 4.26,
+  "t1": 6.34,
+  "clip": "18214",
+  "in": 0.4,
+  "line": "just to reach the ground level",
+  "why": "boots planted on the ground: 'ground level'"
+ },
+ {
+  "id": "B2",
+  "t0": 6.34,
+  "t1": 7.15,
+  "clip": "18211",
+  "in": 1.2,
+  "line": "so that I could finally begin.",
+  "why": "she starts climbing: 'finally begin'"
+ },
+ {
+  "id": "B3",
+  "t0": 9.34,
+  "t1": 12.38,
+  "clip": "18218",
+  "in": 2.6,
+  "line": "was the time I was waiting for the perfect moment to come.",
+  "why": "standing on the path under the umbrella, glancing around: waiting"
+ },
+ {
+  "id": "B4",
+  "t0": 17.81,
+  "t1": 20.5,
+  "clip": "18244",
+  "in": 1.5,
+  "line": "If I had waited for clarity, I would still be waiting.",
+  "why": "looking out from behind the playground bars: stuck"
+ },
+ {
+  "id": "B5",
+  "t0": 22.9,
+  "t1": 25.55,
+  "clip": "18209",
+  "in": 4.5,
+  "line": "when my next hundred steps are clear, I would still have never moved.",
+  "why": "tiny in a huge park, standing still: never moved",
+  "cx": 0.24
+ },
+ {
+  "id": "B6",
+  "t0": 26.19,
+  "t1": 28.09,
+  "clip": "18208",
+  "in": 2.5,
+  "line": "The first step doesn't require a roadmap,",
+  "why": "opens the umbrella and walks down the path: the first step (lands on the drop)"
+ }
+]
