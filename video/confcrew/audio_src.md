@@ -1,5 +1,6 @@
 # Audio sources (not committed)
 All music and SFX come from the client's Drive folder "Editing Assests" (Premium bg song + Audio FX). Download them into `audio_src/` with these names before running `audio_mix.py`:
+- v5 options from Drive "Editing Assests/Bacround Audio": m_titanium = alisiabeats-titanium-170190, m_phonk = voldemarsf-olympic-sports-trailer-phonk-481520, m_supersonic = Burgundy - Supersonic (freetouse.com), m_hiphop = energetic-hip-hop-8303
 - m_motiv.mp3 = the_mountain-motivational-intro-443546, m_happymoments.mp3 = 0589-Happy-Moments-AShamaluevMusic, m_violin.mp3 = wings_of_freedom-violin-background-music-dynamic-382358 (v4 music options; cb_mix.py MUSIC/DROP/ATEMPO env)
 - m_uprising.mp3 = 0548. Uprising - AShamaluevMusic.mp3 (current Color Block bed, from 1:50.45, atempo 1.006)
 - m_megacity.mp3 = 0517. Megacity - AShamaluevMusic.mp3 (Color Block cut bed, drop at 14.09 s placed at 0.3 s); m_winner / m_uprising = other AShamaluev tracks tried
