@@ -74,8 +74,8 @@ render)
 render4k)
   need; W=$1; SRC=$2; OUT=$3; V=$W/cap
   S=$K python3 -I "$SC/scale4k.py" "$V" "$W/cap4k" | tail -1
-  read -r SW SH SR < <(ffprobe -v error -select_streams v -show_entries stream=width,height,r_frame_rate -of csv=p=0:s=' ' "$SRC")
-  S4=$SRC; if [ "$SW$SH$SR" != "2160384050/1" ]; then S4=$W/src4k.mov
+  SI=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$SRC")
+  S4=$SRC; if [ "$SI" != "2160,3840,50/1" ]; then S4=$W/src4k.mov
     ffmpeg -v error -y -i "$SRC" -vf "scale=2160:3840:force_original_aspect_ratio=increase:flags=lanczos,crop=2160:3840" -r 50 -c:v libx264 -crf 12 -preset fast -pix_fmt yuv420p -an "$S4"; fi
   SRC4K=$S4 python3 -I "$SC/composite4k.py" "$W/cap4k" "$W" "$W/v4k_silent.mp4" 1000000 800 | tail -1
   ffmpeg -v error -y -i "$W/v4k_silent.mp4" -i "$W/base.mov" -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart "$OUT"; echo "OUT $OUT" ;;
