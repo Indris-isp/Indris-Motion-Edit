@@ -2,7 +2,7 @@
 -> out/audio.wav (48 kHz stereo)"""
 import numpy as np, soundfile as sf, subprocess, json
 SR=48000; DUR=26.3
-START=[0, 2.8, 5.6, 8.6, 12.0, 14.8, 17.9, 20.5, 22.9]; XF=0.5; SP=1.28
+START=[0, 2.8, 5.6, 8.6, 12.0, 15.15, 17.9, 20.5, 22.9]; XF=0.5; SP=1.28
 T=lambda i,L:(0 if i==0 else START[i]-XF/2)+L/SP   # scene-local motion time -> absolute
 N=int(SR*DUR)
 def load(f, ss=0, t=None, mono=False):
