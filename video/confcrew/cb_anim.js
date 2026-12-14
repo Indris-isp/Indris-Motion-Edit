@@ -20,28 +20,44 @@ const slide=(e,t,a,dx,dy=0,d=.55,r=0)=>{const p=ex(prog(t,a,d));set(e,{x:(1-p)*d
 const heads=(sc,t,a=.05)=>K(sc,'l').forEach((e,i)=>{const p=ex(prog(t,a+i*.09,.6));e.style.transform=`translateY(${(1-p)*125}%) rotate(${(1-p)*3}deg)`;});
 
 const ANIM=[
- (sc,t)=>{heads(sc,t,.3);const tk=K(sc,'ticket')[0];const p=ex(prog(t,0,.75));
+ (sc,t)=>{K(sc,'w').forEach((e,i)=>{const p=ex(prog(t,.35+i*.13,.55));e.style.transform=`translateY(${(1-p)*115}%)`;e.style.opacity=clamp(p*2.5);});const tk=K(sc,'ticket')[0];const p=ex(prog(t,0,.75));
   tk.style.transform=`translate(${(1-p)*760}px,${(1-p)*-160+Math.sin(t*2.2)*8}px) perspective(2000px) rotateX(${14+Math.sin(t*1.7)*3}deg) rotateY(${-16+(1-p)*-30+Math.sin(t*1.3)*5}deg) rotateZ(${-8+(1-p)*16}deg) scale(${.9+.1*p})`;
   const n=K(sc,'notif')[0];const q=prog(t,.7,.45);set(n,{y:(1-back(q))*-140,o:clamp(q*4)});},
  (sc,t)=>{heads(sc,t,.04);const z=K(sc,'zero')[0];const p=ex(prog(t,0,.8));set(z,{s:1.6-.6*p+t*.02,o:p});
   set(K(sc,'replies')[0],{o:ex(prog(t,.5,.4)),y:(1-ex(prog(t,.5,.4)))*30});
   const b=K(sc,'big')[0];const q=prog(t,.3,.45);set(b,{s:.4+.6*back(q),r:(1-ex(q))*-10,o:clamp(q*4),y:Math.sin(t*2)*6});
   const sn=K(sc,'seen')[0];if(sn)sn.style.opacity=ex(prog(t,.9,.3));
-  const ph=sc.querySelector('.phone');const w=ex(prog(t,.15,.6));set(ph,{y:(1-w)*420,o:clamp(w*3)});},
+  const ph=sc.querySelector('.phone');const w=eo(prog(t,.1,2.2));set(ph,{y:(1-w)*520-t*14,o:clamp(prog(t,.1,.5))});},
  (sc,t)=>{const lg=K(sc,'logo')[0];const p=prog(t,0,.42);set(lg,{s:.3+.7*back(p),r:(1-ex(p))*-25,o:clamp(p*4)});tap(K(sc,'tap1')[0],t,.38);heads(sc,t,.2);
   const ph=sc.querySelector('.phone');const pi=ex(prog(t,.45,.6));set(ph,{y:(1-pi)*700,o:clamp(pi*3)});tap(K(sc,'tap2')[0],t,1.15);
-  const zm=K(sc,'zoom')[0];const z=eio(prog(t,1.45,1.0));zm.style.transformOrigin='540px 1420px';zm.style.transform=`scale(${1+z*2.4})`;sc.querySelector('.H').style.opacity=1-clamp(z*3);},
+  if(ph){const d=eo(prog(t,1.0,2.5));ph.style.translate=`0 ${-d*30}px`;}},
  (sc,t)=>{heads(sc,t);const ph=sc.querySelector('.phone');const p=ex(prog(t,0,.6));set(ph,{x:(1-p)*-500,s:1.2-.2*p,o:clamp(p*3)});
   const cr=K(sc,'crop');slide(cr[0],t,.45,520,0,.55,6);slide(cr[1],t,.62,520,0,.55,-6);tap(sc.querySelector('.tap'),t,1.05);
   const on=prog(t,1.15,.8);K(sc,'hi').forEach((a,i)=>{const k=clamp((on*10-i*.6)/2);a.style.background=k>0?`rgba(249,167,239,${k})`:'transparent';a.style.borderColor=k>.2?'#F9A7EF':'#2A2D36';a.style.color=k>.3?'#0B0B0D':'#3A3E4A';a.style.transform=`scale(${1+.25*Math.sin(Math.PI*clamp(k))})`;});
   const sv=K(sc,'seventeen')[0];if(sv){sv.textContent=String(Math.round(17*ex(prog(t,1.15,.8))));pop(sv,t,1.1,.45);}
   const so=K(sc,'solotxt')[0];slide(so,t,1.3,0,40,.45);
   sc.style.setProperty('--push',1);},
- (sc,t)=>{heads(sc,t);const pl=K(sc,'plane')[0];set(pl,{y:-t*55+80,o:ex(prog(t,0,.35))});
-  K(sc,'rrow').forEach((r,i)=>{if(r.style.opacity!=='0')r.style.translate=`0 ${(1-ex(prog(t,i*.06,.55)))*120}px`;});
-  const lf=K(sc,'lift')[0];const p=prog(t,.75,.5);set(lf,{s:.6+.4*back(p),r:(1-ex(p))*-10,o:clamp(p*4),y:(1-ex(p))*160-ex(prog(t,1.3,2))*20});tap(sc.querySelector('.tap'),t,1.35);},
+ (sc,t)=>{heads(sc,t);const pl=K(sc,'plane')[0],rows=K(sc,'rrow');const DY=t=>-t*30+60;
+  // measure each bar's resting centre once (scene-local px)
+  if(!sc._rc){const tr=sc.style.transform,cp=sc.style.clipPath;sc.style.transform='none';sc.style.clipPath='';pl.style.transform=pl.dataset.bt;rows.forEach(r=>r.style.translate='0 0');
+    const S=sc.getBoundingClientRect();sc._rc=rows.map(r=>{const b=r.getBoundingClientRect();return [b.left+b.width/2-S.left,b.top+b.height/2-S.top,b.width];});sc.style.transform=tr;sc.style.clipPath=cp;}
+  set(pl,{y:DY(t),o:ex(prog(t,0,.3))});
+  const N=rows.length,last=N-1;
+  // cursor path: bottom bar -> up over every bar to the top -> back down to the 3rd -> click
+  const up=eio(prog(t,.75,.85)),down=eio(prog(t,1.62,.3));let pos=last*(1-up);pos=pos+(2-pos)*down;
+  const lerpRow=k=>{const i=Math.floor(k),f=k-i,A=sc._rc[clamp(i,0,last)],B=sc._rc[clamp(i+1,0,last)];return [A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f];};
+  const [cx,cy0]=lerpRow(clamp(pos,0,last));const cy=cy0+DY(t);const press=Math.exp(-Math.pow((t-1.98)/.06,2));
+  const cur=K(sc,'cur')[0];const co=clamp(prog(t,.6,.2))*(1-clamp(prog(t,2.35,.25)));cur.style.opacity=co;cur.style.transform=`translate(${cx+20}px,${cy+10}px) scale(${1-.18*press})`;
+  rows.forEach((r,i)=>{const sl=1-ex(prog(t,i*.07,.6));const near=t>.7&&t<2.0?Math.exp(-Math.pow((pos-i)/.55,2)):0;const lift=near;
+    const popped=i===2&&t>2.0;r.style.translate=`${sl*900}px ${-lift*26}px`;r.style.opacity=popped?0:clamp(1-sl*1.5)*(1-.55*ex(prog(t,2.0,.5)));
+    r.style.filter=lift>.05?`brightness(${1+.35*lift})`:'';r.style.boxShadow=`14px 14px 0 #0B0B0D${lift>.05?`,0 0 ${40*lift}px ${8*lift}px rgba(249,167,239,${.9*lift})`:''}`;});
+  const tp=K(sc,'tap5')[0];const [tx,ty]=sc._rc[2];tp.style.left=(tx-55)+'px';tp.style.top=(ty+DY(1.98)-55)+'px';tap(tp,t,1.95);
+  // the 3rd bar pops out of the plane and lands on screen
+  const lf=K(sc,'lift')[0];const q=prog(t,2.0,.6);const [rx,ry]=sc._rc[2];const fx_=540,fy=900+110;
+  const ox=(rx-fx_)*(1-ex(q)),oy=(ry+DY(2.0)-fy)*(1-ex(q));set(lf,{x:ox,y:oy-ex(prog(t,2.6,2))*16,s:.75+.38*back(q),r:(1-ex(q))*-22,o:clamp(q*5)});
+  const gb=K(sc,'gb')[0];if(gb)gb.style.backgroundPosition=`${(t*40)%300}% 0`;},
  (sc,t)=>{slide(K(sc,'sheet')[0],t,0,-500,0,.45);tap(sc.querySelector('.tap'),t,.32);
-  const m=K(sc,'macro')[0];const p=ex(prog(t,.3,.55));set(m,{x:(1-p)*700,o:clamp(p*3),s:1+t*.03});
+  const m=K(sc,'macro')[0];const p=eo(prog(t,.2,1.0));m.style.transform=`translate(${(1-p)*260-t*6}px,${(1-p)*120-t*4}px) perspective(2200px) rotateY(${-16-(1-p)*62+Math.sin(t*.6)*2}deg) rotateX(${(1-p)*14}deg) rotateZ(${3-(1-p)*6}deg) scale(${1.22*(.92+.08*p)+t*.006})`;m.style.opacity=clamp(p*3);
   const tt=K(sc,'tt')[0];if(tt){if(!tt.dataset.full)tt.dataset.full=tt.textContent;tt.textContent=tt.dataset.full.slice(0,Math.round(tt.dataset.full.length*clamp((t-.65)/.7)));}
   const ty=K(sc,'typed')[0];if(ty)ty.style.opacity=t>.65?1:0;pop(K(sc,'reply')[0],t,1.45,.4);heads(sc,t,.12);},
  (sc,t)=>{heads(sc,t);const c=K(sc,'pcard');
@@ -61,7 +77,7 @@ const ANIM=[
 const TR=[null,
  {k:'iris',path:[[250,1080],[820,420],[560,900]],r:2400},             // 1>2 glow iris out of the notification, arcing up
  {k:'sweep',d:[.55,-.83]},                                             // 2>3 curved light sweep, bottom-left to top-right
- {k:'zoom'},                                                           // 3>4 zoom through the CES card into a bloom
+ {k:'iris',path:[[530,1330],[860,900],[540,960]],r:2400},           // 3>4 glow iris opening from the tapped CES card
  {k:'iris',path:[[930,700],[260,1500],[540,1050]],r:2400},            // 4>5 iris out of the "17", swinging down
  {k:'sweep',d:[-.6,-.8]},                                              // 5>6 sweep the other diagonal
  {k:'bloom'},                                                          // 6>7 light bloom push
@@ -89,11 +105,11 @@ window.renderAt=t=>{let fxh='';
     // outgoing
     if(i<8&&t>b-XF/2){const p=clamp((t-(b-XF/2))/XF),T=TR[i+1];
       if(T.k==='zoom'){s*=1+.5*eio(p);}else if(T.k==='bloom'){s*=1+(T.zoom?.6:.18)*eio(p);br=1+1.2*Math.sin(Math.PI*clamp(p*1.2));}else s*=1+.08*eio(p);}
-    s*=(1+.028*clamp(lt/((b-a)+XF)))*(1+.012*pulse(t));const rot=.5*Math.sin(lt*.9+i*1.7);
+    s*=(1+.028*clamp(lt/((b-a)+XF)));const rot=.5*Math.sin(lt*.9+i*1.7);
     sc.style.transform=`scale(${s}) rotate(${rot}deg)`;sc.style.opacity=o;sc.style.clipPath=clip;sc.style.filter=br>1.02?`brightness(${br})`:'';sc.style.zIndex=10+i;
     ANIM[i](sc,lt);});
   fx.innerHTML=fxh;};
 // frames that need dense motion-blur sampling (transitions, the zoom-through)
-window.FAST=t=>START.some((a,i)=>i>0&&Math.abs(t-a)<XF/2+0.05)||(t>START[2]+1.2&&t<START[3]);
+window.FAST=t=>START.some((a,i)=>i>0&&Math.abs(t-a)<XF/2+0.05)||(t>START[4]+.9&&t<START[4]+2.3);
 window.SHOT_T=START.map((a,i)=>+(i===2?START[2]+1.3:(i<8?START[i+1]:END)-(i<8?0.32:0.2)).toFixed(3));
 Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r))]).then(()=>{window.READY=true;});

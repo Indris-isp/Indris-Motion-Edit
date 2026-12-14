@@ -47,6 +47,8 @@ html,body{margin:0;background:#000}
 <script>
 const A='assets/';
 const LOGO=(s)=>`<div class="logo" style="width:${s}px;height:${s}px"><img src="${A}logo.png"></div>`;
+const WD=l=>l.split(' ').map(w=>`<i data-k="w" style="display:inline-block;font-style:normal">${w}</i>`).join(' ');
+const HW=(l1,l2,top,fs=118,extra='')=>`<div class="H" style="top:${top}px;font-size:${fs}px;${extra}"><div class="l"><span>${WD(l1)}</span></div><div class="l"><span class="c2">${WD(l2)}</span></div></div>`;
 const H=(l1,l2,top,fs=118,extra='')=>`<div class="H" style="top:${top}px;font-size:${fs}px;${extra}"><div class="l"><span data-k="l">${l1}</span></div><div class="l"><span data-k="l" class="c2">${l2}</span></div></div>`;
 const phone=(x,y,inner,extra='')=>`<div class="phone" style="left:${x}px;top:${y}px;${extra}"><div class="scr">${inner}<div class="island"></div></div></div>`;
 const crop=(f,x,y,w,extra='')=>`<div class="abs" data-k="crop" style="left:${x}px;top:${y}px;width:${w}px;z-index:25;${extra}"><img src="${A}${f}" style="width:100%;display:block;border-radius:24px;border:4px solid #fff;box-shadow:16px 16px 0 var(--sh)"></div>`;
@@ -72,13 +74,13 @@ const SHOTS=[
   </div></div>
  <div data-k="notif" class="abs row" style="left:92px;top:1010px;padding:24px 40px 24px 24px;border-radius:36px;background:var(--blk);z-index:21;box-shadow:14px 14px 0 var(--blue)">
   ${LOGO(76)}<div style="margin-left:22px"><div style="font:700 32px Inter">Ticket confirmed</div><div style="font:500 25px Inter;color:#A2A6B4;margin-top:4px">Your CES badge is ready · now</div></div></div>`+
- H('Got your','CES ticket?',1400,150)],
+ HW('Got your','CES ticket?',1400,150)],
 // 2 · The empty chat (black)
 ['sK',()=>`<div class="abs" data-k="zero" style="left:0;right:0;top:330px;text-align:center;font:700 1100px/1 Inter;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:4px rgba(255,255,255,.2)">0</div>
  <div data-k="replies" class="abs" style="left:0;right:0;top:1300px;text-align:center;font:700 40px Inter;letter-spacing:.3em;color:rgba(255,255,255,.45)">REPLIES</div>
  <div data-k="big" class="abs" style="left:130px;top:760px;z-index:22;transform:rotate(-4deg)"><div class="bo" style="max-width:none;font-size:48px;padding:30px 38px 18px;border:4px solid var(--blk);box-shadow:16px 16px 0 var(--pink)">Anyone else heading to CES?<div class="bt" style="font-size:21px">9:41 PM</div></div>
  <div data-k="seen" style="text-align:right;font:500 28px Inter;color:#8C90A0;margin-top:24px">Seen by no one</div></div>`+
- phone(240,1450,chat('CES crew','Group · 1 member',''))+H('…but no one','to go with?',150)],
+ phone(240,1450,chat('CES crew','Group · 1 member',''))+H('But no one','to go with?',150)],
 // 3 · Open ConfCrew (blue)
 ['sB',()=>`<div data-k="logo" class="abs" style="left:420px;top:150px;width:240px;height:240px;border-radius:58px;border:5px solid var(--blk);box-shadow:16px 16px 0 var(--blk);overflow:hidden">${LOGO(230)}</div>
  <div data-k="tap1" class="tap" style="left:560px;top:290px;width:110px;height:110px"></div>`+
@@ -94,9 +96,10 @@ const SHOTS=[
  `<div class="tap" style="left:900px;top:1110px;width:110px;height:110px"></div>`+H('See who’s going.','And who’s solo.',150,108)}],
 // 5 · Rooms (pink)
 ['sP',()=>`<div data-k="plane" class="abs" style="left:150px;top:560px;width:640px;transform:perspective(1800px) rotateX(48deg) rotateZ(-28deg);transform-origin:50% 0">
-  ${['night','food','solo','creatives','fashion','plug','side'].map((n,i)=>`<img data-k="rrow" src="${A}room_${n}.png" style="display:block;width:640px;margin-bottom:30px;border-radius:24px;${n==='solo'?'opacity:0':'box-shadow:14px 14px 0 var(--blk)'}">`).join('')}</div>
- <div data-k="lift" class="abs" style="left:140px;top:940px;width:800px;z-index:20;transform:rotate(-6deg)"><img src="${A}room_solo.png" style="width:100%;display:block;border-radius:30px;border:5px solid var(--mag);box-shadow:20px 20px 0 var(--blk)"></div>
- <div class="tap" style="left:240px;top:1000px;width:100px;height:100px"></div>`+H('Jump into rooms','with your people.',150,100)],
+  ${['night','food','solo','creatives','fashion','plug','side'].map((n,i)=>`<img data-k="rrow" src="${A}room_${n}.png" style="display:block;width:640px;margin-bottom:30px;border-radius:24px;box-shadow:14px 14px 0 var(--blk)">`).join('')}</div>
+ <div data-k="lift" class="abs" style="left:140px;top:900px;width:800px;z-index:20;transform:rotate(-6deg);opacity:0"><div data-k="gb" style="padding:6px;border-radius:36px;background:linear-gradient(120deg,#F9A7EF,#D63AF9 30%,#2F6BFF 55%,#9EC0FF 70%,#F9A7EF);background-size:300% 100%;box-shadow:0 0 30px 6px rgba(249,167,239,.75),0 0 90px 20px rgba(214,58,249,.45),0 0 160px 40px rgba(47,107,255,.35),20px 26px 0 var(--blk)"><img src="${A}room_solo.png" style="width:100%;display:block;border-radius:30px"></div></div>
+ <div data-k="tap5" class="tap" style="left:0;top:0;width:110px;height:110px;opacity:0"></div>
+ <svg data-k="cur" class="abs" style="left:0;top:0;z-index:45;opacity:0;filter:drop-shadow(8px 8px 0 #0B0B0D)" width="84" height="100" viewBox="0 0 84 100"><path d="M6 4 L6 78 L26 60 L40 94 L54 88 L40 56 L68 56 Z" fill="#fff" stroke="#0B0B0D" stroke-width="6" stroke-linejoin="round"/></svg>`+H('Jump into rooms','with your people.',150,100)],
 // 6 · Send a message (blue)
 ['sB',()=>`<div data-k="sheet" class="abs" style="left:-60px;top:800px;transform:rotate(-10deg) scale(.62);transform-origin:0 0;z-index:5">${phone(0,0,shot('profile_sheet.jpg'))}</div>
  <div class="tap" style="left:80px;top:1370px;width:90px;height:90px;z-index:30"></div>
