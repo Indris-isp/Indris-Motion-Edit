@@ -31,10 +31,12 @@ const ANIM=[
   const ph=sc.querySelector('.phone');const w=eo(prog(t,.1,2.2));set(ph,{y:(1-w)*520-t*14,o:clamp(prog(t,.1,.5))});},
  (sc,t)=>{const lg=K(sc,'logo')[0];const p=prog(t,0,.42);set(lg,{s:.3+.7*back(p),r:(1-ex(p))*-25,o:clamp(p*4)});tap(K(sc,'tap1')[0],t,.38);heads(sc,t,.2);
   const ph=sc.querySelector('.phone');const pi=ex(prog(t,.45,.6));set(ph,{y:(1-pi)*700,o:clamp(pi*3)});tap(K(sc,'tap2')[0],t,1.15);
-  if(ph){const d=eo(prog(t,1.0,2.5));const M=START[3]-(START[2]-XF/2),q=eio(prog(t,M-.5,.5));
-    ph.style.translate=`${-170*q}px ${-d*30-160*q}px`;const sw=Math.sin(t*1.1)*3;ph.style.transform=`translate(0px,${(1-pi)*700}px) perspective(2200px) rotateY(${(-20-(1-pi)*18+sw)*(1-q)+18*q}deg) rotateX(${(16+(1-pi)*14)*(1-q)+4*q}deg) rotateZ(${2*(1-q)-3*q}deg)`;
+  if(ph){const d=eo(prog(t,1.0,2.5));const M=START[3]-(START[2]-XF/2),g=t+START[2]-XF/2;
+    if(t<M-.6){ph.style.translate=`0px ${-d*30}px`;const sw=Math.sin(t*1.1)*3;ph.style.transform=`translate(0px,${(1-pi)*700}px) perspective(2200px) rotateY(${-20-(1-pi)*18+sw}deg) rotateX(${16+(1-pi)*14}deg) rotateZ(2deg)`;
+      ph.querySelector('[data-k=sB]').style.display='none';}
+    else{const sp=SPIN(g);SPINSET(ph,sp,-170*sp.k,-d*30*(1-sp.k)-160*sp.k);}
     const off=eio(prog(t,M-.55,.45));[K(sc,'logo')[0],sc.querySelector('.H'),K(sc,'tap1')[0]].forEach(e=>{if(e){e.style.translate=`0 ${-420*off}px`;if(off>0)e.style.opacity=1-off;}});}},
- (sc,t)=>{heads(sc,t);const ph=sc.querySelector('.phone');const p=ex(prog(t,XF/2,.6));if(ph){ph.style.opacity=1;ph.style.transform=`perspective(2200px) rotateY(${18+Math.sin(t*.9)*4-t*1.2}deg) rotateX(${4+Math.sin(t*.7)*2}deg) rotateZ(-3deg) scale(${1.035-.035*p})`;}
+ (sc,t)=>{heads(sc,t);const ph=sc.querySelector('.phone');const p=ex(prog(t,XF/2,.6));if(ph){ph.style.opacity=1;const g=t+START[3]-XF/2,L=t-.7;if(L<0){const sp=SPIN(g);SPINSET(ph,sp,170*(1-sp.k),160*(1-sp.k));}else{ph.style.translate='0px 0px';ph.style.transform=`perspective(2200px) rotateY(${18+Math.sin(L*.9)*4-L*1.2}deg) rotateX(${4+Math.sin(L*.7)*2}deg) rotateZ(-3deg)`;}}
   const cr=K(sc,'crop');slide(cr[0],t,.45,520,0,.55,6);slide(cr[1],t,.62,520,0,.55,-6);tap(sc.querySelector('.tap'),t,1.05);
   const on=prog(t,1.15,.8);K(sc,'hi').forEach((a,i)=>{const k=clamp((on*10-i*.6)/2);a.style.background=k>0?`rgba(249,167,239,${k})`:'transparent';a.style.borderColor=k>.2?'#F9A7EF':'#2A2D36';a.style.color=k>.3?'#0B0B0D':'#3A3E4A';a.style.transform=`scale(${1+.25*Math.sin(Math.PI*clamp(k))})`;});
   const sv=K(sc,'seventeen')[0];if(sv){sv.textContent=String(Math.round(17*ex(prog(t,1.15,.8))));pop(sv,t,1.1,.45);}
@@ -77,6 +79,12 @@ const ANIM=[
    [...ring.children].forEach((a,i)=>{const q=prog(t,.15+i*.05,.4);a.style.transform=`rotate(${-(-40*(1-rp)+t*5)}deg) scale(${.3+.7*back(q)})`;a.style.opacity=clamp(q*4);});}}
 ];
 // ---- premium transitions: a glowing light edge that travels along a curve and reveals the next panel ----
+// 3>4 phone hand-off: one continuous spin (global time) shared by the shot-3 and shot-4 phones
+const SPIN=g=>{const C=START[3],W0=C-.6,W1=C+.45,O3=START[2]-XF/2,a0=-20+Math.sin((W0-O3)*1.1)*3;
+  const u=eio(prog(g,W0,W1-W0)),k=eio(prog(g,W0,.75));
+  return {u,k,ang:a0+(378-a0)*u,rx:16-12*u,rz:2-5*u,pop:1+.1*Math.sin(Math.PI*u),hop:-140*Math.sin(Math.PI*k)};};
+const SPINSET=(ph,sp,dx,dy)=>{ph.style.translate=`${dx}px ${dy+sp.hop}px`;ph.style.transform=`perspective(2200px) rotateY(${sp.ang}deg) rotateX(${sp.rx}deg) rotateZ(${sp.rz}deg) scale(${sp.pop})`;
+  const b=sp.ang>180;const A=ph.querySelector('[data-k=sA]'),B=ph.querySelector('[data-k=sB]');if(A)A.style.display=b?'none':'block';if(B)B.style.display=b?'block':'none';};
 const TR=[null,
  {k:'iris',path:[[250,1080],[820,420],[560,900]],r:2400},             // 1>2 glow iris out of the notification, arcing up
  {k:'sweep',d:[.55,-.83]},                                             // 2>3 curved light sweep, bottom-left to top-right
@@ -102,18 +110,18 @@ window.renderAt=t=>{let fxh='';
         const g=Math.sin(Math.PI*clamp(p*1.1));fxh+=RING(x,y,R,g)+ORB(x,y,260+200*(1-p),g);}
       else if(T.k==='sweep'){const [dx,dy]=T.d,R0=2700,off=-1500+3100*q;const cx=540-dx*R0+dx*off,cy=960-dy*R0+dy*off;clip=`circle(${R0}px at ${cx}px ${cy}px)`;s*=1.1-.1*ex(p);
         const g=Math.sin(Math.PI*p);const ex_=540+dx*off,ey=960+dy*off;fxh+=RING(cx,cy,R0,g)+ORB(ex_,ey,380,g*.9);}
-      else if(T.k==='match'){o=t>=a?1:0;const g=Math.exp(-Math.pow((t-a)/.05,2));if(g>.02)fxh+=ORB(400,1180,520,g*.85);}
+      else if(T.k==='match'){const R=2300*Math.pow(q,1.25);clip=`circle(${R}px at 370px 1250px)`;const g=Math.sin(Math.PI*clamp(p*1.1));fxh+=RING(370,1250,R,g);}
       else if(T.k==='zoom'){s*=1.35-.35*ex(p);o=clamp((p-.25)/.35);}
       else if(T.k==='bloom'){s*=(T.zoom?1.25:1.15)-(T.zoom?.25:.15)*ex(p);o=clamp((p-.42)/.2);}
       if(T.k==='zoom'||T.k==='bloom'){const g=Math.sin(Math.PI*p);fxh+=`<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,rgba(255,255,255,${.95*g}) 0%,rgba(255,226,250,${.9*g}) ${18+30*g}%,rgba(249,167,239,${.75*g}) ${40+30*g}%,rgba(47,107,255,${.35*g}) ${70+20*g}%,rgba(47,107,255,0) 100%)"></div>`;}}
     // outgoing
     if(i<8&&t>b-XF/2){const p=clamp((t-(b-XF/2))/XF),T=TR[i+1];
-      if(T.k==='match'){if(t>=b)o=0;}else if(T.k==='zoom'){s*=1+.5*eio(p);}else if(T.k==='bloom'){s*=1+(T.zoom?.6:.18)*eio(p);br=1+1.2*Math.sin(Math.PI*clamp(p*1.2));}else s*=1+.08*eio(p);}
+      if(T.k==='match'){}else if(T.k==='zoom'){s*=1+.5*eio(p);}else if(T.k==='bloom'){s*=1+(T.zoom?.6:.18)*eio(p);br=1+1.2*Math.sin(Math.PI*clamp(p*1.2));}else s*=1+.08*eio(p);}
     s*=(1+.028*clamp(lt/((b-a)+XF)));const rot=.5*Math.sin(lt*.9+i*1.7);
     sc.style.transform=`scale(${s}) rotate(${rot}deg)`;sc.style.opacity=o;sc.style.clipPath=clip;sc.style.filter=br>1.02?`brightness(${br})`:'';sc.style.zIndex=10+i;
     ANIM[i](sc,lt);});
   fx.innerHTML=fxh;};
 // frames that need dense motion-blur sampling (transitions, the zoom-through)
-window.FAST=t=>START.some((a,i)=>i>0&&Math.abs(t-a)<XF/2+0.05)||(t>START[3]-.6&&t<START[3])||(t>START[4]+.5&&t<START[4]+2.9);
+window.FAST=t=>START.some((a,i)=>i>0&&Math.abs(t-a)<XF/2+0.05)||(t>START[3]-.65&&t<START[3]+.5)||(t>START[4]+.5&&t<START[4]+2.9);
 window.SHOT_T=START.map((a,i)=>+(i===2?START[2]+1.3:(i<8?START[i+1]:END)-(i<8?0.32:0.2)).toFixed(3));
 Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r))]).then(()=>{window.READY=true;});
