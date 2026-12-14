@@ -24,14 +24,17 @@ const ANIM=[
   tk.style.transform=`translate(${(1-p)*760}px,${(1-p)*-160+Math.sin(t*2.2)*8}px) perspective(2000px) rotateX(${14+Math.sin(t*1.7)*3}deg) rotateY(${-16+(1-p)*-30+Math.sin(t*1.3)*5}deg) rotateZ(${-8+(1-p)*16}deg) scale(${.9+.1*p})`;
   const n=K(sc,'notif')[0];const q=prog(t,.7,.45);set(n,{y:(1-back(q))*-140,o:clamp(q*4)});},
  (sc,t)=>{heads(sc,t,.04);const z=K(sc,'zero')[0];const p=ex(prog(t,0,.8));set(z,{s:1.6-.6*p+t*.02,o:p});
+  {const g=Math.pow(Math.sin(Math.PI*prog(t,.9,1.3)),2);z.style.webkitTextStroke=`${4+3*g}px rgba(255,${255-60*g},${255-20*g},${.2+.75*g})`;z.style.filter=g>.02?`drop-shadow(0 0 ${18*g}px rgba(249,167,239,${.95*g})) drop-shadow(0 0 ${60*g}px rgba(214,58,249,${.7*g})) drop-shadow(0 0 ${120*g}px rgba(47,107,255,${.5*g}))`:'';}
   set(K(sc,'replies')[0],{o:ex(prog(t,.5,.4)),y:(1-ex(prog(t,.5,.4)))*30});
   const b=K(sc,'big')[0];const q=prog(t,.3,.45);set(b,{s:.4+.6*back(q),r:(1-ex(q))*-10,o:clamp(q*4),y:Math.sin(t*2)*6});
   const sn=K(sc,'seen')[0];if(sn)sn.style.opacity=ex(prog(t,.9,.3));
   const ph=sc.querySelector('.phone');const w=eo(prog(t,.1,2.2));set(ph,{y:(1-w)*520-t*14,o:clamp(prog(t,.1,.5))});},
  (sc,t)=>{const lg=K(sc,'logo')[0];const p=prog(t,0,.42);set(lg,{s:.3+.7*back(p),r:(1-ex(p))*-25,o:clamp(p*4)});tap(K(sc,'tap1')[0],t,.38);heads(sc,t,.2);
   const ph=sc.querySelector('.phone');const pi=ex(prog(t,.45,.6));set(ph,{y:(1-pi)*700,o:clamp(pi*3)});tap(K(sc,'tap2')[0],t,1.15);
-  if(ph){const d=eo(prog(t,1.0,2.5));ph.style.translate=`0 ${-d*30}px`;}},
- (sc,t)=>{heads(sc,t);const ph=sc.querySelector('.phone');const p=ex(prog(t,0,.6));set(ph,{x:(1-p)*-500,s:1.2-.2*p,o:clamp(p*3)});
+  if(ph){const d=eo(prog(t,1.0,2.5));const M=START[3]-(START[2]-XF/2),q=eio(prog(t,M-.5,.5));
+    ph.style.translate=`${-170*q}px ${-d*30-160*q}px`;ph.style.transform=`translate(0px,${(1-pi)*700}px) perspective(2200px) rotateY(${18*q}deg) rotateX(${14-10*q}deg) rotateZ(${-3*q}deg)`;
+    const off=eio(prog(t,M-.55,.45));[K(sc,'logo')[0],sc.querySelector('.H'),K(sc,'tap1')[0]].forEach(e=>{if(e){e.style.translate=`0 ${-420*off}px`;if(off>0)e.style.opacity=1-off;}});}},
+ (sc,t)=>{heads(sc,t);const ph=sc.querySelector('.phone');const p=ex(prog(t,XF/2,.6));set(ph,{s:1.035-.035*p,o:1});
   const cr=K(sc,'crop');slide(cr[0],t,.45,520,0,.55,6);slide(cr[1],t,.62,520,0,.55,-6);tap(sc.querySelector('.tap'),t,1.05);
   const on=prog(t,1.15,.8);K(sc,'hi').forEach((a,i)=>{const k=clamp((on*10-i*.6)/2);a.style.background=k>0?`rgba(249,167,239,${k})`:'transparent';a.style.borderColor=k>.2?'#F9A7EF':'#2A2D36';a.style.color=k>.3?'#0B0B0D':'#3A3E4A';a.style.transform=`scale(${1+.25*Math.sin(Math.PI*clamp(k))})`;});
   const sv=K(sc,'seventeen')[0];if(sv){sv.textContent=String(Math.round(17*ex(prog(t,1.15,.8))));pop(sv,t,1.1,.45);}
@@ -44,17 +47,17 @@ const ANIM=[
   set(pl,{y:DY(t),o:ex(prog(t,0,.3))});
   const N=rows.length,last=N-1;
   // cursor path: bottom bar -> up over every bar to the top -> back down to the 3rd -> click
-  const up=eio(prog(t,.75,.85)),down=eio(prog(t,1.62,.3));let pos=last*(1-up);pos=pos+(2-pos)*down;
+  const up=eio(prog(t,.55,1.25)),down=eio(prog(t,1.85,.45));let pos=last*(1-up);pos=pos+(2-pos)*down;
   const lerpRow=k=>{const i=Math.floor(k),f=k-i,A=sc._rc[clamp(i,0,last)],B=sc._rc[clamp(i+1,0,last)];return [A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f];};
-  const [cx,cy0]=lerpRow(clamp(pos,0,last));const cy=cy0+DY(t);const press=Math.exp(-Math.pow((t-1.98)/.06,2));
-  const cur=K(sc,'cur')[0];const co=clamp(prog(t,.6,.2))*(1-clamp(prog(t,2.35,.25)));cur.style.opacity=co;cur.style.transform=`translate(${cx+20}px,${cy+10}px) scale(${1-.18*press})`;
-  rows.forEach((r,i)=>{const sl=1-ex(prog(t,i*.07,.6));const near=t>.7&&t<2.0?Math.exp(-Math.pow((pos-i)/.55,2)):0;const lift=near;
-    const popped=i===2&&t>2.0;r.style.translate=`${sl*900}px ${-lift*26}px`;r.style.opacity=popped?0:clamp(1-sl*1.5)*(1-.55*ex(prog(t,2.0,.5)));
+  const [cx,cy0]=lerpRow(clamp(pos,0,last));const cy=cy0+DY(t);const press=Math.exp(-Math.pow((t-2.38)/.09,2));
+  const cur=K(sc,'cur')[0];const co=clamp(prog(t,.4,.3))*(1-clamp(prog(t,2.75,.35)));cur.style.opacity=co;cur.style.transform=`translate(${cx+20}px,${cy+10}px) scale(${1-.18*press})`;
+  rows.forEach((r,i)=>{const sl=1-ex(prog(t,i*.07,.6));const near=Math.exp(-Math.pow((pos-i)/.8,2))*clamp(prog(t,.45,.3))*(1-clamp(prog(t,2.35,.3)));const lift=near;
+    const popped=i===2&&t>2.42;r.style.translate=`${sl*900}px ${-lift*26}px`;r.style.opacity=popped?0:clamp(1-sl*1.5)*(1-.55*eio(prog(t,2.42,.7)));
     r.style.filter=lift>.05?`brightness(${1+.35*lift})`:'';r.style.boxShadow=`14px 14px 0 #0B0B0D${lift>.05?`,0 0 ${40*lift}px ${8*lift}px rgba(249,167,239,${.9*lift})`:''}`;});
-  const tp=K(sc,'tap5')[0];const [tx,ty]=sc._rc[2];tp.style.left=(tx-55)+'px';tp.style.top=(ty+DY(1.98)-55)+'px';tap(tp,t,1.95);
+  const tp=K(sc,'tap5')[0];const [tx,ty]=sc._rc[2];tp.style.left=(tx-55)+'px';tp.style.top=(ty+DY(2.38)-55)+'px';tap(tp,t,2.33);
   // the 3rd bar pops out of the plane and lands on screen
-  const lf=K(sc,'lift')[0];const q=prog(t,2.0,.6);const [rx,ry]=sc._rc[2];const fx_=540,fy=900+110;
-  const ox=(rx-fx_)*(1-ex(q)),oy=(ry+DY(2.0)-fy)*(1-ex(q));set(lf,{x:ox,y:oy-ex(prog(t,2.6,2))*16,s:.75+.38*back(q),r:(1-ex(q))*-22,o:clamp(q*5)});
+  const lf=K(sc,'lift')[0];const q=prog(t,2.42,.85);const [rx,ry]=sc._rc[2];const fx_=540,fy=900+110;
+  const ox=(rx-fx_)*(1-eio(q)),oy=(ry+DY(2.42)-fy)*(1-eio(q));set(lf,{x:ox,y:oy-eo(prog(t,3.1,2))*14,s:.75+.38*eio(q),r:(1-eio(q))*-22,o:clamp(q*5)});
   const gb=K(sc,'gb')[0];if(gb)gb.style.backgroundPosition=`${(t*40)%300}% 0`;},
  (sc,t)=>{slide(K(sc,'sheet')[0],t,0,-500,0,.45);tap(sc.querySelector('.tap'),t,.32);
   const m=K(sc,'macro')[0];const p=eo(prog(t,.2,1.0));m.style.transform=`translate(${(1-p)*260-t*6}px,${(1-p)*120-t*4}px) perspective(2200px) rotateY(${-16-(1-p)*62+Math.sin(t*.6)*2}deg) rotateX(${(1-p)*14}deg) rotateZ(${3-(1-p)*6}deg) scale(${1.22*(.92+.08*p)+t*.006})`;m.style.opacity=clamp(p*3);
@@ -77,7 +80,7 @@ const ANIM=[
 const TR=[null,
  {k:'iris',path:[[250,1080],[820,420],[560,900]],r:2400},             // 1>2 glow iris out of the notification, arcing up
  {k:'sweep',d:[.55,-.83]},                                             // 2>3 curved light sweep, bottom-left to top-right
- {k:'iris',path:[[530,1330],[860,900],[540,960]],r:2400},           // 3>4 glow iris opening from the tapped CES card
+ {k:'match'},                                                         // 3>4 match cut: the phone travels into shot 4's phone pose, screen opens the event
  {k:'iris',path:[[930,700],[260,1500],[540,1050]],r:2400},            // 4>5 iris out of the "17", swinging down
  {k:'sweep',d:[-.6,-.8]},                                              // 5>6 sweep the other diagonal
  {k:'bloom'},                                                          // 6>7 light bloom push
@@ -99,17 +102,18 @@ window.renderAt=t=>{let fxh='';
         const g=Math.sin(Math.PI*clamp(p*1.1));fxh+=RING(x,y,R,g)+ORB(x,y,260+200*(1-p),g);}
       else if(T.k==='sweep'){const [dx,dy]=T.d,R0=2700,off=-1500+3100*q;const cx=540-dx*R0+dx*off,cy=960-dy*R0+dy*off;clip=`circle(${R0}px at ${cx}px ${cy}px)`;s*=1.1-.1*ex(p);
         const g=Math.sin(Math.PI*p);const ex_=540+dx*off,ey=960+dy*off;fxh+=RING(cx,cy,R0,g)+ORB(ex_,ey,380,g*.9);}
+      else if(T.k==='match'){o=t>=a?1:0;const g=Math.exp(-Math.pow((t-a)/.05,2));if(g>.02)fxh+=ORB(400,1180,520,g*.85);}
       else if(T.k==='zoom'){s*=1.35-.35*ex(p);o=clamp((p-.25)/.35);}
       else if(T.k==='bloom'){s*=(T.zoom?1.25:1.15)-(T.zoom?.25:.15)*ex(p);o=clamp((p-.42)/.2);}
       if(T.k==='zoom'||T.k==='bloom'){const g=Math.sin(Math.PI*p);fxh+=`<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,rgba(255,255,255,${.95*g}) 0%,rgba(255,226,250,${.9*g}) ${18+30*g}%,rgba(249,167,239,${.75*g}) ${40+30*g}%,rgba(47,107,255,${.35*g}) ${70+20*g}%,rgba(47,107,255,0) 100%)"></div>`;}}
     // outgoing
     if(i<8&&t>b-XF/2){const p=clamp((t-(b-XF/2))/XF),T=TR[i+1];
-      if(T.k==='zoom'){s*=1+.5*eio(p);}else if(T.k==='bloom'){s*=1+(T.zoom?.6:.18)*eio(p);br=1+1.2*Math.sin(Math.PI*clamp(p*1.2));}else s*=1+.08*eio(p);}
+      if(T.k==='match'){if(t>=b)o=0;}else if(T.k==='zoom'){s*=1+.5*eio(p);}else if(T.k==='bloom'){s*=1+(T.zoom?.6:.18)*eio(p);br=1+1.2*Math.sin(Math.PI*clamp(p*1.2));}else s*=1+.08*eio(p);}
     s*=(1+.028*clamp(lt/((b-a)+XF)));const rot=.5*Math.sin(lt*.9+i*1.7);
     sc.style.transform=`scale(${s}) rotate(${rot}deg)`;sc.style.opacity=o;sc.style.clipPath=clip;sc.style.filter=br>1.02?`brightness(${br})`:'';sc.style.zIndex=10+i;
     ANIM[i](sc,lt);});
   fx.innerHTML=fxh;};
 // frames that need dense motion-blur sampling (transitions, the zoom-through)
-window.FAST=t=>START.some((a,i)=>i>0&&Math.abs(t-a)<XF/2+0.05)||(t>START[4]+.9&&t<START[4]+2.3);
+window.FAST=t=>START.some((a,i)=>i>0&&Math.abs(t-a)<XF/2+0.05)||(t>START[3]-.6&&t<START[3])||(t>START[4]+.5&&t<START[4]+2.9);
 window.SHOT_T=START.map((a,i)=>+(i===2?START[2]+1.3:(i<8?START[i+1]:END)-(i<8?0.32:0.2)).toFixed(3));
 Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r))]).then(()=>{window.READY=true;});
