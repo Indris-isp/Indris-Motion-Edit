@@ -20,8 +20,8 @@ Coordinates are on a 1080×1920 frame (4K = ×2). Font family: **Inter Display**
 
 | Block | What appears | Placement | In / out | From |
 |---|---|---|---|---|
-| **chest** (default) | 1–3 words, Inter Display SemiBold 58, white, soft shadow | centred on the face x, cap tops 70 px under the chin (on the shirt) | each word cuts in 1 frame after it starts; whole chunk cuts out when the next chunk starts | Ref 2 |
-| **red** | chest captions + the keyword in Anton, red #E2121B at 92%, spanning the frame | baseline 18% of the head height below the hair top, so the top half shows above the head and the rest tucks **behind** the head (person matte) | cuts in on the keyword; holds to the end of the block | R&C (A1) + Ref 2 ("unfair" behind subject) |
+| **chest** (default) | 1–3 words, Inter Display SemiBold 64, white, soft shadow | centred on the face x, cap tops 70 px under the chin (on the shirt) | each word cuts in 1 frame after it starts; whole chunk cuts out when the next chunk starts | Ref 2 |
+| **red** | chest captions + the keyword in Anton, red #E2121B at 92%, spanning the frame | baseline 6% of the head height below the hair top, so most of the word shows above the head and its foot tucks **behind** the head (person matte) | cuts in on the keyword; holds to the end of the block | R&C (A1) + Ref 2 ("unfair" behind subject) |
 | **stack** | small line (Inter Display Medium 62) + huge keyword (Inter Display Bold 150, shrinks to fit) right under it | on the chest under the chin, centred on the face, inside the safe margins | small words build; keyword enters box → text → box → text, one frame each | Ref 2 lockup + R&C (B stack / A2 flash) |
 | **card** | white full frame, black Inter Display Medium 64, 1–2 lines | centred | 1 frame photo-negative, then the card; words build; hard cut back | Ref 2 |
 | **broll (split)** | client footage (ConfCrew) | top half: the clip contained in a rounded panel over a blurred, dimmed copy of itself; bottom half: the speaker (lens blur on); lockup or caption on the seam | hard cut in and out; keyword box flash | user request + Ref 2 B-roll |
