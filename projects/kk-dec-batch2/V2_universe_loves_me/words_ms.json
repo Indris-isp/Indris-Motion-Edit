@@ -1,0 +1,830 @@
+[
+ {
+  "i": 0,
+  "word": "This",
+  "src_start_ms": 129,
+  "src_end_ms": 320,
+  "cut_start_ms": 129,
+  "cut_end_ms": 320,
+  "dur_ms": 191
+ },
+ {
+  "i": 1,
+  "word": "is",
+  "src_start_ms": 320,
+  "src_end_ms": 460,
+  "cut_start_ms": 320,
+  "cut_end_ms": 460,
+  "dur_ms": 140
+ },
+ {
+  "i": 2,
+  "word": "what",
+  "src_start_ms": 460,
+  "src_end_ms": 660,
+  "cut_start_ms": 460,
+  "cut_end_ms": 660,
+  "dur_ms": 200
+ },
+ {
+  "i": 3,
+  "word": "happened",
+  "src_start_ms": 660,
+  "src_end_ms": 1040,
+  "cut_start_ms": 660,
+  "cut_end_ms": 1040,
+  "dur_ms": 380
+ },
+ {
+  "i": 4,
+  "word": "when",
+  "src_start_ms": 1040,
+  "src_end_ms": 1240,
+  "cut_start_ms": 1040,
+  "cut_end_ms": 1240,
+  "dur_ms": 200
+ },
+ {
+  "i": 5,
+  "word": "I",
+  "src_start_ms": 1240,
+  "src_end_ms": 1380,
+  "cut_start_ms": 1240,
+  "cut_end_ms": 1380,
+  "dur_ms": 140
+ },
+ {
+  "i": 6,
+  "word": "started.",
+  "src_start_ms": 1380,
+  "src_end_ms": 1890,
+  "cut_start_ms": 1380,
+  "cut_end_ms": 1890,
+  "dur_ms": 510
+ },
+ {
+  "i": 7,
+  "word": "I",
+  "src_start_ms": 1890,
+  "src_end_ms": 2080,
+  "cut_start_ms": 1890,
+  "cut_end_ms": 2080,
+  "dur_ms": 190
+ },
+ {
+  "i": 8,
+  "word": "just",
+  "src_start_ms": 2080,
+  "src_end_ms": 2260,
+  "cut_start_ms": 2080,
+  "cut_end_ms": 2260,
+  "dur_ms": 180
+ },
+ {
+  "i": 9,
+  "word": "figured",
+  "src_start_ms": 2260,
+  "src_end_ms": 2580,
+  "cut_start_ms": 2260,
+  "cut_end_ms": 2580,
+  "dur_ms": 320
+ },
+ {
+  "i": 10,
+  "word": "it",
+  "src_start_ms": 2580,
+  "src_end_ms": 2800,
+  "cut_start_ms": 2580,
+  "cut_end_ms": 2800,
+  "dur_ms": 220
+ },
+ {
+  "i": 11,
+  "word": "out.",
+  "src_start_ms": 2800,
+  "src_end_ms": 3070,
+  "cut_start_ms": 2800,
+  "cut_end_ms": 3070,
+  "dur_ms": 270
+ },
+ {
+  "i": 12,
+  "word": "I",
+  "src_start_ms": 3070,
+  "src_end_ms": 3240,
+  "cut_start_ms": 3070,
+  "cut_end_ms": 3240,
+  "dur_ms": 170
+ },
+ {
+  "i": 13,
+  "word": "learned",
+  "src_start_ms": 3240,
+  "src_end_ms": 3440,
+  "cut_start_ms": 3240,
+  "cut_end_ms": 3440,
+  "dur_ms": 200
+ },
+ {
+  "i": 14,
+  "word": "scripting,",
+  "src_start_ms": 3440,
+  "src_end_ms": 4090,
+  "cut_start_ms": 3440,
+  "cut_end_ms": 4090,
+  "dur_ms": 650
+ },
+ {
+  "i": 15,
+  "word": "storytelling,",
+  "src_start_ms": 4090,
+  "src_end_ms": 4830,
+  "cut_start_ms": 4090,
+  "cut_end_ms": 4830,
+  "dur_ms": 740
+ },
+ {
+  "i": 16,
+  "word": "editing,",
+  "src_start_ms": 4830,
+  "src_end_ms": 5500,
+  "cut_start_ms": 4830,
+  "cut_end_ms": 5500,
+  "dur_ms": 670
+ },
+ {
+  "i": 17,
+  "word": "everything",
+  "src_start_ms": 5500,
+  "src_end_ms": 6000,
+  "cut_start_ms": 5500,
+  "cut_end_ms": 6000,
+  "dur_ms": 500
+ },
+ {
+  "i": 18,
+  "word": "as",
+  "src_start_ms": 6000,
+  "src_end_ms": 6220,
+  "cut_start_ms": 6000,
+  "cut_end_ms": 6220,
+  "dur_ms": 220
+ },
+ {
+  "i": 19,
+  "word": "I",
+  "src_start_ms": 6220,
+  "src_end_ms": 6360,
+  "cut_start_ms": 6220,
+  "cut_end_ms": 6360,
+  "dur_ms": 140
+ },
+ {
+  "i": 20,
+  "word": "went.",
+  "src_start_ms": 6360,
+  "src_end_ms": 6672,
+  "cut_start_ms": 6360,
+  "cut_end_ms": 6672,
+  "dur_ms": 312
+ },
+ {
+  "i": 21,
+  "word": "And",
+  "src_start_ms": 6672,
+  "src_end_ms": 6860,
+  "cut_start_ms": 6672,
+  "cut_end_ms": 6860,
+  "dur_ms": 188
+ },
+ {
+  "i": 22,
+  "word": "I",
+  "src_start_ms": 6860,
+  "src_end_ms": 7000,
+  "cut_start_ms": 6860,
+  "cut_end_ms": 7000,
+  "dur_ms": 140
+ },
+ {
+  "i": 23,
+  "word": "just",
+  "src_start_ms": 7000,
+  "src_end_ms": 7120,
+  "cut_start_ms": 7000,
+  "cut_end_ms": 7120,
+  "dur_ms": 120
+ },
+ {
+  "i": 24,
+  "word": "became",
+  "src_start_ms": 7120,
+  "src_end_ms": 7460,
+  "cut_start_ms": 7120,
+  "cut_end_ms": 7460,
+  "dur_ms": 340
+ },
+ {
+  "i": 25,
+  "word": "better",
+  "src_start_ms": 7460,
+  "src_end_ms": 7820,
+  "cut_start_ms": 7460,
+  "cut_end_ms": 7820,
+  "dur_ms": 360
+ },
+ {
+  "i": 26,
+  "word": "at",
+  "src_start_ms": 7820,
+  "src_end_ms": 8060,
+  "cut_start_ms": 7820,
+  "cut_end_ms": 8060,
+  "dur_ms": 240
+ },
+ {
+  "i": 27,
+  "word": "it,",
+  "src_start_ms": 8060,
+  "src_end_ms": 8293,
+  "cut_start_ms": 8060,
+  "cut_end_ms": 8293,
+  "dur_ms": 233
+ },
+ {
+  "i": 28,
+  "word": "you",
+  "src_start_ms": 8293,
+  "src_end_ms": 8340,
+  "cut_start_ms": 8293,
+  "cut_end_ms": 8340,
+  "dur_ms": 47
+ },
+ {
+  "i": 29,
+  "word": "know,",
+  "src_start_ms": 8340,
+  "src_end_ms": 8520,
+  "cut_start_ms": 8340,
+  "cut_end_ms": 8520,
+  "dur_ms": 180
+ },
+ {
+  "i": 30,
+  "word": "learning",
+  "src_start_ms": 8520,
+  "src_end_ms": 8820,
+  "cut_start_ms": 8520,
+  "cut_end_ms": 8820,
+  "dur_ms": 300
+ },
+ {
+  "i": 31,
+  "word": "new",
+  "src_start_ms": 8820,
+  "src_end_ms": 9040,
+  "cut_start_ms": 8820,
+  "cut_end_ms": 9040,
+  "dur_ms": 220
+ },
+ {
+  "i": 32,
+  "word": "things.",
+  "src_start_ms": 9040,
+  "src_end_ms": 9439,
+  "cut_start_ms": 9040,
+  "cut_end_ms": 9439,
+  "dur_ms": 399
+ },
+ {
+  "i": 33,
+  "word": "I",
+  "src_start_ms": 9439,
+  "src_end_ms": 9780,
+  "cut_start_ms": 9439,
+  "cut_end_ms": 9780,
+  "dur_ms": 341
+ },
+ {
+  "i": 34,
+  "word": "was",
+  "src_start_ms": 9780,
+  "src_end_ms": 10000,
+  "cut_start_ms": 9780,
+  "cut_end_ms": 10000,
+  "dur_ms": 220
+ },
+ {
+  "i": 35,
+  "word": "always",
+  "src_start_ms": 10000,
+  "src_end_ms": 10560,
+  "cut_start_ms": 10000,
+  "cut_end_ms": 10560,
+  "dur_ms": 560
+ },
+ {
+  "i": 36,
+  "word": "a",
+  "src_start_ms": 10560,
+  "src_end_ms": 10840,
+  "cut_start_ms": 10560,
+  "cut_end_ms": 10840,
+  "dur_ms": 280
+ },
+ {
+  "i": 37,
+  "word": "movie",
+  "src_start_ms": 10840,
+  "src_end_ms": 11060,
+  "cut_start_ms": 10840,
+  "cut_end_ms": 11060,
+  "dur_ms": 220
+ },
+ {
+  "i": 38,
+  "word": "buff.",
+  "src_start_ms": 11060,
+  "src_end_ms": 11430,
+  "cut_start_ms": 11060,
+  "cut_end_ms": 11430,
+  "dur_ms": 370
+ },
+ {
+  "i": 39,
+  "word": "And",
+  "src_start_ms": 11430,
+  "src_end_ms": 11740,
+  "cut_start_ms": 11430,
+  "cut_end_ms": 11740,
+  "dur_ms": 310
+ },
+ {
+  "i": 40,
+  "word": "every",
+  "src_start_ms": 11740,
+  "src_end_ms": 12180,
+  "cut_start_ms": 11740,
+  "cut_end_ms": 12180,
+  "dur_ms": 440
+ },
+ {
+  "i": 41,
+  "word": "movie",
+  "src_start_ms": 12180,
+  "src_end_ms": 12440,
+  "cut_start_ms": 12180,
+  "cut_end_ms": 12440,
+  "dur_ms": 260
+ },
+ {
+  "i": 42,
+  "word": "I",
+  "src_start_ms": 12440,
+  "src_end_ms": 12640,
+  "cut_start_ms": 12440,
+  "cut_end_ms": 12640,
+  "dur_ms": 200
+ },
+ {
+  "i": 43,
+  "word": "watched",
+  "src_start_ms": 12640,
+  "src_end_ms": 13000,
+  "cut_start_ms": 12640,
+  "cut_end_ms": 13000,
+  "dur_ms": 360
+ },
+ {
+  "i": 44,
+  "word": "ever",
+  "src_start_ms": 13005,
+  "src_end_ms": 13260,
+  "cut_start_ms": 13005,
+  "cut_end_ms": 13260,
+  "dur_ms": 255
+ },
+ {
+  "i": 45,
+  "word": "since",
+  "src_start_ms": 13260,
+  "src_end_ms": 13520,
+  "cut_start_ms": 13260,
+  "cut_end_ms": 13520,
+  "dur_ms": 260
+ },
+ {
+  "i": 46,
+  "word": "I",
+  "src_start_ms": 13520,
+  "src_end_ms": 13680,
+  "cut_start_ms": 13520,
+  "cut_end_ms": 13680,
+  "dur_ms": 160
+ },
+ {
+  "i": 47,
+  "word": "was",
+  "src_start_ms": 13680,
+  "src_end_ms": 13820,
+  "cut_start_ms": 13680,
+  "cut_end_ms": 13820,
+  "dur_ms": 140
+ },
+ {
+  "i": 48,
+  "word": "a",
+  "src_start_ms": 13820,
+  "src_end_ms": 14000,
+  "cut_start_ms": 13820,
+  "cut_end_ms": 14000,
+  "dur_ms": 180
+ },
+ {
+  "i": 49,
+  "word": "kid,",
+  "src_start_ms": 14000,
+  "src_end_ms": 14200,
+  "cut_start_ms": 14000,
+  "cut_end_ms": 14200,
+  "dur_ms": 200
+ },
+ {
+  "i": 50,
+  "word": "it",
+  "src_start_ms": 14220,
+  "src_end_ms": 14561,
+  "cut_start_ms": 14220,
+  "cut_end_ms": 14561,
+  "dur_ms": 341
+ },
+ {
+  "i": 51,
+  "word": "played",
+  "src_start_ms": 14580,
+  "src_end_ms": 14840,
+  "cut_start_ms": 14580,
+  "cut_end_ms": 14840,
+  "dur_ms": 260
+ },
+ {
+  "i": 52,
+  "word": "a",
+  "src_start_ms": 14840,
+  "src_end_ms": 15080,
+  "cut_start_ms": 14840,
+  "cut_end_ms": 15080,
+  "dur_ms": 240
+ },
+ {
+  "i": 53,
+  "word": "huge",
+  "src_start_ms": 15080,
+  "src_end_ms": 15360,
+  "cut_start_ms": 15080,
+  "cut_end_ms": 15360,
+  "dur_ms": 280
+ },
+ {
+  "i": 54,
+  "word": "role",
+  "src_start_ms": 15360,
+  "src_end_ms": 15600,
+  "cut_start_ms": 15360,
+  "cut_end_ms": 15600,
+  "dur_ms": 240
+ },
+ {
+  "i": 55,
+  "word": "in",
+  "src_start_ms": 15600,
+  "src_end_ms": 15780,
+  "cut_start_ms": 15600,
+  "cut_end_ms": 15780,
+  "dur_ms": 180
+ },
+ {
+  "i": 56,
+  "word": "making",
+  "src_start_ms": 15780,
+  "src_end_ms": 16020,
+  "cut_start_ms": 15780,
+  "cut_end_ms": 16020,
+  "dur_ms": 240
+ },
+ {
+  "i": 57,
+  "word": "my",
+  "src_start_ms": 16020,
+  "src_end_ms": 16240,
+  "cut_start_ms": 16020,
+  "cut_end_ms": 16240,
+  "dur_ms": 220
+ },
+ {
+  "i": 58,
+  "word": "content",
+  "src_start_ms": 16240,
+  "src_end_ms": 16580,
+  "cut_start_ms": 16240,
+  "cut_end_ms": 16580,
+  "dur_ms": 340
+ },
+ {
+  "i": 59,
+  "word": "creation",
+  "src_start_ms": 16580,
+  "src_end_ms": 16920,
+  "cut_start_ms": 16580,
+  "cut_end_ms": 16920,
+  "dur_ms": 340
+ },
+ {
+  "i": 60,
+  "word": "better.",
+  "src_start_ms": 16920,
+  "src_end_ms": 17410,
+  "cut_start_ms": 16920,
+  "cut_end_ms": 17410,
+  "dur_ms": 490
+ },
+ {
+  "i": 61,
+  "word": "Because",
+  "src_start_ms": 17410,
+  "src_end_ms": 17860,
+  "cut_start_ms": 17410,
+  "cut_end_ms": 17860,
+  "dur_ms": 450
+ },
+ {
+  "i": 62,
+  "word": "in",
+  "src_start_ms": 17860,
+  "src_end_ms": 18199,
+  "cut_start_ms": 17860,
+  "cut_end_ms": 18199,
+  "dur_ms": 339
+ },
+ {
+  "i": 63,
+  "word": "every",
+  "src_start_ms": 18200,
+  "src_end_ms": 18560,
+  "cut_start_ms": 18200,
+  "cut_end_ms": 18560,
+  "dur_ms": 360
+ },
+ {
+  "i": 64,
+  "word": "movie",
+  "src_start_ms": 18560,
+  "src_end_ms": 18840,
+  "cut_start_ms": 18560,
+  "cut_end_ms": 18840,
+  "dur_ms": 280
+ },
+ {
+  "i": 65,
+  "word": "I",
+  "src_start_ms": 18840,
+  "src_end_ms": 19000,
+  "cut_start_ms": 18840,
+  "cut_end_ms": 19000,
+  "dur_ms": 160
+ },
+ {
+  "i": 66,
+  "word": "watched,",
+  "src_start_ms": 19000,
+  "src_end_ms": 19460,
+  "cut_start_ms": 19000,
+  "cut_end_ms": 19460,
+  "dur_ms": 460
+ },
+ {
+  "i": 67,
+  "word": "I",
+  "src_start_ms": 19460,
+  "src_end_ms": 19640,
+  "cut_start_ms": 19460,
+  "cut_end_ms": 19640,
+  "dur_ms": 180
+ },
+ {
+  "i": 68,
+  "word": "was",
+  "src_start_ms": 19640,
+  "src_end_ms": 19840,
+  "cut_start_ms": 19640,
+  "cut_end_ms": 19840,
+  "dur_ms": 200
+ },
+ {
+  "i": 69,
+  "word": "learning",
+  "src_start_ms": 19840,
+  "src_end_ms": 20160,
+  "cut_start_ms": 19840,
+  "cut_end_ms": 20160,
+  "dur_ms": 320
+ },
+ {
+  "i": 70,
+  "word": "scripting,",
+  "src_start_ms": 20160,
+  "src_end_ms": 21035,
+  "cut_start_ms": 20160,
+  "cut_end_ms": 21035,
+  "dur_ms": 875
+ },
+ {
+  "i": 71,
+  "word": "storytelling,",
+  "src_start_ms": 21035,
+  "src_end_ms": 21974,
+  "cut_start_ms": 21035,
+  "cut_end_ms": 21974,
+  "dur_ms": 939
+ },
+ {
+  "i": 72,
+  "word": "screenplay",
+  "src_start_ms": 21974,
+  "src_end_ms": 22680,
+  "cut_start_ms": 21974,
+  "cut_end_ms": 22680,
+  "dur_ms": 706
+ },
+ {
+  "i": 73,
+  "word": "without",
+  "src_start_ms": 22680,
+  "src_end_ms": 23240,
+  "cut_start_ms": 22680,
+  "cut_end_ms": 23240,
+  "dur_ms": 560
+ },
+ {
+  "i": 74,
+  "word": "even",
+  "src_start_ms": 23240,
+  "src_end_ms": 23520,
+  "cut_start_ms": 23240,
+  "cut_end_ms": 23520,
+  "dur_ms": 280
+ },
+ {
+  "i": 75,
+  "word": "realizing",
+  "src_start_ms": 23520,
+  "src_end_ms": 24040,
+  "cut_start_ms": 23520,
+  "cut_end_ms": 24040,
+  "dur_ms": 520
+ },
+ {
+  "i": 76,
+  "word": "it.",
+  "src_start_ms": 24040,
+  "src_end_ms": 24400,
+  "cut_start_ms": 24040,
+  "cut_end_ms": 24400,
+  "dur_ms": 360
+ },
+ {
+  "i": 77,
+  "word": "And",
+  "src_start_ms": 24400,
+  "src_end_ms": 24620,
+  "cut_start_ms": 24400,
+  "cut_end_ms": 24620,
+  "dur_ms": 220
+ },
+ {
+  "i": 78,
+  "word": "that",
+  "src_start_ms": 24620,
+  "src_end_ms": 24760,
+  "cut_start_ms": 24620,
+  "cut_end_ms": 24760,
+  "dur_ms": 140
+ },
+ {
+  "i": 79,
+  "word": "is",
+  "src_start_ms": 24760,
+  "src_end_ms": 24880,
+  "cut_start_ms": 24760,
+  "cut_end_ms": 24880,
+  "dur_ms": 120
+ },
+ {
+  "i": 80,
+  "word": "when",
+  "src_start_ms": 24880,
+  "src_end_ms": 25060,
+  "cut_start_ms": 24880,
+  "cut_end_ms": 25060,
+  "dur_ms": 180
+ },
+ {
+  "i": 81,
+  "word": "the",
+  "src_start_ms": 25060,
+  "src_end_ms": 25240,
+  "cut_start_ms": 25060,
+  "cut_end_ms": 25240,
+  "dur_ms": 180
+ },
+ {
+  "i": 82,
+  "word": "universe",
+  "src_start_ms": 25240,
+  "src_end_ms": 25540,
+  "cut_start_ms": 25240,
+  "cut_end_ms": 25540,
+  "dur_ms": 300
+ },
+ {
+  "i": 83,
+  "word": "decided",
+  "src_start_ms": 25540,
+  "src_end_ms": 26140,
+  "cut_start_ms": 25540,
+  "cut_end_ms": 26140,
+  "dur_ms": 600
+ },
+ {
+  "i": 84,
+  "word": "to",
+  "src_start_ms": 26140,
+  "src_end_ms": 26480,
+  "cut_start_ms": 26140,
+  "cut_end_ms": 26480,
+  "dur_ms": 340
+ },
+ {
+  "i": 85,
+  "word": "show",
+  "src_start_ms": 26480,
+  "src_end_ms": 26760,
+  "cut_start_ms": 26480,
+  "cut_end_ms": 26760,
+  "dur_ms": 280
+ },
+ {
+  "i": 86,
+  "word": "me",
+  "src_start_ms": 26760,
+  "src_end_ms": 27040,
+  "cut_start_ms": 26760,
+  "cut_end_ms": 27040,
+  "dur_ms": 280
+ },
+ {
+  "i": 87,
+  "word": "how",
+  "src_start_ms": 27040,
+  "src_end_ms": 27360,
+  "cut_start_ms": 27040,
+  "cut_end_ms": 27360,
+  "dur_ms": 320
+ },
+ {
+  "i": 88,
+  "word": "much",
+  "src_start_ms": 27360,
+  "src_end_ms": 27560,
+  "cut_start_ms": 27360,
+  "cut_end_ms": 27560,
+  "dur_ms": 200
+ },
+ {
+  "i": 89,
+  "word": "it",
+  "src_start_ms": 27560,
+  "src_end_ms": 27700,
+  "cut_start_ms": 27560,
+  "cut_end_ms": 27700,
+  "dur_ms": 140
+ },
+ {
+  "i": 90,
+  "word": "loves",
+  "src_start_ms": 27700,
+  "src_end_ms": 27920,
+  "cut_start_ms": 27700,
+  "cut_end_ms": 27920,
+  "dur_ms": 220
+ },
+ {
+  "i": 91,
+  "word": "me.",
+  "src_start_ms": 27920,
+  "src_end_ms": 28188,
+  "cut_start_ms": 27920,
+  "cut_end_ms": 28188,
+  "dur_ms": 268
+ }
+]

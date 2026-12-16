@@ -1,0 +1,28 @@
+s:This is|b:what happened
+s:when|b:I started.
+s:I just|b:figured it out.
+s:I learned|b:scripting,
+b:storytelling,
+b:editing,
+s:everything|b:as I went.
+s:And I just|b:became better
+s:at it,|b:you know,
+s:learning|b:new things.
+s:I was always|b:a movie
+b:buff.
+s:And every|b:movie I watched
+s:ever since|b:I was
+s:a|b:kid,
+s:it played|b:a huge role
+s:in making my|b:content creation
+b:better.
+s:Because in|b:every movie
+s:I|b:watched,
+s:I was|b:learning scripting,
+b:storytelling,
+b:screenplay
+s:without even|b:realizing it.
+s:And that|b:is when
+s:the universe|b:decided
+s:to show me|b:how much
+s:it|b:loves me.
