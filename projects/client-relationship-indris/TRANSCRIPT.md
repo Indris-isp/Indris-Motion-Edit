@@ -2,16 +2,21 @@
 
 Source: `Raw cut.mp4` (Drive), 1080×1920, 24 fps, 67.8 s. faster-whisper large-v3, word timings from the audio.
 
-> **Check 44–62 s.** This part is spoken in Tamil/Tanglish. The English pass and the Tamil pass disagree, so the Tanglish lines below are a draft: please correct the spelling the way you want it on screen.
+> **44.9–62.0 s is spoken in Tamil.** The captions in the full render use the Tanglish below (`build/phrases_ta.txt`), timed with the skill's aligner. They were reconstructed from a Tamil pass and an English pass that disagree in places, so **please check them**; a corrected line only needs the 9–11 s around it re-rendered.
 
-## Tamil section (44.0–62.2 s), draft
-
-| Time | Tamil recogniser | Draft Tanglish caption |
+| Time | Caption used | English sense (from the English pass) |
 |---|---|---|
-| 44.0–48.4 | நான் ஏன் இதை செய்வேண்டும் என்றால் … யாருக்கு இந்த வீடியோ செய்வேண்டும் என்று சொல்லமாட்டேன் | Naan yen idha solren-na, most of the time yaarukkum indha maadhiri video choose pannunga-nu solla maatten |
-| 48.4–50.2 | அவர் ஒரு சின்ன பிராண்டிப்பிற்குச் சேர்ட் அப்படியிருக்கிறார் | Avar oru chinna brand start pannirukkaru |
-| 50.2–55.2 | கண்டிப்பாக அவருக்கு முழுவது விஷயங்கள் இருக்கலாம், அவருடைய பிராண்டிங்கள் இருக்கலாம் | Kandippaa avarukku multiple options irukkalaam, avaroda branding irukkalaam |
-| 55.2–62.2 | அதற்கு மாதிரி அவருடைய பிரச்சினையில் நான் கண்டிப்பாக … செய்திருக்கமாட்டேன், எனக்கு … லைக் … இந்தக்குப் பிறகு அந்தப் பிரச்சினையை நான் கொடுத்திருக்கிறேன் | Adhukku maadhiri avaroda problem-la naan kandippaa ? pannirukka maatten … idhukku apram andha ? naan kuduthirukken  (unclear, please fill in) |
+| 44.9–45.9 | Naan yen idha solren-na, | Why I'm saying this: |
+| 45.9–48.4 | most of the time naan yaarukkum indha maadhiri video pannunga-nu solla maatten. | most of the time I don't tell anyone to choose this kind of video. |
+| 48.4–50.1 | Avar oru chinna brand start pannirukkaaru. | He has started a small brand. |
+| 50.1–53.2 | Kandippaa avarukku multiple options irukkalaam, | He definitely has multiple options, |
+| 53.2–55.1 | avaroda branding innum fix aagala. | his branding might not be fixed yet. |
+| 55.1–58.1 | Adhukku munnaadi naan avaroda app maadhiri video pannirundhaa, | If I had made a video like his app before that, |
+| 58.1–59.3 | kandippaa avar accept pannirukka maattaaru. | he would definitely not have accepted it. |
+| 59.3–60.6 | Naan konjam stuck aagiruppen. | I'd have been slightly stuck. |
+| 60.6–62.0 | Adhukku apram andha procedure-a naan follow panninen. | After that I followed the procedure. |
+
+"72 correction" is shown as "72 corrections" and "end -to -end" as "end-to-end".
 
 ## All words
 

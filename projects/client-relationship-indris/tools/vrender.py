@@ -80,10 +80,11 @@ def broll_frame(it,t):
     # lazily stream the clip segment (cover-fit 9:16, no grade, no blur); returns float32 frame
     k=id(it)
     if k not in BR:
-        cmd=["ffmpeg","-v","error","-ss",str(it["ss"]+max(0,t-it["t_in"])),"-i",it["src"],"-vf",f"fps={FPS},scale={WO}:{HO}:force_original_aspect_ratio=increase,crop={WO}:{HO}","-f","rawvideo","-pix_fmt","rgb24","-"]
-        BR[k]=[subprocess.Popen(cmd,stdout=subprocess.PIPE,bufsize=10**8),None]
-    b=BR[k]; raw=b[0].stdout.read(WO*HO*3)
-    if len(raw)==WO*HO*3: b[1]=np.frombuffer(raw,np.uint8).reshape(HO,WO,3).astype(np.float32)
+        bh=HO//2 if it.get("panel")=="fill" else HO
+        cmd=["ffmpeg","-v","error","-ss",str(it["ss"]+max(0,t-it["t_in"])),"-i",it["src"],"-vf",f"fps={FPS},scale={WO}:{bh}:force_original_aspect_ratio=increase,crop={WO}:{bh}","-f","rawvideo","-pix_fmt","rgb24","-"]
+        BR[k]=[subprocess.Popen(cmd,stdout=subprocess.PIPE,bufsize=10**8),None,bh]
+    b=BR[k]; raw=b[0].stdout.read(WO*b[2]*3)
+    if len(raw)==WO*b[2]*3: b[1]=np.frombuffer(raw,np.uint8).reshape(b[2],WO,3).astype(np.float32)
     return b[1]
 def in_rng(lst,t): return any(a-1e-6<=t<b-1e-6 for a,b in lst)
 
@@ -133,7 +134,11 @@ while True:
                 if "zoom" in it:   # slow push-in
                     zz=1+it["zoom"]*(t-it["t_in"])/max(it["t_out"]-it["t_in"],0.1); Mz=np.float32([[zz,0,(1-zz)*WO/2],[0,zz,(1-zz)*HO/2]])
                     bf=cv2.warpAffine(bf,Mz,(WO,HO),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-                if it.get("mode")=="split":
+                if it.get("mode")=="split" and it.get("panel")=="fill":
+                    H2=HO//2; ys=int(np.clip(fy-HO*it.get("face_y",0.25),0,HO-H2))
+                    new=np.empty_like(out); new[:H2]=bf[:H2]; new[H2:]=out[ys:ys+H2][:HO-H2]
+                    out=out*(1-fa)+new*fa if fa<1 else new
+                elif it.get("mode")=="split":
                     # top half: client clip contained, on a blurred + dimmed copy of itself; bottom half: the speaker
                     H2=HO//2; bg=cv2.resize(bf,(WO//8,HO//8),interpolation=cv2.INTER_AREA)
                     bg=cv2.GaussianBlur(bg,(0,0),6)*0.55; bg=cv2.resize(bg,(WO,HO))

@@ -1,99 +1,95 @@
 {
  "src": "<scratch>/raw/raw_cut.mp4",
  "fps": 24,
+ "clips": {
+  "confcrew": "<scratch>/client/confcrew.mp4",
+  "story": "<scratch>/client/storyboard_w.mp4",
+  "options": "<scratch>/client/options_w.mp4",
+  "chosen": "<scratch>/client/chosen_w.mp4"
+ },
  "blocks": [
   {
    "type": "stack",
-   "w": [
-    0,
-    5
+   "t": [
+    0.0,
+    1.42
    ],
-   "key": 4,
+   "key": "72",
    "cam": "wide"
   },
   {
    "type": "chest",
-   "w": [
-    6,
-    8
+   "t": [
+    1.42,
+    2.42
    ],
    "cam": "close"
   },
   {
    "type": "card",
-   "w": [
-    9,
-    14
+   "t": [
+    2.42,
+    3.78
    ],
    "lines": [
-    [
-     9,
-     10,
-     11
-    ],
-    [
-     12,
-     13,
-     14
-    ]
+    "before",
+    "to"
    ]
   },
   {
    "type": "red",
-   "w": [
-    15,
-    23
+   "t": [
+    3.78,
+    6.22
    ],
-   "key": 23,
+   "key": "client",
    "disp": "CLIENT"
   },
   {
    "type": "broll",
-   "w": [
-    24,
-    28
+   "t": [
+    6.22,
+    7.46
    ],
-   "key": 28,
+   "key": "app",
    "clip": "confcrew",
    "ss": 5.0,
-   "mode": "split",
-   "fade": 0,
-   "face_y": 0.25
+   "fade": 0
   },
   {
    "type": "chest",
-   "w": [
-    29,
-    35
+   "t": [
+    7.46,
+    8.9
    ]
   },
   {
    "type": "red",
-   "w": [
-    36,
-    40
+   "t": [
+    8.9,
+    10.14
    ],
-   "key": 36,
+   "key": "walkthrough",
    "disp": "WALKTHROUGH"
   },
   {
    "type": "chest",
-   "w": [
-    41,
-    48
+   "t": [
+    10.14,
+    11.8
    ],
    "cam": "close"
   },
   {
    "type": "chest",
-   "w": [
-    49,
-    54
+   "t": [
+    11.8,
+    13.88
    ]
   },
   {
    "type": "pill",
-   "at": 49,
+   "at": 11.8,
    "text": "video_concept_30s.mp4  attached",
    "icon": "\u2713",
    "x": 540,
@@ -101,15 +97,292 @@
    "dur": 1.6
   },
   {
-   "type": "stack",
-   "w": [
-    55,
-    68
+   "type": "chest",
+   "t": [
+    13.88,
+    15.02
    ],
-   "key": 65
+   "cam": "close"
+  },
+  {
+   "type": "card",
+   "t": [
+    15.02,
+    16.56
+   ],
+   "lines": [
+    "like",
+    "topic"
+   ]
+  },
+  {
+   "type": "red",
+   "t": [
+    16.56,
+    17.72
+   ],
+   "key": "agree",
+   "disp": "AGREE"
+  },
+  {
+   "type": "broll",
+   "t": [
+    17.72,
+    19.58
+   ],
+   "key": "storyboard",
+   "kend": "storyboard",
+   "clip": "story",
+   "panel": "fill",
+   "fade": 0
+  },
+  {
+   "type": "chest",
+   "t": [
+    19.58,
+    21.1
+   ],
+   "cam": "close"
+  },
+  {
+   "type": "stack",
+   "t": [
+    21.1,
+    22.61
+   ],
+   "key": "complete",
+   "cam": "wide"
+  },
+  {
+   "type": "broll",
+   "t": [
+    22.61,
+    24.03
+   ],
+   "clip": "confcrew",
+   "ss": 11.0,
+   "fade": 0
+  },
+  {
+   "type": "chest",
+   "t": [
+    24.03,
+    25.59
+   ],
+   "cam": "close"
+  },
+  {
+   "type": "red",
+   "t": [
+    25.59,
+    28.09
+   ],
+   "key": "structure",
+   "disp": "STRUCTURE"
+  },
+  {
+   "type": "chest",
+   "t": [
+    28.09,
+    29.55
+   ],
+   "cam": "wide"
+  },
+  {
+   "type": "chest",
+   "t": [
+    29.55,
+    30.73
+   ],
+   "cam": "close"
+  },
+  {
+   "type": "stack",
+   "t": [
+    30.73,
+    32.27
+   ],
+   "key": "dislike",
+   "kend": "dislike",
+   "cam": "wide"
+  },
+  {
+   "type": "card",
+   "t": [
+    32.27,
+    34.14
+   ]
+  },
+  {
+   "type": "chest",
+   "t": [
+    34.14,
+    36.08
+   ]
+  },
+  {
+   "type": "broll",
+   "t": [
+    36.08,
+    37.04
+   ],
+   "key": "multiple",
+   "clip": "options",
+   "panel": "fill",
+   "fade": 0,
+   "kend": "options"
+  },
+  {
+   "type": "broll",
+   "t": [
+    37.04,
+    38.72
+   ],
+   "clip": "options",
+   "ss": 0.96,
+   "panel": "fill",
+   "fade": 0
+  },
+  {
+   "type": "chest",
+   "t": [
+    38.72,
+    40.24
+   ],
+   "cam": "close"
+  },
+  {
+   "type": "broll",
+   "t": [
+    40.24,
+    41.38
+   ],
+   "key": "one",
+   "clip": "chosen",
+   "panel": "fill",
+   "fade": 0
+  },
+  {
+   "type": "broll",
+   "t": [
+    41.38,
+    42.22
+   ],
+   "clip": "chosen",
+   "ss": 1.14,
+   "panel": "fill",
+   "fade": 0
+  },
+  {
+   "type": "broll",
+   "t": [
+    42.22,
+    44.9
+   ],
+   "key": "theme",
+   "clip": "confcrew",
+   "ss": 13.6,
+   "fade": 0
+  },
+  {
+   "type": "chest",
+   "t": [
+    44.9,
+    45.86
+   ],
+   "cam": "close"
+  },
+  {
+   "type": "chest",
+   "t": [
+    45.86,
+    48.42
+   ]
+  },
+  {
+   "type": "red",
+   "t": [
+    48.42,
+    50.13
+   ],
+   "key": "brand",
+   "disp": "BRAND"
+  },
+  {
+   "type": "broll",
+   "t": [
+    50.13,
+    53.16
+   ],
+   "key": "multiple",
+   "kend": "options",
+   "clip": "options",
+   "panel": "fill",
+   "fade": 0
+  },
+  {
+   "type": "chest",
+   "t": [
+    53.16,
+    55.12
+   ],
+   "cam": "close"
+  },
+  {
+   "type": "chest",
+   "t": [
+    55.12,
+    58.1
+   ]
+  },
+  {
+   "type": "stack",
+   "t": [
+    58.1,
+    59.28
+   ],
+   "key": "accept",
+   "kend": "accept",
+   "cam": "close"
+  },
+  {
+   "type": "chest",
+   "t": [
+    59.28,
+    60.55
+   ],
+   "cam": "close"
+  },
+  {
+   "type": "red",
+   "t": [
+    60.55,
+    61.99
+   ],
+   "key": "procedure-a",
+   "disp": "PROCEDURE"
+  },
+  {
+   "type": "broll",
+   "t": [
+    61.99,
+    64.47
+   ],
+   "key": "tutorial",
+   "kend": "tutorial",
+   "clip": "confcrew",
+   "ss": 19.6,
+   "fade": 0
+  },
+  {
+   "type": "broll",
+   "t": [
+    64.47,
+    67.8
+   ],
+   "clip": "confcrew",
+   "ss": 20.4,
+   "fade": 0
   }
- ],
- "clips": {
-  "confcrew": "<scratch>/client/confcrew.mp4"
- }
+ ]
 }

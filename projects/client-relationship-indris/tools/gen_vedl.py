@@ -88,6 +88,19 @@ def chest(idx_all,cam,fo,t_end,size=None):
     return yb
 
 B=P["blocks"]; nb=len(B)
+def _idx(b):
+    if "t" in b:
+        ii=[i for i,w in enumerate(W) if b["t"][0]-0.005<=w["s"]<b["t"][1]-0.005]; b["w"]=[ii[0],ii[-1]]
+    for k_ in ("key","kend"):
+        if isinstance(b.get(k_),str):
+            m=[i for i in range(b["w"][0],b["w"][1]+1) if W[i]["w"].lower().strip(".,?!")==b[k_].lower()]
+            if not m: raise SystemExit(f"{k_} '{b[k_]}' not in block {b}")
+            b[k_]=m[0] if k_=="key" else m[-1]
+    if isinstance(b.get("at"),(float,)): b["at"]=min(range(len(W)),key=lambda i:abs(W[i]["s"]-b["at"]))
+    if "lines" in b and b["lines"] and isinstance(b["lines"][0],str):   # card lines as text split points
+        i0,i1=b["w"]; cut=[i for i in range(i0,i1+1) if W[i]["w"].lower().strip(".,?!")==b["lines"][1].lower()][0]
+        b["lines"]=[list(range(i0,cut)),list(range(cut,i1+1))]
+for b in B: _idx(b)
 def bstart(b): return W[b["w"][0]]["s"] if "w" in b else None
 for bi,b in enumerate(B):
     if b["type"]=="pill": continue
@@ -114,12 +127,15 @@ for bi,b in enumerate(B):
     if T=="broll":
         # client B-roll full frame (reference B-roll), lockup or chest line placed in the clip's open space
         cams.append(cam)
-        items.append(dict(type="broll",src=P["clips"][b["clip"]],ss=b.get("ss",0),t_in=round(t0+0.02,4),t_out=round(t1+0.02,4),fade=b.get("fade",0.25),mode=b.get("mode","split"),face_y=b.get("face_y",0.25),**({"zoom":b["zoom"]} if "zoom" in b else {})))
+        items.append(dict(type="broll",src=P["clips"][b["clip"]],ss=b.get("ss",0),t_in=round(t0+0.02,4),t_out=round(t1+0.02,4),fade=b.get("fade",0.25),mode=b.get("mode","split"),panel=b.get("panel","fit"),face_y=b.get("face_y",0.25),**({"zoom":b["zoom"]} if "zoom" in b else {})))
         ty=b.get("ty",1480 if b.get("mode")=="full" else 0); ws=list(range(i0,i1+1))
         if key is not None:
-            small=[i for i in ws if i<key]; big=[i for i in ws if i>=key]; ss=P.get("stack_small",62); bs=b.get("big",150)
+            ke=b.get("kend",i1); small=[i for i in ws if i<key]; big=[i for i in ws if key<=i<=ke]; after=[i for i in ws if i>ke]; ss=P.get("stack_small",62); bs=b.get("big",150)
+            bw=width("DB",bs," ".join(W[i]["w"] for i in big),-0.045)
+            if bw>OW-2*SAFE_X-10: bs=bs*(OW-2*SAFE_X-10)/bw
             a1,_=cap("DM",ss); a2,_=cap("DB",bs)
             if not ty: ty=960-a2*0.45
+            if after: line_items(after,"DM",ss,540,ty+a2-int(ss*0.05)+a1+int(bs*0.32),t1+0.02,trk=-0.03,shadow=[0,4,16,0.75])
             if small: line_items(small,"DM",ss,540,ty,t1+0.02,trk=-0.03,shadow=[0,4,16,0.75])
             line_items(big,"DB",bs,540,ty+a2-int(ss*0.05),t1+0.02,trk=-0.045,shadow=[0,6,22,0.8],key=key,flash_key=True)
         else:
@@ -161,7 +177,7 @@ for bi,b in enumerate(B):
         items.append(dict(text=disp,font="A",size=round(size,1),x=540,y=round(yb,1),anchor="c",trk=trk,color=RED,opacity=0.92,
                           behind=True,shadow=0,t_in=round(W[key]["s"]+0.02,4),t_out=round(t1+0.02,4),red=True))
     elif T=="stack":
-        small=[i for i in range(i0,i1+1) if i<key]; big=[i for i in range(i0,i1+1) if i>=key]
+        ke=b.get("kend",i1); small=[i for i in range(i0,i1+1) if i<key]; big=[i for i in range(i0,i1+1) if key<=i<=ke]; after=[i for i in range(i0,i1+1) if i>ke]
         ss=P.get("stack_small",62); bs=P.get("stack_big",150)
         bw=width("DB",bs," ".join(W[i]["w"] for i in big),-0.045)
         if bw>OW-2*SAFE_X-10: bs=bs*(OW-2*SAFE_X-10)/bw
@@ -169,6 +185,7 @@ for bi,b in enumerate(B):
         y_small=fo["y1"]+P.get("chest_gap",70)+a1; y_big=y_small+a2-int(ss*0.05)   # big word tucks right under the small line
         if small: line_items(small,"DM",ss,fo["cx"],y_small,t1+0.02,trk=-0.03,shadow=[0,3,10,0.45])
         line_items(big,"DB",bs,fo["cx"],y_big,t1+0.02,trk=-0.045,shadow=[0,5,16,0.5],key=key,flash_key=True)
+        if after: line_items(after,"DM",ss,fo["cx"],y_big+a1+int(bs*0.32),t1+0.02,trk=-0.03,shadow=[0,3,10,0.45])
 for b in B:
     if b["type"]!="pill": continue
     t=W[b["at"]]["s"]+0.02
