@@ -1,0 +1,115 @@
+{
+ "src": "<scratch>/raw/raw_cut.mp4",
+ "fps": 24,
+ "blocks": [
+  {
+   "type": "stack",
+   "w": [
+    0,
+    5
+   ],
+   "key": 4,
+   "cam": "wide"
+  },
+  {
+   "type": "chest",
+   "w": [
+    6,
+    8
+   ],
+   "cam": "close"
+  },
+  {
+   "type": "card",
+   "w": [
+    9,
+    14
+   ],
+   "lines": [
+    [
+     9,
+     10,
+     11
+    ],
+    [
+     12,
+     13,
+     14
+    ]
+   ]
+  },
+  {
+   "type": "red",
+   "w": [
+    15,
+    23
+   ],
+   "key": 23,
+   "disp": "CLIENT"
+  },
+  {
+   "type": "broll",
+   "w": [
+    24,
+    28
+   ],
+   "key": 28,
+   "clip": "confcrew",
+   "ss": 5.0,
+   "mode": "split",
+   "fade": 0,
+   "face_y": 0.25
+  },
+  {
+   "type": "chest",
+   "w": [
+    29,
+    35
+   ]
+  },
+  {
+   "type": "red",
+   "w": [
+    36,
+    40
+   ],
+   "key": 36,
+   "disp": "WALKTHROUGH"
+  },
+  {
+   "type": "chest",
+   "w": [
+    41,
+    48
+   ],
+   "cam": "close"
+  },
+  {
+   "type": "chest",
+   "w": [
+    49,
+    54
+   ]
+  },
+  {
+   "type": "pill",
+   "at": 49,
+   "text": "video_concept_30s.mp4  attached",
+   "icon": "\u2713",
+   "x": 540,
+   "y": 250,
+   "dur": 1.6
+  },
+  {
+   "type": "stack",
+   "w": [
+    55,
+    68
+   ],
+   "key": 65
+  }
+ ],
+ "clips": {
+  "confcrew": "<scratch>/client/confcrew.mp4"
+ }
+}
