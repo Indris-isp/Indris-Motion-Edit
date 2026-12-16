@@ -1,0 +1,1830 @@
+{
+ "duration": 57320,
+ "fps": 50,
+ "groups": [
+  {
+   "id": "H1",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I am now",
+     "t": 0,
+     "role": "small",
+     "word_t": [
+      0,
+      400,
+      980
+     ],
+     "key": "H1_0",
+     "align": "left"
+    },
+    {
+     "text": "an entrepreneur,",
+     "t": 1280,
+     "role": "big",
+     "word_t": [
+      1280,
+      1580
+     ],
+     "key": "H1_1",
+     "align": "left"
+    }
+   ],
+   "t0": 0,
+   "t1": 2340
+  },
+  {
+   "id": "H2",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "which I",
+     "t": 2340,
+     "role": "small",
+     "word_t": [
+      2340,
+      3160
+     ],
+     "key": "H2_0",
+     "align": "left"
+    },
+    {
+     "text": "always dreamed",
+     "t": 3600,
+     "role": "big",
+     "word_t": [
+      3600,
+      4280
+     ],
+     "key": "H2_1",
+     "align": "left"
+    }
+   ],
+   "t0": 2340,
+   "t1": 4560
+  },
+  {
+   "id": "H3",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "to",
+     "t": 4560,
+     "role": "small",
+     "word_t": [
+      4560
+     ],
+     "key": "H3_0",
+     "align": "left"
+    },
+    {
+     "text": "be.",
+     "t": 4800,
+     "role": "big",
+     "word_t": [
+      4800
+     ],
+     "key": "H3_1",
+     "align": "left"
+    }
+   ],
+   "t0": 4560,
+   "t1": 5080
+  },
+  {
+   "id": "H4",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I worked",
+     "t": 5080,
+     "role": "small",
+     "word_t": [
+      5080,
+      5220
+     ],
+     "key": "H4_0",
+     "align": "left"
+    },
+    {
+     "text": "with a few",
+     "t": 5460,
+     "role": "big",
+     "word_t": [
+      5460,
+      5660,
+      5760
+     ],
+     "key": "H4_1",
+     "align": "left"
+    }
+   ],
+   "t0": 5080,
+   "t1": 5940
+  },
+  {
+   "id": "H5",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "companies.",
+     "t": 5940,
+     "role": "big",
+     "word_t": [
+      5940
+     ],
+     "key": "H5_0",
+     "align": "left"
+    }
+   ],
+   "t0": 5940,
+   "t1": 6460
+  },
+  {
+   "id": "H6",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I worked",
+     "t": 6460,
+     "role": "small",
+     "word_t": [
+      6460,
+      6600
+     ],
+     "key": "H6_0",
+     "align": "left"
+    },
+    {
+     "text": "for a few",
+     "t": 6880,
+     "role": "big",
+     "word_t": [
+      6880,
+      7040,
+      7160
+     ],
+     "key": "H6_1",
+     "align": "left"
+    }
+   ],
+   "t0": 6460,
+   "t1": 7340
+  },
+  {
+   "id": "H7",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "brands,",
+     "t": 7340,
+     "role": "big",
+     "word_t": [
+      7340
+     ],
+     "key": "H7_0",
+     "align": "left"
+    }
+   ],
+   "t0": 7340,
+   "t1": 7840
+  },
+  {
+   "id": "H8",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "a few",
+     "t": 7840,
+     "role": "small",
+     "word_t": [
+      7840,
+      7960
+     ],
+     "key": "H8_0",
+     "align": "left"
+    },
+    {
+     "text": "globally also.",
+     "t": 8160,
+     "role": "big",
+     "word_t": [
+      8160,
+      8640
+     ],
+     "key": "H8_1",
+     "align": "left"
+    }
+   ],
+   "t0": 7840,
+   "t1": 9280
+  },
+  {
+   "id": "H9",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and I am",
+     "t": 9280,
+     "role": "small",
+     "word_t": [
+      9280,
+      9560,
+      9720
+     ],
+     "key": "H9_0",
+     "align": "left"
+    },
+    {
+     "text": "part of",
+     "t": 9860,
+     "role": "big",
+     "word_t": [
+      9860,
+      10060
+     ],
+     "key": "H9_1",
+     "align": "left"
+    }
+   ],
+   "t0": 9280,
+   "t1": 10220
+  },
+  {
+   "id": "H10",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "South India's",
+     "t": 10220,
+     "role": "small",
+     "word_t": [
+      10220,
+      10440
+     ],
+     "key": "H10_0",
+     "align": "left"
+    },
+    {
+     "text": "biggest",
+     "t": 10860,
+     "role": "big",
+     "word_t": [
+      10860
+     ],
+     "key": "H10_1",
+     "align": "left"
+    }
+   ],
+   "t0": 10220,
+   "t1": 11060
+  },
+  {
+   "id": "H11",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "marketing",
+     "t": 11060,
+     "role": "small",
+     "word_t": [
+      11060
+     ],
+     "key": "H11_0",
+     "align": "left"
+    },
+    {
+     "text": "firms.",
+     "t": 11540,
+     "role": "big",
+     "word_t": [
+      11540
+     ],
+     "key": "H11_1",
+     "align": "left"
+    }
+   ],
+   "t0": 11060,
+   "t1": 12170
+  },
+  {
+   "id": "H12",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "all these",
+     "t": 12170,
+     "role": "small",
+     "word_t": [
+      12170,
+      12480
+     ],
+     "key": "H12_0",
+     "align": "left"
+    },
+    {
+     "text": "things I've done.",
+     "t": 12700,
+     "role": "big",
+     "word_t": [
+      12700,
+      13000,
+      13220
+     ],
+     "key": "H12_1",
+     "align": "left"
+    }
+   ],
+   "t0": 12170,
+   "t1": 13550
+  },
+  {
+   "id": "H13",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "this dream of",
+     "t": 13550,
+     "role": "small",
+     "word_t": [
+      13550,
+      13900,
+      14140
+     ],
+     "key": "H13_0",
+     "align": "left"
+    },
+    {
+     "text": "being",
+     "t": 14360,
+     "role": "big",
+     "word_t": [
+      14360
+     ],
+     "key": "H13_1",
+     "align": "left"
+    }
+   ],
+   "t0": 13550,
+   "t1": 14760
+  },
+  {
+   "id": "H14",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "an",
+     "t": 14760,
+     "role": "small",
+     "word_t": [
+      14760
+     ],
+     "key": "H14_0",
+     "align": "left"
+    },
+    {
+     "text": "entrepreneur,",
+     "t": 14980,
+     "role": "big",
+     "word_t": [
+      14980
+     ],
+     "key": "H14_1",
+     "align": "left"
+    }
+   ],
+   "t0": 14760,
+   "t1": 15544
+  },
+  {
+   "id": "H15",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I had this",
+     "t": 15544,
+     "role": "small",
+     "word_t": [
+      15544,
+      15860,
+      16060
+     ],
+     "key": "H15_0",
+     "align": "left"
+    },
+    {
+     "text": "since",
+     "t": 16240,
+     "role": "big",
+     "word_t": [
+      16240
+     ],
+     "key": "H15_1",
+     "align": "left"
+    }
+   ],
+   "t0": 15544,
+   "t1": 16460
+  },
+  {
+   "id": "H16",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "this age,",
+     "t": 16460,
+     "role": "big",
+     "word_t": [
+      16460,
+      16740
+     ],
+     "key": "H16_0",
+     "align": "left"
+    }
+   ],
+   "t0": 16460,
+   "t1": 17040
+  },
+  {
+   "id": "H17",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and this",
+     "t": 17040,
+     "role": "small",
+     "word_t": [
+      17040,
+      17640
+     ],
+     "key": "H17_0",
+     "align": "left"
+    },
+    {
+     "text": "man",
+     "t": 18020,
+     "role": "big",
+     "word_t": [
+      18020
+     ],
+     "key": "H17_1",
+     "align": "left"
+    }
+   ],
+   "t0": 17040,
+   "t1": 18220
+  },
+  {
+   "id": "H18",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "is the",
+     "t": 18220,
+     "role": "small",
+     "word_t": [
+      18220,
+      18360
+     ],
+     "key": "H18_0",
+     "align": "left"
+    },
+    {
+     "text": "reason",
+     "t": 18520,
+     "role": "big",
+     "word_t": [
+      18520
+     ],
+     "key": "H18_1",
+     "align": "left"
+    }
+   ],
+   "t0": 18220,
+   "t1": 18780
+  },
+  {
+   "id": "H19",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "for",
+     "t": 18780,
+     "role": "small",
+     "word_t": [
+      18780
+     ],
+     "key": "H19_0",
+     "align": "left"
+    },
+    {
+     "text": "it.",
+     "t": 19000,
+     "role": "big",
+     "word_t": [
+      19000
+     ],
+     "key": "H19_1",
+     "align": "left"
+    }
+   ],
+   "t0": 18780,
+   "t1": 19310
+  },
+  {
+   "id": "H20",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "it came",
+     "t": 19310,
+     "role": "small",
+     "word_t": [
+      19310,
+      19480
+     ],
+     "key": "H20_0",
+     "align": "left"
+    },
+    {
+     "text": "true",
+     "t": 19700,
+     "role": "big",
+     "word_t": [
+      19700
+     ],
+     "key": "H20_1",
+     "align": "left"
+    }
+   ],
+   "t0": 19310,
+   "t1": 20340
+  },
+  {
+   "id": "H21",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "through the",
+     "t": 20340,
+     "role": "small",
+     "word_t": [
+      20340,
+      20800
+     ],
+     "key": "H21_0",
+     "align": "left"
+    },
+    {
+     "text": "very thing",
+     "t": 20980,
+     "role": "big",
+     "word_t": [
+      20980,
+      21280
+     ],
+     "key": "H21_1",
+     "align": "left"
+    }
+   ],
+   "t0": 20340,
+   "t1": 21660
+  },
+  {
+   "id": "H22",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "everyone",
+     "t": 21660,
+     "role": "small",
+     "word_t": [
+      21660
+     ],
+     "key": "H22_0",
+     "align": "left"
+    },
+    {
+     "text": "told me",
+     "t": 22240,
+     "role": "big",
+     "word_t": [
+      22240,
+      22520
+     ],
+     "key": "H22_1",
+     "align": "left"
+    }
+   ],
+   "t0": 21660,
+   "t1": 22740
+  },
+  {
+   "id": "H23",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "not",
+     "t": 22740,
+     "role": "small",
+     "word_t": [
+      22740
+     ],
+     "key": "H23_0",
+     "align": "left"
+    },
+    {
+     "text": "to do.",
+     "t": 22960,
+     "role": "big",
+     "word_t": [
+      22960,
+      23160
+     ],
+     "key": "H23_1",
+     "align": "left"
+    }
+   ],
+   "t0": 22740,
+   "t1": 23392
+  },
+  {
+   "id": "H24",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "even my",
+     "t": 23392,
+     "role": "small",
+     "word_t": [
+      23392,
+      23580
+     ],
+     "key": "H24_0",
+     "align": "left"
+    },
+    {
+     "text": "parents",
+     "t": 23939,
+     "role": "big",
+     "word_t": [
+      23939
+     ],
+     "key": "H24_1",
+     "align": "left"
+    }
+   ],
+   "t0": 23392,
+   "t1": 24400
+  },
+  {
+   "id": "H25",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "were against me",
+     "t": 24400,
+     "role": "small",
+     "word_t": [
+      24400,
+      24720,
+      25040
+     ],
+     "key": "H25_0",
+     "align": "left"
+    },
+    {
+     "text": "creating content.",
+     "t": 25240,
+     "role": "big",
+     "word_t": [
+      25240,
+      25660
+     ],
+     "key": "H25_1",
+     "align": "left"
+    }
+   ],
+   "t0": 24400,
+   "t1": 26200
+  },
+  {
+   "id": "H26",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "this was",
+     "t": 26200,
+     "role": "small",
+     "word_t": [
+      26200,
+      26600
+     ],
+     "key": "H26_0",
+     "align": "left"
+    },
+    {
+     "text": "their reaction",
+     "t": 26860,
+     "role": "big",
+     "word_t": [
+      26860,
+      27100
+     ],
+     "key": "H26_1",
+     "align": "left"
+    }
+   ],
+   "t0": 26200,
+   "t1": 27480
+  },
+  {
+   "id": "H27",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "when I",
+     "t": 27480,
+     "role": "small",
+     "word_t": [
+      27480,
+      27680
+     ],
+     "key": "H27_0",
+     "align": "left"
+    },
+    {
+     "text": "told them",
+     "t": 27860,
+     "role": "big",
+     "word_t": [
+      27860,
+      28060
+     ],
+     "key": "H27_1",
+     "align": "left"
+    }
+   ],
+   "t0": 27480,
+   "t1": 28320
+  },
+  {
+   "id": "H28",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I",
+     "t": 28320,
+     "role": "small",
+     "word_t": [
+      28320
+     ],
+     "key": "H28_0",
+     "align": "left"
+    },
+    {
+     "text": "was",
+     "t": 28700,
+     "role": "big",
+     "word_t": [
+      28700
+     ],
+     "key": "H28_1",
+     "align": "left"
+    }
+   ],
+   "t0": 28320,
+   "t1": 28880
+  },
+  {
+   "id": "H29",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "going to",
+     "t": 28880,
+     "role": "small",
+     "word_t": [
+      28880,
+      29060
+     ],
+     "key": "H29_0",
+     "align": "left"
+    },
+    {
+     "text": "create content.",
+     "t": 29240,
+     "role": "big",
+     "word_t": [
+      29240,
+      29480
+     ],
+     "key": "H29_1",
+     "align": "left"
+    }
+   ],
+   "t0": 28880,
+   "t1": 30100
+  },
+  {
+   "id": "H30",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and",
+     "t": 30100,
+     "role": "small",
+     "word_t": [
+      30100
+     ],
+     "key": "H30_0",
+     "align": "left"
+    },
+    {
+     "text": "my mom",
+     "t": 30340,
+     "role": "big",
+     "word_t": [
+      30340,
+      30660
+     ],
+     "key": "H30_1",
+     "align": "left"
+    }
+   ],
+   "t0": 30100,
+   "t1": 30900
+  },
+  {
+   "id": "H31",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "was a bit",
+     "t": 30900,
+     "role": "small",
+     "word_t": [
+      30900,
+      31120,
+      31240
+     ],
+     "key": "H31_0",
+     "align": "left"
+    },
+    {
+     "text": "easy",
+     "t": 31380,
+     "role": "big",
+     "word_t": [
+      31380
+     ],
+     "key": "H31_1",
+     "align": "left"
+    }
+   ],
+   "t0": 30900,
+   "t1": 31720
+  },
+  {
+   "id": "H32",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "to",
+     "t": 31720,
+     "role": "small",
+     "word_t": [
+      31720
+     ],
+     "key": "H32_0",
+     "align": "left"
+    },
+    {
+     "text": "convince,",
+     "t": 31960,
+     "role": "big",
+     "word_t": [
+      31960
+     ],
+     "key": "H32_1",
+     "align": "left"
+    }
+   ],
+   "t0": 31720,
+   "t1": 32460
+  },
+  {
+   "id": "H33",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "you",
+     "t": 32460,
+     "role": "small",
+     "word_t": [
+      32460
+     ],
+     "key": "H33_0",
+     "align": "left"
+    },
+    {
+     "text": "know?",
+     "t": 32680,
+     "role": "big",
+     "word_t": [
+      32680
+     ],
+     "key": "H33_1",
+     "align": "left"
+    }
+   ],
+   "t0": 32460,
+   "t1": 33029
+  },
+  {
+   "id": "H34",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "after a few",
+     "t": 33029,
+     "role": "small",
+     "word_t": [
+      33029,
+      33280,
+      33460
+     ],
+     "key": "H34_0",
+     "align": "left"
+    },
+    {
+     "text": "hard conversations,",
+     "t": 33640,
+     "role": "big",
+     "word_t": [
+      33640,
+      34000
+     ],
+     "key": "H34_1",
+     "align": "left"
+    }
+   ],
+   "t0": 33029,
+   "t1": 34949
+  },
+  {
+   "id": "H35",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "tears,",
+     "t": 34949,
+     "role": "big",
+     "word_t": [
+      34949
+     ],
+     "key": "H35_0",
+     "align": "left"
+    }
+   ],
+   "t0": 34949,
+   "t1": 35790
+  },
+  {
+   "id": "H36",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "fights,",
+     "t": 35790,
+     "role": "big",
+     "word_t": [
+      35790
+     ],
+     "key": "H36_0",
+     "align": "left"
+    }
+   ],
+   "t0": 35790,
+   "t1": 36600
+  },
+  {
+   "id": "H37",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "begging,",
+     "t": 36600,
+     "role": "big",
+     "word_t": [
+      36600
+     ],
+     "key": "H37_0",
+     "align": "left"
+    }
+   ],
+   "t0": 36600,
+   "t1": 37350
+  },
+  {
+   "id": "H38",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "getting",
+     "t": 37350,
+     "role": "small",
+     "word_t": [
+      37350
+     ],
+     "key": "H38_0",
+     "align": "left"
+    },
+    {
+     "text": "beatings,",
+     "t": 37820,
+     "role": "big",
+     "word_t": [
+      37820
+     ],
+     "key": "H38_1",
+     "align": "left"
+    }
+   ],
+   "t0": 37350,
+   "t1": 38537
+  },
+  {
+   "id": "H39",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "a lot of",
+     "t": 38537,
+     "role": "small",
+     "word_t": [
+      38537,
+      38880,
+      39000
+     ],
+     "key": "H39_0",
+     "align": "left"
+    },
+    {
+     "text": "other things",
+     "t": 39160,
+     "role": "big",
+     "word_t": [
+      39160,
+      39380
+     ],
+     "key": "H39_1",
+     "align": "left"
+    }
+   ],
+   "t0": 38537,
+   "t1": 39640
+  },
+  {
+   "id": "H40",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "also.",
+     "t": 39640,
+     "role": "big",
+     "word_t": [
+      39640
+     ],
+     "key": "H40_0",
+     "align": "left"
+    }
+   ],
+   "t0": 39640,
+   "t1": 40240
+  },
+  {
+   "id": "H41",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "but",
+     "t": 40240,
+     "role": "small",
+     "word_t": [
+      40240
+     ],
+     "key": "H41_0",
+     "align": "left"
+    },
+    {
+     "text": "at last,",
+     "t": 40580,
+     "role": "big",
+     "word_t": [
+      40580,
+      40960
+     ],
+     "key": "H41_1",
+     "align": "left"
+    }
+   ],
+   "t0": 40240,
+   "t1": 41392
+  },
+  {
+   "id": "H42",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "making her",
+     "t": 41392,
+     "role": "small",
+     "word_t": [
+      41392,
+      41720
+     ],
+     "key": "H42_0",
+     "align": "left"
+    },
+    {
+     "text": "sit",
+     "t": 41960,
+     "role": "big",
+     "word_t": [
+      41960
+     ],
+     "key": "H42_1",
+     "align": "left"
+    }
+   ],
+   "t0": 41392,
+   "t1": 42220
+  },
+  {
+   "id": "H43",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and",
+     "t": 42220,
+     "role": "small",
+     "word_t": [
+      42220
+     ],
+     "key": "H43_0",
+     "align": "left"
+    },
+    {
+     "text": "explain",
+     "t": 42560,
+     "role": "big",
+     "word_t": [
+      42560
+     ],
+     "key": "H43_1",
+     "align": "left"
+    }
+   ],
+   "t0": 42220,
+   "t1": 43060
+  },
+  {
+   "id": "H44",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "why I",
+     "t": 43060,
+     "role": "small",
+     "word_t": [
+      43060,
+      43460
+     ],
+     "key": "H44_0",
+     "align": "left"
+    },
+    {
+     "text": "loved it,",
+     "t": 43720,
+     "role": "big",
+     "word_t": [
+      43720,
+      43960
+     ],
+     "key": "H44_1",
+     "align": "left"
+    }
+   ],
+   "t0": 43060,
+   "t1": 44230
+  },
+  {
+   "id": "H45",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "why I",
+     "t": 44230,
+     "role": "small",
+     "word_t": [
+      44230,
+      44440
+     ],
+     "key": "H45_0",
+     "align": "left"
+    },
+    {
+     "text": "wanted",
+     "t": 44680,
+     "role": "big",
+     "word_t": [
+      44680
+     ],
+     "key": "H45_1",
+     "align": "left"
+    }
+   ],
+   "t0": 44230,
+   "t1": 44980
+  },
+  {
+   "id": "H46",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "to",
+     "t": 44980,
+     "role": "small",
+     "word_t": [
+      44980
+     ],
+     "key": "H46_0",
+     "align": "left"
+    },
+    {
+     "text": "do it,",
+     "t": 45200,
+     "role": "big",
+     "word_t": [
+      45200,
+      45360
+     ],
+     "key": "H46_1",
+     "align": "left"
+    }
+   ],
+   "t0": 44980,
+   "t1": 45832
+  },
+  {
+   "id": "H47",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and what",
+     "t": 45832,
+     "role": "small",
+     "word_t": [
+      45832,
+      45980
+     ],
+     "key": "H47_0",
+     "align": "left"
+    },
+    {
+     "text": "it can do",
+     "t": 46206,
+     "role": "big",
+     "word_t": [
+      46206,
+      46527,
+      46700
+     ],
+     "key": "H47_1",
+     "align": "left"
+    }
+   ],
+   "t0": 45832,
+   "t1": 46880
+  },
+  {
+   "id": "H48",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "to",
+     "t": 46880,
+     "role": "small",
+     "word_t": [
+      46880
+     ],
+     "key": "H48_0",
+     "align": "left"
+    },
+    {
+     "text": "me",
+     "t": 47040,
+     "role": "big",
+     "word_t": [
+      47040
+     ],
+     "key": "H48_1",
+     "align": "left"
+    }
+   ],
+   "t0": 46880,
+   "t1": 47160
+  },
+  {
+   "id": "H49",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "if I",
+     "t": 47160,
+     "role": "small",
+     "word_t": [
+      47160,
+      47300
+     ],
+     "key": "H49_0",
+     "align": "left"
+    },
+    {
+     "text": "do it",
+     "t": 47440,
+     "role": "big",
+     "word_t": [
+      47440,
+      47600
+     ],
+     "key": "H49_1",
+     "align": "left"
+    }
+   ],
+   "t0": 47160,
+   "t1": 47820
+  },
+  {
+   "id": "H50",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "right,",
+     "t": 47820,
+     "role": "big",
+     "word_t": [
+      47820
+     ],
+     "key": "H50_0",
+     "align": "left"
+    }
+   ],
+   "t0": 47820,
+   "t1": 48073
+  },
+  {
+   "id": "H51",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "which I",
+     "t": 48073,
+     "role": "small",
+     "word_t": [
+      48073,
+      48560
+     ],
+     "key": "H51_0",
+     "align": "left"
+    },
+    {
+     "text": "didn't know",
+     "t": 48940,
+     "role": "big",
+     "word_t": [
+      48940,
+      49120
+     ],
+     "key": "H51_1",
+     "align": "left"
+    }
+   ],
+   "t0": 48073,
+   "t1": 49320
+  },
+  {
+   "id": "H52",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "back",
+     "t": 49320,
+     "role": "small",
+     "word_t": [
+      49320
+     ],
+     "key": "H52_0",
+     "align": "left"
+    },
+    {
+     "text": "then.",
+     "t": 49500,
+     "role": "big",
+     "word_t": [
+      49500
+     ],
+     "key": "H52_1",
+     "align": "left"
+    }
+   ],
+   "t0": 49320,
+   "t1": 49787
+  },
+  {
+   "id": "H53",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I was",
+     "t": 49787,
+     "role": "small",
+     "word_t": [
+      49787,
+      50060
+     ],
+     "key": "H53_0",
+     "align": "left"
+    },
+    {
+     "text": "just bluffing.",
+     "t": 50200,
+     "role": "big",
+     "word_t": [
+      50200,
+      50400
+     ],
+     "key": "H53_1",
+     "align": "left"
+    }
+   ],
+   "t0": 49787,
+   "t1": 51042
+  },
+  {
+   "id": "H54",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "it",
+     "t": 51042,
+     "role": "small",
+     "word_t": [
+      51042
+     ],
+     "key": "H54_0",
+     "align": "left"
+    },
+    {
+     "text": "worked.",
+     "t": 51240,
+     "role": "big",
+     "word_t": [
+      51240
+     ],
+     "key": "H54_1",
+     "align": "left"
+    }
+   ],
+   "t0": 51042,
+   "t1": 51650
+  },
+  {
+   "id": "H55",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "she",
+     "t": 51650,
+     "role": "small",
+     "word_t": [
+      51650
+     ],
+     "key": "H55_0",
+     "align": "left"
+    },
+    {
+     "text": "agreed.",
+     "t": 51960,
+     "role": "big",
+     "word_t": [
+      51960
+     ],
+     "key": "H55_1",
+     "align": "left"
+    }
+   ],
+   "t0": 51650,
+   "t1": 52520
+  },
+  {
+   "id": "H56",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "and before",
+     "t": 52520,
+     "role": "small",
+     "word_t": [
+      52520,
+      52980
+     ],
+     "key": "H56_0",
+     "align": "left"
+    },
+    {
+     "text": "I could",
+     "t": 53260,
+     "role": "big",
+     "word_t": [
+      53260,
+      53540
+     ],
+     "key": "H56_1",
+     "align": "left"
+    }
+   ],
+   "t0": 52520,
+   "t1": 53740
+  },
+  {
+   "id": "H57",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "be happy",
+     "t": 53740,
+     "role": "small",
+     "word_t": [
+      53740,
+      54020
+     ],
+     "key": "H57_0",
+     "align": "left"
+    },
+    {
+     "text": "about the fact",
+     "t": 54560,
+     "role": "big",
+     "word_t": [
+      54560,
+      54840,
+      55020
+     ],
+     "key": "H57_1",
+     "align": "left"
+    }
+   ],
+   "t0": 53740,
+   "t1": 55220
+  },
+  {
+   "id": "H58",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "that my mom",
+     "t": 55220,
+     "role": "small",
+     "word_t": [
+      55220,
+      55420,
+      55600
+     ],
+     "key": "H58_0",
+     "align": "left"
+    },
+    {
+     "text": "agreed,",
+     "t": 55840,
+     "role": "big",
+     "word_t": [
+      55840
+     ],
+     "key": "H58_1",
+     "align": "left"
+    }
+   ],
+   "t0": 55220,
+   "t1": 56263
+  },
+  {
+   "id": "H59",
+   "zone": "center",
+   "blend": "normal",
+   "mode": "subj",
+   "behind": false,
+   "lines": [
+    {
+     "text": "I saw",
+     "t": 56263,
+     "role": "small",
+     "word_t": [
+      56263,
+      56620
+     ],
+     "key": "H59_0",
+     "align": "left"
+    },
+    {
+     "text": "my dad.",
+     "t": 56800,
+     "role": "big",
+     "word_t": [
+      56800,
+      57060
+     ],
+     "key": "H59_1",
+     "align": "left"
+    }
+   ],
+   "t0": 56263,
+   "t1": 57320
+  }
+ ]
+}
