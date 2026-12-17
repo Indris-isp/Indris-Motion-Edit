@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client relationship review</title>
+<meta name="claude:search" content="A caption review room for a vertical talking-head reel. Play the 9:16 video, step frame by frame, draw on the frame and pin correction notes to the timeline; caption blocks show under the scrubber. Like a post-production review or frame.io-style notes tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm editing-suite review room
+   IDEA a post-production review deck: picture, timeline with notes pinned to it, notes rail
+   PICTURE the 9:16 reel itself, large, with a drawing layer and a timeline of caption blocks + note pins
+   COLOUR bright studio: warm white ground, white panels, near-black ink, signal orange #fa5505 from the reel heading, green for done
+   TYPE Inter Tight titles, Inter text, JetBrains Mono for timecode only
+   LAYOUT laptop: picture column left, notes rail right; phone: title, picture, controls, composer, notes */
+:root{color-scheme:light;--bg:#f5f4f1;--panel:#ffffff;--line:#dedcd6;--ink:#17181a;--dim:#5c6067;--acc:#fa5505;--ok:#1fa86b;--warn:#e0a800}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:#fff;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 12px;cursor:pointer}
+button:hover{background:#efede9}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.pri:hover{background:#ff6a1f}
+button.on{background:#fff0e8;border-color:var(--acc);color:#c23d00}
+button[disabled]{opacity:.45;cursor:default}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px max(2.5vw,16px);border-bottom:1px solid var(--line)}
+header h1{font:700 22px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0}
+header .ver{color:var(--dim);font-size:14px}
+header .sp{flex:1}
+.count{font-size:14px;color:var(--dim);white-space:nowrap}
+.count b{color:var(--ink)}
+.save{font-size:13px;color:var(--dim)}
+main{display:grid;grid-template-columns:minmax(0,auto) minmax(320px,1fr);gap:20px;padding:18px max(2.5vw,16px) 28px;max-width:1400px;margin:0 auto}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+.vbox{position:relative;height:min(74vh,820px);aspect-ratio:9/16;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.vbox video,.vbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.vbox canvas{touch-action:none}
+.vbox.drawing canvas{cursor:crosshair;outline:3px solid var(--acc);outline-offset:-3px}
+.capchip{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.72);border-radius:6px;padding:4px 8px;font-size:13px;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.capchip b{color:var(--acc)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;width:100%}
+.tc{font:500 17px "JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;padding:0 8px;white-space:nowrap}
+.tc small{color:var(--dim);font-size:13px}
+.tl{position:relative;width:100%;max-width:760px;height:58px;cursor:pointer;user-select:none;touch-action:none}
+.tl .caps{position:absolute;left:0;right:0;top:20px;height:16px}
+.tl .caps i{position:absolute;top:0;height:100%;background:#e2e0da;border-left:1px solid var(--bg)}
+.tl .caps i.cur{background:#ffc7ad}
+.tl .track{position:absolute;left:0;right:0;top:40px;height:6px;border-radius:3px;background:#e2e0da}
+.tl .fill{position:absolute;left:0;top:40px;height:6px;border-radius:3px;background:var(--ink)}
+.tl .head{position:absolute;top:14px;width:2px;height:38px;background:var(--ink);transform:translateX(-1px)}
+.tl .pin{position:absolute;top:0;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:translateX(-8px) rotate(-45deg);background:var(--acc);border:2px solid var(--bg)}
+.tl .pin.done{background:var(--ok)}
+.keys{font-size:13px;color:var(--dim);text-align:center}
+.keys kbd{font:12px "JetBrains Mono",monospace;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.rail{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.compose h2,.list h2{font:700 17px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px}
+.atrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:14px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:#f3f2ee;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tag.t{font-family:"JetBrains Mono",monospace}
+textarea{width:100%;min-height:86px;resize:vertical;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.sw{width:28px;height:28px;min-height:28px;border-radius:50%;padding:0;border:2px solid var(--line)}
+.sw.sel{border-color:var(--ink);box-shadow:0 0 0 2px #fff inset}
+.tools .sp{flex:1}
+.filt{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.filt button{min-height:34px;font-size:14px}
+ol.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:calc(74vh - 120px);overflow:auto}
+.note{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfaf8}
+.note.act{border-color:var(--acc)}
+.note.done{opacity:.6}
+.note.done .txt{text-decoration:line-through}
+.nh{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:6px}
+.nh .num{font-weight:700;color:var(--acc)}
+.nh .jump{min-height:30px;padding:0 8px;font:500 13px "JetBrains Mono",monospace}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.na{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.na button{min-height:32px;font-size:13px;padding:0 10px}
+.na label{display:inline-flex;gap:6px;align-items:center;font-size:13px;cursor:pointer;min-height:32px}
+.na input{width:18px;height:18px;accent-color:var(--ok)}
+.empty{color:var(--dim);font-size:14px;padding:18px 4px;text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#17181a;color:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.copybox{width:100%;min-height:120px;margin-top:8px;display:none}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.vbox{height:auto;width:min(100%,420px)}ol.notes{max-height:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Client relationship</h1><span class="ver">Full edit review · v1</span>
+  <span class="sp"></span>
+  <span class="count" id="count"></span>
+  <span class="save" id="save">Connecting…</span>
+  <button id="copyAll">Copy all notes</button>
+</header>
+<main>
+  <section class="stage">
+    <div class="vbox" id="vbox">
+      <video id="v" src="video.mp4" playsinline preload="auto"></video>
+      <canvas id="cv"></canvas>
+      <div class="capchip" id="capchip"></div>
+    </div>
+    <div class="tl" id="tl" aria-label="Timeline"><div class="caps" id="caps"></div><div class="track"></div><div class="fill" id="fill"></div><div id="pins"></div><div class="head" id="head"></div></div>
+    <div class="ctrl">
+      <button id="b5" title="Back 1 second (Shift+←)">−1s</button>
+      <button id="bf" title="Back 1 frame (←)">◀ frame</button>
+      <button id="play" class="pri" style="min-width:86px">Play</button>
+      <button id="ff" title="Forward 1 frame (→)">frame ▶</button>
+      <button id="f5" title="Forward 1 second (Shift+→)">+1s</button>
+      <span class="tc" id="tc">00:00.00 <small>/ 01:07.80</small></span>
+      <button id="spd" title="Playback speed">1×</button>
+    </div>
+    <div class="keys"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> frame · <kbd>Shift</kbd> + arrows 1 s · <kbd>C</kbd> comment · <kbd>D</kbd> draw</div>
+  </section>
+  <aside class="rail">
+    <div class="card compose">
+      <h2>Mark a correction</h2>
+      <div class="atrow"><span>At</span><span class="tag t" id="atT">00:00.00</span><span class="tag" id="atC">No caption</span></div>
+      <textarea id="txt" placeholder="What should change here? e.g. move this caption to the left, spelling should be…"></textarea>
+      <div class="tools">
+        <button id="draw" title="Draw on the frame (D)">✎ Draw on frame</button>
+        <button class="sw sel" data-c="#fa5505" style="background:#fa5505" aria-label="Orange pen"></button>
+        <button class="sw" data-c="#ffcf4a" style="background:#ffcf4a" aria-label="Yellow pen"></button>
+        <button class="sw" data-c="#3ccf8e" style="background:#3ccf8e" aria-label="Green pen"></button>
+        <button class="sw" data-c="#ffffff" style="background:#fff;border-color:#bbb" aria-label="White pen"></button>
+        <button id="undo" title="Undo last stroke">Undo</button>
+        <button id="clr" title="Clear drawing">Clear</button>
+        <span class="sp"></span>
+        <button id="add" class="pri">Add note</button>
+      </div>
+    </div>
+    <div class="card list">
+      <h2>Notes</h2>
+      <div class="filt"><button data-f="all" class="on">All</button><button data-f="open">Open</button><button data-f="done">Done</button></div>
+      <ol class="notes" id="notes"></ol>
+      <textarea class="copybox" id="copybox" readonly></textarea>
+    </div>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const v=$("v"),cv=$("cv"),vbox=$("vbox"),FPS=24;
+let DUR=67.8,CAPS=[],notes=[],db=null,col=null,store="local";
+let pen="#fa5505",drawing=false,strokes=[],cur=null,shown=null,shownAt=-1,filt="all",editId=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=t=>{t=Math.max(0,t||0);const m=Math.floor(t/60),s=t-m*60;return String(m).padStart(2,"0")+":"+s.toFixed(2).padStart(5,"0")};
+const capAt=t=>CAPS.find(c=>t>=c.s&&t<c.e)||null;
+const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("show"),1800)};
+
+/* ---------- drawing layer ---------- */
+function sizeCanvas(){const r=vbox.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);paint()}
+const ro=new ResizeObserver(sizeCanvas);ro.observe(vbox);
+function paintStrokes(ctx,list){
+  const W=cv.width,H=cv.height;ctx.lineCap="round";ctx.lineJoin="round";
+  for(const s of list){if(!s.p||s.p.length<1)continue;ctx.strokeStyle=s.c;ctx.lineWidth=Math.max(3,W*0.008);ctx.beginPath();
+    s.p.forEach((q,i)=>i?ctx.lineTo(q[0]*W,q[1]*H):ctx.moveTo(q[0]*W,q[1]*H));if(s.p.length===1)ctx.lineTo(s.p[0][0]*W+0.5,s.p[0][1]*H);ctx.stroke()}
+}
+function paint(){const ctx=cv.getContext("2d");ctx.clearRect(0,0,cv.width,cv.height);
+  if(shown)paintStrokes(ctx,shown);paintStrokes(ctx,strokes)}
+const pt=e=>{const r=cv.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.height).toFixed(4)]};
+cv.addEventListener("pointerdown",e=>{if(!drawing)return;v.pause();cur={c:pen,p:[pt(e)]};strokes.push(cur);cv.setPointerCapture(e.pointerId);paint()});
+cv.addEventListener("pointermove",e=>{if(!cur)return;cur.p.push(pt(e));paint()});
+const endStroke=()=>{cur=null};cv.addEventListener("pointerup",endStroke);cv.addEventListener("pointercancel",endStroke);
+cv.addEventListener("click",()=>{if(!drawing)togglePlay()});
+function setDraw(on){drawing=on;vbox.classList.toggle("drawing",on);$("draw").classList.toggle("on",on);$("draw").textContent=on?"✎ Drawing… (D to stop)":"✎ Draw on frame";if(on)v.pause()}
+$("draw").onclick=()=>setDraw(!drawing);
+document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{pen=b.dataset.c;document.querySelectorAll(".sw").forEach(x=>x.classList.toggle("sel",x===b));if(!drawing)setDraw(true)});
+$("undo").onclick=()=>{strokes.pop();paint()};
+$("clr").onclick=()=>{strokes=[];paint()};
+
+/* ---------- player ---------- */
+function togglePlay(){if(v.paused){shown=null;paint();v.play().catch(()=>{})}else v.pause()}
+$("play").onclick=togglePlay;
+const step=d=>{v.pause();v.currentTime=Math.min(DUR,Math.max(0,v.currentTime+d))};
+$("bf").onclick=()=>step(-1/FPS);$("ff").onclick=()=>step(1/FPS);$("b5").onclick=()=>step(-1);$("f5").onclick=()=>step(1);
+const SP=[1,0.5,0.25];$("spd").onclick=()=>{const i=(SP.indexOf(v.playbackRate)+1)%SP.length;v.playbackRate=SP[i];$("spd").textContent=SP[i]+"×"};
+v.addEventListener("play",()=>$("play").textContent="Pause");
+v.addEventListener("pause",()=>$("play").textContent="Play");
+v.addEventListener("loadedmetadata",()=>{if(isFinite(v.duration))DUR=v.duration;drawCaps();drawPins();tick()});
+function tick(){
+  const t=v.currentTime;$("tc").innerHTML=fmt(t)+' <small>/ '+fmt(DUR)+'</small>';
+  const p=(t/DUR*100)+"%";$("fill").style.width=p;$("head").style.left=p;
+  const c=capAt(t);$("capchip").innerHTML=c?'<b>#'+c.n+'</b> '+esc(c.t):"";$("capchip").style.display=c?"":"none";
+  $("atT").textContent=fmt(t);$("atC").textContent=c?"#"+c.n+" "+c.t:"No caption";
+  document.querySelectorAll("#caps i").forEach(i=>i.classList.toggle("cur",c&&+i.dataset.n===c.n));
+  if(shown&&Math.abs(t-shownAt)>0.15){shown=null;paint();markActive(null)}
+}
+v.addEventListener("timeupdate",tick);v.addEventListener("seeked",tick);
+(function loop(){if(!v.paused)tick();requestAnimationFrame(loop)})();
+function drawCaps(){$("caps").innerHTML=CAPS.map(c=>'<i data-n="'+c.n+'" title="#'+c.n+' '+esc(c.t)+'" style="left:'+(c.s/DUR*100)+'%;width:'+((c.e-c.s)/DUR*100)+'%"></i>').join("")}
+function drawPins(){$("pins").innerHTML=notes.map(n=>'<i class="pin'+(n.done?" done":"")+'" data-id="'+esc(n.id)+'" title="'+esc(fmt(n.t)+" "+n.text)+'" style="left:'+(n.t/DUR*100)+'%"></i>').join("")}
+const tl=$("tl");let scrub=false;
+const seekX=e=>{const r=tl.getBoundingClientRect();v.currentTime=Math.min(DUR,Math.max(0,(e.clientX-r.left)/r.width*DUR))};
+tl.addEventListener("pointerdown",e=>{const pin=e.target.closest(".pin");if(pin){openNote(pin.dataset.id);return}scrub=true;v.pause();tl.setPointerCapture(e.pointerId);seekX(e)});
+tl.addEventListener("pointermove",e=>{if(scrub)seekX(e)});
+tl.addEventListener("pointerup",()=>scrub=false);
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("textarea,input"))return;
+  if(e.code==="Space"){e.preventDefault();togglePlay()}
+  else if(e.key==="ArrowLeft"){e.preventDefault();step(e.shiftKey?-1:-1/FPS)}
+  else if(e.key==="ArrowRight"){e.preventDefault();step(e.shiftKey?1:1/FPS)}
+  else if(e.key==="c"||e.key==="C"){e.preventDefault();v.pause();$("txt").focus()}
+  else if(e.key==="d"||e.key==="D"){e.preventDefault();setDraw(!drawing)}
+});
+$("txt").addEventListener("focus",()=>v.pause());
+
+/* ---------- notes ---------- */
+function counts(){const d=notes.filter(n=>n.done).length;$("count").innerHTML='<b>'+notes.length+'</b> notes · <b>'+(notes.length-d)+'</b> open · '+d+' done'}
+function render(){
+  notes.sort((a,b)=>a.t-b.t);counts();drawPins();
+  const list=notes.filter(n=>filt==="all"||(filt==="done"?n.done:!n.done));
+  $("notes").innerHTML=list.length?list.map(n=>{const i=notes.indexOf(n)+1;return '<li class="note'+(n.done?" done":"")+'" data-id="'+esc(n.id)+'">'+
+    '<div class="nh"><span class="num">'+i+'</span><button class="jump" data-a="go">'+fmt(n.t)+'</button>'+(n.cap?'<span class="tag">#'+esc(n.cap)+' '+esc(n.capText||"")+'</span>':"")+(n.strokes&&n.strokes.length?'<span class="tag">✎ drawing</span>':"")+'</div>'+
+    '<div class="txt">'+esc(n.text||"(drawing only)")+'</div>'+
+    '<div class="na"><label><input type="checkbox" data-a="done"'+(n.done?" checked":"")+'> Done</label><button data-a="edit">Edit</button><button data-a="del">Delete</button></div></li>'}).join("")
+    :'<li class="empty">'+(notes.length?"Nothing in this filter.":"No notes yet. Pause on a frame, type what to change, and press Add note.")+'</li>';
+}
+function markActive(id){document.querySelectorAll(".note").forEach(li=>li.classList.toggle("act",li.dataset.id===id))}
+function openNote(id){const n=notes.find(x=>x.id===id);if(!n)return;v.pause();v.currentTime=n.t;shown=n.strokes||[];shownAt=n.t;setTimeout(()=>{shown=n.strokes||[];shownAt=n.t;paint();markActive(id)},60);paint()}
+$("notes").addEventListener("click",e=>{
+  const li=e.target.closest(".note");if(!li)return;const id=li.dataset.id,n=notes.find(x=>x.id===id),a=e.target.dataset.a;if(!n)return;
+  if(a==="done"){n.done=e.target.checked;save(n);render()}
+  else if(a==="edit"){openNote(id);editId=id;$("txt").value=n.text||"";strokes=(n.strokes||[]).map(s=>({c:s.c,p:s.p.slice()}));shown=null;paint();$("add").textContent="Save changes";$("txt").focus()}
+  else if(a==="del"){if(e.target.dataset.sure){remove(id)}else{e.target.dataset.sure=1;e.target.textContent="Tap again to delete";setTimeout(()=>{if(e.target.isConnected){delete e.target.dataset.sure;e.target.textContent="Delete"}},2500)}}
+  else if(!e.target.closest("button,label"))openNote(id);
+  else if(a==="go")openNote(id);
+});
+document.querySelectorAll(".filt button").forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll(".filt button").forEach(x=>x.classList.toggle("on",x===b));render()});
+$("add").onclick=()=>{
+  const text=$("txt").value.trim();if(!text&&!strokes.length){toast("Type a note or draw on the frame first");$("txt").focus();return}
+  let n;
+  if(editId){n=notes.find(x=>x.id===editId);if(n){n.text=text;n.strokes=strokes}}
+  else{const t=+v.currentTime.toFixed(2),c=capAt(t);n={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,cap:c?c.n:null,capText:c?c.t:"",text,strokes,done:false,created:Date.now()};notes.push(n)}
+  if(n)save(n);
+  editId=null;$("add").textContent="Add note";$("txt").value="";strokes=[];setDraw(false);paint();render();toast("Note saved")
+};
+
+/* ---------- storage: shared db when available, this browser otherwise ---------- */
+function local(){try{localStorage.setItem("crel_review_v1",JSON.stringify(notes))}catch(e){}}
+function save(n){
+  const clean={id:n.id,t:n.t,cap:n.cap,capText:n.capText,text:n.text,done:!!n.done,created:n.created,strokes:JSON.stringify(n.strokes||[])};
+  if(col){col.doc(n.id).set(clean).then(()=>setSave("Saved · Claude can read these notes")).catch(()=>{setSave("Couldn't save online, kept in this browser");local()})}else local();
+}
+function remove(id){notes=notes.filter(x=>x.id!==id);render();if(col)col.doc(id).delete().catch(()=>toast("Couldn't delete online"));else local()}
+const setSave=m=>$("save").textContent=m;
+function fromDoc(d){let s=[];try{s=typeof d.strokes==="string"?JSON.parse(d.strokes):(d.strokes||[])}catch(e){}return{id:String(d.id),t:+d.t||0,cap:d.cap==null?null:+d.cap,capText:String(d.capText||""),text:String(d.text||""),done:!!d.done,created:+d.created||0,strokes:Array.isArray(s)?s:[]}}
+try{notes=(JSON.parse(localStorage.getItem("crel_review_v1")||"[]")||[]).map(fromDoc)}catch(e){notes=[]}
+render();setSave("Saving in this browser only");
+(async()=>{
+  try{
+    db=await (window.claude&&window.claude.use?window.claude.use("db"):null);
+    if(!db)return;
+    col=db.collection("notes");
+    const timer=setTimeout(()=>setSave("Still connecting…"),10000);
+    col.onSnapshot(snap=>{clearTimeout(timer);
+      const docs=(snap.docs||snap||[]).map(d=>fromDoc(typeof d.data==="function"?Object.assign({id:d.id},d.data()):d));
+      const ids=new Set(docs.map(d=>d.id));
+      const pending=notes.filter(n=>!ids.has(n.id)&&store==="local");   // notes made before the connection: upload once
+      store="db";notes=docs;pending.forEach(n=>{notes.push(n);save(n)});try{localStorage.removeItem("crel_review_v1")}catch(e){}
+      setSave("Saved · Claude can read these notes");render()},
+      ()=>{clearTimeout(timer);setSave("Couldn't reach saved notes, keeping them in this browser")});
+  }catch(e){setSave("Saving in this browser only")}
+})();
+
+/* ---------- copy ---------- */
+$("copyAll").onclick=()=>{
+  const txt=notes.map((n,i)=>(i+1)+". "+fmt(n.t)+(n.cap?" [caption #"+n.cap+" "+n.capText+"]":"")+(n.done?" (done)":"")+(n.strokes&&n.strokes.length?" (has drawing)":"")+"\n   "+(n.text||"(drawing only)")).join("\n");
+  const out=txt||"No notes yet.";
+  navigator.clipboard.writeText(out).then(()=>toast("Copied "+notes.length+" notes")).catch(()=>{const b=$("copybox");b.style.display="block";b.value=out;b.select();toast("Select and copy the text below")});
+};
+
+fetch("captions.json").then(r=>r.json()).then(c=>{CAPS=Array.isArray(c)?c.map(x=>({n:+x.n,s:+x.s,e:+x.e,t:String(x.t)})):[];drawCaps();tick()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
