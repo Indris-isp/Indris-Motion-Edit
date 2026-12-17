@@ -40,7 +40,7 @@
    "type": "red",
    "t": [
     3.78,
-    6.22
+    6.03
    ],
    "key": "client",
    "disp": "CLIENT"
@@ -48,7 +48,7 @@
   {
    "type": "broll",
    "t": [
-    6.22,
+    6.03,
     7.46
    ],
    "key": "app",
@@ -151,7 +151,8 @@
     22.61
    ],
    "key": "complete",
-   "cam": "wide"
+   "cam": "wide",
+   "kend": "complete"
   },
   {
    "type": "broll",
@@ -202,8 +203,8 @@
     30.73,
     32.27
    ],
-   "key": "dislike",
-   "kend": "dislike",
+   "key": "strike",
+   "kend": "strike",
    "cam": "wide"
   },
   {
@@ -211,6 +212,10 @@
    "t": [
     32.27,
     34.14
+   ],
+   "lines": [
+    "intha",
+    "avaruku"
    ]
   },
   {
