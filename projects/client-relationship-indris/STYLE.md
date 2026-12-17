@@ -24,7 +24,7 @@ Coordinates are on a 1080×1920 frame (4K = ×2). Font family: **Inter Display**
 | **red** | chest captions + the keyword in Anton, red #E2121B at 92%, spanning the frame | baseline 6% of the head height below the hair top, so most of the word shows above the head and its foot tucks **behind** the head (person matte) | cuts in on the keyword; holds to the end of the block | R&C (A1) + Ref 2 ("unfair" behind subject) |
 | **stack** | small line (Inter Display Medium 62) + huge keyword (Inter Display Bold 150, shrinks to fit) right under it | on the chest under the chin, centred on the face, inside the safe margins | small words build; keyword enters box → text → box → text, one frame each | Ref 2 lockup + R&C (B stack / A2 flash) |
 | **card** | white full frame, black Inter Display Medium 64, 1–2 lines | centred | 1 frame photo-negative, then the card; words build; hard cut back | Ref 2 |
-| **broll (split)** | client footage (ConfCrew) | top half: the clip contained in a rounded panel over a blurred, dimmed copy of itself; bottom half: the speaker (lens blur on); lockup or caption on the seam | hard cut in and out; keyword box flash | user request + Ref 2 B-roll |
+| **broll (split)** | client footage (ConfCrew) | top half: the clip contained in a rounded panel over a blurred, dimmed copy of itself, **then the whole top half blurred (Gaussian σ 10 px at 1080, `top_blur`)**; bottom half: the speaker (lens blur on); lockup or caption on the seam | hard cut in and out; keyword box flash | user request + Ref 2 B-roll |
 | **pill** | green notification pill with a ✓ dot | open wall area above the head | pops 0.55 → 0.85 → 1.08 → 1.0 over 3 frames, holds ~1.5 s | Ref 2 |
 
 Cycle used: `stack (wide) → chest (punch-in) → card → red (wide) → stack (punch-in) → chest → red → …`, so a keyword lands every 3–4 s and the camera changes on every block.
@@ -43,3 +43,11 @@ Cycle used: `stack (wide) → chest (punch-in) → card → red (wide) → stack
 - `gen_vedl.py plan.json words.json face.json edl.json [--start --end]`: layout + checker.
 - `vrender.py edl.json out.mp4 T0 DUR 1080|2160`: frame renderer (grade, blur, cameras, captions, cards, flashes, pill).
 - Film Burns: `.claude/skills/reference-style-edit/scripts/burns.py` logic, adapted for 9:16 in `vburns.py`.
+
+## Standing rules from review
+
+- **Every split screen: blur the top video.** The whole top half (client clip, panel or board) is blurred, σ 10 px at 1080 (20 at 4K). It is set as `top_blur` in the plan and is on by default in `gen_vedl.py`. The blur reflects at the seam, so the speaker never bleeds into it.
+- No notification pill over the A-roll ("video_concept_30s.mp4 attached" was removed).
+- Use split screens sparingly: where the speaker's line is about a choice or a feeling ("he choose one design", "multiple options irukkalaam"), stay on the A-roll with a stack or red keyword instead.
+- Keep lockups short: at most a 2-word small line, then 1 big word, then 1 word after.
+

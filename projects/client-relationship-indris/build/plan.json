@@ -88,15 +88,6 @@
    ]
   },
   {
-   "type": "pill",
-   "at": 11.8,
-   "text": "video_concept_30s.mp4  attached",
-   "icon": "\u2713",
-   "x": 540,
-   "y": 250,
-   "dur": 1.6
-  },
-  {
    "type": "chest",
    "t": [
     13.88,
@@ -254,29 +245,27 @@
     38.72,
     40.24
    ],
-   "cam": "close"
+   "cam": "wide"
   },
   {
-   "type": "broll",
+   "type": "stack",
    "t": [
     40.24,
     41.38
    ],
    "key": "one",
-   "clip": "chosen",
-   "panel": "fill",
-   "fade": 0
+   "kend": "design",
+   "cam": "close"
   },
   {
-   "type": "broll",
+   "type": "red",
    "t": [
     41.38,
     42.22
    ],
-   "clip": "chosen",
-   "ss": 1.14,
-   "panel": "fill",
-   "fade": 0
+   "key": "color",
+   "disp": "COLOR",
+   "cam": "wide"
   },
   {
    "type": "broll",
@@ -314,16 +303,14 @@
    "disp": "BRAND"
   },
   {
-   "type": "broll",
+   "type": "stack",
    "t": [
     50.13,
     53.16
    ],
    "key": "multiple",
    "kend": "options",
-   "clip": "options",
-   "panel": "fill",
-   "fade": 0
+   "cam": "wide"
   },
   {
    "type": "chest",
@@ -371,10 +358,8 @@
    "type": "broll",
    "t": [
     61.99,
-    64.47
+    63.37
    ],
-   "key": "tutorial",
-   "kend": "tutorial",
    "clip": "confcrew",
    "ss": 19.6,
    "fade": 0
@@ -382,12 +367,25 @@
   {
    "type": "broll",
    "t": [
-    64.47,
+    63.37,
+    64.15
+   ],
+   "key": "tutorial",
+   "kend": "tutorial",
+   "clip": "confcrew",
+   "ss": 20.98,
+   "fade": 0
+  },
+  {
+   "type": "broll",
+   "t": [
+    64.15,
     67.8
    ],
    "clip": "confcrew",
    "ss": 20.4,
    "fade": 0
   }
- ]
+ ],
+ "top_blur": 10
 }

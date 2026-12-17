@@ -76,6 +76,10 @@ def cam_at(t):
         if c["t0"]-1e-6<=t<c["t1"]-1e-6: return c
     return E["cams"][-1]
 BR={}
+def top_blur(img,it):
+    # split screen: the top (client) half is always blurred (user rule); reflect at the seam so the speaker never bleeds in
+    sg=it.get("top_blur",10)*K
+    return cv2.GaussianBlur(img,(0,0),sg,borderType=cv2.BORDER_REFLECT) if sg>0 else img
 def broll_frame(it,t):
     # lazily stream the clip segment (cover-fit 9:16, no grade, no blur); returns float32 frame
     k=id(it)
@@ -136,7 +140,7 @@ while True:
                     bf=cv2.warpAffine(bf,Mz,(WO,HO),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
                 if it.get("mode")=="split" and it.get("panel")=="fill":
                     H2=HO//2; ys=int(np.clip(fy-HO*it.get("face_y",0.25),0,HO-H2))
-                    new=np.empty_like(out); new[:H2]=bf[:H2]; new[H2:]=out[ys:ys+H2][:HO-H2]
+                    new=np.empty_like(out); new[:H2]=top_blur(bf[:H2],it); new[H2:]=out[ys:ys+H2][:HO-H2]
                     out=out*(1-fa)+new*fa if fa<1 else new
                 elif it.get("mode")=="split":
                     # top half: client clip contained, on a blurred + dimmed copy of itself; bottom half: the speaker
@@ -153,7 +157,7 @@ while True:
                     sl=top[py:py+ph,px:px+pw]; sl[:]=sl*(1-mf[...,None])+panel*mf[...,None]
                     ys=int(np.clip(fy-HO*it.get("face_y",0.20),0,HO-H2))
                     bot=out[ys:ys+H2].copy()
-                    new=np.empty_like(out); new[:H2]=top; new[H2:]=bot[:HO-H2]
+                    new=np.empty_like(out); new[:H2]=top_blur(top,it); new[H2:]=bot[:HO-H2]
                     out=out*(1-fa)+new*fa if fa<1 else new
                 else:
                     out=out*(1-fa)+bf*fa

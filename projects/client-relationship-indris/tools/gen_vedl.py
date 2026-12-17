@@ -127,7 +127,7 @@ for bi,b in enumerate(B):
     if T=="broll":
         # client B-roll full frame (reference B-roll), lockup or chest line placed in the clip's open space
         cams.append(cam)
-        items.append(dict(type="broll",src=P["clips"][b["clip"]],ss=b.get("ss",0),t_in=round(t0+0.02,4),t_out=round(t1+0.02,4),fade=b.get("fade",0.25),mode=b.get("mode","split"),panel=b.get("panel","fit"),face_y=b.get("face_y",0.25),**({"zoom":b["zoom"]} if "zoom" in b else {})))
+        items.append(dict(type="broll",src=P["clips"][b["clip"]],ss=b.get("ss",0),t_in=round(t0+0.02,4),t_out=round(t1+0.02,4),fade=b.get("fade",0.25),mode=b.get("mode","split"),panel=b.get("panel","fit"),face_y=b.get("face_y",0.25),top_blur=b.get("top_blur",P.get("top_blur",10)),**({"zoom":b["zoom"]} if "zoom" in b else {})))
         ty=b.get("ty",1480 if b.get("mode")=="full" else 0); ws=list(range(i0,i1+1))
         if key is not None:
             ke=b.get("kend",i1); small=[i for i in ws if i<key]; big=[i for i in ws if key<=i<=ke]; after=[i for i in ws if i>ke]; ss=P.get("stack_small",62); bs=b.get("big",150)
