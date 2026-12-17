@@ -5,13 +5,14 @@ from PIL import Image,ImageDraw,ImageFont,ImageFilter
 import mediapipe as mp
 from mediapipe.tasks.python import vision,BaseOptions
 SKILL=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"
-E=json.load(open(sys.argv[1])); OUT=sys.argv[2]; T0=float(sys.argv[3]); DUR=float(sys.argv[4]); WO=int(sys.argv[5]); HO=WO*9//16
-K=WO/1920; FPS=50
+E=json.load(open(sys.argv[1])); OUT=sys.argv[2]; T0=float(sys.argv[3]); DUR=float(sys.argv[4]); WO=int(sys.argv[5])
+FW,FH=E.get("frame",[1920,1080]); HO=WO*FH//FW      # 16:9 (1920x1080 EDL) or 9:16 (1080x1920 EDL; WOUT 1080 / 2160)
+K=WO/FW; FPS=50
 SRC=E["src"]
 _p=subprocess.run(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=width,height:stream_side_data=rotation","-of","json",SRC],capture_output=True,text=True).stdout
 _st=json.loads(_p)["streams"][0]; SW,SH=_st["width"],_st["height"]
 if any(abs(int(float(d.get("rotation",0))))==90 for d in _st.get("side_data_list",[])): SW,SH=SH,SW   # phone footage: ffmpeg auto-rotates
-BW=min(SW,SH*16/9); BH=BW*9/16          # largest 16:9 area of the source; cameras zoom inside it
+BW=min(SW,SH*FW/FH); BH=BW*FH/FW        # largest output-shaped area of the source; cameras zoom inside it
 def _inter(n):
     for d in ["/usr/share/fonts/opentype/inter/",SKILL+"assets/fonts/"]:
         if os.path.exists(d+f"Inter-{n}.otf"): return d+f"Inter-{n}.otf"
@@ -98,13 +99,14 @@ while True:
     c=cam_at(t); z=c["z"]; cw,ch=BW/z,BH/z; x0=c["x0"]*SW; y0=c["y0"]*SH
     fr=cv2.resize(src[int(y0):int(y0+ch),int(x0):int(x0+cw)],(WO,HO),interpolation=cv2.INTER_LINEAR if z>1.0 else cv2.INTER_AREA)
     cut = prevcam is not c; prevcam=c
-    small=cv2.resize(fr,(640,360),interpolation=cv2.INTER_AREA); ms+=20
+    SWs,SHs=(640,360) if FW>FH else (360,640)
+    small=cv2.resize(fr,(SWs,SHs),interpolation=cv2.INTER_AREA); ms+=20
     person,face=segment(small,ms)
     if cut or pm is None: pm=person
     else: pm=0.5*pm+0.5*person
     ys_,xs_=np.where(face>0.5)
     if len(xs_)>50:
-        cx,cy=xs_.mean()/640*WO,ys_.mean()/360*HO
+        cx,cy=xs_.mean()/SWs*WO,ys_.mean()/SHs*HO
         if cut or fx is None: fx,fy=cx,cy
         else: fx,fy=0.85*fx+0.15*cx,0.85*fy+0.15*cy
     elif fx is None: fx,fy=WO*0.47,HO*0.35

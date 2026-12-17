@@ -31,8 +31,10 @@ pr=json.loads(subprocess.run(["ffprobe","-v","error","-show_entries","stream=wid
 st=pr["streams"][0]; SW,SH=st["width"],st["height"]
 if any(abs(int(float(d.get("rotation",0))))==90 for d in st.get("side_data_list",[])): SW,SH=SH,SW
 DURV=float(pr["format"]["duration"]); END=min(END_O or 1e9,DURV-0.05)
-BW=min(SW,SH*16/9); BH=BW*9/16
-FW,FH=1920,1080
+VERT=SH>SW            # phone footage in portrait: 9:16 output (1080x1920), layout below the chin
+FW,FH=(1080,1920) if VERT else (1920,1080)
+BW=min(SW,SH*FW/FH); BH=BW*FH/FW
+SAFE_B=FH-400 if VERT else FH     # vertical: keep captions above the Instagram caption/UI zone
 def inter(n):
     for d in ["/usr/share/fonts/opentype/inter/",SKILL+"assets/fonts/"]:
         for e in ("otf","ttf"):
@@ -65,7 +67,7 @@ def face_src(t0,t1,pad=0.3):     # layout keeps clear of the face from pad s bef
 def mkcam(z,fx_out,fy_out,t0,t1,**kw):
     f=face_src(t0,t1); cw,ch=CWF(z),CHF(z)
     x0=min(max(f["cx"]-fx_out*cw,0),1-cw); y0=min(max(f["cy"]-fy_out*ch,0),1-ch)
-    return dict(z=z,x0=x0,y0=y0,blur=1,rx=kw.get("rx",0.16),ry=kw.get("ry",0.40),sigma=5.5)
+    return dict(z=z,x0=x0,y0=y0,blur=1,rx=kw.get("rx",0.36 if VERT else 0.16),ry=kw.get("ry",0.30 if VERT else 0.40),sigma=5.5)
 def to_out(x,y,c): return ((x-c["x0"])/CWF(c["z"])*FW,(y-c["y0"])/CHF(c["z"])*FH)
 def face_out(t0,t1,c,pad=0.3):
     f=face_src(t0,t1,pad); p=to_out(f["x0"],f["y0"],c); q=to_out(f["x1"],f["y1"],c); m=to_out(f["cx"],f["cy"],c)
@@ -208,6 +210,76 @@ def Csingle(wl,te,c):
             out.append({"text":t,"t_in":a_,"t_out":b_,"x":fo["R"]+60 if r else fo["L"]-60,"y":fo["cy"]+40,"font":"B","size":fit("B",92,t,600),"color":[255,255,255],"anchor":"l" if r else "r","fade":0,"shadow":[2,4,8,0.5]})
     return out
 
+# ---------- vertical (9:16) blocks: the same four looks, laid out for a portrait frame ----------
+# The head fills most of the width, so the small words go in rows on the chest under the chin,
+# the A1 red word sits behind the top of the head, the B stack builds under the chin.
+def capr_(k,s,t): b=font(k,s).getbbox(t,anchor="ls"); return -b[1]
+def rows_v(small,rowy,te,X0=70,X1=None,nr=3,cut=None):
+    X1=X1 or FW-70; CX,RW=(X0+X1)/2,X1-X0; out=[]
+    rowsets=[small[i:i+nr] for i in range(0,len(small),nr)]
+    for ri,rs in enumerate(rowsets):
+        texts=[disp(w["w"],cap=(i==0)) for i,w in rs]; fs=62; widths=[wid("M",fs,t) for t in texts]
+        gap=(min(860,RW-40)-sum(widths))/max(len(rs)-1,1) if len(rs)>1 else 0
+        gap=max(36,min(gap,120)); total=sum(widths)+gap*(len(rs)-1)
+        if total>RW: sc=RW/total; fs=62*sc; widths=[wid("M",fs,t) for t in texts]; gap=gap*sc; total=RW
+        x=CX-total/2
+        tend=rowsets[ri+1][0][1]["s"]+LAG-0.02 if ri+1<len(rowsets) else te
+        if cut is not None: tend=min(tend,cut)
+        for j,((i,w),t) in enumerate(zip(rs,texts)):
+            out.append(sm(t,w["s"]+LAG,tend,x,rowy+[0,8,-6][j%3],size=fs)); x+=widths[j]+gap
+    return out
+def A1v(ph,te,c):
+    fo=face_out(ph[0]["s"],te,c); fh=fo["B"]-fo["T"]; out=[]
+    k=keyidx(ph); small=list(enumerate(ph)); rowy=min(fo["B"]+95,SAFE_B-140)
+    if k is None: return rows_v(small,rowy,te)
+    t,n=bigtext(ph,k); skip={k+j for j in range(n)}
+    size=270*100/capr_("A",100,t); wn=wid("A",size,t)        # cap height ~270 px
+    if wn>FW-70: size*=(FW-70)/wn; wn=FW-70
+    trk=max(0,(960-wn)/max(len(t)-1,1)) if len(t)>1 else 0
+    cr=capr_("A",size,t); y=max(fo["T"]+0.10*fh,150+cr)   # mostly above the hair, the bottom tucked behind the head
+    kin=ph[k]["s"]+LAG
+    out.append({"text":t,"t_in":kin,"t_out":te,"x":FW/2,"y":y,"font":"A","size":size,"color":RED,"anchor":"c","fade":0.06,"opacity":0.9,"behind":1,"shadow":None,"trk":trk})
+    pre=[(i,w) for i,w in small if i<k]; post=[(i,w) for i,w in small if i>=k and i not in skip]
+    return out+rows_v(pre,rowy,te,cut=kin-0.02)+rows_v(post,rowy,te)
+def A2v(ph,te,c):
+    fo=face_out(ph[0]["s"],te,c); rowy=min(fo["B"]+90,SAFE_B-260)
+    k=keyidx(ph); out=[]; small=list(enumerate(ph))
+    if k is not None:
+        t,n=bigtext(ph,k); skip={k+j for j in range(n)}; small=[(i,w) for i,w in small if i not in skip]
+        size=fit("A",250,t,FW-110); cr=capr_("A",size,t)
+        room=SAFE_B-(rowy+40)
+        if cr>room: size*=room/cr; cr=room
+        ts=ph[k]["s"]+LAG
+        out.append({"text":t,"t_in":ts,"t_out":te,"x":FW/2,"y":rowy+40+cr,"font":"A","size":size,"color":RED,"anchor":"c","fade":0,"shadow":[6,6,6,0.6],
+                    "flash":[[ts,"box"],[ts+0.02,"text"],[ts+0.04,"box"],[ts+0.06,"text"]]})
+    return out+rows_v(small,rowy,te)
+def Bv(ph,te):
+    cam=mkcam(1.32,0.5,0.33,ph[0]["s"],te,rx=0.45,ry=0.34)
+    fo=face_out(ph[0]["s"]-0.2,te+0.2,cam)
+    spec=[("B",95,0,0),("R",66,None,0),("SB",92,-30,100),("R",72,300,192)]
+    out=[]; groups=[ph[i:i+4] for i in range(0,len(ph),4)]; left=110
+    for gi,g in enumerate(groups):
+        tend=groups[gi+1][0]["s"]+LAG-0.02 if gi+1<len(groups) else te
+        texts=[disp(w["w"],cap=(j in (0,2))) for j,w in enumerate(g)]; sizes=[spec[j][1] for j in range(len(g))]
+        for _ in range(10):
+            xs=[left+wid("B",sizes[0],texts[0])+28*sizes[0]/95 if spec[j][2] is None else left+max(spec[j][2],0)*sizes[0]/95 for j in range(len(texts))]
+            if max(x+wid(spec[j][0],sizes[j],t) for j,(x,t) in enumerate(zip(xs,texts)))<=FW-70: break
+            sizes=[s_*0.9 for s_ in sizes]
+        sc=sizes[0]/95; y0=min(fo["B"]+60+sizes[0]*0.75,SAFE_B-192*sc-20)
+        for j,(w,t) in enumerate(zip(g,texts)):
+            out.append({"text":t,"t_in":w["s"]+LAG,"t_out":tend,"x":xs[j],"y":y0+spec[j][3]*sc,"font":spec[j][0],"size":sizes[j],"color":WH,"fade":0.12 if j else 0.10})
+    return cam,out
+def Cv(wl,te,c):
+    out=[]
+    for j,w in enumerate(wl):
+        nx=wl[j+1]["s"] if j+1<len(wl) else te
+        a_,b_=w["s"]+LAG,min(nx+LAG-0.02,w["s"]+1.0)
+        fo=face_out(a_,b_,c); t=disp(w["w"],cap=True); size=fit("B",92,t,FW-160); ww=wid("B",size,t)
+        y=min(fo["B"]+150,SAFE_B-10); x=min(max(fo["cx"],ww/2+70),FW-70-ww/2)
+        out.append({"text":t,"t_in":a_,"t_out":b_,"x":x,"y":y,"font":"B","size":size,"color":[255,255,255],"anchor":"c","fade":0,"shadow":[2,4,8,0.5]})
+    return out
+if VERT: A1,A2,Csingle=A1v,A2v,Cv; Bstack=Bv
+
 # ---------- plan: A1,A2 -> B -> C (~4.3 s) -> repeat ----------
 i=0; state="A"; plan=[]
 while i<len(PH):
@@ -224,10 +296,10 @@ for pi,(m,ph) in enumerate(plan):
     nxt=plan[pi+1][1] if pi+1<len(plan) else None
     te=(nxt[0]["s"]-0.06) if nxt else END
     t0=ph[0]["s"]-0.04
-    if m=="C": cam=mkcam(1.12,0.49,0.39,t0,te); add_cam(t0,cam); items+=Csingle(ph,te,cam)
+    if m=="C": cam=mkcam(1.12,0.5 if VERT else 0.49,0.38 if VERT else 0.39,t0,te); add_cam(t0,cam); items+=Csingle(ph,te,cam)
     elif m=="A1":
         span_end=(plan[pi+1][1][-1]["e"] if pi+1<len(plan) and plan[pi+1][0]=="A2" else te)
-        cam=mkcam(1.12,0.455,0.425,t0,span_end); add_cam(t0,cam); items+=A1(ph,te,cam)
+        cam=mkcam(1.12,0.5 if VERT else 0.455,0.44 if VERT else 0.425,t0,span_end); add_cam(t0,cam); items+=A1(ph,te,cam)
     elif m=="A2": items+=A2(ph,te,cams[-1])
     else: cam,its=Bstack(ph,te); add_cam(t0,cam); items+=its
 if STRONG:
@@ -236,7 +308,7 @@ if STRONG:
 if BLACK:
     for it in items:
         if it["color"]!=RED and not it.get("flash"): it["color"]=[14,14,14]; it["shadow"]=[0,0,9,0.9,[255,255,255]]
-EDL={"src":os.path.abspath(SRC),"cams":cams,"items":items}
+EDL={"src":os.path.abspath(SRC),"frame":[FW,FH],"cams":cams,"items":items}
 json.dump(EDL,open(OUT,"w"),indent=1)
 print(f"{len(plan)} blocks, {len(cams)} cameras, {len(items)} captions")
 for m,ph in plan: print(f"{ph[0]['s']:7.2f} {m:3s} "+" ".join(w['w'] for w in ph))
@@ -261,7 +333,7 @@ for t in np.arange(START+0.05,END,0.1):
     bx=[(it,bbox(it,t)) for it in act]
     for j,(p,bp) in enumerate(bx):
         if not p.get("behind") and inter_(bp,fb,0) and ("FACE",p["text"]) not in seen: seen.add(("FACE",p["text"])); print(f"ISSUE {t:.1f}s caption on face: {p['text']}")
-        if bp[0]<0 or bp[2]>FW or bp[1]<0 or bp[3]>FH:
+        if bp[0]<0 or bp[2]>FW or bp[1]<0 or bp[3]>SAFE_B:
             if ("EDGE",p["text"]) not in seen: seen.add(("EDGE",p["text"])); print(f"ISSUE {t:.1f}s off-frame: {p['text']}")
         for q,bq in bx[j+1:]:
             k_=("OVL",p["text"],q["text"])

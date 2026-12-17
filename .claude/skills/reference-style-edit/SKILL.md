@@ -29,6 +29,21 @@ Work in the session scratchpad, never inside the repo.
 Drive downloads: `curl -sL -o out.mp4 "https://drive.usercontent.google.com/download?id=<FILE_ID>&export=download&confirm=t"`
 (find file ids with the Google Drive search tool, `parentId = '<folder id>'`). Put downloads in their own empty folder.
 
+## English speakers and vertical footage
+
+- **English talk** ("English client relationship style"): same style, captions are the spoken English
+  words. Transcribe with `--lang en` (`transcribe.py src.mp4 raw.txt "terms" --lang en`); write
+  `phrases.txt` in plain English with punctuation, then `align.py` as usual. Flag unclear words to the user.
+- **Vertical (portrait) source**: `gen_edl.py` detects it and lays out a **9:16 1080x1920** edit
+  (EDL carries `"frame":[1080,1920]`); render with width **1080** (preview/full) and **2160** (4K),
+  burns with `--width 1080|2160` (clips cover-scaled and centre-cropped). The head fills most of
+  the width, so: A1 red Anton word sits behind the **top of the hair** (cap ~270 px, mostly above
+  the head, bottom tucked behind it), small words in rows of 3 on the chest under the chin;
+  A2 row under the chin + red word flashing in front below it; B 1.32x punch-in with the stack
+  under the chin (left 110); C one bold word on the chest. Everything stays above y 1520
+  (Instagram caption/UI zone); the checker flags anything lower as off-frame.
+  First used on the English "72 corrections / US client" video.
+
 ## Pipeline
 
 All scripts take paths as arguments. `K=.claude/skills/reference-style-edit/scripts`.

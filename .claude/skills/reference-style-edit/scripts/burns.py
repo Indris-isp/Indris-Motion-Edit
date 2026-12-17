@@ -1,5 +1,6 @@
 # Film burns + their sounds on every wide -> close-up cut (cameras with zoom > 1.3).
 # args: rendered.mp4 edl.json burns_dir out.mp4 [--width 1920|3840] [--bitrate 19M]
+#   vertical EDLs (frame 1080x1920): --width 1080|2160; the 16:9 burn clips are scaled to cover and centre-cropped
 # burns_dir: the user's "Flim Burn*.mp4" clips (light leak on black, ~1.5 s, with a whoosh).
 # Light starts 2 frames AFTER the cut; screen blend (black disappears); sound at 70 % under the voice;
 # limiter so a whoosh on a loud word never clips. Clips rotate in order.
@@ -9,7 +10,7 @@ def opt(n,d):
     if n in a: i=a.index(n); v=a[i+1]; del a[i:i+2]; return v
     return d
 WO=int(opt("--width","1920")); BR=opt("--bitrate",None)
-SRC,EDL,BD,OUT=a[:4]; HO=WO*9//16
+SRC,EDL,BD,OUT=a[:4]; FW,FH=json.load(open(EDL)).get("frame",[1920,1080]); HO=WO*FH//FW
 clips=sorted(glob.glob(BD.rstrip("/")+"/*.mp4"))
 if not clips: raise SystemExit("no burn clips in "+BD)
 def onset(p):
@@ -23,7 +24,7 @@ cuts=[c["t0"] for c in json.load(open(EDL))["cams"] if c["z"]>1.3]
 ins=["-i",SRC]; fc=[f"color=black:s={WO}x{HO}:r=50:d={dur:.3f},format=gbrp[bk0]"]; am=[]; prev="bk0"
 for k,t in enumerate(cuts):
     c=clips[k%len(clips)]; st=t+0.04-ON[c]; j=k+1; ins+=["-i",c]
-    fc.append(f"[{j}:v]fps=50,scale={WO}:{HO},format=gbrp,setpts=PTS-STARTPTS+{st:.3f}/TB[f{j}]")
+    fc.append(f"[{j}:v]fps=50,scale={WO}:{HO}:force_original_aspect_ratio=increase,crop={WO}:{HO},format=gbrp,setpts=PTS-STARTPTS+{st:.3f}/TB[f{j}]")
     fc.append(f"[{prev}][f{j}]overlay=eof_action=pass:format=gbrp[bk{j}]"); prev=f"bk{j}"
     d=int(max(st,0)*1000); fc.append(f"[{j}:a]aresample=48000,volume=0.7,adelay={d}|{d}[a{j}]"); am.append(f"[a{j}]")
     print(f"burn {k+1}: cut {t:.2f}s  clip {c.split('/')[-1]}")
