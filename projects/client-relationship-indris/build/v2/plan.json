@@ -1,0 +1,104 @@
+{
+ "src": "<scratch>/raw/raw_cut.mp4",
+ "fps": 24,
+ "clips": {
+  "confcrew": "<scratch>/client/confcrew.mp4",
+  "story": "<scratch>/client/storyboard_w.mp4",
+  "options": "<scratch>/client/options_w.mp4",
+  "chosen": "<scratch>/client/chosen_w.mp4"
+ },
+ "blocks": [
+  {
+   "type": "red",
+   "t": [
+    0.0,
+    1.42
+   ],
+   "key": "corrections",
+   "disp": "CORRECTIONS"
+  },
+  {
+   "type": "broll",
+   "t": [
+    1.42,
+    2.42
+   ],
+   "key": "video",
+   "kend": "video",
+   "clip": "confcrew",
+   "ss": 0.0,
+   "fade": 0
+  },
+  {
+   "type": "stack",
+   "t": [
+    2.42,
+    3.78
+   ],
+   "key": "client",
+   "kend": "client",
+   "cam": "close"
+  },
+  {
+   "type": "chest",
+   "t": [
+    3.78,
+    6.22
+   ]
+  },
+  {
+   "type": "pill",
+   "at": 4.46,
+   "text": "Message sent  \u00b7  US client",
+   "icon": "\u2713",
+   "x": 540,
+   "y": 190,
+   "dur": 1.7
+  },
+  {
+   "type": "card",
+   "t": [
+    6.22,
+    7.46
+   ]
+  },
+  {
+   "type": "red",
+   "t": [
+    7.46,
+    8.9
+   ],
+   "key": "launch",
+   "disp": "LAUNCH"
+  },
+  {
+   "type": "stack",
+   "t": [
+    8.9,
+    10.14
+   ],
+   "key": "brand",
+   "kend": "brand",
+   "cam": "close"
+  },
+  {
+   "type": "chest",
+   "t": [
+    10.14,
+    11.8
+   ]
+  },
+  {
+   "type": "broll",
+   "t": [
+    11.8,
+    13.88
+   ],
+   "key": "concept",
+   "kend": "concept",
+   "clip": "confcrew",
+   "ss": 2.0,
+   "fade": 0
+  }
+ ]
+}

@@ -191,6 +191,7 @@ for b in B:
     t=W[b["at"]]["s"]+0.02
     items.append(dict(type="pill",text=b["text"],icon=b.get("icon","✓"),x=b.get("x",780),y=b.get("y",420),size=b.get("size",46),t_in=round(t,4),t_out=round(t+b.get("dur",1.5),4)))
 cams.sort(key=lambda c:c["t0"])
+for c in cams[1:]: c["t0"]=round(c["t0"]+0.02,4)    # cut on the same frame as the captions change
 for k in range(len(cams)-1): cams[k]["t1"]=cams[k+1]["t0"]
 json.dump(dict(src=SRC,fps=FPS,cams=cams,items=items,invert=inv),open(OJ,"w"),indent=0)
 print("\n".join(plan_txt))
