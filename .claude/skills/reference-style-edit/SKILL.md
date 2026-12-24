@@ -1,6 +1,6 @@
 ---
 name: reference-style-edit
-description: Edit a talking-head video (Tamil/Tanglish speaker) in the user's approved "reference style" - word-by-word Tanglish captions with small white words around the head, a big red Anton keyword behind the head, a red keyword flashing in front, 1.32x punch-in close-ups with stacked mixed-weight text, wide shots with one bold word on the chest, warm grade, lens background blur throughout, and the user's Film Burn transitions (with their sound) right after every wide-to-close-up cut. Use when the user asks to edit / caption a video "in my style", "like the reference", "like the Relationship and Contract video", or names this skill.
+description: Edit a talking-head video (Tamil/Tanglish speaker) in the user's approved "reference style" - word-by-word Tanglish captions with small white words around the head, a big red Anton keyword behind the head, a red keyword flashing in front, 1.32x punch-in close-ups with stacked mixed-weight text, wide shots with one bold word on the chest, warm grade, lens background blur throughout, and the user's Film Burn transitions (with their sound) on every zoom in and every zoom out. Use when the user asks to edit / caption a video "in my style", "like the reference", "like the Relationship and Contract video", or names this skill.
 ---
 
 # Reference-style edit
@@ -76,11 +76,12 @@ All scripts take paths as arguments. `K=.claude/skills/reference-style-edit/scri
    - Use ONLY the user's "Flim Burn*.mp4" clips (from their assets Drive folder
      https://drive.google.com/drive/folders/1m_yNtcgZUjJdl0WP-TsN56F1wjf5r2Pg - not the wipes,
      rips, glows, glitch or texture clips unless asked).
-   - Burns go right AFTER each wide -> close-up cut (light starts 2 frames after the cut), screen
-     blend, their own whoosh at 70 % under the voice, limiter on the mix. Not on other cuts.
+   - User's rule: a burn on EVERY zoom change, zoom in (wide -> close-up) and zoom out (close-up ->
+     wide). It goes right AFTER the cut (light starts 2 frames after it), screen blend, its own whoosh
+     at 70 % under the voice, limiter on the mix. Not on cuts that keep the same zoom.
    - For 4K use `--bitrate 19M` so 2-3 min stays under the 400 MiB SendUserFile limit.
 8. **Check before sending**: ffprobe (size, fps 50, audio present, duration) and a contact sheet of
-   frames across the video (face clear, no overlaps, blur present, burns after punch-ins).
+   frames across the video (face clear, no overlaps, blur present, a burn after every zoom in and zoom out).
 
 ## The style (measured from the user's reference, 1920x1080 coordinates)
 
