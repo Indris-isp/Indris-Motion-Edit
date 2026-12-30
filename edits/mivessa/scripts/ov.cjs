@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});
+const st=`<style>body{margin:0;background:transparent;font-family:Inter;-webkit-font-smoothing:antialiased}</style>`;
+await p.setContent(st+`<div style="position:absolute;top:176px;width:1080px;text-align:center;font:800 66px/76px Inter;letter-spacing:-1.2px;color:#fff;-webkit-text-stroke:11px rgba(0,0,0,.88);paint-order:stroke fill">EVERY GIRL NEEDS<br>TO SEE THIS! <span style="-webkit-text-stroke:0;font-family:'Noto Color Emoji'">😳</span></div>`);await p.screenshot({path:'work/ov_hook.png',omitBackground:true});
+await p.setContent(st+`<div style="position:absolute;top:112px;left:44px;font:500 24px/24px Inter;color:rgba(255,255,255,.95);background:rgba(0,0,0,.42);padding:9px 14px;border-radius:9px">AI-generated presenter</div>`);await p.screenshot({path:'work/ov_label.png',omitBackground:true});await b.close()})()
